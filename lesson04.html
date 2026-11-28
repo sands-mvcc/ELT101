@@ -1,0 +1,2108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson 4: Series and Parallel Circuits | ELT101 Electricity and Electronics</title>
+<meta name="description" content="ELT101 Lesson 4: series and parallel circuits, Kirchhoff’s voltage and current laws, voltage and current dividers, opens and shorts, with practice problems and a virtual power supply and multimeter bench.">
+<script>(function(){var t='light';try{var s=localStorage.getItem('elt101-theme');if(s==='dark'||s==='light'){t=s;}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#ffffff; --surface:#f3f6fb; --card:#ffffff; --header-bg:#ffffff;
+  --text:#1a2233; --heading:#10213f; --muted:#48536a;
+  --border:#d3dbe8; --border-strong:#8d98ae; --control-border:#6b7690; --input-bg:#ffffff;
+  --primary:#0047ab; --on-primary:#ffffff; --link:#0047ab;
+  --accent:#007a4d; --on-accent:#ffffff; --accent-brand:#00a86b; --accent-tint:#e7f6ee;
+  --focus:#c2410c; --dot:#c9d3e4; --footer-bg:#0d2b5c; --footer-text:#ffffff;
+  --d1:#0047ab; --d1-bg:#e7eefb; --d2:#006a43; --d2-bg:#e3f4ec; --d3:#8a4b00; --d3-bg:#fbefe0;
+  --d4:#6a3fb5; --d4-bg:#f0eafb; --d5:#b0233a; --d5-bg:#fbe8eb;
+  color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1623; --surface:#141d2d; --card:#182234; --header-bg:#111a29;
+  --text:#e8edf6; --heading:#f3f6fc; --muted:#aab5c9;
+  --border:#2e3b53; --border-strong:#7c89a3; --control-border:#8a96ad; --input-bg:#0f1623;
+  --primary:#8db8ff; --on-primary:#0f1623; --link:#9cc2ff;
+  --accent:#4fdba0; --on-accent:#0f1623; --accent-brand:#4fdba0; --accent-tint:#13302a;
+  --focus:#ffd166; --dot:#26324a; --footer-bg:#0a101b; --footer-text:#e8edf6;
+  --d1:#8db8ff; --d1-bg:#1a2a47; --d2:#5fd6a0; --d2-bg:#143328; --d3:#f2b766; --d3-bg:#34271a;
+  --d4:#c4a8ff; --d4-bg:#2a2245; --d5:#ff95a5; --d5-bg:#3a1d25;
+  color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f1623; --surface:#141d2d; --card:#182234; --header-bg:#111a29;
+  --text:#e8edf6; --heading:#f3f6fc; --muted:#aab5c9;
+  --border:#2e3b53; --border-strong:#7c89a3; --control-border:#8a96ad; --input-bg:#0f1623;
+  --primary:#8db8ff; --on-primary:#0f1623; --link:#9cc2ff;
+  --accent:#4fdba0; --on-accent:#0f1623; --accent-brand:#4fdba0; --accent-tint:#13302a;
+  --focus:#ffd166; --dot:#26324a; --footer-bg:#0a101b; --footer-text:#e8edf6;
+  --d1:#8db8ff; --d1-bg:#1a2a47; --d2:#5fd6a0; --d2-bg:#143328; --d3:#f2b766; --d3-bg:#34271a;
+  --d4:#c4a8ff; --d4-bg:#2a2245; --d5:#ff95a5; --d5-bg:#3a1d25;
+  color-scheme:dark;}
+html{scroll-padding-top:calc(5.5rem + env(safe-area-inset-top,0px));-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;font-size:1.0625rem;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--header-bg)}
+[hidden]{display:none!important}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;color:var(--heading);line-height:1.25;margin:0 0 .5em}
+h1{font-size:clamp(2rem,1.35rem + 2.6vw,3.1rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,1.25rem + 1vw,1.9rem)}
+h3{font-size:1.2rem}
+p{margin:0 0 .9em;max-width:70ch}
+a{color:var(--link);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.icon{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em}
+.wrap{max-width:76rem;margin:0 auto;padding:0 clamp(1rem,3vw,2rem)}
+.skip-link{position:absolute;left:1rem;top:-10rem;z-index:40;background:var(--primary);color:var(--on-primary);padding:.75rem 1rem;border-radius:.375rem;font-weight:700}
+.skip-link:focus{top:calc(.75rem + env(safe-area-inset-top,0px))}
+
+/* header */
+.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--header-bg);border-bottom:1px solid var(--border)}
+.header-inner{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;padding-top:.6rem;padding-bottom:.6rem}
+.code-badge{font-family:Georgia,serif;font-weight:700;font-size:1.05rem;background:var(--primary);color:var(--on-primary);padding:.3rem .65rem;border-radius:.35rem}
+.header-text{flex:1 1 16rem;min-width:0}
+.site-title{font-family:Georgia,serif;font-weight:700;font-size:1.15rem;color:var(--heading);margin:0;line-height:1.3}
+.site-meta{margin:0;font-size:.9rem;color:var(--muted)}
+.btn,.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:2.75rem;padding:.5rem 1rem;border-radius:.4rem;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none;line-height:1.2}
+.theme-toggle{background:var(--card);color:var(--text);border:2px solid var(--control-border)}
+.theme-toggle[aria-pressed="true"]{border-color:var(--primary)}
+@media (max-width:40rem),(max-height:32rem){.site-header{position:static}html{scroll-padding-top:1rem}}
+
+/* page nav */
+.page-nav{border-bottom:1px solid var(--border);background:var(--surface)}
+.page-nav ul{list-style:none;margin:0;padding:.35rem 0;display:flex;flex-wrap:wrap;gap:.15rem 1.1rem}
+.page-nav a{display:inline-block;padding:.45rem .1rem;font-weight:700;font-size:.95rem}
+
+/* hero */
+.hero{background-color:var(--surface);background-image:radial-gradient(var(--dot) 1.3px,transparent 1.6px);background-size:20px 20px;border-bottom:1px solid var(--border)}
+.hero-inner{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:2rem;align-items:center;padding-top:clamp(2rem,5vw,3.5rem);padding-bottom:clamp(2rem,5vw,3.5rem)}
+.hero-kicker{font-weight:700;color:var(--accent);margin-bottom:.35rem}
+.hero-summary{font-size:1.1rem}
+.hero-art{width:100%;height:auto;color:var(--primary)}
+.chips{list-style:none;margin:1.1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.chips li{background:var(--card);border:1px solid var(--border-strong);border-radius:999px;padding:.3rem .8rem;font-size:.92rem;font-weight:700}
+@media (max-width:52rem){.hero-inner{grid-template-columns:1fr}.hero-art{max-width:26rem}}
+
+/* sections */
+main section.block{padding:clamp(2rem,4vw,3rem) 0;border-bottom:1px solid var(--border)}
+.section-intro{color:var(--muted)}
+.section-toggle{display:inline-flex;align-items:center;gap:.6rem;background:none;border:0;padding:.2rem 0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:left;min-height:2.75rem}
+.section-toggle .chev{width:1.1em;height:1.1em}
+@media (prefers-reduced-motion:no-preference){.section-toggle .chev{transition:transform .2s ease}}
+.section-toggle[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+
+/* domain map */
+.domain-list{list-style:none;margin:0;padding:0;display:grid;gap:.85rem}
+.domain-row{display:grid;grid-template-columns:minmax(12rem,1fr) minmax(0,2fr);gap:.5rem 1.5rem;align-items:center;background:var(--card);border:1px solid var(--border);border-left:6px solid var(--dom);border-radius:.4rem;padding:.85rem 1rem}
+.domain-row h3{display:flex;align-items:center;gap:.5rem;margin:0;font-size:1.05rem;color:var(--dom)}
+.domain-range{margin:.15rem 0 0;font-size:.92rem;color:var(--muted)}
+.strip{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;margin-bottom:.45rem}
+.strip span{height:.7rem;border-radius:2px;background:var(--border)}
+.strip span.on{background:var(--dom)}
+.domain-links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.1rem 1rem;font-size:.95rem}
+.domain-links a{display:inline-block;padding:.2rem 0}
+@media (max-width:44rem){.domain-row{grid-template-columns:1fr}}
+.d1{--dom:var(--d1);--dom-bg:var(--d1-bg)}.d2{--dom:var(--d2);--dom-bg:var(--d2-bg)}.d3{--dom:var(--d3);--dom-bg:var(--d3-bg)}.d4{--dom:var(--d4);--dom-bg:var(--d4-bg)}.d5{--dom:var(--d5);--dom-bg:var(--d5-bg)}
+
+/* notice */
+.notice{background:var(--accent-tint);border:1px solid var(--accent);border-left:8px solid var(--accent);border-radius:.4rem;padding:1.25rem 1.4rem}
+.notice h2{display:flex;align-items:center;gap:.6rem;font-size:1.4rem}
+.notice ol{margin:0;padding-left:1.4rem}
+.notice li{margin:.35rem 0;max-width:70ch}
+
+/* finder */
+.finder{display:grid;gap:1rem;background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1.1rem 1.25rem}
+.field label,.field-label{display:block;font-weight:700;margin-bottom:.3rem}
+.hint{font-size:.92rem;color:var(--muted);margin:.3rem 0 0}
+input[type="search"],select,textarea{width:100%;font:inherit;color:var(--text);background:var(--input-bg);border:2px solid var(--control-border);border-radius:.4rem;padding:.55rem .7rem;min-height:2.75rem}
+.filter-group{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;border:0}
+.filter-btn{display:inline-flex;align-items:center;gap:.4rem;min-height:2.75rem;padding:.4rem .85rem;border-radius:999px;border:2px solid var(--control-border);background:var(--card);color:var(--text);font:inherit;font-size:.93rem;font-weight:700;cursor:pointer}
+.filter-btn[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.filter-btn[aria-pressed="true"]::before{content:"\2713";font-weight:700}
+.finder-foot{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center}
+.status{margin:0;font-weight:700}
+.btn-plain{background:none;border:2px solid var(--control-border);color:var(--text)}
+
+/* cards */
+.card-grid{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr))}
+.card{height:100%;display:flex;flex-direction:column;gap:.7rem;background:var(--card);border:1px solid var(--border);border-left:6px solid var(--dom);border-radius:.45rem;padding:1.1rem 1.15rem 1.2rem;scroll-margin-top:6rem}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.type-label{display:inline-flex;align-items:center;gap:.4rem;font-weight:700;font-size:.92rem;color:var(--muted)}
+.num-badge{display:inline-grid;place-items:center;min-width:2.4rem;height:2.4rem;padding:0 .4rem;border-radius:.4rem;background:var(--primary);color:var(--on-primary);font-family:Georgia,serif;font-weight:700;font-size:1.15rem}
+.card h3{margin:0;font-size:1.18rem}
+.card .subtitle{margin:-.35rem 0 0;font-style:italic;color:var(--muted)}
+.card p{margin:0}
+.domain-tag{display:inline-flex;align-items:center;gap:.35rem;align-self:flex-start;font-size:.86rem;font-weight:700;color:var(--dom);background:var(--dom-bg);border:1px solid var(--dom);border-radius:999px;padding:.12rem .6rem}
+.belongs{font-size:.93rem;color:var(--muted)}
+.mini-label{font-size:.86rem;font-weight:700;color:var(--muted);margin:0 0 .3rem!important}
+.terms,.outcome-badges{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem}
+.terms li{font-size:.86rem;background:var(--surface);border:1px solid var(--border);border-radius:.3rem;padding:.1rem .5rem}
+.ob{display:inline-block;font-size:.82rem;font-weight:700;border-radius:.3rem;padding:.08rem .45rem;border:1.5px solid var(--primary)}
+.ob-clo{color:var(--primary);background:var(--card)}
+.ob-plo{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.card-actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:.5rem;padding-top:.4rem}
+.btn-primary{background:var(--primary);color:var(--on-primary);border:2px solid var(--primary)}
+.btn-secondary{background:var(--card);color:var(--link);border:2px solid var(--control-border)}
+.btn-primary:hover,.btn-secondary:hover{text-decoration:underline}
+.empty{margin-top:1rem;font-weight:700}
+.platform{font-size:.86rem;color:var(--muted)}
+
+/* outcomes */
+.outcome-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:2rem}
+@media (max-width:56rem){.outcome-cols{grid-template-columns:1fr}}
+.outcome-list{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
+.outcome-list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.75rem;align-items:start;background:var(--card);border:1px solid var(--border);border-radius:.4rem;padding:.8rem .9rem}
+.o-badge{display:inline-grid;place-items:center;min-width:3.6rem;padding:.3rem .45rem;border-radius:.35rem;font-weight:700;font-size:.9rem;font-family:Georgia,serif}
+.o-badge.clo{border:2px solid var(--primary);color:var(--primary)}
+.o-badge.plo{background:var(--accent);color:var(--on-accent)}
+.o-text{margin:0 0 .25rem}
+.o-meta{margin:0;font-size:.92rem;color:var(--muted)}
+.o-meta a{display:inline-block;padding:.1rem 0}
+.not-targeted{opacity:1;background:var(--surface)!important}
+
+/* tables */
+.table-wrap{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;min-width:34rem;background:var(--card)}
+caption{text-align:left;font-weight:700;font-family:Georgia,serif;font-size:1.05rem;padding-bottom:.5rem;color:var(--heading)}
+th,td{border:1px solid var(--border-strong);padding:.6rem .7rem;text-align:left;vertical-align:top}
+thead th{background:var(--surface)}
+.placeholder{font-weight:700;color:var(--d5)}
+
+/* tools */
+.tool{background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1.25rem;display:grid;gap:1rem}
+.tool fieldset{border:1px solid var(--border-strong);border-radius:.4rem;padding:.6rem .9rem .8rem;margin:0}
+.tool legend{font-weight:700;padding:0 .3rem}
+.choice{display:flex;align-items:center;gap:.5rem;min-height:2.5rem}
+.choice input{width:1.25rem;height:1.25rem;accent-color:var(--primary);margin:0}
+.choice-row{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+.tool-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+textarea{min-height:16rem;line-height:1.5;font-size:.95rem;resize:vertical}
+
+/* accessibility */
+.a11y-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1.5rem}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:.45rem;padding:1.1rem 1.2rem}
+.panel ul,.panel ol{padding-left:1.25rem;margin:.3rem 0 .8rem}
+.panel li{margin:.25rem 0}
+.verify{font-weight:700;color:var(--d5)}
+
+/* footer */
+.site-footer{background:var(--footer-bg);color:var(--footer-text);padding:2rem 0}
+.site-footer a{color:var(--footer-text)}
+.site-footer p{margin:.25rem 0;max-width:none}
+.footer-grid{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;justify-content:space-between}
+.site-footer :focus-visible{outline-color:#ffd166}
+@media print{.site-header{position:static}.page-nav,.finder,.theme-toggle,.tool{display:none}}
+
+.table-wrap{position:relative}
+.nav-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.25rem 1.5rem}
+.crumbs,.nav-links{list-style:none;margin:0;padding:.35rem 0;display:flex;flex-wrap:wrap;gap:.15rem 1rem}
+.crumbs li+li::before{content:"/";margin-right:.6rem;color:var(--muted)}
+.crumbs a,.nav-links a{display:inline-block;padding:.45rem .1rem;font-weight:700;font-size:.95rem}
+.crumbs a[aria-current="page"]{color:var(--text);text-decoration:none}
+.lesson-hero .hero-inner{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.hero-badges{display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem;flex-wrap:wrap}
+.hero-badges .domain-tag{--dom:var(--d1);--dom-bg:var(--d1-bg)}
+.num-badge.big{min-width:3.2rem;height:3.2rem;font-size:1.6rem}
+.hero-sub{font-family:Georgia,serif;font-style:italic;font-size:1.2rem;color:var(--muted);margin-top:-.25rem}
+.hero-outcomes{margin-top:1rem}
+.callout{border:1px solid var(--border);border-left:8px solid var(--d5);background:var(--d5-bg);border-radius:.45rem;padding:1rem 1.25rem;margin:1.75rem 0}
+.callout h2,.callout h3{display:flex;align-items:center;gap:.5rem;font-size:1.25rem}
+.callout.tip{border-left-color:var(--primary);background:var(--d1-bg)}
+.lesson-layout{display:grid;grid-template-columns:17rem minmax(0,1fr);gap:2.5rem;align-items:start;padding-bottom:2rem}
+.roadmap{position:sticky;top:calc(5.75rem + env(safe-area-inset-top,0px));background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1rem;max-height:calc(100vh - 7rem);overflow:auto}
+.roadmap h2{font-size:1.15rem}
+.roadmap-list{margin:.5rem 0;padding-left:1.4rem}
+.roadmap-list li{margin:.15rem 0}
+.roadmap-list a{display:inline;padding:.15rem 0}
+.roadmap-list li{padding:.2rem 0}
+.rm-done{font-size:.85rem;font-weight:700;color:var(--accent)}
+progress{width:100%;height:.9rem;accent-color:var(--accent)}
+.progress-text{margin:.3rem 0 0;font-size:.9rem;font-weight:700}
+@media (max-width:64rem){.lesson-layout{grid-template-columns:minmax(0,1fr)}.roadmap{position:static;max-height:none}}
+.lesson-section{padding:2.25rem 0;border-bottom:1px solid var(--border);scroll-margin-top:6rem}
+.lesson-section h2{display:flex;align-items:center;gap:.75rem}
+.sec-num{display:inline-grid;place-items:center;flex:none;width:2.3rem;height:2.3rem;border-radius:50%;background:var(--primary);color:var(--on-primary);font-size:1.1rem}
+.lesson-section h3{margin-top:1.5rem}
+.scenario{background:var(--surface);border:1px solid var(--border);border-radius:.45rem;padding:1rem 1.2rem}
+.scenario h3{margin-top:0}
+.warmups{display:grid;gap:.6rem}
+.warmup{background:var(--card);border:1px solid var(--border-strong);border-radius:.4rem;padding:.2rem 1rem}
+.warmup summary{cursor:pointer;font-weight:700;padding:.6rem 0;min-height:2.75rem}
+.warmup p{margin:.25rem 0 .8rem}
+.objectives li{margin:.35rem 0;max-width:70ch}
+.done-row{display:flex;align-items:center;gap:.6rem;margin-top:1.5rem;padding:.6rem .9rem;background:var(--accent-tint);border:1px solid var(--accent);border-radius:.4rem;width:fit-content;max-width:100%}
+.done-row input{width:1.35rem;height:1.35rem;accent-color:var(--accent);margin:0}
+.done-row label{font-weight:700}
+.timeline{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:1.25rem;align-items:start}
+@media (max-width:48rem){.timeline{grid-template-columns:1fr}}
+.timeline-list{list-style:none;margin:0;padding:0 0 0 1rem;border-left:3px solid var(--border-strong);display:grid;gap:.35rem}
+.tl-btn{position:relative;display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;background:var(--card);color:var(--text);border:2px solid var(--border);border-radius:.4rem;padding:.4rem .7rem;font:inherit;cursor:pointer;min-height:2.75rem}
+.tl-btn::before{content:"";position:absolute;left:calc(-1rem - 9px);top:50%;width:13px;height:13px;margin-top:-6.5px;border-radius:50%;background:var(--card);border:3px solid var(--border-strong)}
+.tl-btn[aria-pressed="true"]{border-color:var(--primary);background:var(--d1-bg)}
+.tl-btn[aria-pressed="true"]::before{background:var(--primary);border-color:var(--primary)}
+.tl-btn-year{font-weight:700;font-size:.85rem;color:var(--muted)}
+.tl-btn-name{font-size:.95rem}
+.timeline-panel{position:sticky;top:7rem;background:var(--card);border:1px solid var(--border);border-top:6px solid var(--primary);border-radius:.45rem;padding:1.1rem 1.25rem}
+@media (max-width:48rem){.timeline-panel{position:static}}
+.tl-year{font-weight:700;color:var(--accent);margin-bottom:.2rem}
+.tl-unit{font-weight:700;background:var(--accent-tint);border-radius:.3rem;padding:.4rem .6rem}
+.tl-nav{display:flex;flex-wrap:wrap;gap:.5rem}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.explorer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:1.5rem;align-items:start;background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1.1rem}
+@media (max-width:48rem){.explorer{grid-template-columns:1fr}}
+.explorer fieldset,.sim fieldset,.tool-box fieldset{border:1px solid var(--border-strong);border-radius:.4rem;padding:.5rem .9rem .7rem;margin:0 0 .75rem}
+legend{font-weight:700;padding:0 .3rem}
+.choice{display:flex;align-items:center;gap:.5rem;min-height:2.5rem}
+.choice input{width:1.2rem;height:1.2rem;accent-color:var(--primary);margin:0;flex:none}
+.choice-row{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}
+.legend{list-style:none;margin:0;padding:0;font-size:.92rem}
+.legend li{display:flex;align-items:center;gap:.5rem}
+.legend svg{width:1.4rem;height:1.4rem}
+.atom-figure,.sim-figure,.res-figure,.graph-figure{margin:0}
+#atom-svg{width:100%;max-width:340px;display:block;margin:0 auto}
+.shell{fill:none;stroke:var(--border-strong);stroke-width:1.5}
+.valence-shell{stroke:var(--accent);stroke-dasharray:5 4}
+.e-inner{fill:var(--primary)}
+.e-valence{fill:var(--accent);stroke:var(--text);stroke-width:2}
+.nucleus{fill:var(--d3-bg);stroke:var(--d3);stroke-width:2}
+.nuc-sym{font:700 20px Georgia,serif;fill:var(--text)}
+.nuc-z{font:700 12px Arial,sans-serif;fill:var(--text)}
+figcaption{font-size:.95rem;margin-top:.5rem}
+.three-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem;margin:1.25rem 0}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.25rem;align-items:start;margin:1rem 0}
+.mini-card{background:var(--card);border:1px solid var(--border);border-radius:.45rem;padding:1rem 1.1rem}
+.mini-card h3{margin-top:0;font-size:1.08rem}
+.mini-card p:last-child,.mini-card ul:last-child,.mini-card ol:last-child{margin-bottom:0}
+.mini-card ul,.mini-card ol{padding-left:1.25rem}
+.mini-card li{margin:.25rem 0}
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:1.25rem;background:var(--card);border:1px solid var(--border);border-top:6px solid var(--d1);border-radius:.5rem;padding:1.1rem;margin:1rem 0 1.5rem}
+@media (max-width:52rem){.sim{grid-template-columns:1fr}}
+.sim .readouts{grid-column:1/-1}
+input[type="range"]{width:100%;min-height:2.75rem;accent-color:var(--primary)}
+output{font-weight:700;color:var(--primary)}
+#circuit-svg{width:100%;height:auto;display:block}
+.wire{fill:none;stroke:var(--text);stroke-width:3}
+.gap{fill:var(--card)}
+.part{fill:none;stroke:var(--text);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.part.hot{stroke:var(--d5);stroke-width:5}
+.meter{fill:var(--card);stroke:var(--text);stroke-width:3}
+.svg-label{font:700 18px Arial,sans-serif;fill:var(--text)}
+.svg-small{font:13px Arial,sans-serif;fill:var(--muted)}
+.electron{fill:var(--primary);stroke:var(--card);stroke-width:1.5}
+.flow-arrow{fill:var(--accent);stroke:var(--card);stroke-width:1}
+.readout-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.6rem;margin:0}
+.readout-list div{background:var(--surface);border:1px solid var(--border);border-radius:.4rem;padding:.5rem .7rem}
+.readout-list dt{font-size:.85rem;font-weight:700;color:var(--muted)}
+.readout-list dd{margin:0;font-family:Georgia,serif;font-size:1.35rem;font-weight:700}
+.rating{font-weight:700;margin:.75rem 0 .25rem;padding:.45rem .7rem;border-radius:.35rem}
+.rating.ok{background:var(--accent-tint);color:var(--text)}
+.rating.over{background:var(--d5-bg);color:var(--text);border-left:5px solid var(--d5)}
+.quantity-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem}
+.q-card{background:var(--card);border:1px solid var(--border);border-top:5px solid var(--primary);border-radius:.45rem;padding:1rem 1.1rem}
+.q-card h3{margin:0 0 .25rem}
+.q-meta{font-weight:700;font-size:.92rem;color:var(--accent);margin-bottom:.4rem}
+.q-card p{margin:0 0 .5rem}
+.axis{stroke:var(--border-strong);stroke-width:1.5}
+.dc-line{stroke:var(--primary);stroke-width:4}
+.ac-line{fill:none;stroke:var(--accent);stroke-width:4;stroke-dasharray:9 6}
+.worked{background:var(--surface);border-left:6px solid var(--primary);border-radius:.4rem;padding:1rem 1.2rem;margin:1.25rem 0}
+.worked h3{margin-top:0}
+.tool-box{background:var(--card);border:1px solid var(--border);border-top:6px solid var(--accent);border-radius:.5rem;padding:1.1rem 1.2rem;margin:1.25rem 0}
+.tool-box h3{margin-top:0}
+.conv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.9rem}
+input[type="text"]{width:100%;font:inherit;color:var(--text);background:var(--input-bg);border:2px solid var(--control-border);border-radius:.4rem;padding:.55rem .7rem;min-height:2.75rem}
+input[aria-invalid="true"]{border-color:var(--d5)}
+.error{color:var(--d5);font-weight:700;margin:.3rem 0 0}
+.conv-out,.res-out{margin-top:.9rem;background:var(--surface);border-radius:.4rem;padding:.75rem 1rem}
+.conv-out p,.res-out p{margin:.2rem 0}
+.conv-main{font-size:1.15rem}
+.inline-form{display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-end}
+.inline-form .field{flex:1 1 12rem}
+.practice-q{font-size:1.1rem}
+.feedback:empty{display:none}
+.feedback{margin-top:.75rem;border-radius:.4rem;padding:.6rem .9rem}
+.feedback p{margin:0}
+.fb-correct{background:var(--accent-tint);border-left:6px solid var(--accent)}
+.fb-wrong{background:var(--d5-bg);border-left:6px solid var(--d5)}
+.inline-fieldset{display:inline-block}
+.band-selects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.75rem;margin-bottom:.75rem}
+#res-svg,#rq-svg{width:100%;max-width:460px;display:block;margin:0 auto}
+.lead{stroke:#8a8f99;stroke-width:4;stroke-linecap:round}
+.res-body{fill:#e8d3a7;stroke:#6b5a3a;stroke-width:2}
+.band{stroke:#333;stroke-width:1}
+.answer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.5rem}
+.answer-btn{width:100%}
+.tool-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.75rem}
+.tool-actions .hint{margin:0}
+.cc-table{min-width:26rem}
+.swatch{display:inline-block;width:1.4rem;height:1.1rem;border:1px solid #333;border-radius:.2rem;margin-right:.5rem;vertical-align:-.2rem}
+.swatch.none{background:repeating-linear-gradient(45deg,transparent 0 3px,var(--border-strong) 3px 5px)}
+.scenarios{padding-left:1.4rem;display:grid;gap:.9rem}
+.scenario-item p{margin:0}
+.scenario-item .tool-actions{margin-top:.4rem}
+.esd{margin-top:1rem;border-left:6px solid var(--d4)}
+.verify{font-weight:700;color:var(--d5)}
+.flip-grid{list-style:none;margin:1rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,14rem),1fr));gap:.8rem}
+.flip-card{background:var(--card);border:2px solid var(--border-strong);border-radius:.5rem;overflow:hidden}
+.flip-card.open{border-color:var(--primary)}
+.flip{display:flex;flex-direction:column;gap:.25rem;width:100%;text-align:left;background:none;border:0;padding:.9rem 1rem;font:inherit;color:var(--text);cursor:pointer;min-height:4.5rem}
+.flip-term{font-family:Georgia,serif;font-weight:700;font-size:1.08rem}
+.flip-hint{font-size:.85rem;color:var(--link);font-weight:700;text-decoration:underline}
+.flip-def{margin:0;padding:.75rem 1rem 1rem;background:var(--d1-bg);border-top:1px solid var(--border)}
+@media (prefers-reduced-motion:no-preference){.flip-card.open .flip-def{animation:reveal .25s ease}@keyframes reveal{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+.quiz-q{border:1px solid var(--border);border-radius:.45rem;padding:.8rem 1rem 1rem;margin:0 0 1rem;background:var(--card)}
+.quiz-q legend{font-weight:700;padding:0 .3rem;max-width:100%}
+.qnum{display:inline-block;background:var(--primary);color:var(--on-primary);border-radius:.3rem;padding:0 .45rem;margin-right:.35rem;font-size:.85rem}
+.quiz-result p{font-size:1.1rem;margin-top:1rem}
+.next-steps{border-bottom:0}
+
+/* ---------- Lesson 2: instruments and bench ---------- */
+input[type="number"]{width:100%;font:inherit;color:var(--text);background:var(--input-bg);border:2px solid var(--control-border);border-radius:.4rem;padding:.45rem .6rem;min-height:2.75rem}
+.num-pair{display:grid;grid-template-columns:minmax(0,1fr) 6.5rem;gap:.6rem;align-items:center}
+.field + .field{margin-top:.6rem}
+.toggle-btn{background:var(--card);color:var(--text);border:2px solid var(--control-border)}
+.toggle-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.toggle-btn .tdot{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;background:var(--border-strong)}
+.toggle-btn[aria-pressed="true"] .tdot{background:var(--on-accent)}
+.bench{background:var(--card);border:1px solid var(--border);border-top:6px solid var(--d1);border-radius:.5rem;padding:1rem;margin:1rem 0 1.5rem}
+.bench-figure{margin:0}
+.bench-scroll{overflow-x:auto;border-radius:.45rem;border:1px solid var(--border-strong)}
+#bench-svg{display:block;width:100%;min-width:40rem;height:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.bench-status{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;margin:.6rem 0 0;font-size:.95rem}
+.active-pill{display:inline-flex;align-items:center;gap:.4rem;font-weight:700;border:2px solid var(--control-border);border-radius:999px;padding:.15rem .7rem}
+.active-pill .pdot{width:.8rem;height:.8rem;border-radius:50%;background:#c62828;border:1px solid #000}
+.active-pill.black .pdot{background:#1a1a1a;border-color:#888}
+.bench-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem;margin-top:1rem}
+.bench-controls fieldset{border:1px solid var(--border-strong);border-radius:.45rem;padding:.6rem .9rem .9rem;margin:0;min-width:0}
+.bench-controls .tool-actions{margin-top:.6rem}
+.coach{margin-top:1rem;border-left:6px solid var(--primary);background:var(--d1-bg);border-radius:.4rem;padding:.7rem 1rem}
+.coach.warn{border-left-color:var(--d5);background:var(--d5-bg)}
+.coach p{margin:.2rem 0}
+.coach-title{font-weight:700}
+.bench .readout-list{margin-top:1rem}
+.bench .readout-list dd{font-size:1.15rem}
+.missions-wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:1.25rem;margin-top:1.25rem;align-items:start}
+@media (max-width:56rem){.missions-wrap{grid-template-columns:1fr}}
+.missions{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.mission{display:grid;grid-template-columns:2.1rem minmax(0,1fr);gap:.65rem;align-items:start;padding:.55rem .75rem;border:1px solid var(--border);border-radius:.4rem;background:var(--card)}
+.mission.current{border:2px solid var(--primary);background:var(--d1-bg)}
+.m-check{display:inline-grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:50%;border:2px solid var(--border-strong);font-weight:700;font-family:Georgia,serif;background:var(--card);color:var(--text)}
+.mission.done .m-check{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.mission p{margin:0}
+.m-title{font-weight:700}
+.m-hint{font-size:.95rem;color:var(--text);margin-top:.25rem!important}
+.mission.done .m-title{text-decoration:line-through;text-decoration-thickness:1px;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.mission.just-done{animation:mdone .9s ease}@keyframes mdone{0%{box-shadow:0 0 0 0 var(--accent)}40%{box-shadow:0 0 0 6px var(--accent-tint)}100%{box-shadow:0 0 0 0 transparent}}}
+.mission-meter{margin:.25rem 0 .75rem}
+.panel h3{margin-top:0}
+/* SVG bench parts */
+.tp-hit,.jack-hit,.dial-hit,.probe-hit,.rest-hit,.ps-hit,.knob-hit{cursor:pointer;fill:transparent}
+.tp-hit:hover,.jack-hit:hover,.dial-hit:hover,.rest-hit:hover{stroke:#ffd166;stroke-width:3}
+.knob-hit{cursor:ns-resize}
+@media (prefers-reduced-motion:no-preference){.active-ring{animation:ring 1.2s linear infinite}@keyframes ring{to{stroke-dashoffset:-16}}}
+/* CV/CC explorer */
+.cv-graph{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}
+.cv-axis{stroke:var(--border-strong);stroke-width:1.5}
+.cv-grid{stroke:var(--border);stroke-width:1}
+.cv-limit{fill:var(--accent-tint);stroke:var(--accent);stroke-width:3}
+.cv-load{stroke:var(--primary);stroke-width:3;stroke-dasharray:8 5}
+.cv-pt{fill:var(--d5);stroke:var(--card);stroke-width:3}
+.cv-txt{font:13px Arial,sans-serif;fill:var(--muted)}
+.cv-lab{font:700 14px Arial,sans-serif;fill:var(--text)}
+.mode-badge{display:inline-block;font-weight:700;border-radius:.3rem;padding:.05rem .5rem;margin-right:.35rem}
+.mode-badge.cv{background:var(--accent);color:var(--on-accent)}
+.mode-badge.cc{background:var(--d5);color:#fff}
+/* range tool */
+.lcd-svg{width:100%;max-width:340px;height:auto;display:block;margin:.5rem auto}
+.range-row{display:flex;flex-wrap:wrap;gap:.5rem}
+/* CAT explorer */
+.cat-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1.25rem;align-items:start}
+@media (max-width:48rem){.cat-wrap{grid-template-columns:1fr}}
+.cat-list{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.cat-btn{display:grid;grid-template-columns:3.4rem minmax(0,1fr);gap:.6rem;align-items:center;width:100%;text-align:left;background:var(--card);color:var(--text);border:2px solid var(--border);border-radius:.4rem;padding:.45rem .6rem;font:inherit;cursor:pointer;min-height:2.75rem}
+.cat-btn[aria-pressed="true"]{border-color:var(--primary);background:var(--d1-bg)}
+.cat-chip{display:inline-grid;place-items:center;font-weight:700;font-size:.85rem;border-radius:.3rem;padding:.2rem .2rem;color:#fff;font-family:Georgia,serif}
+.cat4{background:#8e1b2c}.cat3{background:#b45309}.cat2{background:#0047ab}.cat0{background:#4b5568}
+.cat-panel{background:var(--card);border:1px solid var(--border);border-top:6px solid var(--primary);border-radius:.45rem;padding:1rem 1.2rem}
+.cat-big{font-family:Georgia,serif;font-size:1.6rem;font-weight:700;margin:.1rem 0 .4rem;color:var(--heading)}
+.check-list{list-style:none;margin:.5rem 0 0;padding:0;display:grid;gap:.2rem}
+/* method diagram */
+.method-svg{width:100%;max-width:540px;height:auto;display:block;margin:0 auto}
+.mw{fill:none;stroke:var(--text);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.mw.faded{stroke:var(--border-strong);stroke-dasharray:6 5}
+.mlead-r{fill:none;stroke:#c62828;stroke-width:3.5;stroke-linejoin:round}
+.mlead-b{fill:none;stroke:var(--text);stroke-width:3.5;stroke-dasharray:1 0;stroke-linejoin:round}
+.mmeter{fill:var(--card);stroke:var(--primary);stroke-width:3}
+.mletter{font:700 22px Georgia,serif;fill:var(--primary)}
+.mlab{font:700 14px Arial,sans-serif;fill:var(--text)}
+.mnote{font:700 13px Arial,sans-serif;fill:var(--d5)}
+.mdot{fill:var(--text)}
+.method-info{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.35rem 1rem;margin:1rem 0 0}
+.method-info dt{font-weight:700}
+.method-info dd{margin:0}
+.dial-table td:first-child{font-family:Georgia,serif;font-weight:700;font-size:1.1rem;white-space:nowrap}
+@media print{.bench-controls,.missions-wrap .tool-actions{display:none}}
+
+/* ---------- Lesson 3 additions ---------- */
+.flow-svg{width:100%;height:auto;display:block}
+.fw{fill:none;stroke:var(--text);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.fw-thin{fill:none;stroke:var(--text);stroke-width:2}
+.fw-hot{stroke:#e65100}
+.f-src{fill:var(--card);stroke:var(--text);stroke-width:3}
+.f-lab{font:700 15px Arial,sans-serif;fill:var(--text)}
+.f-small{font:13px Arial,sans-serif;fill:var(--muted)}
+.f-val{font:700 16px Georgia,serif;fill:var(--primary)}
+.f-dot{fill:var(--accent-brand);stroke:var(--card);stroke-width:1.5}
+.f-warn{font:700 14px Arial,sans-serif;fill:var(--d5)}
+.graph-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem;margin-top:1rem}
+.graph-card{background:var(--surface);border:1px solid var(--border);border-radius:.45rem;padding:.6rem .75rem .4rem}
+.graph-card h4{margin:0 0 .2rem;font-size:1rem}
+.graph-card svg{width:100%;height:auto;display:block}
+.g-axis{stroke:var(--border-strong);stroke-width:1.5}
+.g-line{fill:none;stroke:var(--primary);stroke-width:3}
+.g-pt{fill:var(--d5);stroke:var(--card);stroke-width:2.5}
+.g-txt{font:12px Arial,sans-serif;fill:var(--muted)}
+.prop-msg{margin-top:.75rem}
+.triangle-wrap{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:1.5rem;align-items:center}
+@media (max-width:44rem){.triangle-wrap{grid-template-columns:1fr}}
+.tri-svg{width:100%;max-width:15rem;height:auto;display:block;margin:0 auto}
+.tri-part{cursor:pointer}
+.tri-fill{fill:var(--card);stroke:var(--primary);stroke-width:3}
+.tri-part.on .tri-fill{fill:var(--d1-bg)}
+.tri-letter{font:700 40px Georgia,serif;fill:var(--heading);pointer-events:none}
+.tri-part.on .tri-letter{fill:var(--d5)}
+.formula-big{font-family:Georgia,serif;font-size:1.7rem;font-weight:700;color:var(--heading);margin:.2rem 0 .4rem}
+.wheel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.75rem;margin:1rem 0}
+.wheel .q-card .formula-big{font-size:1.45rem}
+.fault-tabs{margin:.25rem 0 .75rem}
+.fault-table td,.fault-table th{text-align:center}
+.fault-table td:first-child,.fault-table th:first-child{text-align:left}
+.res-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:flex-end}
+.res-pick{display:flex;flex-direction:column;align-items:center;gap:.25rem;min-width:5.5rem;background:var(--card);color:var(--text);border:2px solid var(--border);border-radius:.45rem;padding:.5rem .4rem;font:inherit;cursor:pointer}
+.res-pick svg{display:block}
+.res-pick[aria-pressed="true"]{border-color:var(--primary);background:var(--d1-bg)}
+.res-pick .rp-lab{font-weight:700}
+.res-pick .rp-st{font-size:.82rem;font-weight:700}
+.st-bad{color:var(--d5)}.st-warn{color:var(--d3)}.st-ok{color:var(--accent)}
+.heat-bar{height:1rem;border-radius:.5rem;background:var(--surface);border:1px solid var(--border-strong);overflow:hidden}
+.heat-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#2e7d32,#f9a825 50%,#d84315);transition:width .2s}
+@media (prefers-reduced-motion:reduce){.heat-bar span{transition:none}}
+.wsheet-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.75rem;margin:.75rem 0}
+.setup-line{font-weight:700;background:var(--surface);border-radius:.35rem;padding:.45rem .7rem}
+.data-table{min-width:36rem}
+.data-table td,.data-table th{padding:.45rem .55rem;font-size:.95rem}
+.diff-good{color:var(--accent);font-weight:700}.diff-bad{color:var(--d5);font-weight:700}
+@media (prefers-reduced-motion:no-preference){.smoke{animation:smoke 1.6s ease-out infinite}@keyframes smoke{0%{opacity:.75;transform:translateY(0)}100%{opacity:0;transform:translateY(-26px)}}}
+
+/* ---------- Lesson 4 additions ---------- */
+.hero-badges .domain-tag.d2{--dom:var(--d2);--dom-bg:var(--d2-bg)}
+.sim.series-top{border-top-color:var(--d2)}
+.stack-wrap{margin-top:.9rem}
+.stack-title{font-weight:700;margin:0 0 .3rem}
+.stack{display:flex;height:2.4rem;border-radius:.4rem;overflow:hidden;border:2px solid var(--border-strong);background:var(--surface)}
+.stack span{display:flex;align-items:center;justify-content:center;min-width:0;overflow:hidden;white-space:nowrap;font-weight:700;font-size:.88rem;color:#fff;transition:flex-basis .25s}
+@media (prefers-reduced-motion:reduce){.stack span{transition:none}}
+.stack .s1{background:#0047ab}.stack .s2{background:#007a4d}.stack .s3{background:#8a4b00}.stack .s0{background:var(--border-strong)}
+.stack-total{display:flex;justify-content:space-between;font-size:.92rem;color:var(--muted);margin-top:.25rem}
+.res-table{min-width:30rem}
+.res-table td,.res-table th{text-align:right}
+.res-table td:first-child,.res-table th:first-child{text-align:left}
+.res-table tr.total td,.res-table tr.total th{font-weight:700;background:var(--surface)}
+.cfg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+@media (max-width:30rem){.cfg-grid{grid-template-columns:1fr}}
+.spot{margin-top:.75rem}
+.spot .formula-big{font-size:1.25rem}
+.predict-list{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.8rem}
+.predict-item{background:var(--card);border:1px solid var(--border);border-left:6px solid var(--d2);border-radius:.45rem;padding:.8rem 1rem}
+.predict-item p{margin:0 0 .5rem}
+.predict-item .answer-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr))}
+.solve-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10.5rem),1fr));gap:.7rem;margin:.75rem 0}
+.solve-grid .field{margin:0!important}
+.solve-grid input.ok{border-color:var(--accent);background:var(--accent-tint)}
+.solve-grid input.bad{border-color:var(--d5);background:var(--d5-bg)}
+.cell-mark{font-weight:700;font-size:.88rem;margin:.2rem 0 0;min-height:1.2em}
+.cell-mark.ok{color:var(--accent)}.cell-mark.bad{color:var(--d5)}
+.prob-svg{width:100%;max-width:520px;height:auto;display:block;margin:.5rem auto}
+.mode-switch{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.75rem}
+.rec-table{min-width:30rem}
+.rec-table td,.rec-table th{padding:.45rem .55rem}
+.law-check{font-weight:700;margin-top:.5rem;padding:.5rem .8rem;border-radius:.4rem;background:var(--surface)}
+.law-check.good{background:var(--accent-tint);border-left:6px solid var(--accent)}
+.sim>div,.sim>figure,.sim fieldset{min-width:0}
+.cfg-grid select{min-width:0}
+.missions-wrap>*{min-width:0}
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="i-lesson" viewBox="0 0 24 24"><path d="M3 5.5C3 4.7 3.7 4 4.5 4H10c1.1 0 2 .9 2 2v14c0-1.1-.9-2-2-2H3zM21 5.5c0-.8-.7-1.5-1.5-1.5H14c-1.1 0-2 .9-2 2v14c0-1.1.9-2 2-2h7z"/></symbol>
+<symbol id="i-activity" viewBox="0 0 24 24"><path d="M4 20l4.5-1L19 8.5 15.5 5 5 15.5zM13.5 7l3.5 3.5"/></symbol>
+<symbol id="i-lab" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6.5L4.6 18.4A1.8 1.8 0 0 0 6.2 21h11.6a1.8 1.8 0 0 0 1.6-2.6L14 9.5V3M7.2 15h9.6"/></symbol>
+<symbol id="i-d1" viewBox="0 0 24 24"><path d="M3 8h15v8H3zM18 11h2.5v2H18M6.5 10.5v3M5 12h3M12 12h3"/></symbol>
+<symbol id="i-d2" viewBox="0 0 24 24"><path d="M1.5 12h4l1.6-4 2.6 8 2.6-8 2.6 8 1.6-4h4"/></symbol>
+<symbol id="i-d3" viewBox="0 0 24 24"><path d="M2 12c1.7-6 3.3-6 5 0s3.3 6 5 0 3.3-6 5 0 3.3 6 5 0"/></symbol>
+<symbol id="i-d4" viewBox="0 0 24 24"><path d="M2 12h8M10 5.5v13M14 5.5v13M14 12h8"/></symbol>
+<symbol id="i-d5" viewBox="0 0 24 24"><path d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.3 15.3 21 21M8 10.5h5"/></symbol>
+<symbol id="i-theme" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-start" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19zM10 8l6 4-6 4z"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4.5M12 17.2v.3"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <span class="code-badge" aria-hidden="true">ELT101</span>
+    <div class="header-text">
+      <p class="site-title"><span class="sr-only">ELT101 </span>Lesson 4: Series and Parallel Circuits</p>
+      <p class="site-meta">Electricity and Electronics, section 170, spring 2027</p>
+    </div>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-theme"/></svg>Dark theme</button>
+  </div>
+</header>
+
+<nav class="page-nav" aria-label="Course">
+  <div class="wrap nav-row">
+    <ol class="crumbs">
+      <li><a href="index.html">Course home</a></li>
+      <li><a href="index.html#lessons">Lessons</a></li>
+      <li><a href="lesson04.html" aria-current="page">Lesson 4</a></li>
+    </ol>
+    <ul class="nav-links">
+      <li><a href="lesson03.html">Previous: Lesson 3<span class="sr-only">, Ohm’s Law – Simple Circuits</span></a></li>
+      <li><a href="activity04.html">Activity 4</a></li>
+      <li><a href="lab04.html">Lab 4</a></li>
+      <li><a href="lesson05.html">Next: Lesson 5<span class="sr-only">, Series-Parallel Circuits</span></a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+  <section class="hero lesson-hero" aria-labelledby="page-title">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="hero-badges">
+          <span class="num-badge big" aria-hidden="true">4</span>
+          <p class="domain-tag d2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d2"/></svg><span class="sr-only">Content domain: </span>Circuit analysis and construction</p>
+        </div>
+        <h1 id="page-title"><span class="sr-only">Lesson 4: </span>Series and Parallel Circuits</h1>
+        <p class="hero-sub">Kirchhoff’s laws and divider rules</p>
+        <p class="hero-summary">Real equipment never has just one load. In a series circuit, one current flows through every part and the voltage divides. In a parallel circuit, every branch gets the same voltage and the current divides. Kirchhoff’s two laws and the divider rules let you calculate every voltage and current, and tell you exactly what an open or short will do to each kind of circuit.</p>
+        <h2 class="sr-only">Lesson facts</h2>
+        <ul class="chips">
+          <li>8 sections</li>
+          <li>8 learning objectives</li>
+          <li>Two-mode virtual bench with 8 missions</li>
+          <li>10-question self-check</li>
+        </ul>
+        <div class="hero-outcomes">
+          <p class="mini-label" id="hero-out">Outcomes this lesson supports</p>
+          <ul class="outcome-badges" aria-labelledby="hero-out">
+            <li><span class="ob ob-clo"><span aria-hidden="true">CLO 2</span><span class="sr-only">Common Learning Outcome 2, Critical Thinking</span></span></li>
+            <li><span class="ob ob-clo"><span aria-hidden="true">CLO 5</span><span class="sr-only">Common Learning Outcome 5, Quantitative Literacy</span></span></li>
+            <li><span class="ob ob-plo"><span aria-hidden="true">PLO 2</span><span class="sr-only">Program Learning Outcome 2</span></span></li>
+            <li><span class="ob ob-plo"><span aria-hidden="true">PLO 3</span><span class="sr-only">Program Learning Outcome 3</span></span></li>
+          </ul>
+        </div>
+      </div>
+      <svg class="hero-art" viewBox="0 0 400 240" aria-hidden="true" focusable="false">
+<g fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20 40 H50 l6 -10 l10 20 l10 -20 l10 20 l10 -20 l6 10 H122 l6 -10 l10 20 l10 -20 l10 20 l10 -20 l6 10 H184"/>
+<path d="M20 40 V100 H184 V40"/>
+<path d="M232 30 H380 M232 210 H380 M232 30 V210"/>
+<path d="M282 30 V90 l-10 6 l20 10 l-20 10 l20 10 l-10 6 V210"/>
+<path d="M330 30 V90 l-10 6 l20 10 l-20 10 l20 10 l-10 6 V210"/>
+<path d="M378 30 V90 l-10 6 l20 10 l-20 10 l20 10 l-10 6 V210"/>
+</g>
+<text x="102" y="138" text-anchor="middle" font-family="Georgia,serif" font-size="22" font-weight="700" fill="currentColor">Series</text>
+<text x="102" y="168" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="var(--accent-brand)">V divides</text>
+<text x="306" y="234" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="var(--accent-brand)">I divides</text>
+<text x="40" y="214" font-family="Georgia,serif" font-size="22" font-weight="700" fill="currentColor">Parallel</text>
+<path d="M150 210 H220" stroke="currentColor" stroke-width="3" fill="none"/><path d="M210 202 l10 8 l-10 8" fill="none" stroke="currentColor" stroke-width="3"/>
+</svg>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <aside class="callout safety-first" aria-labelledby="sf-title">
+      <h2 id="sf-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-warn"/></svg>Safety comes first</h2>
+      <p>Most industrial loads (motors, heaters, lights, and control devices) are wired in parallel, so every one sees full line voltage. Turning off one branch does not make the others safe, and a short in any one branch can draw enough current to trip the main protection. Always prove a circuit dead at the point where you will work, using lockout/tagout and a live-dead-live meter test.</p>
+    </aside>
+
+    <div class="lesson-layout">
+      <nav class="roadmap" aria-labelledby="roadmap-title">
+        <h2 id="roadmap-title">Lesson roadmap</h2>
+        <div class="progress-wrap">
+          <label for="lesson-progress" class="mini-label">Your progress</label>
+          <progress id="lesson-progress" max="8" value="0"></progress>
+          <p class="progress-text" id="progress-text" role="status" aria-live="polite">0 of 8 sections marked done.</p>
+        </div>
+        <ol class="roadmap-list" id="roadmap-list">
+<li><a href="#start">Why this matters and objectives</a> <span class="rm-done" id="rm-start" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#series">Series circuits and KVL</a> <span class="rm-done" id="rm-series" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#parallel">Parallel circuits and KCL</a> <span class="rm-done" id="rm-parallel" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#faults">Opens and shorts: series vs. parallel</a> <span class="rm-done" id="rm-faults" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#solve">Solve it: practice problems</a> <span class="rm-done" id="rm-solve" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#bench">Verify it on the bench</a> <span class="rm-done" id="rm-bench" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#glossary">Key terms</a> <span class="rm-done" id="rm-glossary" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#quiz">Check your understanding</a> <span class="rm-done" id="rm-quiz" hidden><span aria-hidden="true">✓</span> done</span></li>
+        </ol>
+        <p class="hint">Check off each section when you finish it. Your progress is saved in this browser only.</p>
+      </nav>
+
+      <div class="lesson-content">
+
+        <section class="lesson-section" id="start" aria-labelledby="start-title">
+          <h2 id="start-title"><span class="sec-num" aria-hidden="true">1</span>Why this matters and what you will learn</h2>
+          <div class="scenario">
+            <h3>On the job</h3>
+            <p>A conveyor has three 24-volt DC photo-eye sensors wired in parallel, and a string of series-connected limit switches that must all be closed before the motor can start. When the line stops, the technician’s first question is which connection she is looking at. In the series string, one open switch stops everything, and her meter shows the full 24 V across it. In the parallel sensors, one dead sensor leaves the others running, and its branch draws no current. Knowing how each connection behaves tells her where to put the probes.</p>
+          </div>
+          <h3>Warm-up: what you already know</h3>
+          <p>Think about each question, then reveal a short answer.</p>
+          <div class="warmups">
+<details class="warmup"><summary>On an old string of holiday lights, one bulb burns out and the whole string goes dark. Why?</summary><p>Those bulbs are in series: one path for the current. When one bulb opens, the path breaks, current stops everywhere, and every bulb goes dark.</p></details>
+<details class="warmup"><summary>In your house, a lamp burns out but the TV on the same circuit keeps working. Why?</summary><p>House receptacles are wired in parallel. Each load has its own path between the same two conductors, so one open branch does not affect the others.</p></details>
+<details class="warmup"><summary>In Lesson 3, a 12 V supply drove a single 1 kΩ load. If you add a second 1 kΩ load, will the current go up or down?</summary><p>It depends on how you connect it. In series, the total resistance doubles to 2 kΩ and current halves to 6 mA. In parallel, the total resistance halves to 500 Ω and the total current doubles to 24 mA. That difference is this lesson.</p></details>
+          </div>
+          <h3 id="objectives">Learning objectives</h3>
+          <p>By the end of this lesson, you will be able to:</p>
+          <ol class="objectives">
+            <li>Identify series and parallel connections on a schematic and on a circuit board.</li>
+            <li>Calculate the equivalent resistance of series and parallel circuits, using the reciprocal formula, the product-over-sum shortcut, and conductance.</li>
+            <li>Apply Kirchhoff’s voltage law (KVL) to show that the voltage drops in a series loop add up to the source voltage.</li>
+            <li>Apply Kirchhoff’s current law (KCL) to show that the branch currents in a parallel circuit add up to the total current.</li>
+            <li>Use the voltage-divider rule to find a series voltage drop and the current-divider rule to find a branch current.</li>
+            <li>Calculate total power and confirm that it equals the sum of the powers in the individual resistors.</li>
+            <li>Predict how an open or a short changes voltage, current, and power in series and in parallel circuits.</li>
+            <li>Verify calculated values by measuring with a power supply and multimeter, and confirm KVL and KCL from measured data.</li>
+          </ol>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-start" data-sec="start"><label for="done-start">I finished this section<span class="sr-only">: Why this matters and objectives</span></label></div>
+        </section>
+
+        <section class="lesson-section" id="series" aria-labelledby="series-title">
+          <h2 id="series-title"><span class="sec-num" aria-hidden="true">2</span>Series circuits and Kirchhoff’s voltage law</h2>
+          <p>In a <strong>series circuit</strong>, components connect end to end so there is only <strong>one path</strong> for current. Three rules follow.</p>
+          <div class="three-col">
+            <div class="q-card"><h3>Current is the same everywhere</h3><p class="q-meta">I<sub>T</sub> = I<sub>1</sub> = I<sub>2</sub> = I<sub>3</sub></p><p>Charge cannot pile up or leak out along a single path, so every part carries the same current.</p></div>
+            <div class="q-card"><h3>Resistances add</h3><p class="q-meta">R<sub>T</sub> = R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub></p><p>The <strong>equivalent resistance</strong> is the single resistor that would draw the same current from the source. In series it is always larger than the largest resistor.</p></div>
+            <div class="q-card"><h3>Voltage drops add up (KVL)</h3><p class="q-meta">V<sub>S</sub> = V<sub>1</sub> + V<sub>2</sub> + V<sub>3</sub></p><p><strong>Kirchhoff’s voltage law</strong>: around any closed loop, the voltage drops add up to the source voltage. The biggest resistor gets the biggest drop.</p></div>
+          </div>
+          <div class="worked">
+            <h3>The voltage-divider rule</h3>
+            <p>Because the same current flows through every resistor, each one’s share of the source voltage equals its share of the total resistance. The <strong>voltage divider</strong> rule finds any drop without calculating current first:</p>
+            <p class="formula-big">V<sub>x</sub> = V<sub>S</sub> × R<sub>x</sub> ÷ R<sub>T</sub></p>
+            <p>Example: 12 V across 1 kΩ, 2 kΩ, and 3 kΩ in series. R<sub>T</sub> = 6 kΩ, so V<sub>2</sub> = 12 × 2 ÷ 6 = 4 V. Sensors, potentiometers, and PLC analog inputs all use this rule.</p>
+          </div>
+          <h3>Explore: a three-resistor series circuit</h3>
+          <p>Change the source and the resistors, then insert a fault. The stacked bar is KVL made visible: the three drops always fill the full source voltage.</p>
+          <div class="sim series-top" id="se-sim"></div>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-series" data-sec="series"><label for="done-series">I finished this section<span class="sr-only">: Series circuits and KVL</span></label></div>
+        </section>
+
+        <section class="lesson-section" id="parallel" aria-labelledby="parallel-title">
+          <h2 id="parallel-title"><span class="sec-num" aria-hidden="true">3</span>Parallel circuits and Kirchhoff’s current law</h2>
+          <p>In a <strong>parallel circuit</strong>, every component connects across the same two points, so each forms its own <strong>branch</strong>. The rules mirror the series rules, with voltage and current trading places.</p>
+          <div class="three-col">
+            <div class="q-card"><h3>Voltage is the same on every branch</h3><p class="q-meta">V<sub>S</sub> = V<sub>1</sub> = V<sub>2</sub> = V<sub>3</sub></p><p>Every branch connects directly across the source, so each one sees the full source voltage.</p></div>
+            <div class="q-card"><h3>Currents add up (KCL)</h3><p class="q-meta">I<sub>T</sub> = I<sub>1</sub> + I<sub>2</sub> + I<sub>3</sub></p><p><strong>Kirchhoff’s current law</strong>: the current flowing into a junction equals the current flowing out. The smallest resistor carries the biggest current.</p></div>
+            <div class="q-card"><h3>Conductances add</h3><p class="q-meta">1/R<sub>T</sub> = 1/R<sub>1</sub> + 1/R<sub>2</sub> + 1/R<sub>3</sub></p><p>Every branch adds another path, so R<sub>T</sub> is always smaller than the smallest branch resistor.</p></div>
+          </div>
+          <div class="two-col">
+            <div class="mini-card"><h3>Conductance</h3><p><strong>Conductance</strong> (G) is the reciprocal of resistance, G = 1/R, measured in siemens (S). It measures how easily current flows. In parallel, conductances simply add: G<sub>T</sub> = G<sub>1</sub> + G<sub>2</sub> + G<sub>3</sub>, then R<sub>T</sub> = 1/G<sub>T</sub>. A 2 kΩ resistor has a conductance of 0.5 mS.</p></div>
+            <div class="mini-card"><h3>Two-resistor shortcut</h3><p>For exactly two branches, use <strong>product over sum</strong>: R<sub>T</sub> = (R<sub>1</sub> × R<sub>2</sub>) ÷ (R<sub>1</sub> + R<sub>2</sub>). Two equal resistors in parallel give half of one: two 1 kΩ resistors make 500 Ω.</p></div>
+          </div>
+          <div class="worked">
+            <h3>The current-divider rule</h3>
+            <p>The total current splits so that each branch’s share equals its share of the total conductance. The <strong>current divider</strong> rule:</p>
+            <p class="formula-big">I<sub>x</sub> = I<sub>T</sub> × R<sub>T</sub> ÷ R<sub>x</sub> = I<sub>T</sub> × G<sub>x</sub> ÷ G<sub>T</sub></p>
+            <p>Notice the resistances are flipped compared with the voltage divider: the <em>smaller</em> resistor gets the <em>larger</em> share. Example: 22 mA total into 1 kΩ, 2 kΩ, and 3 kΩ in parallel. R<sub>T</sub> = 545.5 Ω, so I<sub>2</sub> = 22 × 545.5 ÷ 2,000 = 6 mA.</p>
+          </div>
+          <h3>Explore: a three-branch parallel circuit</h3>
+          <p>The stacked bar is KCL made visible: the branch currents always add up to the total current. Watch the dots split at the junction.</p>
+          <div class="sim series-top" id="pa-sim"></div>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-parallel" data-sec="parallel"><label for="done-parallel">I finished this section<span class="sr-only">: Parallel circuits and KCL</span></label></div>
+        </section>
+
+        <section class="lesson-section" id="faults" aria-labelledby="faults-title">
+          <h2 id="faults-title"><span class="sec-num" aria-hidden="true">4</span>Opens and shorts: series vs. parallel</h2>
+          <p>The same fault does very different things depending on the connection. Use the fault menus in the two explorers above to check each row of this table.</p>
+          <div class="table-wrap" role="region" aria-labelledby="fc-cap" tabindex="0">
+            <table class="fault-table">
+              <caption id="fc-cap">Effect of one faulted resistor</caption>
+              <thead><tr><th scope="col">Fault</th><th scope="col">Series circuit</th><th scope="col">Parallel circuit</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">One resistor opens</th><td>Current stops everywhere. The full source voltage appears across the open part; the other drops fall to 0 V.</td><td>Only that branch stops. Other branches keep the same voltage and current; total current drops by the lost branch current.</td></tr>
+                <tr><th scope="row">One resistor shorts</th><td>R<sub>T</sub> drops, so current rises. The shorted part drops 0 V, and the remaining parts share the full source voltage, so their drops and power rise.</td><td>The short appears across the whole source. Total current rises until a fuse, breaker, or current limit stops it, and every branch voltage falls to nearly 0 V.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Predict the effect</h3>
+          <p>Use Kirchhoff’s laws to predict, then check your answer.</p>
+          <ul class="predict-list" id="predict-list"></ul>
+          <aside class="callout tip">
+            <h3>The troubleshooting pattern</h3>
+            <p>In a series string, look for the part with the <strong>full</strong> source voltage across it: that is the open. In a parallel circuit, voltage measurements look normal on every branch, so <strong>measure branch currents</strong> instead: the open branch carries none.</p>
+          </aside>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-faults" data-sec="faults"><label for="done-faults">I finished this section<span class="sr-only">: Opens and shorts: series vs. parallel</span></label></div>
+        </section>
+
+        <section class="lesson-section" id="solve" aria-labelledby="solve-title">
+          <h2 id="solve-title"><span class="sec-num" aria-hidden="true">5</span>Solve it: practice problems</h2>
+          <p>Each problem gives you a source and two or three resistors. Fill in every box, then check. Work in a consistent order: total resistance first, then total current, then the individual values. Answers within 2% are marked correct.</p>
+          <div class="tool-box">
+            <div class="mode-switch" role="group" aria-label="Problem type">
+              <button type="button" class="btn btn-primary" id="sv-series">New series problem</button>
+              <button type="button" class="btn btn-primary" id="sv-parallel">New parallel problem</button>
+            </div>
+            <p class="practice-q" id="sv-q" aria-live="polite"></p>
+            <svg class="prob-svg" id="sv-svg" viewBox="0 0 520 200" role="img" aria-labelledby="sv-q"></svg>
+            <div class="solve-grid" id="sv-grid"></div>
+            <div class="tool-actions">
+              <button type="button" class="btn btn-primary" id="sv-check">Check my answers</button>
+              <button type="button" class="btn btn-secondary" id="sv-show">Show the solution</button>
+            </div>
+            <div class="feedback" id="sv-fb" aria-live="polite"></div>
+            <div class="worked" id="sv-work" hidden></div>
+            <p class="progress-text" id="sv-score" aria-live="polite"></p>
+          </div>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-solve" data-sec="solve"><label for="done-solve">I finished this section<span class="sr-only">: Solve it: practice problems</span></label></div>
+        </section>
+
+        <section class="lesson-section" id="bench" aria-labelledby="bench-title">
+          <h2 id="bench-title"><span class="sec-num" aria-hidden="true">6</span>Verify it on the bench</h2>
+          <p>The trainer board switches between a series layout and a parallel layout using the same three resistors (1 kΩ, 2 kΩ, and 3 kΩ by default). Calculate first, then measure. Each resistor’s real value is a little off its marking, just like real parts. Record your readings to check Kirchhoff’s laws with measured data.</p>
+          <div class="callout tip">
+            <h3>How to operate the bench</h3>
+            <p>Click a probe’s handle to pick it up, then click a test point, the probe rest, or a meter jack. Click a blue jumper to remove or reinstall it; with a jumper removed, bridge its two test points with the meter on mA to measure current there. Every action also has a control below the picture.</p>
+          </div>
+          <div class="bench">
+            <figure class="bench-figure">
+              <div class="bench-scroll">
+                <svg id="bench-svg" viewBox="0 0 1000 570" role="img" aria-labelledby="bench-svg-title bench-svg-desc">
+                  <title id="bench-svg-title">Virtual test bench for series and parallel circuits</title>
+                  <desc id="bench-svg-desc">A bench DC power supply wired to a trainer board with three resistors that can be connected in series or in parallel, with jumpers for current measurement, and a digital multimeter with red and black test leads. The readouts below the picture describe what each instrument shows.</desc>
+                  <defs>
+                    <linearGradient id="bs-psu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#454b54"/><stop offset="1" stop-color="#23272d"/></linearGradient>
+                    <linearGradient id="bs-dmm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b525b"/><stop offset="1" stop-color="#2a2e34"/></linearGradient>
+                    <linearGradient id="bs-hol" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd54a"/><stop offset="1" stop-color="#e0a400"/></linearGradient>
+                    <linearGradient id="bs-lcd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d5ad"/><stop offset="1" stop-color="#aab98d"/></linearGradient>
+                    <linearGradient id="bs-btn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b727c"/><stop offset="1" stop-color="#3f454d"/></linearGradient>
+                    <radialGradient id="bs-knob" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#6c737d"/><stop offset="1" stop-color="#16181c"/></radialGradient>
+                    <radialGradient id="bs-red" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ff8a7c"/><stop offset="1" stop-color="#a51d16"/></radialGradient>
+                    <radialGradient id="bs-blk" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#7a7a7a"/><stop offset="1" stop-color="#0c0c0c"/></radialGradient>
+                    <radialGradient id="bs-grn" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#7be3a1"/><stop offset="1" stop-color="#17663a"/></radialGradient>
+                    <radialGradient id="bs-gold" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#f3d27a"/><stop offset="1" stop-color="#a77d1e"/></radialGradient>
+                    <pattern id="bs-mat" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="1.1" fill="#4a5c69"/></pattern>
+                    <filter id="bs-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                  </defs>
+                  <rect width="1000" height="570" fill="#33424d"/>
+                  <rect width="1000" height="570" fill="url(#bs-mat)"/>
+                  <!-- power supply -->
+                  <g id="psu">
+                    <rect x="20" y="20" width="440" height="262" rx="14" fill="url(#bs-psu)" stroke="#121417" stroke-width="2"/>
+                    <rect x="28" y="28" width="424" height="246" rx="10" fill="none" stroke="#565e69"/>
+                    <text x="40" y="49" font-family="Arial,sans-serif" font-weight="700" font-size="13" fill="#e3e8ee">Bench DC Power Supply</text>
+                    <text x="440" y="49" text-anchor="end" font-family="Arial,sans-serif" font-size="12" fill="#a3adba">0–30 V   0–3 A</text>
+                    <rect x="40" y="60" width="196" height="82" rx="6" fill="#06080a" stroke="#5b636e" stroke-width="2"/>
+                    <rect x="250" y="60" width="196" height="82" rx="6" fill="#06080a" stroke="#5b636e" stroke-width="2"/>
+                    <g id="psu-v" filter="url(#bs-glow)"></g>
+                    <g id="psu-a" filter="url(#bs-glow)"></g>
+                    <text x="226" y="134" text-anchor="end" font-family="Arial,sans-serif" font-weight="700" font-size="15" fill="#ff5a4f">V</text>
+                    <text x="436" y="134" text-anchor="end" font-family="Arial,sans-serif" font-weight="700" font-size="15" fill="#4be383">A</text>
+                    <circle id="led-cv" cx="54" cy="164" r="7" stroke="#000"/>
+                    <text x="68" y="169" font-family="Arial,sans-serif" font-weight="700" font-size="12" fill="#d3dae3">CV</text>
+                    <circle id="led-cc" cx="112" cy="164" r="7" stroke="#000"/>
+                    <text x="126" y="169" font-family="Arial,sans-serif" font-weight="700" font-size="12" fill="#d3dae3">CC</text>
+                    <text id="ps-set" x="250" y="169" font-family="Arial,sans-serif" font-weight="700" font-size="12" fill="#ffd166">Output off: showing set values</text>
+                    <g id="knob-v-ticks"></g><g id="knob-i-ticks"></g>
+                    <g id="knob-v"><circle cx="100" cy="224" r="28" fill="url(#bs-knob)" stroke="#0b0c0e" stroke-width="2"/><circle cx="100" cy="224" r="28" fill="none" stroke="#7a828d" stroke-width="3" stroke-dasharray="2 3"/><line x1="100" y1="224" x2="100" y2="202" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
+                    <g id="knob-i"><circle cx="200" cy="224" r="28" fill="url(#bs-knob)" stroke="#0b0c0e" stroke-width="2"/><circle cx="200" cy="224" r="28" fill="none" stroke="#7a828d" stroke-width="3" stroke-dasharray="2 3"/><line x1="200" y1="224" x2="200" y2="202" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
+                    <circle class="knob-hit" data-knob="v" cx="100" cy="224" r="34"/>
+                    <circle class="knob-hit" data-knob="i" cx="200" cy="224" r="34"/>
+                    <text x="100" y="274" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#d3dae3">VOLTAGE</text>
+                    <text x="200" y="274" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#d3dae3">CURRENT</text>
+                    <rect id="ps-out-btn" x="256" y="202" width="88" height="42" rx="8" fill="url(#bs-btn)" stroke="#16181b" stroke-width="2"/>
+                    <circle id="led-out" cx="274" cy="223" r="6" stroke="#000"/>
+                    <text x="312" y="228" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="12" fill="#eef2f6">OUTPUT</text>
+                    <rect class="ps-hit" data-act="out" x="256" y="202" width="88" height="42" rx="8"/>
+                    <text x="368" y="200" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="17" fill="#ff8a7c">+</text>
+                    <text x="404" y="200" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="13" fill="#7be3a1">GND</text>
+                    <text x="440" y="200" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="17" fill="#e3e8ee">−</text>
+                    <circle cx="368" cy="224" r="14" fill="url(#bs-red)" stroke="#000"/><circle cx="368" cy="224" r="5" fill="#c8ccd2" stroke="#6f747a"/>
+                    <circle cx="404" cy="224" r="14" fill="url(#bs-grn)" stroke="#000"/><circle cx="404" cy="224" r="5" fill="#c8ccd2" stroke="#6f747a"/>
+                    <circle cx="440" cy="224" r="14" fill="url(#bs-blk)" stroke="#000"/><circle cx="440" cy="224" r="5" fill="#c8ccd2" stroke="#6f747a"/>
+                  </g>
+
+                  <g id="board">
+                    <rect x="20" y="300" width="640" height="256" rx="10" fill="#14583a" stroke="#0b3a25" stroke-width="2"/>
+                    <g fill="#0d2e20" stroke="#b9a35a" stroke-width="2"><circle cx="36" cy="316" r="6"/><circle cx="644" cy="316" r="6"/><circle cx="36" cy="540" r="6"/><circle cx="644" cy="540" r="6"/></g>
+                    <text id="board-title" x="400" y="545" font-family="Arial,sans-serif" font-weight="700" font-size="12" fill="#e5f1e8"></text>
+                    <rect x="560" y="514" width="92" height="34" rx="6" fill="#0f442c" stroke="#e5f1e8" stroke-dasharray="4 3"/>
+                    <text x="606" y="510" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#e5f1e8">PROBE REST</text>
+                    <g id="board-dyn"></g>
+                    <g id="tp-pads"></g>
+                  </g>
+                  <g id="cables"></g>
+<!-- multimeter -->
+                  <g id="dmm">
+                    <rect x="700" y="12" width="286" height="548" rx="36" fill="url(#bs-hol)" stroke="#9a7400" stroke-width="3"/>
+                    <rect x="716" y="28" width="254" height="516" rx="22" fill="url(#bs-dmm)" stroke="#16181b" stroke-width="2"/>
+                    <text x="843" y="51" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="13" fill="#eef2f6">Digital Multimeter</text>
+                    <rect x="732" y="62" width="222" height="106" rx="8" fill="url(#bs-lcd)" stroke="#121417" stroke-width="3"/>
+                    <text id="dmm-auto" x="744" y="81" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#1c2618">AUTO</text>
+                    <text id="dmm-acdc" x="786" y="81" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#1c2618">DC</text>
+                    <text id="dmm-fuse" x="842" y="81" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#1c2618">FUSE</text>
+                    <text id="dmm-beep" x="744" y="160" font-family="Arial,sans-serif" font-weight="700" font-size="14" fill="#1c2618">•)))</text>
+                    <text id="dmm-unit" x="942" y="160" text-anchor="end" font-family="Arial,sans-serif" font-weight="700" font-size="17" fill="#1c2618"></text>
+                    <g id="dmm-digits"></g>
+                    <rect x="740" y="180" width="96" height="30" rx="15" fill="url(#bs-btn)" stroke="#16181b"/>
+                    <text x="788" y="200" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="12" fill="#fff">RANGE</text>
+                    <rect class="ps-hit" data-act="range" x="740" y="180" width="96" height="30" rx="15"/>
+                    <rect x="850" y="180" width="96" height="30" rx="15" fill="url(#bs-btn)" stroke="#16181b"/>
+                    <text x="898" y="200" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="12" fill="#fff">AUTO</text>
+                    <rect class="ps-hit" data-act="auto" x="850" y="180" width="96" height="30" rx="15"/>
+                    <circle cx="843" cy="322" r="72" fill="#22262b" stroke="#101215" stroke-width="2"/>
+                    <g id="dial-ticks"></g>
+                    <circle cx="843" cy="322" r="56" fill="url(#bs-knob)" stroke="#0b0c0e" stroke-width="2"/>
+                    <g id="dmm-pointer"><rect x="832" y="268" width="22" height="108" rx="11" fill="#3a4048" stroke="#0e1013" stroke-width="2"/><line x1="843" y1="322" x2="843" y2="276" stroke="#ffd166" stroke-width="5" stroke-linecap="round"/></g>
+                    <g id="dial-labels"></g>
+                    <g font-family="Arial,sans-serif" font-weight="700" text-anchor="middle" fill="#eef2f6">
+                      <text x="756" y="452" font-size="12">10A</text><text x="812" y="452" font-size="12">mA</text><text x="872" y="452" font-size="12">COM</text><text x="928" y="452" font-size="12">VΩ•)))</text>
+                      <text x="756" y="465" font-size="9" fill="#ffb4a8">FUSED</text><text x="812" y="465" font-size="9" fill="#ffb4a8">400 mA</text>
+                    </g>
+                    <g id="jacks"></g>
+                    <text x="843" y="436" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="10" fill="#ffd54a">CAT III 1000 V   CAT IV 600 V</text>
+                  </g>
+
+                  <g id="leads"></g>
+                  <g id="hits"></g>
+                </svg>
+              </div>
+              <figcaption class="bench-status"><span class="active-pill" id="active-pill"><span class="pdot" aria-hidden="true"></span><span id="active-text">Holding: red probe</span></span><span class="hint" style="margin:0">Click a probe handle to switch probes.</span></figcaption>
+            </figure>
+
+            <div class="bench-controls">
+              <fieldset>
+                <legend>DC power supply</legend>
+                <div class="field"><label for="ps-v">Voltage setting (V)</label><div class="num-pair"><input type="range" id="ps-v" min="0" max="30" step="0.1"><input type="number" id="ps-v-num" min="0" max="30" step="0.1" aria-label="Voltage setting in volts, exact value"></div></div>
+                <div class="field"><label for="ps-i">Current limit (A)</label><div class="num-pair"><input type="range" id="ps-i" min="0" max="3" step="0.005"><input type="number" id="ps-i-num" min="0" max="3" step="0.001" aria-label="Current limit in amperes, exact value"></div><p class="hint">50 mA is 0.050 A.</p></div>
+                <div class="tool-actions"><button type="button" class="btn toggle-btn" id="ps-out" aria-pressed="false"><span class="tdot" aria-hidden="true"></span>Output on</button></div>
+              </fieldset>
+              <fieldset>
+                <legend>Digital multimeter</legend>
+                <div class="field"><label for="dmm-fn">Function dial</label>
+                  <select id="dmm-fn">
+                    <option value="off">OFF</option><option value="acv">V~ AC volts</option><option value="dcv">V⎓ DC volts</option><option value="mv">mV⎓ DC millivolts</option><option value="ohm">Ω resistance</option><option value="cont">•))) continuity</option><option value="ma">mA⎓ DC milliamps</option><option value="a">A⎓ DC amps</option>
+                  </select></div>
+                <div class="tool-actions"><button type="button" class="btn btn-secondary" id="dmm-range">Range</button><button type="button" class="btn btn-secondary" id="dmm-auto">Auto range</button></div>
+                <p class="hint" id="range-state"></p>
+                <div class="field"><label for="red-jack">Red lead plugged into</label><select id="red-jack"><option value="a">10 A jack</option><option value="ma">mA jack</option><option value="com">COM jack</option><option value="vo">V Ω jack</option></select></div>
+                <div class="field"><label for="black-jack">Black lead plugged into</label><select id="black-jack"><option value="a">10 A jack</option><option value="ma">mA jack</option><option value="com">COM jack</option><option value="vo">V Ω jack</option></select></div>
+                <div class="choice"><input type="checkbox" id="snd" checked><label for="snd">Continuity beep sound</label></div>
+                <div class="tool-actions"><button type="button" class="btn btn-secondary" id="fuse-btn" hidden>Replace the meter’s mA fuse</button></div>
+              </fieldset>
+              <fieldset>
+                <legend>Board</legend>
+                <div class="mode-switch" role="group" aria-label="Board layout">
+                  <button type="button" class="btn toggle-btn" id="mode-series" aria-pressed="true"><span class="tdot" aria-hidden="true"></span>Series</button>
+                  <button type="button" class="btn toggle-btn" id="mode-parallel" aria-pressed="false"><span class="tdot" aria-hidden="true"></span>Parallel</button>
+                </div>
+                <div class="field"><label for="red-at">Red probe on</label><select id="red-at"></select></div>
+                <div class="field"><label for="black-at">Black probe on</label><select id="black-at"></select></div>
+                <div class="cfg-grid">
+                  <div class="field"><label for="rv-0">R1</label><select id="rv-0" class="rv"></select></div>
+                  <div class="field"><label for="rv-1">R2</label><select id="rv-1" class="rv"></select></div>
+                  <div class="field"><label for="rv-2">R3</label><select id="rv-2" class="rv"></select></div>
+                </div>
+                <div class="tool-actions" id="jumper-btns"></div>
+                <div class="tool-actions">
+                  <button type="button" class="btn toggle-btn" id="clip-btn" aria-pressed="false"><span class="tdot" aria-hidden="true"></span><span id="clip-lab">Short clip across R2</span></button>
+                  <button type="button" class="btn btn-primary" id="res-replace" hidden>Replace burned resistors</button>
+                  <button type="button" class="btn btn-plain" id="bench-reset">Reset the bench</button>
+                </div>
+              </fieldset>
+            </div>
+
+            <dl class="readout-list">
+              <div><dt>Supply display</dt><dd id="ro-ps">0.00 V, 0.000 A</dd></div>
+              <div><dt>Supply mode</dt><dd id="ro-mode">Output off</dd></div>
+              <div><dt>Meter display</dt><dd id="ro-dmm">Off</dd></div>
+              <div><dt>Measuring</dt><dd id="ro-what" style="font-size:1rem">Nothing yet</dd></div>
+              <div><dt>Meter setup</dt><dd id="ro-setup" style="font-size:1rem">Off</dd></div>
+            </dl>
+            <div class="coach" id="coach"><p class="coach-title" id="coach-title">Bench coach</p><div id="coach-text"></div></div>
+            <p class="sr-only" id="bench-live" aria-live="assertive"></p>
+
+            <div class="missions-wrap">
+              <div>
+                <h3>Missions</h3>
+                <progress id="mission-prog" class="mission-meter" max="8" value="0"></progress>
+                <p class="progress-text" id="mission-status" style="margin-top:0">0 of 8 missions complete.</p>
+                <ol class="missions" id="missions"></ol>
+                <div class="tool-actions"><button type="button" class="btn btn-plain" id="missions-reset">Clear my missions</button></div>
+              </div>
+              <div class="panel">
+                <h3>Measurement record</h3>
+                <p>When the meter shows a reading you want, select Record. The table compares it with the value calculated from the marked resistor values.</p>
+                <div class="tool-actions"><button type="button" class="btn btn-primary" id="rec-btn">Record this reading</button><button type="button" class="btn btn-plain" id="rec-clear">Clear</button></div>
+                <div class="feedback" id="rec-fb" aria-live="polite"></div>
+                <div class="table-wrap" role="region" aria-labelledby="rec-cap" tabindex="0">
+                  <table class="rec-table"><caption id="rec-cap"></caption><thead><tr><th scope="col">Quantity</th><th scope="col">Calculated</th><th scope="col">Measured</th><th scope="col">% diff.</th></tr></thead><tbody id="rec-body"></tbody></table>
+                </div>
+                <p class="law-check" id="law-check" aria-live="polite"></p>
+              </div>
+            </div>
+            <div class="panel" style="margin-top:1.25rem">
+              <h3>Mystery fault challenge</h3>
+              <p>Start a challenge and one resistor on the current layout is secretly opened or shorted. Measure, compare with your calculations, and name the fault.</p>
+              <div class="tool-actions"><button type="button" class="btn btn-primary" id="fault-start">Start a challenge</button></div>
+              <div class="field" style="margin-top:.75rem"><label for="fault-pick">My diagnosis</label>
+                <select id="fault-pick" disabled><option value="">Choose a fault</option><option value="0o">R1 is open</option><option value="0s">R1 is shorted</option><option value="1o">R2 is open</option><option value="1s">R2 is shorted</option><option value="2o">R3 is open</option><option value="2s">R3 is shorted</option></select></div>
+              <div class="tool-actions"><button type="button" class="btn btn-secondary" id="fault-check" disabled>Check my diagnosis</button></div>
+              <div class="feedback" id="fault-fb" aria-live="polite"></div>
+            </div>
+          </div>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-bench" data-sec="bench"><label for="done-bench">I finished this section<span class="sr-only">: Verify it on the bench</span></label></div>
+        </section>
+
+        <section class="lesson-section" id="glossary" aria-labelledby="glossary-title">
+          <h2 id="glossary-title"><span class="sec-num" aria-hidden="true">7</span>Key terms</h2>
+          <p>Say the definition to yourself before you flip each card. Retrieving it from memory is what makes it stick.</p>
+          <div class="tool-actions"><button type="button" class="btn btn-secondary" id="flip-all" aria-pressed="false">Show all definitions</button></div>
+          <ul class="flip-grid" id="flip-grid"></ul>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-glossary" data-sec="glossary"><label for="done-glossary">I finished this section<span class="sr-only">: Key terms</span></label></div>
+        </section>
+
+        <section class="lesson-section" id="quiz" aria-labelledby="quiz-title">
+          <h2 id="quiz-title"><span class="sec-num" aria-hidden="true">8</span>Check your understanding</h2>
+          <p>Ten questions, no time limit, and you can retry as often as you like. This self-check does not count toward your grade.</p>
+          <form id="quiz-form" novalidate>
+            <div id="quiz-items"></div>
+            <div class="tool-actions">
+              <button type="submit" class="btn btn-primary">Check my answers</button>
+              <button type="button" class="btn btn-secondary" id="quiz-reset">Clear and try again</button>
+            </div>
+            <div class="quiz-result" id="quiz-result" role="status" aria-live="polite"></div>
+          </form>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-quiz" data-sec="quiz"><label for="done-quiz">I finished this section<span class="sr-only">: Check your understanding</span></label></div>
+        </section>
+
+        <section class="lesson-section next-steps" id="next" aria-labelledby="next-title">
+          <h2 id="next-title">Next steps</h2>
+          <ul class="card-grid">
+            <li><article class="card d2"><div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"/></svg>Activity 4</span></div><h3>Series or parallel? Sort and solve</h3><p>Identify each connection, then solve for its voltages and currents.</p><div class="card-actions"><a class="btn btn-primary" href="activity04.html">Open activity<span class="sr-only"> 4: Series or parallel? Sort and solve</span></a></div></article></li>
+            <li><article class="card d2"><div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 4</span></div><h3>Series and parallel circuit measurements</h3><p>Build both circuits, measure every voltage and current, and confirm KVL and KCL.</p><div class="card-actions"><a class="btn btn-primary" href="lab04.html">Open lab<span class="sr-only"> 4: Series and parallel circuit measurements</span></a></div></article></li>
+            <li><article class="card d2"><div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lesson"/></svg>Lesson 5</span></div><h3>Series-Parallel Circuits</h3><p>Combine both rule sets to solve circuits that mix the two connections.</p><div class="card-actions"><a class="btn btn-primary" href="lesson05.html">Open lesson<span class="sr-only"> 5: Series-Parallel Circuits</span></a><a class="btn btn-secondary" href="index.html">Course home</a></div></article></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p><strong>ELT101: Electricity and Electronics</strong>, Lesson 4 of 16</p>
+      <p>Moraine Valley Community College, Palos Hills, Illinois</p>
+      <p>Computer Integrated Technologies, Industrial Maintenance Technician Certificate</p>
+    </div>
+    <div>
+      <p>Hybrid. 16 lessons over eight weeks, March 22 to May 12, 2027</p>
+      <p><a href="index.html">Course home</a></p>
+      <p><a href="index.html#accessibility">Accessibility and accommodations contact</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function storeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function storeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* unavailable */ } }
+  function fb(el, ok, html) {
+    el.className = 'feedback ' + (ok ? 'fb-correct' : 'fb-wrong');
+    el.innerHTML = '<p><strong>' + (ok ? '\u2713 Correct.' : '\u2717 Not quite.') + '</strong> ' + html + '</p>';
+  }
+  function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+
+  /* ---------- Theme (shared key with the course homepage) ---------- */
+  var themeBtn = $('theme-toggle');
+  function applyTheme(t) { root.setAttribute('data-theme', t); themeBtn.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false'); }
+  applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+  themeBtn.addEventListener('click', function () {
+    var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(t); storeSet('elt101-theme', t);
+  });
+
+  /* ---------- Progress ---------- */
+  var PKEY = 'elt101-l04-progress';
+  var boxes = document.querySelectorAll('.done-box');
+  var done = [];
+  try { done = JSON.parse(storeGet(PKEY) || '[]') || []; } catch (e) { done = []; }
+  function renderProgress(announce) {
+    var n = 0;
+    each(boxes, function (b) {
+      var id = b.getAttribute('data-sec'), on = done.indexOf(id) > -1;
+      b.checked = on; $('rm-' + id).hidden = !on; if (on) { n++; }
+    });
+    $('lesson-progress').value = n;
+    var msg = n + ' of ' + boxes.length + ' sections marked done.' + (n === boxes.length ? ' Lesson complete. Nice work.' : '');
+    if (announce || $('progress-text').textContent !== msg) { $('progress-text').textContent = msg; }
+  }
+  each(boxes, function (b) {
+    b.addEventListener('change', function () {
+      var id = b.getAttribute('data-sec');
+      done = done.filter(function (x) { return x !== id; });
+      if (b.checked) { done.push(id); }
+      storeSet(PKEY, JSON.stringify(done)); renderProgress(true);
+    });
+  });
+  renderProgress(false);
+
+  /* ---------- Seven-segment renderer (shared by the LCD and LED displays) ---------- */
+  var SEGMAP = { '0': 'abcdef', '1': 'bc', '2': 'abdeg', '3': 'abcdg', '4': 'bcfg', '5': 'acdfg', '6': 'acdefg', '7': 'abc', '8': 'abcdefg', '9': 'abcdfg', '-': 'g', ' ': '', 'O': 'abcdef', 'L': 'def', 'E': 'adefg', 'A': 'abcefg', 'd': 'bcdeg', 'r': 'eg' };
+  function seg7(text, x, y, h, on, off) {
+    var w = h * 0.52, t = h * 0.13, gap = t * 0.2, step = w + h * 0.21, out = '', cx = x, chars = [];
+    function pts(p) { return p.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' '); }
+    function hs(x1, x2, yy) { return pts([[x1 + gap, yy], [x1 + gap + t / 2, yy - t / 2], [x2 - gap - t / 2, yy - t / 2], [x2 - gap, yy], [x2 - gap - t / 2, yy + t / 2], [x1 + gap + t / 2, yy + t / 2]]); }
+    function vs(xx, y1, y2) { return pts([[xx, y1 + gap], [xx + t / 2, y1 + gap + t / 2], [xx + t / 2, y2 - gap - t / 2], [xx, y2 - gap], [xx - t / 2, y2 - gap - t / 2], [xx - t / 2, y1 + gap + t / 2]]); }
+    var xl = t / 2, xr = w - t / 2, yt = t / 2, ym = h / 2, yb = h - t / 2;
+    var S = { a: hs(xl, xr, yt), g: hs(xl, xr, ym), d: hs(xl, xr, yb), f: vs(xl, yt, ym), b: vs(xr, yt, ym), e: vs(xl, ym, yb), c: vs(xr, ym, yb) };
+    for (var i = 0; i < text.length; i++) {
+      var c = text.charAt(i);
+      if (c === '.') { if (chars.length) { chars[chars.length - 1].dp = true; } continue; }
+      chars.push({ c: c, dp: false });
+    }
+    chars.forEach(function (ch) {
+      var segs = SEGMAP[ch.c] !== undefined ? SEGMAP[ch.c] : '';
+      var g = '<g transform="translate(' + cx.toFixed(1) + ' ' + y + ') skewX(-7)">';
+      'abcdefg'.split('').forEach(function (k) {
+        var lit = segs.indexOf(k) > -1;
+        if (!lit && !off) { return; }
+        g += '<polygon points="' + S[k] + '" fill="' + (lit ? on : off) + '"/>';
+      });
+      if (ch.dp || off) { g += '<circle cx="' + (w + (step - w) * 0.45).toFixed(1) + '" cy="' + (h - t * 0.55).toFixed(1) + '" r="' + (t * 0.62).toFixed(1) + '" fill="' + (ch.dp ? on : off) + '"/>'; }
+      out += g + '</g>'; cx += step;
+    });
+    return out;
+  }
+
+
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function parseNum(s) { s = String(s).replace(/,/g, '').trim(); if (!s) { return NaN; } return Number(s); }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function sig(x, n) { return Number(x.toPrecision(n || 3)); }
+  function fmtI(a) { if (a === 0) { return '0 mA'; } if (Math.abs(a) >= 1) { return sig(a) + ' A'; } if (Math.abs(a) < 0.001) { return sig(a * 1e6) + ' \u00b5A'; } return sig(a * 1000) + ' mA'; }
+  function fmtP(p) { if (p === 0) { return '0 mW'; } if (Math.abs(p) >= 1) { return sig(p) + ' W'; } if (Math.abs(p) < 0.001) { return sig(p * 1e6) + ' \u00b5W'; } return sig(p * 1000) + ' mW'; }
+  function fmtV(v) { if (v !== 0 && Math.abs(v) < 0.1) { return sig(v * 1000) + ' mV'; } return sig(v) + ' V'; }
+  function fmtOhm(r) { if (!isFinite(r)) { return '\u221e (open)'; } if (r >= 1e6) { return sig(r / 1e6) + ' M\u03a9'; } if (r >= 1000) { return sig(r / 1000) + ' k\u03a9'; } return sig(r) + ' \u03a9'; }
+
+  /* ---------- Animated current flow (multi-path) ---------- */
+  var FLOWS = [];
+  function makeFlow(svgEl) {
+    var f = { svg: svgEl, paths: [], visible: true, key: '' };
+    svgEl.innerHTML = '<g class="f-static"></g><g class="f-dots"></g><g class="f-top"></g>';
+    f.stat = svgEl.querySelector('.f-static'); f.dg = svgEl.querySelector('.f-dots'); f.top = svgEl.querySelector('.f-top');
+    if ('IntersectionObserver' in window) { new IntersectionObserver(function (en) { f.visible = en[0].isIntersecting; }).observe(svgEl); }
+    FLOWS.push(f); return f;
+  }
+  function geom(pts) { var seg = [], L = 0; for (var i = 1; i < pts.length; i++) { var d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(d); L += d; } return { pts: pts, seg: seg, len: L }; }
+  function posAt(p, s) {
+    s = ((s % p.len) + p.len) % p.len;
+    for (var i = 0; i < p.seg.length; i++) { if (s <= p.seg[i]) { var a = p.pts[i], b = p.pts[i + 1], t = p.seg[i] ? s / p.seg[i] : 0; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; } s -= p.seg[i]; }
+    return p.pts[0];
+  }
+  function setPaths(f, list) {
+    var key = JSON.stringify(list.map(function (x) { return x.pts; }));
+    if (key !== f.key) {
+      f.key = key; f.paths = []; var h = '';
+      list.forEach(function (x, pi) { var g = geom(x.pts); g.n = Math.max(1, Math.floor(g.len / 34)); g.off = pi * 11; f.paths.push(g); for (var i = 0; i < g.n; i++) { h += '<circle class="f-dot" r="4.2"/>'; } });
+      f.dg.innerHTML = h; var all = f.dg.querySelectorAll('circle'), k = 0;
+      f.paths.forEach(function (g) { g.dots = Array.prototype.slice.call(all, k, k + g.n); k += g.n; });
+    }
+    list.forEach(function (x, i) { f.paths[i].speed = x.speed; });
+    f.paths.forEach(placeDots);
+  }
+  function placeDots(g) { var sp = g.len / g.n; for (var i = 0; i < g.n; i++) { var p = posAt(g, g.off + i * sp); g.dots[i].setAttribute('cx', p[0].toFixed(1)); g.dots[i].setAttribute('cy', p[1].toFixed(1)); } }
+  var lastT = 0;
+  function tick(t) {
+    var dt = lastT ? Math.min(0.05, (t - lastT) / 1000) : 0; lastT = t;
+    FLOWS.forEach(function (f) { if (f.visible) { f.paths.forEach(function (g) { if (g.speed > 0) { g.off += g.speed * dt; placeDots(g); } }); } });
+    requestAnimationFrame(tick);
+  }
+  if (!reduceMotion) { requestAnimationFrame(tick); }
+  function flowSpeed(I) { return Math.min(380, Math.max(0, I) * 4000); }
+  function zigH(x1, x2, y) { var n = 6, w = (x2 - x1) / n, d = 'M' + x1 + ' ' + y; for (var i = 0; i < n; i++) { d += ' L' + (x1 + w * (i + 0.5)).toFixed(1) + ' ' + (y + (i % 2 ? 9 : -9)); } return d + ' L' + x2 + ' ' + y; }
+  function zigV(x, y1, y2) { var n = 6, w = (y2 - y1) / n, d = 'M' + x + ' ' + y1; for (var i = 0; i < n; i++) { d += ' L' + (x + (i % 2 ? 9 : -9)) + ' ' + (y1 + w * (i + 0.5)).toFixed(1); } return d + ' L' + x + ' ' + y2; }
+  var RCLS = ['var(--d1)', 'var(--d2)', 'var(--d3)'];
+
+  /* ---------- Schematic builder (explorers and practice) ---------- */
+  // o: { mode, R:[...], V, fault:{i,t}|null, lab:[...strings under/next to each R] , vLabel }
+  function seriesGeom(n) {
+    if (n === 3) { return [{ h: true, x1: 140, x2: 220, y: 50 }, { h: true, x1: 260, x2: 340, y: 50 }, { h: false, x: 400, y1: 95, y2: 165 }]; }
+    return [{ h: true, x1: 190, x2: 290, y: 50 }, { h: false, x: 400, y1: 95, y2: 165 }];
+  }
+  function parXs(n) { return n === 3 ? [190, 290, 390] : [220, 350]; }
+  function resSym(g, i, fault) {
+    var s = '', col = RCLS[i % 3];
+    var isOpen = fault && fault.i === i && fault.t === 'o', isShort = fault && fault.i === i && fault.t === 's';
+    if (g.h) {
+      if (isOpen) { s += '<path class="fw" d="M' + g.x1 + ' ' + g.y + ' H' + (g.x1 + 26) + ' M' + (g.x2 - 26) + ' ' + g.y + ' H' + g.x2 + '"/><circle cx="' + (g.x1 + 26) + '" cy="' + g.y + '" r="4" fill="var(--text)"/><circle cx="' + (g.x2 - 26) + '" cy="' + g.y + '" r="4" fill="var(--text)"/><text class="f-warn" x="' + ((g.x1 + g.x2) / 2) + '" y="' + (g.y + 5) + '" text-anchor="middle">open</text>'; }
+      else { s += '<path class="fw" style="stroke:' + col + '" d="' + zigH(g.x1, g.x2, g.y) + '"/>'; }
+      if (isShort) { s += '<path d="M' + g.x1 + ' ' + g.y + ' V' + (g.y + 15) + ' H' + g.x2 + ' V' + g.y + '" fill="none" stroke="#c9a227" stroke-width="4"/>'; }
+    } else {
+      if (isOpen) { s += '<path class="fw" d="M' + g.x + ' ' + g.y1 + ' V' + (g.y1 + 22) + ' M' + g.x + ' ' + (g.y2 - 22) + ' V' + g.y2 + '"/><circle cx="' + g.x + '" cy="' + (g.y1 + 22) + '" r="4" fill="var(--text)"/><circle cx="' + g.x + '" cy="' + (g.y2 - 22) + '" r="4" fill="var(--text)"/><text class="f-warn" x="' + (g.x + 14) + '" y="' + (g.y2 + 14) + '">open</text>'; }
+      else { s += '<path class="fw" style="stroke:' + col + '" d="' + zigV(g.x, g.y1, g.y2) + '"/>'; }
+      if (isShort) { s += '<path d="M' + g.x + ' ' + g.y1 + ' H' + (g.x + 26) + ' V' + g.y2 + ' H' + g.x + '" fill="none" stroke="#c9a227" stroke-width="4"/><text class="f-warn" x="' + (g.x + 32) + '" y="' + ((g.y1 + g.y2) / 2 + 5) + '">short</text>'; }
+    }
+    return s;
+  }
+  function schematic(o) {
+    var n = o.R.length, h = '', paths = [];
+    if (o.mode === 'series') {
+      var G = seriesGeom(n), x = 70;
+      h += '<path class="fw" d="M70 102 V50 H' + G[0].x1 + '"/>';
+      for (var i = 0; i < n - 1; i++) { h += resSym(G[i], i, o.fault); h += '<path class="fw" d="M' + G[i].x2 + ' 50 H' + (i + 1 < n - 1 ? G[i + 1].x1 : 400) + (i + 1 < n - 1 ? '' : ' V95') + '"/>'; }
+      var gl = G[n - 1]; h += resSym(gl, n - 1, o.fault);
+      h += '<path class="fw" d="M400 165 V210 H70 V158"/>';
+      G.forEach(function (g, k) {
+        var t1 = 'R' + (k + 1) + ' ' + fmtOhm(o.R[k]), t2 = o.lab ? o.lab[k] : '';
+        if (g.h) { h += '<text class="f-lab" x="' + ((g.x1 + g.x2) / 2) + '" y="' + (g.y - 16) + '" text-anchor="middle" style="fill:' + RCLS[k] + '">' + t1 + '</text>' + (t2 ? '<text class="f-small" x="' + ((g.x1 + g.x2) / 2) + '" y="' + (g.y + 30) + '" text-anchor="middle">' + t2 + '</text>' : ''); }
+        else { h += '<text class="f-lab" x="' + (g.x - 16) + '" y="' + ((g.y1 + g.y2) / 2) + '" text-anchor="end" style="fill:' + RCLS[k] + '">' + t1 + '</text>' + (t2 ? '<text class="f-small" x="' + (g.x - 16) + '" y="' + ((g.y1 + g.y2) / 2 + 18) + '" text-anchor="end">' + t2 + '</text>' : ''); }
+      });
+      paths.push([[70, 102], [70, 50], [400, 50], [400, 210], [70, 210], [70, 158]]);
+    } else {
+      var xs = parXs(n);
+      h += '<path class="fw" d="M70 102 V50 H' + xs[n - 1] + '"/><path class="fw" d="M' + xs[n - 1] + ' 210 H70 V158"/>';
+      xs.forEach(function (x, k) {
+        h += '<path class="fw" d="M' + x + ' 50 V95"/><path class="fw" d="M' + x + ' 165 V210"/>';
+        h += resSym({ h: false, x: x, y1: 95, y2: 165 }, k, o.fault);
+        if (k < n - 1) { h += '<circle cx="' + x + '" cy="50" r="5" fill="var(--text)"/><circle cx="' + x + '" cy="210" r="5" fill="var(--text)"/>'; }
+        h += '<text class="f-lab" x="' + (x + 14) + '" y="118" style="fill:' + RCLS[k] + '">R' + (k + 1) + '</text><text class="f-small" x="' + (x + 14) + '" y="136">' + fmtOhm(o.R[k]) + '</text>' + (o.lab && o.lab[k] ? '<text class="f-small" x="' + (x + 14) + '" y="154">' + o.lab[k] + '</text>' : '');
+        paths.push([[70, 102], [70, 50], [x, 50], [x, 210], [70, 210], [70, 158]]);
+      });
+    }
+    var top = '<circle class="f-src" cx="70" cy="130" r="26"/><text class="f-lab" x="70" y="124" text-anchor="middle">+</text><text class="f-lab" x="70" y="146" text-anchor="middle">\u2212</text><text class="f-val" x="62" y="248" text-anchor="middle">' + (o.vLabel || '') + '</text>';
+    return { h: h, top: top, paths: paths };
+  }
+  function staticSchematic(o) { var s = schematic(o); return s.h + s.top; }
+
+  /* ---------- Circuit math ---------- */
+  var LIM = 0.1, RSH = 0.05;
+  function solveCirc(mode, R, V, fault) {
+    var n = R.length, Re = R.map(function (r, i) { return fault && fault.i === i ? (fault.t === 'o' ? Infinity : 0) : r; });
+    var o = { mode: mode, VS: V, Vout: V, cc: false, V: [], I: [], P: [] }, i;
+    if (mode === 'series') {
+      var anyOpen = Re.some(function (r) { return !isFinite(r); });
+      var RT = Re.reduce(function (a, b) { return a + b; }, 0); o.RT = RT;
+      if (anyOpen) { o.IT = 0; for (i = 0; i < n; i++) { o.I.push(0); o.V.push(isFinite(Re[i]) ? 0 : V); o.P.push(0); } return o; }
+      var I = RT > 0 ? V / RT : Infinity;
+      if (I > LIM) { o.cc = true; I = LIM; o.Vout = LIM * Math.max(RT, RSH); }
+      o.IT = I; for (i = 0; i < n; i++) { o.I.push(I); o.V.push(I * Re[i]); o.P.push(I * I * Re[i]); }
+      return o;
+    }
+    var G = 0; Re.forEach(function (r) { if (isFinite(r)) { G += r === 0 ? 1 / RSH : 1 / r; } });
+    o.RT = G ? 1 / G : Infinity;
+    var IT = V * G;
+    if (IT > LIM) { o.cc = true; o.Vout = LIM / G; IT = LIM; }
+    var Vb = o.Vout;
+    for (i = 0; i < n; i++) { var g = !isFinite(Re[i]) ? 0 : (Re[i] === 0 ? 1 / RSH : 1 / Re[i]); o.V.push(Vb); o.I.push(Vb * g); o.P.push(Vb * Vb * g); }
+    o.IT = IT; o.RTnom = o.RT;
+    return o;
+  }
+
+  /* ---------- Explorers ---------- */
+  var EVALS = [100, 220, 330, 470, 680, 1000, 1500, 2000, 2200, 3000, 3300, 4700, 6800, 10000];
+  function buildExplorer(id, mode) {
+    var root = $(id), pre = mode === 'series' ? 'se' : 'pa', X = { mode: mode, V: 12, R: [1000, 2000, 3000], fault: null, spot: 1 };
+    var opts = EVALS.map(function (v) { return '<option value="' + v + '">' + fmtOhm(v) + '</option>'; }).join('');
+    root.innerHTML =
+      '<div><fieldset><legend>Circuit settings</legend>' +
+      '<div class="field"><label for="' + pre + '-v">Source voltage: <output id="' + pre + '-v-out"></output></label><input type="range" id="' + pre + '-v" min="0" max="24" step="0.5" value="12"></div>' +
+      '<div class="cfg-grid">' + [0, 1, 2].map(function (i) { return '<div class="field"><label for="' + pre + '-r' + i + '">R' + (i + 1) + '</label><select id="' + pre + '-r' + i + '">' + opts + '</select></div>'; }).join('') + '</div>' +
+      '<div class="field"><label for="' + pre + '-f">Fault</label><select id="' + pre + '-f"><option value="">None</option>' + [0, 1, 2].map(function (i) { return '<option value="' + i + 'o">R' + (i + 1) + ' open</option><option value="' + i + 's">R' + (i + 1) + ' shorted</option>'; }).join('') + '</select></div>' +
+      '</fieldset><p class="hint">The source has a 100 mA current limit, like your bench supply.</p>' +
+      '<div class="spot"><div class="filter-group" role="group" aria-label="' + (mode === 'series' ? 'Voltage divider' : 'Current divider') + ' for resistor" id="' + pre + '-spot">' + [0, 1, 2].map(function (i) { return '<button type="button" class="filter-btn" data-i="' + i + '" aria-pressed="false">' + (mode === 'series' ? 'V' : 'I') + (i + 1) + ' divider</button>'; }).join('') + '</div><div aria-live="polite"><p class="formula-big" id="' + pre + '-spot-f"></p><p id="' + pre + '-spot-t"></p></div></div></div>' +
+      '<figure class="sim-figure"><svg class="flow-svg" id="' + pre + '-svg" viewBox="0 0 460 260" role="img" aria-labelledby="' + pre + '-cap"></svg><figcaption id="' + pre + '-cap"></figcaption></figure>' +
+      '<div class="readouts"><div class="table-wrap" role="region" aria-labelledby="' + pre + '-tcap" tabindex="0"><table class="res-table"><caption id="' + pre + '-tcap">' + (mode === 'series' ? 'Series' : 'Parallel') + ' circuit values</caption><thead><tr><th scope="col">Part</th><th scope="col">R</th><th scope="col">V</th><th scope="col">I</th><th scope="col">P</th></tr></thead><tbody id="' + pre + '-tb"></tbody></table></div>' +
+      '<div class="stack-wrap"><p class="stack-title" id="' + pre + '-st-t"></p><div class="stack" id="' + pre + '-stack" role="img" aria-labelledby="' + pre + '-st-t ' + pre + '-st-d"></div><div class="stack-total"><span>0</span><span id="' + pre + '-st-max"></span></div><p class="sr-only" id="' + pre + '-st-d"></p></div>' +
+      '<p class="rating ok" id="' + pre + '-ex" aria-live="polite"></p></div>';
+    [0, 1, 2].forEach(function (i) { $(pre + '-r' + i).value = String(X.R[i]); });
+    var flow = makeFlow($(pre + '-svg'));
+    function draw() {
+      var c = solveCirc(mode, X.R, X.V, X.fault), healthy = solveCirc(mode, X.R, X.V, null);
+      $(pre + '-v-out').textContent = X.V.toFixed(1) + ' V';
+      var labs = c.V.map(function (v, i) { return mode === 'series' ? 'V' + (i + 1) + ' = ' + fmtV(v) : 'I' + (i + 1) + ' = ' + fmtI(c.I[i]); });
+      var s = schematic({ mode: mode, R: X.R, fault: X.fault, lab: labs, vLabel: fmtV(c.Vout) + (c.cc ? ' (CC)' : '') });
+      var arrows = reduceMotion && c.IT > 0 ? '<path d="M104 42 l12 8 l-12 8" fill="none" stroke="var(--accent)" stroke-width="3"/>' : '';
+      flow.stat.innerHTML = s.h + arrows + '<text class="f-val" x="250" y="240" text-anchor="middle">I\u209c = ' + fmtI(c.IT) + '</text>';
+      flow.top.innerHTML = s.top;
+      var list = s.paths.map(function (p, i) { return { pts: p, speed: flowSpeed(mode === 'series' ? c.IT : c.I[i]) }; });
+      setPaths(flow, list);
+      $(pre + '-cap').textContent = (mode === 'series' ? 'Series circuit: one path through R1, R2, and R3.' : 'Parallel circuit: three branches between the same two rails.') + (X.fault ? ' R' + (X.fault.i + 1) + (X.fault.t === 'o' ? ' is open.' : ' is shorted.') : '');
+      var rows = '';
+      for (var i = 0; i < 3; i++) {
+        var fr = X.fault && X.fault.i === i ? (X.fault.t === 'o' ? '\u221e (open)' : '\u2248 0 (short)') : fmtOhm(X.R[i]);
+        rows += '<tr><th scope="row" style="color:' + RCLS[i] + '">R' + (i + 1) + '</th><td>' + fr + '</td><td>' + fmtV(c.V[i]) + '</td><td>' + fmtI(c.I[i]) + '</td><td>' + fmtP(c.P[i]) + '</td></tr>';
+      }
+      var PT = c.Vout * c.IT;
+      rows += '<tr class="total"><th scope="row">Total</th><td>' + fmtOhm(c.RT) + '</td><td>' + fmtV(c.Vout) + '</td><td>' + fmtI(c.IT) + '</td><td>' + fmtP(PT) + '</td></tr>';
+      $(pre + '-tb').innerHTML = rows;
+      // stacked bar
+      var parts = mode === 'series' ? c.V : c.I, tot = mode === 'series' ? c.Vout : c.IT, st = '', sum = 0;
+      parts.forEach(function (v, i) {
+        sum += v; var pct = tot > 0 ? v / tot * 100 : 0;
+        st += '<span class="s' + (i + 1) + '" style="flex-basis:' + pct.toFixed(2) + '%">' + (pct > 12 ? (mode === 'series' ? 'V' : 'I') + (i + 1) + ' ' + (mode === 'series' ? fmtV(v) : fmtI(v)) : '') + '</span>';
+      });
+      if (tot <= 0) { st = '<span class="s0" style="flex-basis:100%">No current flows</span>'; }
+      $(pre + '-stack').innerHTML = st;
+      $(pre + '-st-t').textContent = mode === 'series' ? 'KVL: the drops fill the source voltage' : 'KCL: the branch currents fill the total current';
+      $(pre + '-st-max').textContent = mode === 'series' ? fmtV(c.Vout) : fmtI(c.IT);
+      $(pre + '-st-d').textContent = mode === 'series' ? 'V1 ' + fmtV(c.V[0]) + ' plus V2 ' + fmtV(c.V[1]) + ' plus V3 ' + fmtV(c.V[2]) + ' equals ' + fmtV(sum) + '.' : 'I1 ' + fmtI(c.I[0]) + ' plus I2 ' + fmtI(c.I[1]) + ' plus I3 ' + fmtI(c.I[2]) + ' equals ' + fmtI(sum) + '.';
+      // explanation
+      var ex = $(pre + '-ex'), t, warn = false;
+      if (!X.fault) {
+        t = mode === 'series' ? 'KVL check: ' + c.V.map(fmtV).join(' + ') + ' = ' + fmtV(sum) + ', the source voltage. The largest resistor has the largest drop.' : 'KCL check: ' + c.I.map(fmtI).join(' + ') + ' = ' + fmtI(sum) + ', the total current. The smallest resistor carries the most current.';
+        if (c.cc) { t = 'The circuit wants more than 100 mA, so the source is current limiting at ' + fmtV(c.Vout) + '. Raise the resistances or lower the voltage.'; warn = true; }
+      } else {
+        var k = 'R' + (X.fault.i + 1);
+        if (mode === 'series') {
+          t = X.fault.t === 'o' ? k + ' is open, so no current flows anywhere. The other resistors drop 0 V, and the full ' + fmtV(X.V) + ' appears across ' + k + '.'
+            : k + ' is shorted. R\u209c fell from ' + fmtOhm(healthy.RT) + ' to ' + fmtOhm(c.RT) + ', so current rose from ' + fmtI(healthy.IT) + ' to ' + fmtI(c.IT) + '. The other resistors now share the whole source voltage, so their drops and power go up.';
+        } else {
+          t = X.fault.t === 'o' ? k + ' is open, so its branch carries no current. The other branches still have ' + fmtV(X.V) + ' and the same current as before. Total current fell from ' + fmtI(healthy.IT) + ' to ' + fmtI(c.IT) + '.'
+            : k + ' is shorted, and a short on any branch is a short across the source. The source hits its 100 mA limit, its voltage collapses to ' + fmtV(c.Vout) + ', and the other branches stop working.';
+        }
+        warn = true;
+      }
+      ex.textContent = t; ex.className = 'rating ' + (warn ? 'over' : 'ok');
+      drawSpot(c);
+    }
+    function drawSpot(c) {
+      var i = X.spot, Rt = X.R[0] + X.R[1] + X.R[2];
+      each(document.querySelectorAll('#' + pre + '-spot .filter-btn'), function (b) { b.setAttribute('aria-pressed', Number(b.getAttribute('data-i')) === i ? 'true' : 'false'); });
+      if (mode === 'series') {
+        $(pre + '-spot-f').textContent = 'V' + (i + 1) + ' = V\u209b \u00d7 R' + (i + 1) + ' \u00f7 R\u209c';
+        $(pre + '-spot-t').textContent = 'Healthy circuit: ' + X.V.toFixed(1) + ' \u00d7 ' + fmtOhm(X.R[i]) + ' \u00f7 ' + fmtOhm(Rt) + ' = ' + fmtV(X.V * X.R[i] / Rt) + '. No current calculation needed.';
+      } else {
+        var G = 1 / X.R[0] + 1 / X.R[1] + 1 / X.R[2], RT = 1 / G, IT = X.V * G;
+        $(pre + '-spot-f').textContent = 'I' + (i + 1) + ' = I\u209c \u00d7 R\u209c \u00f7 R' + (i + 1);
+        $(pre + '-spot-t').textContent = 'Healthy circuit: ' + fmtI(IT) + ' \u00d7 ' + fmtOhm(RT) + ' \u00f7 ' + fmtOhm(X.R[i]) + ' = ' + fmtI(IT * RT / X.R[i]) + '. With conductance: G' + (i + 1) + ' = 1 \u00f7 ' + fmtOhm(X.R[i]) + ' = ' + sig(1000 / X.R[i], 3) + ' mS of G\u209c = ' + sig(G * 1000, 3) + ' mS.';
+      }
+    }
+    $(pre + '-v').addEventListener('input', function () { X.V = Number(this.value); draw(); });
+    [0, 1, 2].forEach(function (i) { $(pre + '-r' + i).addEventListener('change', function () { X.R[i] = Number(this.value); draw(); }); });
+    $(pre + '-f').addEventListener('change', function () { var v = this.value; X.fault = v ? { i: Number(v.charAt(0)), t: v.charAt(1) } : null; draw(); });
+    each(document.querySelectorAll('#' + pre + '-spot .filter-btn'), function (b) { b.addEventListener('click', function () { X.spot = Number(b.getAttribute('data-i')); draw(); }); });
+    draw();
+  }
+  buildExplorer('se-sim', 'series');
+  buildExplorer('pa-sim', 'parallel');
+
+  /* ---------- Predict the effect ---------- */
+  var PRED = [
+    { q: 'Series circuit: R2 opens. What happens to the voltage across R1?', a: 1, x: 'It decreases to 0 V. With the path broken, no current flows through R1, so it has no voltage drop.' },
+    { q: 'Series circuit: R2 opens. What happens to the voltage across R2?', a: 0, x: 'It increases to the full source voltage. KVL still holds: the other drops are 0, so the open part gets all of it.' },
+    { q: 'Series circuit: R3 shorts. What happens to the circuit current?', a: 0, x: 'It increases. R\u209c drops by R3\u2019s value, so the same voltage pushes more current.' },
+    { q: 'Parallel circuit: R2 opens. What happens to the voltage across R1?', a: 2, x: 'It stays the same. R1 is still connected directly across the source.' },
+    { q: 'Parallel circuit: R2 opens. What happens to the total current?', a: 1, x: 'It decreases by the current R2 used to carry. KCL: one fewer branch current to add.' },
+    { q: 'Parallel circuit with a current-limited supply: R3 shorts. What happens to the voltage across R1?', a: 1, x: 'It drops to nearly 0 V. The short is across the source itself, so the supply current-limits and its output voltage collapses.' }
+  ];
+  var CH = ['Increases', 'Decreases', 'Stays the same'];
+  PRED.forEach(function (p, i) {
+    var li = document.createElement('li'); li.className = 'predict-item';
+    li.innerHTML = '<p><strong>' + (i + 1) + '.</strong> ' + esc(p.q) + '</p><div class="answer-grid" role="group" aria-label="Your prediction">' + CH.map(function (c, j) { return '<button type="button" class="btn btn-secondary answer-btn" data-j="' + j + '">' + c + '</button>'; }).join('') + '</div><div class="feedback" id="pr-fb-' + i + '" aria-live="polite"></div>';
+    each(li.querySelectorAll('.answer-btn'), function (b) { b.addEventListener('click', function () { fb($('pr-fb-' + i), Number(b.getAttribute('data-j')) === p.a, esc(p.x)); }); });
+    $('predict-list').appendChild(li);
+  });
+
+  /* ---------- Practice solver ---------- */
+  var PV = [100, 150, 220, 330, 470, 560, 680, 1000, 1200, 1500, 2200, 3300, 4700], PVS = [6, 9, 10, 12, 15, 18, 24];
+  var SV = null, solvedCount = 0;
+  function newProblem(mode) {
+    var n = Math.random() < 0.5 ? 2 : 3, R = [], V = pick(PVS);
+    for (var i = 0; i < n; i++) { R.push(pick(PV)); }
+    var c = solveCirc(mode, R, V, null), ok = mode === 'series' ? true : c.IT <= 0.1;
+    if (!ok) { return newProblem(mode); }
+    var F = [{ k: 'RT', l: 'R\u209c (\u03a9)', v: c.RT }];
+    if (mode === 'series') { F.push({ k: 'I', l: 'Current I (mA)', v: c.IT * 1000 }); R.forEach(function (r, i) { F.push({ k: 'V' + (i + 1), l: 'V' + (i + 1) + ' (V)', v: c.V[i] }); }); }
+    else { R.forEach(function (r, i) { F.push({ k: 'I' + (i + 1), l: 'I' + (i + 1) + ' (mA)', v: c.I[i] * 1000 }); }); F.push({ k: 'IT', l: 'I\u209c (mA)', v: c.IT * 1000 }); }
+    F.push({ k: 'PT', l: 'Total power P\u209c (mW)', v: V * c.IT * 1000 });
+    SV = { mode: mode, R: R, V: V, c: c, F: F, done: false };
+    $('sv-q').textContent = 'A ' + V + ' V source drives ' + n + ' resistors in ' + mode + ': ' + R.map(function (r, i) { return 'R' + (i + 1) + ' = ' + fmtOhm(r); }).join(', ') + '. Find every value.';
+    $('sv-svg').setAttribute('viewBox', '0 0 460 260');
+    $('sv-svg').innerHTML = staticSchematic({ mode: mode, R: R, vLabel: V + ' V' });
+    $('sv-grid').innerHTML = F.map(function (f, i) { return '<div class="field"><label for="sv-in-' + i + '">' + f.l + '</label><input type="text" id="sv-in-' + i + '" inputmode="decimal" autocomplete="off"><p class="cell-mark" id="sv-mk-' + i + '" aria-live="polite"></p></div>'; }).join('');
+    $('sv-fb').className = 'feedback'; $('sv-fb').innerHTML = ''; $('sv-work').hidden = true; $('sv-show').textContent = 'Show the solution';
+    $('sv-work').innerHTML = solutionHTML();
+  }
+  function solutionHTML() {
+    var R = SV.R, V = SV.V, c = SV.c, h = '<h3>Solution</h3>';
+    if (SV.mode === 'series') {
+      h += '<p>1. Resistances add: R\u209c = ' + R.map(fmtOhm).join(' + ') + ' = ' + fmtOhm(c.RT) + '.</p>';
+      h += '<p>2. Ohm\u2019s law: I = ' + V + ' V \u00f7 ' + fmtOhm(c.RT) + ' = ' + fmtI(c.IT) + ', the same through every resistor.</p>';
+      h += '<p>3. Voltage divider: ' + R.map(function (r, i) { return 'V' + (i + 1) + ' = ' + V + ' \u00d7 ' + fmtOhm(r) + ' \u00f7 ' + fmtOhm(c.RT) + ' = ' + fmtV(c.V[i]); }).join('; ') + '.</p>';
+      h += '<p>4. KVL check: ' + c.V.map(fmtV).join(' + ') + ' = ' + fmtV(c.V.reduce(function (a, b) { return a + b; }, 0)) + ' = V\u209b.</p>';
+    } else {
+      h += '<p>1. Conductances add: G\u209c = ' + R.map(function (r) { return '1/' + fmtOhm(r); }).join(' + ') + ' = ' + sig(1000 / c.RT, 4) + ' mS, so R\u209c = 1 \u00f7 G\u209c = ' + fmtOhm(c.RT) + (R.length === 2 ? ' (product over sum gives the same: ' + R[0] + ' \u00d7 ' + R[1] + ' \u00f7 ' + (R[0] + R[1]) + ')' : '') + '.</p>';
+      h += '<p>2. Every branch has ' + V + ' V, so ' + R.map(function (r, i) { return 'I' + (i + 1) + ' = ' + V + ' \u00f7 ' + fmtOhm(r) + ' = ' + fmtI(c.I[i]); }).join('; ') + '.</p>';
+      h += '<p>3. KCL: I\u209c = ' + c.I.map(fmtI).join(' + ') + ' = ' + fmtI(c.IT) + '. Check: ' + V + ' V \u00f7 ' + fmtOhm(c.RT) + ' = ' + fmtI(V / c.RT) + '.</p>';
+      h += '<p>Current-divider check for I1: ' + fmtI(c.IT) + ' \u00d7 ' + fmtOhm(c.RT) + ' \u00f7 ' + fmtOhm(R[0]) + ' = ' + fmtI(c.IT * c.RT / R[0]) + '.</p>';
+    }
+    h += '<p>' + (SV.mode === 'series' ? '5' : '4') + '. Total power: P\u209c = V\u209b \u00d7 I\u209c = ' + V + ' \u00d7 ' + fmtI(c.IT) + ' = ' + fmtP(V * c.IT) + ', which equals the sum of the individual powers: ' + c.P.map(fmtP).join(' + ') + '.</p>';
+    return h;
+  }
+  $('sv-series').addEventListener('click', function () { newProblem('series'); });
+  $('sv-parallel').addEventListener('click', function () { newProblem('parallel'); });
+  $('sv-check').addEventListener('click', function () {
+    var right = 0, blank = 0, mul = false;
+    SV.F.forEach(function (f, i) {
+      var inp = $('sv-in-' + i), mk = $('sv-mk-' + i), v = parseNum(inp.value);
+      inp.classList.remove('ok', 'bad');
+      if (isNaN(v)) { blank++; mk.textContent = ''; mk.className = 'cell-mark'; return; }
+      var ok = Math.abs(v - f.v) <= Math.abs(f.v) * 0.02;
+      if (!ok && (Math.abs(v - f.v * 1000) <= Math.abs(f.v * 1000) * 0.02 || Math.abs(v - f.v / 1000) <= Math.abs(f.v / 1000) * 0.02)) { mul = true; }
+      inp.classList.add(ok ? 'ok' : 'bad'); inp.setAttribute('aria-invalid', ok ? 'false' : 'true');
+      mk.textContent = ok ? '\u2713 Correct' : '\u2717 Check this'; mk.className = 'cell-mark ' + (ok ? 'ok' : 'bad');
+      if (ok) { right++; }
+    });
+    var all = right === SV.F.length;
+    if (all && !SV.done) { SV.done = true; solvedCount++; }
+    fb($('sv-fb'), all, esc(right + ' of ' + SV.F.length + ' correct.' + (blank ? ' ' + blank + ' left blank.' : '') + (mul ? ' At least one answer is off by a factor of 1,000: check the unit in the box label.' : '') + (all ? ' Every value checks out.' : ' Fix the marked boxes, or open the solution.')));
+    $('sv-score').textContent = 'Problems fully solved this session: ' + solvedCount + '.';
+  });
+  $('sv-show').addEventListener('click', function () { var w = $('sv-work'); w.hidden = !w.hidden; this.textContent = w.hidden ? 'Show the solution' : 'Hide the solution'; });
+  newProblem('series');
+
+  /* =================== Virtual bench =================== */
+  var NODES, NI, NPOS, NNODE, LAYOUT;
+  var BANDC = ['#111', '#6d4c41', '#d32f2f', '#ef6c00', '#fdd835', '#2e7d32', '#1565c0', '#7b1fa2', '#9e9e9e', '#fafafa'];
+  function bandsFor(v) { var e = Math.floor(Math.log10(v)) - 1, d = Math.round(v / Math.pow(10, e)); return [BANDC[Math.floor(d / 10)], BANDC[d % 10], BANDC[e]]; }
+  var TOLF = [0, 1, 2].map(function () { var d = (Math.random() * 2 - 1) * 0.035; if (Math.abs(d) < 0.008) { d = d < 0 ? -0.012 : 0.012; } return 1 + d; });
+  var BENCH_VALS = [470, 1000, 1500, 2000, 2200, 3000, 3300, 4700];
+  var LAYOUTS = {
+    series: { nodes: { P: [80, 370], A: [220, 370], B: [360, 370], C: [500, 370], N: [520, 500] }, order: ['P', 'A', 'B', 'C', 'N'], res: [['P', 'A'], ['A', 'B'], ['B', 'C']], jumpers: { J1: ['C', 'N'] }, clip: 1, title: 'Series layout: P \u2192 R1 \u2192 R2 \u2192 R3 \u2192 J1 \u2192 N' },
+    parallel: { nodes: { P: [70, 340], T: [160, 340], X1: [220, 440], X2: [360, 440], X3: [500, 440], N: [70, 510] }, order: ['P', 'T', 'X1', 'X2', 'X3', 'N'], res: [['T', 'X1'], ['T', 'X2'], ['T', 'X3']], jumpers: { JT: ['P', 'T'], J1: ['X1', 'N'], J2: ['X2', 'N'], J3: ['X3', 'N'] }, clip: 0, title: 'Parallel layout: three branches between rails T and N' }
+  };
+  function setLayout(mode) { LAYOUT = LAYOUTS[mode]; NODES = LAYOUT.order; NI = {}; NODES.forEach(function (n, i) { NI[n] = i; }); NPOS = LAYOUT.nodes; NNODE = NODES.length - 1; }
+  function ract(i) { return S.vals[i] * TOLF[i]; }
+  var REST = { red: [582, 531], black: [630, 531] };
+  var JACKS = { a: [756, 488], ma: [812, 488], com: [872, 488], vo: [928, 488] };
+  var JACKNAME = { a: '10 A', ma: 'mA', com: 'COM', vo: 'V \u03a9' };
+  var DIAL = [
+    { fn: 'off', lab: 'OFF', a: -116, name: 'Off' },
+    { fn: 'acv', lab: 'V~', a: -78, name: 'AC volts' },
+    { fn: 'dcv', lab: 'V\u2393', a: -40, name: 'DC volts' },
+    { fn: 'mv', lab: 'mV\u2393', a: -2, name: 'DC millivolts' },
+    { fn: 'ohm', lab: '\u03a9', a: 36, name: 'Resistance' },
+    { fn: 'cont', lab: '\u2022)))', a: 74, name: 'Continuity' },
+    { fn: 'ma', lab: 'mA\u2393', a: 112, name: 'DC milliamps' },
+    { fn: 'a', lab: 'A\u2393', a: 150, name: 'DC amps' }
+  ];
+  var VR = [{ max: 6, d: 3, m: 1, u: 'V', n: '6 V' }, { max: 60, d: 2, m: 1, u: 'V', n: '60 V' }, { max: 600, d: 1, m: 1, u: 'V', n: '600 V' }, { max: 1000, d: 0, m: 1, u: 'V', n: '1000 V' }];
+  var RANGES = {
+    dcv: VR, acv: VR,
+    mv: [{ max: 0.6, d: 1, m: 1000, u: 'mV', n: '600 mV' }],
+    ohm: [{ max: 600, d: 1, m: 1, u: '\u03a9', n: '600 \u03a9' }, { max: 6000, d: 3, m: 1e-3, u: 'k\u03a9', n: '6 k\u03a9' }, { max: 60000, d: 2, m: 1e-3, u: 'k\u03a9', n: '60 k\u03a9' }, { max: 600000, d: 1, m: 1e-3, u: 'k\u03a9', n: '600 k\u03a9' }, { max: 6e6, d: 3, m: 1e-6, u: 'M\u03a9', n: '6 M\u03a9' }, { max: 5e7, d: 2, m: 1e-6, u: 'M\u03a9', n: '50 M\u03a9' }],
+    cont: [{ max: 600, d: 1, m: 1, u: '\u03a9', n: '600 \u03a9' }],
+    ma: [{ max: 0.06, d: 2, m: 1000, u: 'mA', n: '60 mA' }, { max: 0.4, d: 1, m: 1000, u: 'mA', n: '400 mA' }],
+    a: [{ max: 10, d: 2, m: 1, u: 'A', n: '10 A' }]
+  };
+  var UNITWORD = { V: 'volts', mV: 'millivolts', '\u03a9': 'ohms', 'k\u03a9': 'kilohms', 'M\u03a9': 'megohms', mA: 'milliamps', A: 'amps' };
+
+  function allJ(mode) { var o = {}; Object.keys(LAYOUTS[mode].jumpers).forEach(function (k) { o[k] = true; }); return o; }
+  function fresh(mode) { mode = mode || 'series'; return { mode: mode, vset: 5, ilim: 0.5, out: false, fn: 'off', auto: true, ri: 0, jack: { red: 'vo', black: 'com' }, at: { red: 'rest', black: 'rest' }, J: allJ(mode), clip: false, fuseMA: true, fuseA: true, active: 'red', lastRi: 0, vals: [1000, 2000, 3000], burnt: [false, false, false], fault: null, seen: {} }; }
+  var S = fresh('series');
+  setLayout('series');
+  var heats = [0, 0, 0], prevMode = 'OFF';
+  var svg = $('bench-svg');
+  function near(a, b, tol) { return Math.abs(a - b) <= tol; }
+
+  /* --- circuit model --- */
+  function jackZ(j) {
+    if (j === 'com') { return 0; }
+    if (j === 'vo') { return S.fn === 'off' ? 1e12 : 1e7; }
+    if (j === 'ma') { return S.fuseMA ? 1 : Infinity; }
+    return S.fuseA ? 0.01 : Infinity;
+  }
+  function meterPath() {
+    if (S.at.red === 'rest' || S.at.black === 'rest') { return null; }
+    var rj = S.jack.red, bj = S.jack.black;
+    var inLead = (rj === 'com' && bj !== 'com') ? 'black' : 'red';
+    var other = inLead === 'red' ? 'black' : 'red';
+    return { pos: NI[S.at[inLead]], neg: NI[S.at[other]], z: jackZ(rj) + jackZ(bj) + 0.1, inLead: inLead, inJack: S.jack[inLead], comOk: (rj === 'com' || bj === 'com') };
+  }
+
+  function elements(withMeter) {
+    var e = [];
+    function add(a, b, r) { if (r !== Infinity && isFinite(r) && a !== b) { e.push([a, b, 1 / r]); } }
+    LAYOUT.res.forEach(function (pr, i) {
+      var r = S.burnt[i] ? Infinity : ract(i);
+      if (S.fault && S.fault.i === i) { r = S.fault.t === 'o' ? Infinity : 0.05; }
+      add(NI[pr[0]], NI[pr[1]], r);
+    });
+    Object.keys(LAYOUT.jumpers).forEach(function (k) { if (S.J[k]) { add(NI[LAYOUT.jumpers[k][0]], NI[LAYOUT.jumpers[k][1]], 0.02); } });
+    if (S.clip) { var pr = LAYOUT.res[LAYOUT.clip]; add(NI[pr[0]], NI[pr[1]], 0.02); }
+    if (withMeter) { var m = meterPath(); if (m) { add(m.pos, m.neg, m.z); } }
+    return e;
+  }
+  function gauss(M, b) {
+    var n = b.length, i, j, k;
+    for (i = 0; i < n; i++) {
+      var p = i;
+      for (k = i + 1; k < n; k++) { if (Math.abs(M[k][i]) > Math.abs(M[p][i])) { p = k; } }
+      var t = M[i]; M[i] = M[p]; M[p] = t; var tb = b[i]; b[i] = b[p]; b[p] = tb;
+      var piv = M[i][i] || 1e-30;
+      for (k = i + 1; k < n; k++) {
+        var f = M[k][i] / piv; if (!f) { continue; }
+        for (j = i; j < n; j++) { M[k][j] -= f * M[i][j]; }
+        b[k] -= f * b[i];
+      }
+    }
+    var x = new Array(n);
+    for (i = n - 1; i >= 0; i--) { var s = b[i]; for (j = i + 1; j < n; j++) { s -= M[i][j] * x[j]; } x[i] = s / (M[i][i] || 1e-30); }
+    return x;
+  }
+  function zeros(n) { var M = []; for (var i = 0; i < n; i++) { var r = []; for (var j = 0; j < n; j++) { r.push(0); } M.push(r); } return M; }
+  function solve(els, src) {
+    var vsrc = src && src.t === 'V', n = NNODE, m = n + (vsrc ? 1 : 0), M = zeros(m), b = [], i;
+    for (i = 0; i < m; i++) { b.push(0); }
+    for (i = 0; i < n; i++) { M[i][i] += 1e-9; }
+    els.forEach(function (el) {
+      var a = el[0], c = el[1], g = el[2];
+      if (a < n) { M[a][a] += g; } if (c < n) { M[c][c] += g; }
+      if (a < n && c < n) { M[a][c] -= g; M[c][a] -= g; }
+    });
+    if (vsrc) { M[0][n] -= 1; M[n][0] = 1; b[n] = src.v; }
+    if (src && src.t === 'I') { b[0] += src.v; }
+    var x = gauss(M, b);
+    var V = x.slice(0, n); V.push(0); return { V: V, Is: vsrc ? x[n] : (src ? src.v : 0) };
+  }
+  function circuit() {
+    var els = elements(true), r;
+    if (!S.out) { r = solve(els, null); r.mode = 'OFF'; r.iout = 0; }
+    else {
+      r = solve(els, { t: 'V', v: S.vset }); r.mode = 'CV'; r.iout = Math.max(0, r.Is);
+      if (r.Is > S.ilim + 1e-9) { r = solve(els, { t: 'I', v: S.ilim }); r.mode = 'CC'; r.iout = S.ilim; }
+    }
+    r.vout = r.V[0];
+    return r;
+  }
+  function resist(p, q) {
+    if (p === q) { return 0; }
+    var els = elements(false), map = [], k = 0, i;
+    for (i = 0; i <= NNODE; i++) { map.push(i === q ? -1 : k++); }
+    var M = zeros(NNODE), b = []; for (i = 0; i < NNODE; i++) { b.push(0); M[i][i] += 1e-10; }
+    els.forEach(function (el) {
+      var a = map[el[0]], c = map[el[1]], g = el[2];
+      if (a >= 0) { M[a][a] += g; } if (c >= 0) { M[c][c] += g; }
+      if (a >= 0 && c >= 0) { M[a][c] -= g; M[c][a] -= g; }
+    });
+    b[map[p]] = 1;
+    return gauss(M, b)[map[p]];
+  }
+
+  /* --- meter --- */
+  function meterRead(r, m) {
+    var o = { value: null, disp: '', unit: '', acdc: '', beep: false, fuse: false, lead: false, ol: false, ri: 0 };
+    if (S.fn === 'off') { return o; }
+    var fn = S.fn, val = 0;
+    var curJack = S.jack.red === 'a' || S.jack.red === 'ma' || S.jack.black === 'a' || S.jack.black === 'ma';
+    if (curJack && fn !== 'ma' && fn !== 'a') { o.lead = true; o.disp = ' LEAd'; return o; }
+    if (fn === 'dcv' || fn === 'mv' || fn === 'acv') {
+      o.acdc = fn === 'acv' ? 'AC' : 'DC';
+      val = (m && m.inJack === 'vo' && m.comOk) ? r.V[m.pos] - r.V[m.neg] : 0;
+      if (fn === 'acv') { val = 0; }
+    } else if (fn === 'ohm' || fn === 'cont') {
+      if (!m || m.inJack !== 'vo' || !m.comOk) { val = Infinity; }
+      else {
+        var rt = resist(m.pos, m.neg);
+        if (rt < 1e9) { rt += 0.1; } else { rt = Infinity; }
+        if (S.out && r.mode !== 'OFF') { var dv = r.V[m.pos] - r.V[m.neg]; val = isFinite(rt) ? rt + dv / 0.0005 : (Math.abs(dv) > 0.001 ? dv / 0.0005 : Infinity); }
+        else { val = rt; }
+      }
+      if (fn === 'cont') { o.beep = isFinite(val) && val >= 0 && val < 40; }
+    } else {
+      o.acdc = 'DC';
+      if (m && m.comOk && m.inJack === fn) { val = (r.V[m.pos] - r.V[m.neg]) / m.z; }
+      if ((fn === 'ma' && !S.fuseMA) || (fn === 'a' && !S.fuseA)) { val = 0; o.fuse = true; }
+    }
+    var rs = RANGES[fn], idx = rs.length - 1, i;
+    if (S.auto) { for (i = 0; i < rs.length; i++) { if (isFinite(val) && Math.abs(val) <= rs[i].max) { idx = i; break; } } }
+    else { idx = Math.min(S.ri, rs.length - 1); }
+    var R = rs[idx]; o.ri = idx; o.unit = R.u; o.value = val;
+    if (!isFinite(val) || Math.abs(val) > R.max) { o.ol = true; o.disp = '   OL'; return o; }
+    var s = (Math.abs(val) * R.m).toFixed(R.d), n = s.replace('.', '').length;
+    while (n < 4) { s = ' ' + s; n++; }
+    var neg = val < 0 && Math.abs(val * R.m) >= Math.pow(10, -R.d) / 2;
+    o.disp = (neg ? '-' : ' ') + s;
+    return o;
+  }
+
+  /* --- sound --- */
+  var actx = null, osc = null;
+  function beep(on) {
+    if (!$('snd').checked) { on = false; }
+    try {
+      if (on && !osc) {
+        if (!actx) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) { return; } actx = new AC(); }
+        osc = actx.createOscillator(); var g = actx.createGain(); g.gain.value = 0.04; osc.frequency.value = 2700; osc.type = 'square';
+        osc.connect(g); g.connect(actx.destination); osc.start();
+      } else if (!on && osc) { osc.stop(); osc.disconnect(); osc = null; }
+    } catch (e) { osc = null; }
+  }
+  function announce(t) { var el = $('bench-live'); el.textContent = ''; setTimeout(function () { el.textContent = t; }, 40); }
+
+
+  /* --- static SVG pieces (instruments, once) --- */
+  function buildInstruments() {
+    ['v', 'i'].forEach(function (k) {
+      var cx = k === 'v' ? 100 : 200, cy = 224, t = '';
+      for (var i = 0; i <= 10; i++) {
+        var a = (-135 + 27 * i) * Math.PI / 180;
+        t += '<line x1="' + (cx + 33 * Math.sin(a)).toFixed(1) + '" y1="' + (cy - 33 * Math.cos(a)).toFixed(1) + '" x2="' + (cx + 39 * Math.sin(a)).toFixed(1) + '" y2="' + (cy - 39 * Math.cos(a)).toFixed(1) + '" stroke="#aeb6c1" stroke-width="' + (i % 5 ? 1.5 : 3) + '"/>';
+      }
+      $('knob-' + k + '-ticks').innerHTML = t;
+    });
+    var cx = 843, cy = 322, lab = '', tk = '';
+    DIAL.forEach(function (d) {
+      var a = d.a * Math.PI / 180, lx = cx + 98 * Math.sin(a), ly = cy - 98 * Math.cos(a);
+      tk += '<line x1="' + (cx + 60 * Math.sin(a)).toFixed(1) + '" y1="' + (cy - 60 * Math.cos(a)).toFixed(1) + '" x2="' + (cx + 71 * Math.sin(a)).toFixed(1) + '" y2="' + (cy - 71 * Math.cos(a)).toFixed(1) + '" stroke="#e8ecf1" stroke-width="3"/>';
+      lab += '<text data-lab="' + d.fn + '" x="' + lx.toFixed(1) + '" y="' + (ly + 6).toFixed(1) + '" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="' + (d.lab.length > 3 ? 13 : 16) + '" fill="#eef2f6">' + d.lab + '</text>';
+    });
+    $('dial-ticks').innerHTML = tk; $('dial-labels').innerHTML = lab;
+    var j = '';
+    Object.keys(JACKS).forEach(function (k) {
+      var p = JACKS[k];
+      j += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="17" fill="#121315" stroke="' + (k === 'com' ? '#9aa0a8' : '#d23b2f') + '" stroke-width="4"/><circle cx="' + p[0] + '" cy="' + p[1] + '" r="7" fill="#000" stroke="#555"/>';
+    });
+    $('jacks').innerHTML = j;
+    $('rv-0').innerHTML = $('rv-1').innerHTML = $('rv-2').innerHTML = BENCH_VALS.map(function (v) { return '<option value="' + v + '">' + fmtOhm(v) + '</option>'; }).join('');
+  }
+  /* --- layout-dependent pieces --- */
+  function jumperGeom(k) {
+    var a = NPOS[LAYOUT.jumpers[k][0]];
+    if (S.mode === 'series') { return { pins: [[594, 408], [594, 452]], shunt: [589, 402, 22, 70], lab: [622, 445], hit: [584, 400, 32, 76] }; }
+    if (k === 'JT') { return { pins: [[94, 334], [124, 334]], shunt: [86, 329, 58, 22], lab: [115, 320], hit: [86, 326, 58, 28] }; }
+    var x = a[0];
+    return { pins: [[x - 6, 456], [x - 6, 480]], shunt: [x - 11, 452, 22, 44], lab: [x + 16, 480], hit: [x - 9, 450, 18, 48] };
+  }
+  function buildLayout() {
+    var st = '', h = '';
+    if (S.mode === 'series') {
+      st += '<g fill="none" stroke="#c8a04a" stroke-width="6" stroke-linecap="round" opacity=".9"><path d="M80 370 H600 V408"/><path d="M600 472 V500 H48"/></g>';
+      st += '<rect x="28" y="488" width="30" height="24" rx="3" fill="#2b7bd3" stroke="#0f3f74"/><circle cx="43" cy="500" r="6" fill="#c8ccd2" stroke="#666"/>';
+      $('cables').innerHTML = '<path d="M368 238 C368 312 92 290 80 360" fill="none" stroke="#7a1010" stroke-width="9" stroke-linecap="round"/><path d="M368 238 C368 312 92 290 80 360" fill="none" stroke="#d32f2f" stroke-width="5" stroke-linecap="round"/><path d="M440 238 C470 330 4 300 6 420 C7 470 18 500 36 500" fill="none" stroke="#000" stroke-width="9" stroke-linecap="round"/><path d="M440 238 C470 330 4 300 6 420 C7 470 18 500 36 500" fill="none" stroke="#3a3a3a" stroke-width="5" stroke-linecap="round"/>';
+    } else {
+      st += '<g fill="none" stroke="#c8a04a" stroke-width="6" stroke-linecap="round" opacity=".9"><path d="M70 340 H94"/><path d="M136 340 H500"/>';
+      [220, 360, 500].forEach(function (x) { st += '<path d="M' + x + ' 340 V456"/><path d="M' + x + ' 492 V510"/>'; });
+      st += '<path d="M500 510 H70"/></g>';
+      $('cables').innerHTML = '<path d="M368 238 C368 300 80 286 70 328" fill="none" stroke="#7a1010" stroke-width="9" stroke-linecap="round"/><path d="M368 238 C368 300 80 286 70 328" fill="none" stroke="#d32f2f" stroke-width="5" stroke-linecap="round"/><path d="M440 238 C470 330 4 300 6 420 C7 470 30 514 58 512" fill="none" stroke="#000" stroke-width="9" stroke-linecap="round"/><path d="M440 238 C470 330 4 300 6 420 C7 470 30 514 58 512" fill="none" stroke="#3a3a3a" stroke-width="5" stroke-linecap="round"/>';
+    }
+    Object.keys(LAYOUT.jumpers).forEach(function (k) {
+      var g = jumperGeom(k);
+      g.pins.forEach(function (p) { st += '<rect x="' + p[0] + '" y="' + p[1] + '" width="12" height="12" fill="#d9b44a" stroke="#6b5515"/>'; });
+      st += '<text x="' + g.lab[0] + '" y="' + g.lab[1] + '" text-anchor="' + (k === 'JT' ? 'middle' : 'start') + '" font-family="Arial,sans-serif" font-weight="700" font-size="12" fill="#e5f1e8">' + k + '</text>';
+      h += '<rect class="ps-hit" data-act="j:' + k + '" x="' + g.hit[0] + '" y="' + g.hit[1] + '" width="' + g.hit[2] + '" height="' + g.hit[3] + '" rx="3"><title>Jumper ' + k + '</title></rect>';
+    });
+    $('board-dyn').innerHTML = '<g>' + st + '</g><g id="bd-res"></g><g id="bd-jump"></g><g id="bd-clip"></g><g id="bd-smoke"></g>';
+    $('board-title').textContent = LAYOUT.title; $('board-title').setAttribute('x', S.mode === 'series' ? 70 : 250);
+    var pads = '', hp = '';
+    NODES.forEach(function (n) {
+      var p = NPOS[n], lx = p[0], ly = p[1] - 20, anchor = 'middle';
+      if (/^X/.test(n)) { lx = p[0] - 16; ly = p[1] + 5; anchor = 'end'; }
+      if (n === 'N') { ly = p[1] + 30; }
+      pads += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="11" fill="url(#bs-gold)" stroke="#7a5f1c" stroke-width="2"/><circle cx="' + p[0] + '" cy="' + p[1] + '" r="4" fill="#3b2e10"/>';
+      pads += '<text x="' + lx + '" y="' + ly + '" text-anchor="' + anchor + '" font-family="Arial,sans-serif" font-weight="700" font-size="15" fill="#fff">' + n + '</text>';
+      hp += '<circle class="tp-hit" data-node="' + n + '" cx="' + p[0] + '" cy="' + p[1] + '" r="16"><title>Test point ' + n + '</title></circle>';
+    });
+    $('tp-pads').innerHTML = pads;
+    var dh = '';
+    DIAL.forEach(function (d) { var a = d.a * Math.PI / 180; dh += '<circle class="dial-hit" data-fn="' + d.fn + '" cx="' + (843 + 98 * Math.sin(a)).toFixed(1) + '" cy="' + (322 - 98 * Math.cos(a)).toFixed(1) + '" r="19"><title>' + d.name + '</title></circle>'; });
+    Object.keys(JACKS).forEach(function (k) { var p = JACKS[k]; dh += '<circle class="jack-hit" data-jack="' + k + '" cx="' + p[0] + '" cy="' + p[1] + '" r="20"><title>' + JACKNAME[k] + ' jack</title></circle>'; });
+    $('hits').innerHTML = h + hp + dh + '<rect class="rest-hit" x="560" y="514" width="92" height="34" rx="6"><title>Probe rest</title></rect>';
+    var opts = '<option value="rest">Probe rest</option>' + NODES.map(function (n) { return '<option value="' + n + '">' + n + (n === 'P' ? ' (supply +)' : (n === 'N' ? ' (supply \u2212)' : '')) + '</option>'; }).join('');
+    $('red-at').innerHTML = opts; $('black-at').innerHTML = opts;
+    $('jumper-btns').innerHTML = Object.keys(LAYOUT.jumpers).map(function (k) { return '<button type="button" class="btn toggle-btn jbtn" data-j="' + k + '" aria-pressed="true"><span class="tdot" aria-hidden="true"></span><span>' + k + ' installed</span></button>'; }).join('');
+    each(document.querySelectorAll('#jumper-btns .jbtn'), function (b) { b.addEventListener('click', function () { act('j:' + b.getAttribute('data-j')); }); });
+    $('clip-lab').textContent = 'Short clip across R' + (LAYOUT.clip + 1);
+    $('rec-cap').textContent = (S.mode === 'series' ? 'Series' : 'Parallel') + ' circuit: calculated vs. measured';
+  }
+  function drawBoard() {
+    var g = '', sm = '';
+    LAYOUT.res.forEach(function (pr, i) {
+      var a = NPOS[pr[0]], b = NPOS[pr[1]], horiz = S.mode === 'series', burnt = S.burnt[i], ratio = heats[i] / 0.25;
+      var cx = horiz ? (a[0] + b[0]) / 2 : b[0], cy = horiz ? a[1] : 390, L = 66, W = 22, bands = bandsFor(S.vals[i]), op = burnt ? 0.25 : 1;
+      var bx = horiz ? cx - L / 2 : cx - W / 2, by = horiz ? cy - W / 2 : cy - L / 2, bw = horiz ? L : W, bh = horiz ? W : L;
+      g += '<rect x="' + bx + '" y="' + by + '" width="' + bw + '" height="' + bh + '" rx="10" fill="' + (burnt ? '#2b1d14' : '#e8d3a7') + '" stroke="#6b5a3a" stroke-width="1.5"/>';
+      [0.2, 0.36, 0.52, 0.76].forEach(function (f, k) {
+        var c = k < 3 ? bands[k] : '#c9a227';
+        g += horiz ? '<rect x="' + (bx + L * f).toFixed(1) + '" y="' + by + '" width="6" height="' + W + '" fill="' + c + '" opacity="' + op + '"/>' : '<rect x="' + bx + '" y="' + (by + L * f).toFixed(1) + '" width="' + W + '" height="6" fill="' + c + '" opacity="' + op + '"/>';
+      });
+      if (!burnt && ratio > 0.3) { g += '<rect x="' + bx + '" y="' + by + '" width="' + bw + '" height="' + bh + '" rx="10" fill="#ff3d00" opacity="' + Math.min(0.72, (ratio - 0.3) * 0.45).toFixed(2) + '"/>'; }
+      if (burnt) { g += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + (bw * 0.45) + '" ry="' + (bh * 0.45) + '" fill="#000" opacity=".35"/>'; }
+      var lab = 'R' + (i + 1) + '  ' + fmtOhm(S.vals[i]) + (burnt ? '  burned' : '');
+      g += horiz ? '<text x="' + cx + '" y="' + (cy + 30) + '" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="12" fill="#e5f1e8">' + lab + '</text>' : '<text x="' + (cx + 17) + '" y="' + (cy + 4) + '" font-family="Arial,sans-serif" font-weight="700" font-size="12" fill="#e5f1e8">' + lab + '</text>';
+      if (!burnt && ratio > 1) { [-12, 0, 12].forEach(function (dx, k) { sm += '<path class="smoke" style="animation-delay:' + (k * 0.45) + 's" d="M' + (cx + dx) + ' ' + (by - 4) + ' c-6 -8 6 -14 0 -22 c-6 -8 6 -14 0 -22" fill="none" stroke="#e0e0e0" stroke-width="3" stroke-linecap="round" opacity=".7"/>'; }); }
+    });
+    $('bd-res').innerHTML = g; $('bd-smoke').innerHTML = sm;
+    var jh = '';
+    Object.keys(LAYOUT.jumpers).forEach(function (k) {
+      var q = jumperGeom(k).shunt;
+      jh += S.J[k] ? '<rect x="' + q[0] + '" y="' + q[1] + '" width="' + q[2] + '" height="' + q[3] + '" rx="3" fill="#2f6fd6" stroke="#12356b" stroke-width="2"/>' : '<rect x="' + q[0] + '" y="' + q[1] + '" width="' + q[2] + '" height="' + q[3] + '" rx="3" fill="none" stroke="#ffd166" stroke-width="1.5" stroke-dasharray="3 3"/>';
+    });
+    $('bd-jump').innerHTML = jh;
+    var c = '';
+    if (S.clip) {
+      c = S.mode === 'series' ? '<path d="M220 360 C255 316 325 316 360 360" fill="none" stroke="#f2c14e" stroke-width="5"/><text x="290" y="330" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="12" fill="#f2c14e">short clip</text>'
+        : '<path d="M212 346 C180 362 180 424 212 438" fill="none" stroke="#f2c14e" stroke-width="5"/><text x="176" y="398" text-anchor="end" font-family="Arial,sans-serif" font-weight="700" font-size="12" fill="#f2c14e">short clip</text>';
+    }
+    $('bd-clip').innerHTML = c;
+  }
+  /* --- drawing --- */
+  function probePos(c) {
+    if (S.at[c] === 'rest') { return REST[c]; }
+    var p = NPOS[S.at[c]];
+    if (S.at.red === S.at.black && c === 'black') { return [p[0] + 9, p[1] + 3]; }
+    return p;
+  }
+  function drawLeads() {
+    var h = '', hit = '';
+    ['black', 'red'].forEach(function (c) {
+      var T = probePos(c), J = JACKS[S.jack[c]], col = c === 'red' ? '#d32f2f' : '#1b1b1b', edge = c === 'red' ? '#6e0f0f' : '#000';
+      var hx = T[0] + 26, hy = T[1] + 44;
+      h += '<path d="M' + hx + ' ' + hy + ' C' + (hx + 20) + ' ' + Math.min(hy + 90, 562) + ' ' + J[0] + ' ' + Math.min(J[1] + 70, 566) + ' ' + J[0] + ' ' + J[1] + '" fill="none" stroke="' + edge + '" stroke-width="7" stroke-linecap="round"/>';
+      h += '<path d="M' + hx + ' ' + hy + ' C' + (hx + 20) + ' ' + Math.min(hy + 90, 562) + ' ' + J[0] + ' ' + Math.min(J[1] + 70, 566) + ' ' + J[0] + ' ' + J[1] + '" fill="none" stroke="' + col + '" stroke-width="4" stroke-linecap="round"/>';
+      h += '<circle cx="' + J[0] + '" cy="' + J[1] + '" r="12" fill="' + col + '" stroke="' + edge + '" stroke-width="2"/><circle cx="' + J[0] + '" cy="' + J[1] + '" r="4" fill="#9aa0a8"/>';
+      h += '<line x1="' + T[0] + '" y1="' + T[1] + '" x2="' + (T[0] + 8) + '" y2="' + (T[1] + 13) + '" stroke="#d9dde2" stroke-width="3" stroke-linecap="round"/>';
+      h += '<line x1="' + (T[0] + 8) + '" y1="' + (T[1] + 13) + '" x2="' + hx + '" y2="' + hy + '" stroke="' + edge + '" stroke-width="12" stroke-linecap="round"/>';
+      h += '<line x1="' + (T[0] + 8) + '" y1="' + (T[1] + 13) + '" x2="' + hx + '" y2="' + hy + '" stroke="' + col + '" stroke-width="8" stroke-linecap="round"/>';
+      h += '<line x1="' + (T[0] + 3) + '" y1="' + (T[1] + 21) + '" x2="' + (T[0] + 17) + '" y2="' + (T[1] + 12) + '" stroke="' + col + '" stroke-width="5" stroke-linecap="round"/>';
+      if (S.active === c) { h += '<circle class="active-ring" cx="' + ((T[0] + hx) / 2) + '" cy="' + ((T[1] + hy) / 2) + '" r="24" fill="none" stroke="#ffd166" stroke-width="3" stroke-dasharray="5 3"/>'; }
+      hit += '<circle class="probe-hit" data-probe="' + c + '" cx="' + ((T[0] + 8 + hx) / 2 + 4) + '" cy="' + ((T[1] + 13 + hy) / 2 + 5) + '" r="16"><title>' + (c === 'red' ? 'Red' : 'Black') + ' probe</title></circle>';
+    });
+    $('leads').innerHTML = h + hit;
+  }
+  function fmtPV(v) { var s = Math.max(0, v).toFixed(2); var n = s.replace('.', '').length; while (n < 4) { s = ' ' + s; n++; } return s; }
+  function fmtPA(a) { return Math.max(0, a).toFixed(3); }
+  function speakDisp(mr) {
+    if (S.fn === 'off') { return 'Off'; }
+    if (mr.lead) { return 'LEAd (lead alert)'; }
+    if (mr.ol) { return 'OL (overload), ' + (UNITWORD[mr.unit] || mr.unit) + ' range'; }
+    return mr.disp.replace(/\s/g, '') + ' ' + mr.unit;
+  }
+
+  /* --- what is being measured --- */
+  function pairIs(m, x, y) { var a = NODES[m.pos], b = NODES[m.neg]; return (a === x && b === y) || (a === y && b === x); }
+  function openJumperBridged(m) { var ks = Object.keys(LAYOUT.jumpers); for (var i = 0; i < ks.length; i++) { var j = LAYOUT.jumpers[ks[i]]; if (!S.J[ks[i]] && pairIs(m, j[0], j[1])) { return ks[i]; } } return null; }
+  function isSeries(m) { return !!(m && openJumperBridged(m)); }
+  var QNAME = { RT: 'Total resistance R\u209c', VS: 'Source voltage V\u209b', V1: 'Voltage across R1', V2: 'Voltage across R2', V3: 'Voltage across R3', I: 'Series current I', I1: 'Branch current I1', I2: 'Branch current I2', I3: 'Branch current I3', IT: 'Total current I\u209c' };
+  function qty(m, mr) {
+    if (!m || mr.value === null || mr.ol || mr.lead || !m.comOk) { return null; }
+    var fn = S.fn, i;
+    if (fn === 'dcv' && S.out) {
+      if (pairIs(m, 'P', 'N') || (S.mode === 'parallel' && pairIs(m, 'T', 'N') && S.J.JT)) { return 'VS'; }
+      for (i = 0; i < 3; i++) { if (pairIs(m, LAYOUT.res[i][0], LAYOUT.res[i][1])) { return 'V' + (i + 1); } }
+    }
+    if (fn === 'ma' && S.out && m.inJack === 'ma') {
+      var j = openJumperBridged(m);
+      if (j) { if (S.mode === 'series') { return 'I'; } return j === 'JT' ? 'IT' : 'I' + j.charAt(1); }
+    }
+    if (fn === 'ohm' && !S.out && pairIs(m, 'P', 'N')) {
+      var allIn = Object.keys(S.J).every(function (k) { return S.J[k]; });
+      if (allIn) { return 'RT'; }
+    }
+    return null;
+  }
+  function calc(key) {
+    var v = S.vals, V = S.vset;
+    if (S.mode === 'series') {
+      var RT = v[0] + v[1] + v[2], I = V / RT;
+      return { RT: RT, VS: V, V1: I * v[0], V2: I * v[1], V3: I * v[2], I: I }[key];
+    }
+    var G = 1 / v[0] + 1 / v[1] + 1 / v[2];
+    return { RT: 1 / G, VS: V, V1: V, V2: V, V3: V, I1: V / v[0], I2: V / v[1], I3: V / v[2], IT: V * G }[key];
+  }
+  function fmtQ(key, val) { if (key === 'RT') { return fmtOhm(val); } if (key.charAt(0) === 'I') { return fmtI(val); } return sig(val, 4) + ' V'; }
+
+  /* --- coaching --- */
+  function coach(r, mr, m) {
+    var w = [], fn = S.fn, i;
+    if (!S.fuseMA) { w.push([1, 'The meter\u2019s mA fuse is blown, so the mA input reads zero. A current meter connected across a voltage source acts like a short circuit. Replace the fuse, then connect the meter in series.']); }
+    if (mr.lead) { w.push([1, 'Lead alert: a test lead is in a current jack, but the dial is not on a current function. On a real circuit, this puts a near short across your probes. Move the red lead back to the V \u03a9 jack.']); }
+    if ((fn === 'ohm' || fn === 'cont') && S.out && m) { w.push([1, 'The supply output is on. Resistance must be measured with the power off, so this reading is not valid. Turn the output off.']); }
+    if (m && !m.comOk) { w.push([1, 'Neither lead is in the COM jack, so the meter has no reference. The black lead always goes in COM.']); }
+    if (m && m.comOk && S.jack.red === 'com') { w.push([0, 'The black lead is in an input jack and the red lead is in COM. Every sign flips. Plug black into COM and red into the input jack.']); }
+    if ((fn === 'ma' || fn === 'a') && m && m.comOk) {
+      if (m.inJack !== fn) { w.push([1, 'The dial is on ' + (fn === 'ma' ? 'mA' : 'A') + ', but the red lead is in the ' + JACKNAME[m.inJack] + ' jack. Current is measured only through the matching jack.']); }
+      else if (!isSeries(m) && m.pos !== m.neg) { w.push([1, 'The ammeter is connected in parallel, not in series. Its very low resistance bypasses part of the circuit. Remove a jumper, then bridge that jumper\u2019s two points with the meter.']); }
+    }
+    var burntAny = S.burnt.some(function (b) { return b; });
+    if (burntAny) { w.push([1, 'A resistor burned open from too much power. Replace it and lower the supply voltage.']); }
+    for (i = 0; i < 3; i++) { if (!S.burnt[i] && heats[i] > 0.25) { w.push([1, 'R' + (i + 1) + ' is dissipating ' + (heats[i] * 1000).toFixed(0) + ' mW, more than its \u00bc W rating. Lower the voltage before it burns open.']); break; } }
+    if (S.clip && S.out && S.mode === 'series' && r.mode !== 'CC') { w.push([0, 'The short clip takes R2 out of the circuit. R\u209c drops, so current rises, and R1 and R3 now split the whole source voltage.']); }
+    if (r.mode === 'CC') { w.push([0, 'CC light on: the circuit wants more than the ' + (S.ilim * 1000).toFixed(0) + ' mA limit, so the supply holds the current there and lowers its voltage to ' + r.vout.toFixed(2) + ' V.' + (S.mode === 'parallel' && S.clip ? ' A short on one parallel branch is a short across the whole source.' : '')]); }
+    if (w.length) { return w; }
+    if (fn === 'off') { return [[0, 'The meter is off. Turn the function dial to begin.']]; }
+    if (!m) { return [[0, 'Place both probes on test points to take a reading. Pick up a probe by clicking its handle, then click a test point.']]; }
+    var a = NODES[m.pos], b = NODES[m.neg], q = qty(m, mr);
+    if ((fn === 'dcv' || fn === 'mv') && !S.out) { return [[0, 'The supply output is off, so there is no voltage to measure. Press OUTPUT.']]; }
+    if (mr.ol && fn === 'ohm') { return [[0, 'OL on resistance means an open circuit between the probes. Check that the jumpers are installed.']]; }
+    if (mr.ol) { return [[0, 'OL means the value is larger than this range. Press RANGE to step up, or AUTO.']]; }
+    if ((fn === 'dcv' || fn === 'mv') && mr.value < -0.0005) { return [[0, 'The minus sign means the red probe is on the more negative point. Swap the probes.']]; }
+    if (q) { return [[0, 'Measuring ' + QNAME[q].toLowerCase() + '. The value calculated from the marked resistors is ' + fmtQ(q, calc(q)) + '. Select Record this reading to log it.']]; }
+    if (fn === 'ohm') { return [[0, 'Measuring resistance between ' + a + ' and ' + b + '. In-circuit readings include every path between the probes. To read one resistor alone, remove the jumpers that connect it to other paths.']]; }
+    if (fn === 'dcv') { return [[0, 'Measuring DC voltage from ' + a + ' (red) to ' + b + ' (black).']]; }
+    return [[0, 'Measuring from ' + a + ' to ' + b + '.']];
+  }
+
+  /* --- missions --- */
+  function on(a, b) { return S.at.red === a && S.at.black === b && S.jack.red !== 'com' && S.jack.black === 'com'; }
+  function either(a, b) { return (on(a, b) || on(b, a)); }
+  function nearPct(x, y, p) { return x !== null && Math.abs(x - y) <= Math.abs(y) * p; }
+  function defVals() { return S.vals[0] === 1000 && S.vals[1] === 2000 && S.vals[2] === 3000; }
+  function v12() { return near(S.vset, 12, 0.051); }
+  var MISSIONS = [
+    { t: 'Series: measure R\u209c with the power off', h: 'Board on Series, output off. Set the dial to \u03a9 and touch P and N. Predict first: R\u209c = 1 k\u03a9 + 2 k\u03a9 + 3 k\u03a9 = 6 k\u03a9.', c: function (r, mr) { return S.mode === 'series' && defVals() && !S.out && S.fn === 'ohm' && either('P', 'N') && S.J.J1 && nearPct(mr.value, 6000, 0.06); } },
+    { t: 'Series: apply 12 V and measure the drop across R1', h: 'Set 12.0 V with a 50 mA limit and turn the output on. Measure DC volts with red on P and black on A. The divider rule predicts V1 = 12 \u00d7 1 k \u00f7 6 k = 2 V.', c: function (r, mr) { return S.mode === 'series' && defVals() && S.out && v12() && S.fn === 'dcv' && on('P', 'A') && nearPct(mr.value, 2, 0.07); } },
+    { t: 'Series: prove KVL with the drops across R2 and R3', h: 'Measure A to B (R2, about 4 V) and B to C (R3, about 6 V). Record all three drops: 2 + 4 + 6 = 12 V, the source voltage.', c: function () { return S.mode === 'series' && S.seen.sV2 && S.seen.sV3; } },
+    { t: 'Series: measure the current in series', h: 'Remove J1, set the dial to mA\u2393, move the red lead to the mA jack, and bridge the opening: red on C, black on N. Predict: I = 12 V \u00f7 6 k\u03a9 = 2 mA, the same everywhere.', c: function (r, mr) { return S.mode === 'series' && defVals() && v12() && S.out && !S.J.J1 && S.fn === 'ma' && on('C', 'N') && nearPct(mr.value, 0.002, 0.07); } },
+    { t: 'Series: short R2 and watch R3\u2019s voltage rise', h: 'Reinstall J1 and put the red lead back in V \u03a9. Add the short clip across R2, then measure R3 (red on B, black on C). R\u209c becomes 4 k\u03a9, so V3 = 12 \u00d7 3 \u00f7 4 = 9 V.', c: function (r, mr) { return S.mode === 'series' && defVals() && v12() && S.out && S.clip && S.fn === 'dcv' && on('B', 'C') && nearPct(mr.value, 9, 0.07); } },
+    { t: 'Parallel: show every branch gets the source voltage', h: 'Switch the board to Parallel. With 12 V on, measure across R1 (red on T, black on X1). Every branch should read the full 12 V.', c: function (r, mr) { return S.mode === 'parallel' && v12() && S.out && S.fn === 'dcv' && on('T', 'X1') && nearPct(mr.value, 12, 0.03); } },
+    { t: 'Parallel: measure branch current I2', h: 'Remove J2, set the dial to mA\u2393 with the red lead in mA, and bridge J2: red on X2, black on N. Predict: I2 = 12 V \u00f7 2 k\u03a9 = 6 mA.', c: function (r, mr) { return S.mode === 'parallel' && defVals() && v12() && S.out && !S.J.J2 && S.fn === 'ma' && on('X2', 'N') && nearPct(mr.value, 0.006, 0.07); } },
+    { t: 'Parallel: prove KCL with the total current', h: 'Reinstall J2, remove JT, and bridge it: red on P, black on T. KCL predicts I\u209c = 12 + 6 + 4 = 22 mA.', c: function (r, mr) { return S.mode === 'parallel' && defVals() && v12() && S.out && !S.J.JT && S.J.J1 && S.J.J2 && S.J.J3 && S.fn === 'ma' && on('P', 'T') && nearPct(mr.value, 0.022, 0.07); } }
+  ];
+  var MKEY = 'elt101-l04-missions', mdone = [];
+  try { mdone = JSON.parse(storeGet(MKEY) || '[]') || []; } catch (e) { mdone = []; }
+  var mList = $('missions');
+  MISSIONS.forEach(function (ms, i) {
+    var li = document.createElement('li'); li.className = 'mission'; li.id = 'ms-' + i;
+    li.innerHTML = '<span class="m-check" aria-hidden="true">' + (i + 1) + '</span><div><p class="m-title"><span class="sr-only" id="ms-state-' + i + '"></span>' + esc(ms.t) + '</p><p class="m-hint" id="ms-hint-' + i + '" hidden>' + esc(ms.h) + '</p></div>';
+    mList.appendChild(li);
+  });
+  function renderMissions() {
+    var cur = -1, n = 0;
+    MISSIONS.forEach(function (ms, i) { if (mdone.indexOf(i) > -1) { n++; } else if (cur < 0) { cur = i; } });
+    MISSIONS.forEach(function (ms, i) {
+      var li = $('ms-' + i), d = mdone.indexOf(i) > -1;
+      li.classList.toggle('done', d); li.classList.toggle('current', i === cur);
+      li.querySelector('.m-check').textContent = d ? '\u2713' : String(i + 1);
+      $('ms-state-' + i).textContent = d ? 'Complete: ' : (i === cur ? 'Current mission: ' : '');
+      $('ms-hint-' + i).hidden = i !== cur;
+    });
+    $('mission-prog').value = n;
+    $('mission-status').textContent = n + ' of ' + MISSIONS.length + ' missions complete.' + (n === MISSIONS.length ? ' Kirchhoff\u2019s laws verified on the bench. Try the mystery fault challenge.' : '');
+  }
+  function checkMissions(r, mr) {
+    MISSIONS.forEach(function (ms, i) {
+      if (mdone.indexOf(i) > -1) { return; }
+      var prior = true; for (var k = 0; k < i; k++) { if (mdone.indexOf(k) < 0) { prior = false; } }
+      if (!prior) { return; }
+      if (ms.c(r, mr)) {
+        mdone.push(i); storeSet(MKEY, JSON.stringify(mdone));
+        var li = $('ms-' + i); li.classList.remove('just-done'); void li.offsetWidth; li.classList.add('just-done');
+        announce('Mission ' + (i + 1) + ' complete: ' + ms.t + '.');
+        renderMissions();
+      }
+    });
+  }
+
+
+  /* --- main update --- */
+  function update() {
+    var r = circuit(), m = meterPath();
+    if (m && (S.jack.red === 'ma' || S.jack.black === 'ma') && S.fuseMA) {
+      var im = (r.V[m.pos] - r.V[m.neg]) / m.z;
+      if (Math.abs(im) > 0.44) { S.fuseMA = false; announce('Pop. The meter\u2019s 440 mA fuse just blew. The current meter was connected across a voltage source.'); r = circuit(); m = meterPath(); }
+    }
+    var burnedNow = -1;
+    LAYOUT.res.forEach(function (pr, i) {
+      var faulted = S.fault && S.fault.i === i;
+      heats[i] = (S.burnt[i] || faulted) ? 0 : Math.pow(r.V[NI[pr[0]]] - r.V[NI[pr[1]]], 2) / ract(i);
+      if (heats[i] > 0.625 && burnedNow < 0) { burnedNow = i; }
+    });
+    if (burnedNow >= 0) { S.burnt[burnedNow] = true; announce('R' + (burnedNow + 1) + ' burned open from too much power.'); r = circuit(); m = meterPath(); heats[burnedNow] = 0; }
+    var mr = meterRead(r, m);
+    S.lastRi = mr.ri;
+    if (r.mode === 'CC' && prevMode !== 'CC') { announce('Supply switched to constant current mode.'); }
+    prevMode = r.mode;
+    var vt = S.out ? fmtPV(r.vout) : fmtPV(S.vset), at = S.out ? fmtPA(r.iout) : fmtPA(S.ilim);
+    $('psu-v').innerHTML = seg7(vt, 54, 72, 56, '#ff5a4f', '#2a0e0c');
+    $('psu-a').innerHTML = seg7(at, 264, 72, 56, '#4be383', '#0b2615');
+    $('led-cv').setAttribute('fill', r.mode === 'CV' ? '#43e07a' : '#1d3527');
+    $('led-cc').setAttribute('fill', r.mode === 'CC' ? '#ff4d3d' : '#3a1d1a');
+    $('led-out').setAttribute('fill', S.out ? '#ffb020' : '#3b2f18');
+    $('ps-set').style.display = S.out ? 'none' : '';
+    $('knob-v').setAttribute('transform', 'rotate(' + (-135 + 270 * S.vset / 30).toFixed(1) + ' 100 224)');
+    $('knob-i').setAttribute('transform', 'rotate(' + (-135 + 270 * S.ilim / 3).toFixed(1) + ' 200 224)');
+    var d = DIAL.filter(function (x) { return x.fn === S.fn; })[0];
+    $('dmm-pointer').setAttribute('transform', 'rotate(' + d.a + ' 843 322)');
+    each(document.querySelectorAll('#dial-labels text'), function (t) { t.setAttribute('fill', t.getAttribute('data-lab') === S.fn ? '#ffd166' : '#eef2f6'); });
+    var lcdOn = S.fn !== 'off';
+    $('dmm-digits').innerHTML = lcdOn ? seg7(mr.disp, 750, 92, 50, '#1c2618', 'rgba(28,38,24,0.07)') : '';
+    $('dmm-auto').style.display = lcdOn && S.auto && !mr.lead ? '' : 'none';
+    $('dmm-acdc').style.display = lcdOn && mr.acdc && !mr.lead ? '' : 'none'; $('dmm-acdc').textContent = mr.acdc;
+    $('dmm-fuse').style.display = lcdOn && (mr.fuse || mr.lead) ? '' : 'none'; $('dmm-fuse').textContent = mr.lead ? 'LEAD ALERT' : 'FUSE';
+    $('dmm-beep').style.display = lcdOn && S.fn === 'cont' ? '' : 'none';
+    $('dmm-beep').setAttribute('fill', mr.beep ? '#000' : 'rgba(28,38,24,0.35)');
+    $('dmm-unit').textContent = lcdOn && !mr.lead ? mr.unit : '';
+    beep(mr.beep || (mr.lead && lcdOn));
+    drawBoard();
+    drawLeads();
+    $('active-text').textContent = 'Holding: ' + S.active + ' probe';
+    $('active-pill').classList.toggle('black', S.active === 'black');
+    $('ro-ps').textContent = (S.out ? '' : 'Set: ') + Number(vt).toFixed(2) + ' V, ' + at + ' A';
+    $('ro-mode').textContent = S.out ? (r.mode === 'CC' ? 'Constant current (CC)' : 'Constant voltage (CV)') : 'Output off';
+    $('ro-dmm').textContent = speakDisp(mr);
+    var q = qty(m, mr); lastQ = q ? { k: q, v: Math.abs(mr.value) } : null;
+    if (q && S.mode === 'series' && v12() && defVals() && !S.clip && !S.fault && (q === 'V2' || q === 'V3')) { S.seen['s' + q] = true; }
+    $('ro-what').textContent = q ? QNAME[q] : 'Nothing recordable yet';
+    var open = Object.keys(S.J).filter(function (k) { return !S.J[k]; });
+    $('ro-setup').textContent = d.name + '; red in ' + JACKNAME[S.jack.red] + ', black in ' + JACKNAME[S.jack.black] + '; red on ' + (S.at.red === 'rest' ? 'rest' : S.at.red) + ', black on ' + (S.at.black === 'rest' ? 'rest' : S.at.black) + (open.length ? '; removed: ' + open.join(', ') : '') + (S.clip ? '; short clip on' : '');
+    var cw = coach(r, mr, m), warn = cw.some(function (x) { return x[0]; });
+    $('coach').className = 'coach' + (warn ? ' warn' : '');
+    $('coach-title').textContent = warn ? 'Bench coach: check this' : 'Bench coach';
+    $('coach-text').innerHTML = cw.slice(0, 2).map(function (x) { return '<p>' + esc(x[1]) + '</p>'; }).join('');
+    $('ps-v').value = S.vset; if (document.activeElement !== $('ps-v-num')) { $('ps-v-num').value = S.vset.toFixed(1); }
+    $('ps-i').value = S.ilim; if (document.activeElement !== $('ps-i-num')) { $('ps-i-num').value = S.ilim.toFixed(3); }
+    $('ps-out').setAttribute('aria-pressed', S.out ? 'true' : 'false');
+    $('dmm-fn').value = S.fn; $('red-jack').value = S.jack.red; $('black-jack').value = S.jack.black;
+    $('red-at').value = S.at.red; $('black-at').value = S.at.black;
+    [0, 1, 2].forEach(function (i) { $('rv-' + i).value = String(S.vals[i]); });
+    each(document.querySelectorAll('#jumper-btns .jbtn'), function (b) { var k = b.getAttribute('data-j'); b.setAttribute('aria-pressed', S.J[k] ? 'true' : 'false'); b.lastChild.textContent = k + (S.J[k] ? ' installed' : ' removed'); });
+    $('mode-series').setAttribute('aria-pressed', S.mode === 'series' ? 'true' : 'false');
+    $('mode-parallel').setAttribute('aria-pressed', S.mode === 'parallel' ? 'true' : 'false');
+    $('clip-btn').setAttribute('aria-pressed', S.clip ? 'true' : 'false');
+    $('res-replace').hidden = !S.burnt.some(function (b) { return b; });
+    $('fuse-btn').hidden = S.fuseMA;
+    var rr = S.fn === 'off' ? null : RANGES[S.fn][Math.min(S.lastRi, RANGES[S.fn].length - 1)];
+    $('range-state').textContent = !rr ? 'Meter off.' : (S.auto ? 'Autorange is on, now using the ' + rr.n + ' range.' : 'Manual range: ' + rr.n + '. Press Range to step up, or Auto range to return.');
+    renderRec();
+    checkMissions(r, mr);
+  }
+  var lastQ = null;
+
+  /* --- actions --- */
+  function setFn(f) { S.fn = f; S.auto = true; S.ri = 0; update(); }
+  function plug(c, jack) { var o = c === 'red' ? 'black' : 'red'; if (S.jack[o] === jack) { S.jack[o] = S.jack[c]; } S.jack[c] = jack; update(); }
+  function place(c, at) { S.at[c] = at; var o = c === 'red' ? 'black' : 'red'; if (at !== 'rest' && S.at[o] === 'rest') { S.active = o; } update(); }
+  function clampV(v) { return Math.round(Math.min(30, Math.max(0, v)) * 10) / 10; }
+  function clampI(v) { return Math.round(Math.min(3, Math.max(0, v)) * 1000) / 1000; }
+  function setMode(mode) {
+    if (S.mode === mode) { return; }
+    S.mode = mode; S.J = allJ(mode); S.clip = false; S.at = { red: 'rest', black: 'rest' }; S.fault = null; S.burnt = [false, false, false];
+    setLayout(mode); buildLayout(); resetFaultUI(); update(); announce('Board switched to the ' + mode + ' layout.');
+  }
+  function act(a) {
+    if (a === 'out') { S.out = !S.out; }
+    else if (a === 'range') { if (S.fn === 'off') { return; } var n = RANGES[S.fn].length; if (S.auto) { S.auto = false; S.ri = S.lastRi; } else { S.ri = (S.ri + 1) % n; } }
+    else if (a === 'auto') { S.auto = true; }
+    else if (a.indexOf('j:') === 0) { var k = a.slice(2); S.J[k] = !S.J[k]; }
+    update();
+  }
+  svg.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t.getAttribute('data-probe')) { S.active = t.getAttribute('data-probe'); update(); return; }
+    if (t.getAttribute('data-node')) { place(S.active, t.getAttribute('data-node')); return; }
+    if (t.classList.contains('rest-hit')) { place(S.active, 'rest'); return; }
+    if (t.getAttribute('data-jack')) { plug(S.active, t.getAttribute('data-jack')); return; }
+    if (t.getAttribute('data-fn')) { setFn(t.getAttribute('data-fn')); return; }
+    if (t.getAttribute('data-act')) { act(t.getAttribute('data-act')); }
+  });
+  var drag = null;
+  svg.addEventListener('pointerdown', function (e) {
+    var k = e.target.getAttribute && e.target.getAttribute('data-knob'); if (!k) { return; }
+    drag = { k: k, y: e.clientY, v0: k === 'v' ? S.vset : S.ilim };
+    try { e.target.setPointerCapture(e.pointerId); } catch (er) { /* ignore */ }
+    e.preventDefault();
+  });
+  svg.addEventListener('pointermove', function (e) {
+    if (!drag) { return; }
+    var dy = drag.y - e.clientY;
+    if (drag.k === 'v') { S.vset = clampV(drag.v0 + dy * 0.1); } else { S.ilim = clampI(drag.v0 + dy * 0.005); }
+    update();
+  });
+  function endDrag() { drag = null; }
+  svg.addEventListener('pointerup', endDrag); svg.addEventListener('pointercancel', endDrag);
+  svg.addEventListener('wheel', function (e) {
+    var k = e.target.getAttribute && e.target.getAttribute('data-knob'); if (!k) { return; }
+    e.preventDefault(); var s = e.deltaY < 0 ? 1 : -1;
+    if (k === 'v') { S.vset = clampV(S.vset + s * 0.1); } else { S.ilim = clampI(S.ilim + s * 0.005); }
+    update();
+  }, { passive: false });
+  $('ps-v').addEventListener('input', function () { S.vset = clampV(Number(this.value)); update(); });
+  $('ps-i').addEventListener('input', function () { S.ilim = clampI(Number(this.value)); update(); });
+  $('ps-v-num').addEventListener('change', function () { var v = Number(this.value); if (!isNaN(v)) { S.vset = clampV(v); } update(); this.value = S.vset.toFixed(1); });
+  $('ps-i-num').addEventListener('change', function () { var v = Number(this.value); if (!isNaN(v)) { S.ilim = clampI(v); } update(); this.value = S.ilim.toFixed(3); });
+  $('ps-out').addEventListener('click', function () { act('out'); });
+  $('dmm-fn').addEventListener('change', function () { setFn(this.value); });
+  $('dmm-range').addEventListener('click', function () { act('range'); });
+  $('dmm-auto').addEventListener('click', function () { act('auto'); });
+  $('red-jack').addEventListener('change', function () { plug('red', this.value); });
+  $('black-jack').addEventListener('change', function () { plug('black', this.value); });
+  $('red-at').addEventListener('change', function () { place('red', this.value); });
+  $('black-at').addEventListener('change', function () { place('black', this.value); });
+  $('snd').addEventListener('change', update);
+  $('clip-btn').addEventListener('click', function () { S.clip = !S.clip; update(); });
+  $('fuse-btn').addEventListener('click', function () { S.fuseMA = true; announce('Meter fuse replaced.'); update(); });
+  $('mode-series').addEventListener('click', function () { setMode('series'); });
+  $('mode-parallel').addEventListener('click', function () { setMode('parallel'); });
+  [0, 1, 2].forEach(function (i) { $('rv-' + i).addEventListener('change', function () { S.vals[i] = Number(this.value); S.burnt[i] = false; update(); }); });
+  $('res-replace').addEventListener('click', function () { S.burnt = [false, false, false]; S.out = false; announce('New resistors installed. The output was turned off for safety.'); update(); });
+  $('bench-reset').addEventListener('click', function () { var md = S.mode; S = fresh(md); prevMode = 'OFF'; buildLayout(); resetFaultUI(); update(); announce('Bench reset.'); });
+  $('missions-reset').addEventListener('click', function () { mdone = []; storeSet(MKEY, '[]'); S.seen = {}; renderMissions(); update(); });
+
+  /* --- measurement record --- */
+  var RKEY = 'elt101-l04-rec', REC = { series: {}, parallel: {} };
+  try { var rs0 = JSON.parse(storeGet(RKEY) || 'null'); if (rs0 && rs0.series) { REC = rs0; } } catch (e) { /* ignore */ }
+  var ROWS = { series: ['RT', 'VS', 'V1', 'V2', 'V3', 'I'], parallel: ['RT', 'VS', 'I1', 'I2', 'I3', 'IT'] };
+  function renderRec() {
+    var R = REC[S.mode];
+    $('rec-body').innerHTML = ROWS[S.mode].map(function (k) {
+      var e = R[k], c = e ? e.c : calc(k), pct = e ? (e.m - e.c) / e.c * 100 : null;
+      return '<tr><th scope="row">' + esc(QNAME[k]) + '</th><td>' + esc(fmtQ(k, c)) + '</td><td>' + (e ? esc(fmtQ(k, e.m)) : '\u2014') + '</td><td>' + (pct === null ? '\u2014' : '<span class="' + (Math.abs(pct) <= 5 ? 'diff-good' : 'diff-bad') + '">' + (pct >= 0 ? '+' : '') + pct.toFixed(1) + '%</span>') + '</td></tr>';
+    }).join('');
+    var lc = $('law-check'), t, good = false;
+    if (S.mode === 'series') {
+      if (R.V1 && R.V2 && R.V3) { var sum = R.V1.m + R.V2.m + R.V3.m, vs = R.VS ? R.VS.m : R.V1.c / R.V1.c * S.vset; t = 'KVL: V1 + V2 + V3 = ' + sig(sum, 4) + ' V, compared with V\u209b = ' + sig(vs, 4) + ' V.'; good = Math.abs(sum - vs) <= vs * 0.02; t += good ? ' The drops add up to the source. KVL verified.' : ' Re-record readings taken at the same supply setting.'; }
+      else { t = 'Record V1, V2, and V3 to check Kirchhoff\u2019s voltage law.'; }
+    } else {
+      if (R.I1 && R.I2 && R.I3 && R.IT) { var si = R.I1.m + R.I2.m + R.I3.m; t = 'KCL: I1 + I2 + I3 = ' + fmtI(si) + ', compared with I\u209c = ' + fmtI(R.IT.m) + '.'; good = Math.abs(si - R.IT.m) <= R.IT.m * 0.03; t += good ? ' The branch currents add up to the total. KCL verified.' : ' Re-record readings taken at the same supply setting.'; }
+      else { t = 'Record I1, I2, I3, and I\u209c to check Kirchhoff\u2019s current law.'; }
+    }
+    lc.textContent = t; lc.className = 'law-check' + (good ? ' good' : '');
+  }
+  $('rec-btn').addEventListener('click', function () {
+    var el = $('rec-fb');
+    if (!lastQ) { el.className = 'feedback fb-wrong'; el.innerHTML = '<p><strong>Nothing to record.</strong> Measure a resistor voltage, the source voltage, a current through an opened jumper, or R\u209c across P and N with the power off and all jumpers in.</p>'; return; }
+    if (S.fault || S.clip) { el.className = 'feedback fb-wrong'; el.innerHTML = '<p><strong>Not recorded.</strong> Remove the short clip and finish any fault challenge first, so the record shows the healthy circuit.</p>'; return; }
+    REC[S.mode][lastQ.k] = { m: lastQ.v, c: calc(lastQ.k) }; storeSet(RKEY, JSON.stringify(REC)); renderRec();
+    el.className = 'feedback fb-correct'; el.innerHTML = '<p><strong>Recorded.</strong> ' + esc(QNAME[lastQ.k] + ' = ' + fmtQ(lastQ.k, lastQ.v)) + '.</p>';
+  });
+  $('rec-clear').addEventListener('click', function () { REC[S.mode] = {}; storeSet(RKEY, JSON.stringify(REC)); renderRec(); $('rec-fb').className = 'feedback'; $('rec-fb').innerHTML = ''; });
+
+  /* --- mystery fault --- */
+  function faultText(f) {
+    var n = 'R' + (f.i + 1);
+    if (S.mode === 'series') {
+      return f.t === 'o' ? n + ' was open. In a series circuit an open stops all current, so the other drops read 0 V and the full source voltage appears across ' + n + '.'
+        : n + ' was shorted. Its drop read about 0 V, R\u209c fell, the current rose, and the other two resistors split the full source voltage.';
+    }
+    return f.t === 'o' ? n + ' was open. Every branch still read the full source voltage, so voltage could not find it. Its branch current read 0 mA and the total current fell by that branch\u2019s share.'
+      : n + ' was shorted. A shorted branch shorts the whole source, so the supply went into current limit and every branch voltage collapsed. With the power off, removing jumpers to isolate each branch shows which one reads about 0 \u03a9.';
+  }
+  function resetFaultUI() { $('fault-pick').disabled = true; $('fault-check').disabled = true; $('fault-pick').value = ''; $('fault-fb').className = 'feedback'; $('fault-fb').innerHTML = ''; S.fault = null; }
+  $('fault-start').addEventListener('click', function () {
+    S.fault = { i: Math.floor(Math.random() * 3), t: Math.random() < 0.5 ? 'o' : 's' };
+    S.clip = false; S.J = allJ(S.mode); S.burnt = [false, false, false];
+    $('fault-pick').disabled = false; $('fault-check').disabled = false; $('fault-pick').value = '';
+    $('fault-fb').className = 'feedback fb-correct'; $('fault-fb').innerHTML = '<p><strong>Challenge started on the ' + S.mode + ' layout.</strong> All jumpers are installed and the short clip is off. Calculate what a healthy circuit should read, measure, and compare.</p>';
+    update();
+  });
+  $('fault-check').addEventListener('click', function () {
+    var p = $('fault-pick').value, el = $('fault-fb');
+    if (!S.fault) { return; }
+    if (!p) { el.className = 'feedback fb-wrong'; el.innerHTML = '<p><strong>Choose a diagnosis first.</strong></p>'; return; }
+    if (p === String(S.fault.i) + S.fault.t) { var txt = faultText(S.fault); S.fault = null; $('fault-pick').disabled = true; $('fault-check').disabled = true; fb(el, true, esc(txt + ' The fault has been repaired.')); update(); }
+    else { fb(el, false, esc(S.mode === 'series' ? 'Your measurements should rule that out. Measure the drop across each resistor: an open shows the full source voltage, a short shows about 0 V.' : 'Your measurements should rule that out. In parallel, voltages look alike, so measure each branch current through its jumper, or isolate branches and check resistance with the power off.')); }
+  });
+
+  buildInstruments();
+  buildLayout();
+  renderMissions();
+  update();
+
+  /* ---------- Glossary flip cards ---------- */
+  var TERMS = [
+    ['Series circuit', 'Components connected end to end so there is only one path for current. The current is the same through every part.'],
+    ['Parallel circuit', 'Components connected across the same two points, each on its own branch. Every branch has the same voltage.'],
+    ['Equivalent resistance', 'The single resistance (R\u209c) that would draw the same current from the source as the whole circuit. Series: add. Parallel: add conductances.'],
+    ['Kirchhoff\u2019s voltage law (KVL)', 'Around any closed loop, the voltage drops add up to the source voltage: V\u209b = V1 + V2 + V3.'],
+    ['Kirchhoff\u2019s current law (KCL)', 'The current into a junction equals the current out of it. In parallel, the branch currents add up to the total: I\u209c = I1 + I2 + I3.'],
+    ['Voltage divider', 'A series circuit that splits a source voltage. Vx = V\u209b \u00d7 Rx \u00f7 R\u209c: the larger resistor gets the larger share.'],
+    ['Current divider', 'A parallel circuit that splits a total current. Ix = I\u209c \u00d7 R\u209c \u00f7 Rx: the smaller resistor gets the larger share.'],
+    ['Conductance', 'The reciprocal of resistance, G = 1/R, measured in siemens (S). It shows how easily current flows. Parallel conductances add.'],
+    ['Branch', 'One path in a parallel circuit between the two common connection points.'],
+    ['Node (junction)', 'A connection point where two or more components meet. KCL is applied at nodes.'],
+    ['Product over sum', 'A shortcut for exactly two parallel resistors: R\u209c = (R1 \u00d7 R2) \u00f7 (R1 + R2).'],
+    ['Total power', 'The power delivered by the source, P\u209c = V\u209b \u00d7 I\u209c. It always equals the sum of the individual powers.']
+  ];
+  var grid = $('flip-grid');
+  TERMS.forEach(function (t, i) {
+    var li = document.createElement('li'); li.className = 'flip-card';
+    li.innerHTML = '<button type="button" class="flip" aria-expanded="false" aria-controls="def-' + i + '"><span class="flip-term">' + esc(t[0]) + '</span><span class="flip-hint">Show definition</span></button><p class="flip-def" id="def-' + i + '" hidden>' + esc(t[1]) + '</p>';
+    var b = li.querySelector('button');
+    b.addEventListener('click', function () { setFlip(li, b.getAttribute('aria-expanded') !== 'true'); });
+    grid.appendChild(li);
+  });
+  function setFlip(li, open) {
+    var b = li.querySelector('button');
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    li.querySelector('.flip-def').hidden = !open;
+    li.querySelector('.flip-hint').textContent = open ? 'Hide definition' : 'Show definition';
+    li.classList.toggle('open', open);
+  }
+  $('flip-all').addEventListener('click', function () {
+    var open = this.getAttribute('aria-pressed') !== 'true';
+    this.setAttribute('aria-pressed', open ? 'true' : 'false');
+    this.textContent = open ? 'Hide all definitions' : 'Show all definitions';
+    each(grid.children, function (li) { setFlip(li, open); });
+  });
+
+  /* ---------- Quiz ---------- */
+  var Q = [
+    { q: 'Three resistors, 1 k\u03a9, 2.2 k\u03a9, and 4.7 k\u03a9, are in series. What is the equivalent resistance?', o: ['7.9 k\u03a9', '0.6 k\u03a9', '2.63 k\u03a9', '10.3 k\u03a9'], a: 0, x: 'In series, resistances add: 1 + 2.2 + 4.7 = 7.9 k\u03a9.' },
+    { q: 'In a series circuit, which statement is always true?', o: ['Every resistor has the same voltage', 'Every resistor carries the same current', 'The smallest resistor has the largest voltage drop', 'Total resistance is smaller than the smallest resistor'], a: 1, x: 'There is only one path, so the same current flows through every part.' },
+    { q: 'A 24 V source drives 2 k\u03a9 and 4 k\u03a9 in series. What is the voltage across the 4 k\u03a9 resistor?', o: ['8 V', '12 V', '16 V', '24 V'], a: 2, x: 'Voltage divider: 24 \u00d7 4 \u00f7 6 = 16 V. KVL check: 8 + 16 = 24 V.' },
+    { q: 'In a series loop, two drops measure 3.3 V and 5.7 V from a 12 V source. What is the third drop?', o: ['3.0 V', '9.0 V', '12 V', '21 V'], a: 0, x: 'KVL: 12 \u2212 3.3 \u2212 5.7 = 3.0 V.' },
+    { q: 'What is the equivalent resistance of 3 k\u03a9 and 6 k\u03a9 in parallel?', o: ['9 k\u03a9', '4.5 k\u03a9', '2 k\u03a9', '18 k\u03a9'], a: 2, x: 'Product over sum: (3 \u00d7 6) \u00f7 (3 + 6) = 18 \u00f7 9 = 2 k\u03a9, smaller than the smallest branch.' },
+    { q: 'Branch currents into a parallel circuit are 12 mA, 6 mA, and 4 mA. What is the total current?', o: ['4 mA', '7.3 mA', '22 mA', '288 mA'], a: 2, x: 'KCL: I\u209c = 12 + 6 + 4 = 22 mA.' },
+    { q: 'A 2 k\u03a9 resistor has a conductance of:', o: ['2 mS', '0.5 mS', '500 S', '2 kS'], a: 1, x: 'G = 1/R = 1 \u00f7 2,000 \u03a9 = 0.0005 S = 0.5 mS.' },
+    { q: '30 mA enters 1 k\u03a9 and 2 k\u03a9 in parallel. How much current flows through the 1 k\u03a9 resistor?', o: ['10 mA', '15 mA', '20 mA', '30 mA'], a: 2, x: 'R\u209c = 667 \u03a9. Current divider: 30 \u00d7 667 \u00f7 1,000 = 20 mA. The smaller resistor takes the larger share.' },
+    { q: 'In a series circuit, one resistor opens. What will a meter read across the open resistor?', o: ['0 V', 'The full source voltage', 'Half the source voltage', 'It depends on the other resistors'], a: 1, x: 'No current flows, so the other parts drop 0 V and KVL puts the whole source voltage across the open.' },
+    { q: 'In a parallel circuit, one branch resistor opens. What happens to the other branches?', o: ['They lose all voltage', 'Their voltage doubles', 'They keep the same voltage and current; only total current drops', 'Their current increases to make up the difference'], a: 2, x: 'Each branch is connected directly across the source, so the others are unaffected. KCL: total current falls by the lost branch current.' }
+  ];
+  var qBox = $('quiz-items');
+  Q.forEach(function (item, i) {
+    var fs = document.createElement('fieldset'); fs.className = 'quiz-q';
+    var h = '<legend><span class="qnum">Question ' + (i + 1) + '</span> ' + esc(item.q) + '</legend>';
+    item.o.forEach(function (o, j) {
+      h += '<div class="choice"><input type="radio" name="q' + i + '" id="q' + i + 'o' + j + '" value="' + j + '"><label for="q' + i + 'o' + j + '">' + esc(o) + '</label></div>';
+    });
+    h += '<div class="feedback" id="qfb' + i + '"></div>';
+    fs.innerHTML = h; qBox.appendChild(fs);
+  });
+  $('quiz-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var score = 0, blank = 0;
+    Q.forEach(function (item, i) {
+      var sel = document.querySelector('input[name="q' + i + '"]:checked'), el = $('qfb' + i);
+      if (!sel) { blank++; el.className = 'feedback fb-wrong'; el.innerHTML = '<p><strong>Not answered.</strong> Choose an answer, then check again.</p>'; return; }
+      var ok = Number(sel.value) === item.a; if (ok) { score++; }
+      fb(el, ok, (ok ? '' : 'The answer is \u201c' + esc(item.o[item.a]) + '.\u201d ') + esc(item.x));
+    });
+    $('quiz-result').innerHTML = '<p><strong>You answered ' + score + ' of ' + Q.length + ' correctly.</strong> ' +
+      (blank ? blank + ' question' + (blank === 1 ? ' was' : 's were') + ' left blank. ' : '') +
+      (score >= 8 ? 'You are ready for Activity 4 and Lab 4.' : 'Review the feedback under each question, revisit those sections, and try again.') + '</p>';
+  });
+  $('quiz-reset').addEventListener('click', function () {
+    $('quiz-form').reset();
+    Q.forEach(function (item, i) { $('qfb' + i).className = 'feedback'; $('qfb' + i).innerHTML = ''; });
+    $('quiz-result').innerHTML = '';
+    document.querySelector('input[name="q0"]').focus();
+  });
+})();
+
+</script>
+</body>
+</html>
