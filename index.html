@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ELT101 Electricity and Electronics | Moraine Valley Community College</title>
+<meta name="description" content="Course homepage for ELT101 Electricity and Electronics, a hybrid introductory course in the Industrial Maintenance Technician Certificate at Moraine Valley Community College.">
+<script>(function(){var t='light';try{var s=localStorage.getItem('elt101-theme');if(s==='dark'||s==='light'){t=s;}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#ffffff; --surface:#f3f6fb; --card:#ffffff; --header-bg:#ffffff;
+  --text:#1a2233; --heading:#10213f; --muted:#48536a;
+  --border:#d3dbe8; --border-strong:#8d98ae; --control-border:#6b7690; --input-bg:#ffffff;
+  --primary:#0047ab; --on-primary:#ffffff; --link:#0047ab;
+  --accent:#007a4d; --on-accent:#ffffff; --accent-brand:#00a86b; --accent-tint:#e7f6ee;
+  --focus:#c2410c; --dot:#c9d3e4; --footer-bg:#0d2b5c; --footer-text:#ffffff;
+  --d1:#0047ab; --d1-bg:#e7eefb; --d2:#006a43; --d2-bg:#e3f4ec; --d3:#8a4b00; --d3-bg:#fbefe0;
+  --d4:#6a3fb5; --d4-bg:#f0eafb; --d5:#b0233a; --d5-bg:#fbe8eb;
+  color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1623; --surface:#141d2d; --card:#182234; --header-bg:#111a29;
+  --text:#e8edf6; --heading:#f3f6fc; --muted:#aab5c9;
+  --border:#2e3b53; --border-strong:#7c89a3; --control-border:#8a96ad; --input-bg:#0f1623;
+  --primary:#8db8ff; --on-primary:#0f1623; --link:#9cc2ff;
+  --accent:#4fdba0; --on-accent:#0f1623; --accent-brand:#4fdba0; --accent-tint:#13302a;
+  --focus:#ffd166; --dot:#26324a; --footer-bg:#0a101b; --footer-text:#e8edf6;
+  --d1:#8db8ff; --d1-bg:#1a2a47; --d2:#5fd6a0; --d2-bg:#143328; --d3:#f2b766; --d3-bg:#34271a;
+  --d4:#c4a8ff; --d4-bg:#2a2245; --d5:#ff95a5; --d5-bg:#3a1d25;
+  color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f1623; --surface:#141d2d; --card:#182234; --header-bg:#111a29;
+  --text:#e8edf6; --heading:#f3f6fc; --muted:#aab5c9;
+  --border:#2e3b53; --border-strong:#7c89a3; --control-border:#8a96ad; --input-bg:#0f1623;
+  --primary:#8db8ff; --on-primary:#0f1623; --link:#9cc2ff;
+  --accent:#4fdba0; --on-accent:#0f1623; --accent-brand:#4fdba0; --accent-tint:#13302a;
+  --focus:#ffd166; --dot:#26324a; --footer-bg:#0a101b; --footer-text:#e8edf6;
+  --d1:#8db8ff; --d1-bg:#1a2a47; --d2:#5fd6a0; --d2-bg:#143328; --d3:#f2b766; --d3-bg:#34271a;
+  --d4:#c4a8ff; --d4-bg:#2a2245; --d5:#ff95a5; --d5-bg:#3a1d25;
+  color-scheme:dark;}
+html{scroll-padding-top:calc(5.5rem + env(safe-area-inset-top,0px));-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;font-size:1.0625rem;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--header-bg)}
+[hidden]{display:none!important}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;color:var(--heading);line-height:1.25;margin:0 0 .5em}
+h1{font-size:clamp(2rem,1.35rem + 2.6vw,3.1rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,1.25rem + 1vw,1.9rem)}
+h3{font-size:1.2rem}
+p{margin:0 0 .9em;max-width:70ch}
+a{color:var(--link);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.icon{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em}
+.wrap{max-width:76rem;margin:0 auto;padding:0 clamp(1rem,3vw,2rem)}
+.skip-link{position:absolute;left:1rem;top:-10rem;z-index:40;background:var(--primary);color:var(--on-primary);padding:.75rem 1rem;border-radius:.375rem;font-weight:700}
+.skip-link:focus{top:calc(.75rem + env(safe-area-inset-top,0px))}
+
+/* header */
+.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--header-bg);border-bottom:1px solid var(--border)}
+.header-inner{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;padding-top:.6rem;padding-bottom:.6rem}
+.code-badge{font-family:Georgia,serif;font-weight:700;font-size:1.05rem;background:var(--primary);color:var(--on-primary);padding:.3rem .65rem;border-radius:.35rem}
+.header-text{flex:1 1 16rem;min-width:0}
+.site-title{font-family:Georgia,serif;font-weight:700;font-size:1.15rem;color:var(--heading);margin:0;line-height:1.3}
+.site-meta{margin:0;font-size:.9rem;color:var(--muted)}
+.btn,.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:2.75rem;padding:.5rem 1rem;border-radius:.4rem;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none;line-height:1.2}
+.theme-toggle{background:var(--card);color:var(--text);border:2px solid var(--control-border)}
+.theme-toggle[aria-pressed="true"]{border-color:var(--primary)}
+@media (max-width:40rem),(max-height:32rem){.site-header{position:static}html{scroll-padding-top:1rem}}
+
+/* page nav */
+.page-nav{border-bottom:1px solid var(--border);background:var(--surface)}
+.page-nav ul{list-style:none;margin:0;padding:.35rem 0;display:flex;flex-wrap:wrap;gap:.15rem 1.1rem}
+.page-nav a{display:inline-block;padding:.45rem .1rem;font-weight:700;font-size:.95rem}
+
+/* hero */
+.hero{background-color:var(--surface);background-image:radial-gradient(var(--dot) 1.3px,transparent 1.6px);background-size:20px 20px;border-bottom:1px solid var(--border)}
+.hero-inner{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:2rem;align-items:center;padding-top:clamp(2rem,5vw,3.5rem);padding-bottom:clamp(2rem,5vw,3.5rem)}
+.hero-kicker{font-weight:700;color:var(--accent);margin-bottom:.35rem}
+.hero-summary{font-size:1.1rem}
+.hero-art{width:100%;height:auto;color:var(--primary)}
+.chips{list-style:none;margin:1.1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.chips li{background:var(--card);border:1px solid var(--border-strong);border-radius:999px;padding:.3rem .8rem;font-size:.92rem;font-weight:700}
+@media (max-width:52rem){.hero-inner{grid-template-columns:1fr}.hero-art{max-width:26rem}}
+
+/* sections */
+main section.block{padding:clamp(2rem,4vw,3rem) 0;border-bottom:1px solid var(--border)}
+.section-intro{color:var(--muted)}
+.section-toggle{display:inline-flex;align-items:center;gap:.6rem;background:none;border:0;padding:.2rem 0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:left;min-height:2.75rem}
+.section-toggle .chev{width:1.1em;height:1.1em}
+@media (prefers-reduced-motion:no-preference){.section-toggle .chev{transition:transform .2s ease}}
+.section-toggle[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+
+/* domain map */
+.domain-list{list-style:none;margin:0;padding:0;display:grid;gap:.85rem}
+.domain-row{display:grid;grid-template-columns:minmax(12rem,1fr) minmax(0,2fr);gap:.5rem 1.5rem;align-items:center;background:var(--card);border:1px solid var(--border);border-left:6px solid var(--dom);border-radius:.4rem;padding:.85rem 1rem}
+.domain-row h3{display:flex;align-items:center;gap:.5rem;margin:0;font-size:1.05rem;color:var(--dom)}
+.domain-range{margin:.15rem 0 0;font-size:.92rem;color:var(--muted)}
+.strip{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;margin-bottom:.45rem}
+.strip span{height:.7rem;border-radius:2px;background:var(--border)}
+.strip span.on{background:var(--dom)}
+.domain-links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.1rem 1rem;font-size:.95rem}
+.domain-links a{display:inline-block;padding:.2rem 0}
+@media (max-width:44rem){.domain-row{grid-template-columns:1fr}}
+.d1{--dom:var(--d1);--dom-bg:var(--d1-bg)}.d2{--dom:var(--d2);--dom-bg:var(--d2-bg)}.d3{--dom:var(--d3);--dom-bg:var(--d3-bg)}.d4{--dom:var(--d4);--dom-bg:var(--d4-bg)}.d5{--dom:var(--d5);--dom-bg:var(--d5-bg)}
+
+/* notice */
+.notice{background:var(--accent-tint);border:1px solid var(--accent);border-left:8px solid var(--accent);border-radius:.4rem;padding:1.25rem 1.4rem}
+.notice h2{display:flex;align-items:center;gap:.6rem;font-size:1.4rem}
+.notice ol{margin:0;padding-left:1.4rem}
+.notice li{margin:.35rem 0;max-width:70ch}
+
+/* finder */
+.finder{display:grid;gap:1rem;background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1.1rem 1.25rem}
+.field label,.field-label{display:block;font-weight:700;margin-bottom:.3rem}
+.hint{font-size:.92rem;color:var(--muted);margin:.3rem 0 0}
+input[type="search"],select,textarea{width:100%;font:inherit;color:var(--text);background:var(--input-bg);border:2px solid var(--control-border);border-radius:.4rem;padding:.55rem .7rem;min-height:2.75rem}
+.filter-group{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;border:0}
+.filter-btn{display:inline-flex;align-items:center;gap:.4rem;min-height:2.75rem;padding:.4rem .85rem;border-radius:999px;border:2px solid var(--control-border);background:var(--card);color:var(--text);font:inherit;font-size:.93rem;font-weight:700;cursor:pointer}
+.filter-btn[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.filter-btn[aria-pressed="true"]::before{content:"\2713";font-weight:700}
+.finder-foot{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center}
+.status{margin:0;font-weight:700}
+.btn-plain{background:none;border:2px solid var(--control-border);color:var(--text)}
+
+/* cards */
+.card-grid{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr))}
+.card{height:100%;display:flex;flex-direction:column;gap:.7rem;background:var(--card);border:1px solid var(--border);border-left:6px solid var(--dom);border-radius:.45rem;padding:1.1rem 1.15rem 1.2rem;scroll-margin-top:6rem}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.type-label{display:inline-flex;align-items:center;gap:.4rem;font-weight:700;font-size:.92rem;color:var(--muted)}
+.num-badge{display:inline-grid;place-items:center;min-width:2.4rem;height:2.4rem;padding:0 .4rem;border-radius:.4rem;background:var(--primary);color:var(--on-primary);font-family:Georgia,serif;font-weight:700;font-size:1.15rem}
+.card h3{margin:0;font-size:1.18rem}
+.card .subtitle{margin:-.35rem 0 0;font-style:italic;color:var(--muted)}
+.card p{margin:0}
+.domain-tag{display:inline-flex;align-items:center;gap:.35rem;align-self:flex-start;font-size:.86rem;font-weight:700;color:var(--dom);background:var(--dom-bg);border:1px solid var(--dom);border-radius:999px;padding:.12rem .6rem}
+.belongs{font-size:.93rem;color:var(--muted)}
+.mini-label{font-size:.86rem;font-weight:700;color:var(--muted);margin:0 0 .3rem!important}
+.terms,.outcome-badges{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem}
+.terms li{font-size:.86rem;background:var(--surface);border:1px solid var(--border);border-radius:.3rem;padding:.1rem .5rem}
+.ob{display:inline-block;font-size:.82rem;font-weight:700;border-radius:.3rem;padding:.08rem .45rem;border:1.5px solid var(--primary)}
+.ob-clo{color:var(--primary);background:var(--card)}
+.ob-plo{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.card-actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:.5rem;padding-top:.4rem}
+.btn-primary{background:var(--primary);color:var(--on-primary);border:2px solid var(--primary)}
+.btn-secondary{background:var(--card);color:var(--link);border:2px solid var(--control-border)}
+.btn-primary:hover,.btn-secondary:hover{text-decoration:underline}
+.empty{margin-top:1rem;font-weight:700}
+.platform{font-size:.86rem;color:var(--muted)}
+
+/* outcomes */
+.outcome-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:2rem}
+@media (max-width:56rem){.outcome-cols{grid-template-columns:1fr}}
+.outcome-list{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
+.outcome-list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.75rem;align-items:start;background:var(--card);border:1px solid var(--border);border-radius:.4rem;padding:.8rem .9rem}
+.o-badge{display:inline-grid;place-items:center;min-width:3.6rem;padding:.3rem .45rem;border-radius:.35rem;font-weight:700;font-size:.9rem;font-family:Georgia,serif}
+.o-badge.clo{border:2px solid var(--primary);color:var(--primary)}
+.o-badge.plo{background:var(--accent);color:var(--on-accent)}
+.o-text{margin:0 0 .25rem}
+.o-meta{margin:0;font-size:.92rem;color:var(--muted)}
+.o-meta a{display:inline-block;padding:.1rem 0}
+.not-targeted{opacity:1;background:var(--surface)!important}
+
+/* tables */
+.table-wrap{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;min-width:34rem;background:var(--card)}
+caption{text-align:left;font-weight:700;font-family:Georgia,serif;font-size:1.05rem;padding-bottom:.5rem;color:var(--heading)}
+th,td{border:1px solid var(--border-strong);padding:.6rem .7rem;text-align:left;vertical-align:top}
+thead th{background:var(--surface)}
+.placeholder{font-weight:700;color:var(--d5)}
+
+/* tools */
+.tool{background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1.25rem;display:grid;gap:1rem}
+.tool fieldset{border:1px solid var(--border-strong);border-radius:.4rem;padding:.6rem .9rem .8rem;margin:0}
+.tool legend{font-weight:700;padding:0 .3rem}
+.choice{display:flex;align-items:center;gap:.5rem;min-height:2.5rem}
+.choice input{width:1.25rem;height:1.25rem;accent-color:var(--primary);margin:0}
+.choice-row{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+.tool-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+textarea{min-height:16rem;line-height:1.5;font-size:.95rem;resize:vertical}
+
+/* accessibility */
+.a11y-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1.5rem}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:.45rem;padding:1.1rem 1.2rem}
+.panel ul,.panel ol{padding-left:1.25rem;margin:.3rem 0 .8rem}
+.panel li{margin:.25rem 0}
+.verify{font-weight:700;color:var(--d5)}
+
+/* footer */
+.site-footer{background:var(--footer-bg);color:var(--footer-text);padding:2rem 0}
+.site-footer a{color:var(--footer-text)}
+.site-footer p{margin:.25rem 0;max-width:none}
+.footer-grid{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;justify-content:space-between}
+.site-footer :focus-visible{outline-color:#ffd166}
+@media print{.site-header{position:static}.page-nav,.finder,.theme-toggle,.tool{display:none}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="i-lesson" viewBox="0 0 24 24"><path d="M3 5.5C3 4.7 3.7 4 4.5 4H10c1.1 0 2 .9 2 2v14c0-1.1-.9-2-2-2H3zM21 5.5c0-.8-.7-1.5-1.5-1.5H14c-1.1 0-2 .9-2 2v14c0-1.1.9-2 2-2h7z"/></symbol>
+<symbol id="i-activity" viewBox="0 0 24 24"><path d="M4 20l4.5-1L19 8.5 15.5 5 5 15.5zM13.5 7l3.5 3.5"/></symbol>
+<symbol id="i-lab" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6.5L4.6 18.4A1.8 1.8 0 0 0 6.2 21h11.6a1.8 1.8 0 0 0 1.6-2.6L14 9.5V3M7.2 15h9.6"/></symbol>
+<symbol id="i-d1" viewBox="0 0 24 24"><path d="M3 8h15v8H3zM18 11h2.5v2H18M6.5 10.5v3M5 12h3M12 12h3"/></symbol>
+<symbol id="i-d2" viewBox="0 0 24 24"><path d="M1.5 12h4l1.6-4 2.6 8 2.6-8 2.6 8 1.6-4h4"/></symbol>
+<symbol id="i-d3" viewBox="0 0 24 24"><path d="M2 12c1.7-6 3.3-6 5 0s3.3 6 5 0 3.3-6 5 0 3.3 6 5 0"/></symbol>
+<symbol id="i-d4" viewBox="0 0 24 24"><path d="M2 12h8M10 5.5v13M14 5.5v13M14 12h8"/></symbol>
+<symbol id="i-d5" viewBox="0 0 24 24"><path d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.3 15.3 21 21M8 10.5h5"/></symbol>
+<symbol id="i-theme" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-start" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19zM10 8l6 4-6 4z"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <span class="code-badge" aria-hidden="true">ELT101</span>
+    <div class="header-text">
+      <p class="site-title"><span class="sr-only">ELT101: </span>Electricity and Electronics</p>
+      <p class="site-meta">Section 170, spring 2027. Hybrid, Mondays and Wednesdays, 11:30 AM to 3:20 PM</p>
+    </div>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-theme"/></svg>Dark theme</button>
+  </div>
+</header>
+
+<nav class="page-nav" aria-label="On this page">
+  <div class="wrap">
+    <ul>
+      <li><a href="#start">How to begin</a></li>
+      <li><a href="#lessons">Lessons</a></li>
+      <li><a href="#activities">Activities</a></li>
+      <li><a href="#labs">Labs</a></li>
+      <li><a href="#outcomes">Outcomes</a></li>
+      <li><a href="#assessment">Assessment</a></li>
+      <li><a href="#accessibility">Accessibility</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap hero-inner">
+      <div>
+        <p class="hero-kicker">Industrial Maintenance Technician Certificate</p>
+        <h1 id="page-title">ELT101: Electricity and Electronics</h1>
+        <p class="hero-summary">This course gives you a practical start in DC (direct current) and AC (alternating current) electricity. You will calculate and measure voltage, current, resistance, and power; analyze series, parallel, and combination circuits; work with magnetism, capacitors, inductors, and transformers; and build and troubleshoot circuits in TinkerCad simulation and in the lab. These are the core electrical skills a maintenance technician uses on every shift.</p>
+        <h2 class="sr-only">Quick facts</h2>
+        <ul class="chips">
+          <li>Hybrid delivery</li>
+          <li>3 credit hours, 4 contact hours</li>
+          <li>16 lessons</li>
+          <li>16 student activities</li>
+          <li>16 labs</li>
+          <li>No prerequisites</li>
+          <li>March 22 to May 12, 2027</li>
+        </ul>
+      </div>
+      <svg class="hero-art" viewBox="0 0 400 280" role="presentation" aria-hidden="true" focusable="false">
+<g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M60 110V40h70l8-16 14 32 14-32 14 32 14-32 8 16h48"/>
+<path d="M250 40h22M272 22v36M286 22v36M286 40h54v40"/>
+<path d="M340 80c0 10 18 10 18 20s-18 10-18 20 18 10 18 20-18 10-18 20v30H60v-64"/>
+<path d="M40 110h40M48 126h24"/>
+<circle cx="200" cy="200" r="16"/><path d="M189 189l22 22M211 189l-22 22"/>
+</g>
+<path d="M70 236c22-40 44-40 66 0s44 40 66 0 44-40 66 0 44 40 66 0" fill="none" stroke="var(--accent-brand)" stroke-width="3" stroke-linecap="round"/>
+<g fill="var(--accent-brand)"><circle cx="60" cy="40" r="5"/><circle cx="340" cy="40" r="5"/><circle cx="340" cy="190" r="5"/><circle cx="60" cy="190" r="5"/></g>
+</svg>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="block" id="domains" aria-labelledby="domains-title">
+      <h2 id="domains-title">Course map by content domain</h2>
+      <p class="section-intro">The 16 lessons fall into five content domains. Each domain has its own color and icon on every card, and its name always appears in text.</p>
+      <ul class="domain-list">
+<li class="domain-row d1"><div><h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d1"/></svg>DC foundations</h3><p class="domain-range">Lessons 1–3 of 16</p></div>
+<div><div class="strip" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div><ul class="domain-links" aria-label="DC foundations lessons"><li><a href="#lesson-01">Lesson 1: Direct Current and Electrical Quantities</a></li><li><a href="#lesson-02">Lesson 2: Power Supplies and Multimeters</a></li><li><a href="#lesson-03">Lesson 3: Ohm’s Law – Simple Circuits</a></li></ul></div></li>
+<li class="domain-row d2"><div><h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d2"/></svg>Circuit analysis and construction</h3><p class="domain-range">Lessons 4–7 of 16</p></div>
+<div><div class="strip" aria-hidden="true"><span class=""></span><span class=""></span><span class=""></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div><ul class="domain-links" aria-label="Circuit analysis and construction lessons"><li><a href="#lesson-04">Lesson 4: Series and Parallel Circuits</a></li><li><a href="#lesson-05">Lesson 5: Series-Parallel Circuits</a></li><li><a href="#lesson-06">Lesson 6: Components and Electrical Schematics</a></li><li><a href="#lesson-07">Lesson 7: Circuit Wiring and Breadboarding</a></li></ul></div></li>
+<li class="domain-row d3"><div><h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d3"/></svg>AC signals, control, and magnetism</h3><p class="domain-range">Lessons 8–10 of 16</p></div>
+<div><div class="strip" aria-hidden="true"><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class="on"></span><span class="on"></span><span class="on"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div><ul class="domain-links" aria-label="AC signals, control, and magnetism lessons"><li><a href="#lesson-08">Lesson 8: AC Waveforms and Using the Oscilloscope</a></li><li><a href="#lesson-09">Lesson 9: Switches, Latches, and Circuit Protection</a></li><li><a href="#lesson-10">Lesson 10: Magnets and Magnetism</a></li></ul></div></li>
+<li class="domain-row d4"><div><h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d4"/></svg>Reactive circuits</h3><p class="domain-range">Lessons 11–14 of 16</p></div>
+<div><div class="strip" aria-hidden="true"><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class=""></span><span class=""></span></div><ul class="domain-links" aria-label="Reactive circuits lessons"><li><a href="#lesson-11">Lesson 11: Capacitance and RC Time Constant</a></li><li><a href="#lesson-12">Lesson 12: Inductance and RL Time Constant</a></li><li><a href="#lesson-13">Lesson 13: Circuit Impedance</a></li><li><a href="#lesson-14">Lesson 14: RLC Circuits</a></li></ul></div></li>
+<li class="domain-row d5"><div><h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d5"/></svg>Troubleshooting and final assessment</h3><p class="domain-range">Lessons 15–16 of 16</p></div>
+<div><div class="strip" aria-hidden="true"><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class="on"></span><span class="on"></span></div><ul class="domain-links" aria-label="Troubleshooting and final assessment lessons"><li><a href="#lesson-15">Lesson 15: Troubleshooting</a></li><li><a href="#lesson-16">Lesson 16: Final Exam</a></li></ul></div></li>
+      </ul>
+    </section>
+
+    <section class="block" id="start" aria-labelledby="start-title">
+      <div class="notice">
+        <h2 id="start-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-start"/></svg>How to begin</h2>
+        <ol>
+          <li>Read the <a href="#accessibility">accessibility and accommodations</a> section. If you use accommodations, request them early so they are ready before your first lab.</li>
+          <li>Create a free TinkerCad account and join our class with the code your instructor gives you. <span class="verify">[VERIFY: class code and sign-in method]</span></li>
+          <li>Open <a href="lesson01.html">Lesson 1: Direct Current and Electrical Quantities</a>, then complete <a href="activity01.html">Activity 1</a> and <a href="lab01.html">Lab 1</a> in that order.</li>
+          <li>Come to the first class meeting on Monday, March 22, 2027, in Building T, Room T800A, with your questions.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="block" id="finder" aria-labelledby="finder-title">
+      <h2 id="finder-title">Find a lesson, activity, or lab</h2>
+      <div class="finder" role="search" aria-labelledby="finder-title">
+        <div class="field">
+          <label for="card-search">Search by title or key term</label>
+          <input type="search" id="card-search" autocomplete="off" aria-describedby="search-hint">
+          <p class="hint" id="search-hint">Try a key term such as capacitor, oscilloscope, or Kirchhoff. Results update as you type.</p>
+        </div>
+        <div>
+          <p class="field-label" id="filter-label">Show content domain</p>
+          <div class="filter-group" role="group" aria-labelledby="filter-label"><button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All domains</button><button type="button" class="filter-btn" data-filter="d1" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d1"/></svg>DC foundations</button><button type="button" class="filter-btn" data-filter="d2" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d2"/></svg>Circuit analysis and construction</button><button type="button" class="filter-btn" data-filter="d3" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d3"/></svg>AC signals, control, and magnetism</button><button type="button" class="filter-btn" data-filter="d4" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d4"/></svg>Reactive circuits</button><button type="button" class="filter-btn" data-filter="d5" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d5"/></svg>Troubleshooting and final assessment</button></div>
+        </div>
+        <div class="finder-foot">
+          <p class="status" id="filter-status" role="status" aria-live="polite">Showing all 16 lessons, 16 activities, and 16 labs.</p>
+          <button type="button" class="btn btn-plain" id="clear-filters">Clear search and filters</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="lessons" aria-labelledby="lessons-title" data-collapsible>
+      <h2 id="lessons-title">Course lessons</h2>
+      <div class="section-body" id="lessons-body">
+        <p class="section-intro">Work through the lessons in order. Each lesson card links to its matching activity and lab.</p>
+        <ul class="card-grid" id="lesson-grid">
+<li class="card-item" data-domain="d1" data-search="lesson 1 direct current and electrical quantities safety, charge, and the basic electrical quantities you start with lab safety and the atomic basis of electric charge, then meet the quantities you will use every week: voltage, current, resistance, and power. you learn each unit and the metric prefixes that scale it, and you read resistor values from color codes. electrical safety charge (coulomb) voltage (volt) current (ampere) resistance (ohm) power (watt) metric prefixes resistor color code dc foundations">
+<article class="card d1" id="lesson-01" aria-labelledby="lesson-01-title">
+<div class="card-top"><span class="num-badge" aria-hidden="true">1</span><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lesson"/></svg>Lesson 1</span></div>
+<h3 id="lesson-01-title"><span class="sr-only">Lesson 1: </span>Direct Current and Electrical Quantities</h3>
+<p class="subtitle">Safety, charge, and the basic electrical quantities</p>
+<p class="domain-tag d1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d1"/></svg><span class="sr-only">Content domain: </span>DC foundations</p>
+<p>You start with lab safety and the atomic basis of electric charge, then meet the quantities you will use every week: voltage, current, resistance, and power. You learn each unit and the metric prefixes that scale it, and you read resistor values from color codes.</p>
+<div><p class="mini-label" id="lesson-01-terms">Key terms</p><ul class="terms" aria-labelledby="lesson-01-terms"><li>Electrical safety</li><li>Charge (coulomb)</li><li>Voltage (volt)</li><li>Current (ampere)</li><li>Resistance (ohm)</li><li>Power (watt)</li><li>Metric prefixes</li><li>Resistor color code</li></ul></div>
+<div><p class="mini-label" id="lesson-01-out">Outcomes this lesson supports</p><ul class="outcome-badges" aria-labelledby="lesson-01-out"><li><span class="ob ob-clo"><span aria-hidden="true">CLO 1</span><span class="sr-only">Common Learning Outcome 1, Communication</span></span></li><li><span class="ob ob-clo"><span aria-hidden="true">CLO 5</span><span class="sr-only">Common Learning Outcome 5, Quantitative Literacy</span></span></li><li><span class="ob ob-plo"><span aria-hidden="true">PLO 1</span><span class="sr-only">Program Learning Outcome 1</span></span></li></ul></div>
+<div class="card-actions">
+<a class="btn btn-primary" href="lesson01.html">Open lesson<span class="sr-only"> 1: Direct Current and Electrical Quantities</span></a>
+<a class="btn btn-secondary" href="activity01.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"/></svg>Activity 1<span class="sr-only">: Quantities, units, and prefixes match-up</span></a>
+<a class="btn btn-secondary" href="lab01.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 1<span class="sr-only">: Lab safety and resistor color codes</span></a>
+</div>
+</article></li>
+<li class="card-item" data-domain="d1" data-search="lesson 2 power supplies and multimeters setting up and reading your test equipment you learn how a dc power supply delivers a set voltage with a current limit and how to choose the right function, range, and lead jacks on a digital multimeter (dmm). you practice measuring voltage across a component, current in series with it, and resistance and continuity with the power off. dc power supply current limit digital multimeter (dmm) meter range continuity polarity meter category (cat) rating dc foundations">
+<article class="card d1" id="lesson-02" aria-labelledby="lesson-02-title">
+<div class="card-top"><span class="num-badge" aria-hidden="true">2</span><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lesson"/></svg>Lesson 2</span></div>
+<h3 id="lesson-02-title"><span class="sr-only">Lesson 2: </span>Power Supplies and Multimeters</h3>
+<p class="subtitle">Setting up and reading your test equipment</p>
+<p class="domain-tag d1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d1"/></svg><span class="sr-only">Content domain: </span>DC foundations</p>
+<p>You learn how a DC power supply delivers a set voltage with a current limit and how to choose the right function, range, and lead jacks on a digital multimeter (DMM). You practice measuring voltage across a component, current in series with it, and resistance and continuity with the power off.</p>
+<div><p class="mini-label" id="lesson-02-terms">Key terms</p><ul class="terms" aria-labelledby="lesson-02-terms"><li>DC power supply</li><li>Current limit</li><li>Digital multimeter (DMM)</li><li>Meter range</li><li>Continuity</li><li>Polarity</li><li>Meter category (CAT) rating</li></ul></div>
+<div><p class="mini-label" id="lesson-02-out">Outcomes this lesson supports</p><ul class="outcome-badges" aria-labelledby="lesson-02-out"><li><span class="ob ob-clo"><span aria-hidden="true">CLO 5</span><span class="sr-only">Common Learning Outcome 5, Quantitative Literacy</span></span></li><li><span class="ob ob-plo"><span aria-hidden="true">PLO 1</span><span class="sr-only">Program Learning Outcome 1</span></span></li><li><span class="ob ob-plo"><span aria-hidden="true">PLO 5</span><span class="sr-only">Program Learning Outcome 5</span></span></li></ul></div>
+<div class="card-actions">
+<a class="btn btn-primary" href="lesson02.html">Open lesson<span class="sr-only"> 2: Power Supplies and Multimeters</span></a>
+<a class="btn btn-secondary" href="activity02.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"/></svg>Activity 2<span class="sr-only">: Meter setup decision drill</span></a>
+<a class="btn btn-secondary" href="lab02.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 2<span class="sr-only">: Measuring with a DMM and DC power supply</span></a>
+</div>
+</article></li>
+<li class="card-item" data-domain="d1" data-search="lesson 3 ohm&#x27;s law – simple circuits predicting voltage, current, and power you apply ohm&#x27;s law (voltage equals current times resistance) and the power formulas to a single-load circuit. you predict values before you measure, compare predicted and measured results, and pick a resistor wattage rating with a safety margin. ohm&#x27;s law direct proportion inverse proportion power formulas wattage rating percent difference dc foundations">
+<article class="card d1" id="lesson-03" aria-labelledby="lesson-03-title">
+<div class="card-top"><span class="num-badge" aria-hidden="true">3</span><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lesson"/></svg>Lesson 3</span></div>
+<h3 id="lesson-03-title"><span class="sr-only">Lesson 3: </span>Ohm’s Law – Simple Circuits</h3>
+<p class="subtitle">Predicting voltage, current, and power</p>
+<p class="domain-tag d1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d1"/></svg><span class="sr-only">Content domain: </span>DC foundations</p>
+<p>You apply Ohm’s law (voltage equals current times resistance) and the power formulas to a single-load circuit. You predict values before you measure, compare predicted and measured results, and pick a resistor wattage rating with a safety margin.</p>
+<div><p class="mini-label" id="lesson-03-terms">Key terms</p><ul class="terms" aria-labelledby="lesson-03-terms"><li>Ohm’s law</li><li>Direct proportion</li><li>Inverse proportion</li><li>Power formulas</li><li>Wattage rating</li><li>Percent difference</li></ul></div>
+<div><p class="mini-label" id="lesson-03-out">Outcomes this lesson supports</p><ul class="outcome-badges" aria-labelledby="lesson-03-out"><li><span class="ob ob-clo"><span aria-hidden="true">CLO 2</span><span class="sr-only">Common Learning Outcome 2, Critical Thinking</span></span></li><li><span class="ob ob-clo"><span aria-hidden="true">CLO 5</span><span class="sr-only">Common Learning Outcome 5, Quantitative Literacy</span></span></li><li><span class="ob ob-plo"><span aria-hidden="true">PLO 1</span><span class="sr-only">Program Learning Outcome 1</span></span></li><li><span class="ob ob-plo"><span aria-hidden="true">PLO 2</span><span class="sr-only">Program Learning Outcome 2</span></span></li></ul></div>
+<div class="card-actions">
+<a class="btn btn-primary" href="lesson03.html">Open lesson<span class="sr-only"> 3: Ohm’s Law – Simple Circuits</span></a>
+<a class="btn btn-secondary" href="activity03.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"/></svg>Activity 3<span class="sr-only">: Ohm’s law prediction challenge</span></a>
+<a class="btn btn-secondary" href="lab03.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 3<span class="sr-only">: Verifying Ohm’s law</span></a>
+</div>
+</article></li>
+<li class="card-item" data-domain="d2" data-search="lesson 4 series and parallel circuits kirchhoff&#x27;s laws and divider rules in a series circuit, current is the same everywhere and the voltage drops add up to the source voltage (kirchhoff&#x27;s voltage law). in a parallel circuit, every branch has the same voltage and the branch currents add up to the total (kirchhoff&#x27;s current law). you use divider rules and see what an open or a short does to each type. series circuit parallel circuit equivalent resistance kirchhoff&#x27;s voltage law (kvl) kirchhoff&#x27;s current law (kcl) voltage divider current divider conductance circuit analysis and construction">
+<article class="card d2" id="lesson-04" aria-labelledby="lesson-04-title">
+<div class="card-top"><span class="num-badge" aria-hidden="true">4</span><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lesson"/></svg>Lesson 4</span></div>
+<h3 id="lesson-04-title"><span class="sr-only">Lesson 4: </span>Series and Parallel Circuits</h3>
+<p class="subtitle">Kirchhoff’s laws and divider rules</p>
+<p class="domain-tag d2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d2"/></svg><span class="sr-only">Content domain: </span>Circuit analysis and construction</p>
+<p>In a series circuit, current is the same everywhere and the voltage drops add up to the source voltage (Kirchhoff’s voltage law). In a parallel circuit, every branch has the same voltage and the branch currents add up to the total (Kirchhoff’s current law). You use divider rules and see what an open or a short does to each type.</p>
+<div><p class="mini-label" id="lesson-04-terms">Key terms</p><ul class="terms" aria-labelledby="lesson-04-terms"><li>Series circuit</li><li>Parallel circuit</li><li>Equivalent resistance</li><li>Kirchhoff’s voltage law (KVL)</li><li>Kirchhoff’s current law (KCL)</li><li>Voltage divider</li><li>Current divider</li><li>Conductance</li></ul></div>
+<div><p class="mini-label" id="lesson-04-out">Outcomes this lesson supports</p><ul class="outcome-badges" aria-labelledby="lesson-04-out"><li><span class="ob ob-clo"><span aria-hidden="true">CLO 2</span><span class="sr-only">Common Learning Outcome 2, Critical Thinking</span></span></li><li><span class="ob ob-clo"><span aria-hidden="true">CLO 5</span><span class="sr-only">Common Learning Outcome 5, Quantitative Literacy</span></span></li><li><span class="ob ob-plo"><span aria-hidden="true">PLO 2</span><span class="sr-only">Program Learning Outcome 2</span></span></li><li><span class="ob ob-plo"><span aria-hidden="true">PLO 3</span><span class="sr-only">Program Learning Outcome 3</span></span></li></ul></div>
+<div class="card-actions">
+<a class="btn btn-primary" href="lesson04.html">Open lesson<span class="sr-only"> 4: Series and Parallel Circuits</span></a>
+<a class="btn btn-secondary" href="activity04.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"/></svg>Activity 4<span class="sr-only">: Series or parallel? Sort and solve</span></a>
+<a class="btn btn-secondary" href="lab04.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 4<span class="sr-only">: Series and parallel circuit measurements</span></a>
+</div>
+</article></li>
+<li class="card-item" data-domain="d2" data-search="lesson 5 series-parallel circuits reducing combination networks you simplify combination resistor networks one step at a time to find total resistance, then work back out to find every voltage drop, branch current, and the total power. you also analyze a loaded voltage divider and a balanced bridge circuit. combination circuit network reduction loaded voltage divider bridge circuit total power circuit analysis and construction">
+<article class="card d2" id="lesson-05" aria-labelledby="lesson-05-title">
+<div class="card-top"><span class="num-badge" aria-hidden="true">5</span><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lesson"/></svg>Lesson 5</span></div>
+<h3 id="lesson-05-title"><span class="sr-only">Lesson 5: </span>Series-Parallel Circuits</h3>
+<p class="subtitle">Reducing combination networks</p>
+<p class="domain-tag d2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d2"/></svg><span class="sr-only">Content domain: </span>Circuit analysis and construction</p>
+<p>You simplify combination resistor networks one step at a time to find total resistance, then work back out to find every voltage drop, branch current, and the total power. You also analyze a loaded voltage divider and a balanced bridge circuit.</p>
+<div><p class="mini-label" id="lesson-05-terms">Key terms</p><ul class="terms" aria-labelledby="lesson-05-terms"><li>Combination circuit</li><li>Network reduction</li><li>Loaded voltage divider</li><li>Bridge circuit</li><li>Total power</li></ul></div>
+<div><p class="mini-label" id="lesson-05-out">Outcomes this lesson supports</p><ul class="outcome-badges" aria-labelledby="lesson-05-out"><li><span class="ob ob-clo"><span aria-hidden="true">CLO 2</span><span class="sr-only">Common Learning Outcome 2, Critical Thinking</span></span></li><li><span class="ob ob-clo"><span aria-hidden="true">CLO 5</span><span class="sr-only">Common Learning Outcome 5, Quantitative Literacy</span></span></li><li><span class="ob ob-plo"><span aria-hidden="true">PLO 2</span><span class="sr-only">Program Learning Outcome 2</span></span></li><li><span class="ob ob-plo"><span aria-hidden="true">PLO 3</span><span class="sr-only">Program Learning Outcome 3</span></span></li></ul></div>
+<div class="card-actions">
+<a class="btn btn-primary" href="lesson05.html">Open lesson<span class="sr-only"> 5: Series-Parallel Circuits</span></a>
+<a class="btn btn-secondary" href="activity05.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"/></svg>Activity 5<span class="sr-only">: Simplify the network</span></a>
+<a class="btn btn-secondary" href="lab05.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 5<span class="sr-only">: Loaded voltage divider and bridge circuit</span></a>
+</div>
+</article></li>
+<li class="card-item" data-domain="d2" data-search="lesson 6 components and electrical schematics reading the language of circuits you identify common components, such as resistors, capacitors, inductors, switches, fuses, lamps, and relays, by their schematic symbols and part markings. you trace current paths on a schematic and match each symbol to the physical part, including its polarity. schematic symbol reference designator ground symbol polarity marking wiring diagram parts list circuit analysis and construction">
+<article class="card d2" id="lesson-06" aria-labelledby="lesson-06-title">
+<div class="card-top"><span class="num-badge" aria-hidden="true">6</span><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lesson"/></svg>Lesson 6</span></div>
+<h3 id="lesson-06-title"><span class="sr-only">Lesson 6: </span>Components and Electrical Schematics</h3>
+<p class="subtitle">Reading the language of circuits</p>
+<p class="domain-tag d2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d2"/></svg><span class="sr-only">Content domain: </span>Circuit analysis and construction</p>
+<p>You identify common components, such as resistors, capacitors, inductors, switches, fuses, lamps, and relays, by their schematic symbols and part markings. You trace current paths on a schematic and match each symbol to the physical part, including its polarity.</p>
+<div><p class="mini-label" id="lesson-06-terms">Key terms</p><ul class="terms" aria-labelledby="lesson-06-terms"><li>Schematic symbol</li><li>Reference designator</li><li>Ground symbol</li><li>Polarity marking</li><li>Wiring diagram</li><li>Parts list</li></ul></div>
+<div><p class="mini-label" id="lesson-06-out">Outcomes this lesson supports</p><ul class="outcome-badges" aria-labelledby="lesson-06-out"><li><span class="ob ob-clo"><span aria-hidden="true">CLO 1</span><span class="sr-only">Common Learning Outcome 1, Communication</span></span></li><li><span class="ob ob-clo"><span aria-hidden="true">CLO 2</span><span class="sr-only">Common Learning Outcome 2, Critical Thinking</span></span></li><li><span class="ob ob-plo"><span aria-hidden="true">PLO 9</span><span class="sr-only">Program Learning Outcome 9</span></span></li></ul></div>
+<div class="card-actions">
+<a class="btn btn-primary" href="lesson06.html">Open lesson<span class="sr-only"> 6: Components and Electrical Schematics</span></a>
+<a class="btn btn-secondary" href="activity06.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"/></svg>Activity 6<span class="sr-only">: Schematic symbol scavenger hunt</span></a>
+<a class="btn btn-secondary" href="lab06.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 6<span class="sr-only">: From schematic to simulation</span></a>
+</div>
+</article></li>
+<li class="card-item" data-domain="d2" data-search="lesson 7 circuit wiring and breadboarding building circuits that match the schematic you learn how a solderless breadboard&#x27;s rows and power rails connect and how to place components neatly with correct polarity. before you apply power, you verify your build against the schematic with continuity and voltage checks. solderless breadboard power rails terminal strip jumper wire wire gauge pre-power check circuit analysis and construction">
+<article class="card d2" id="lesson-07" aria-labelledby="lesson-07-title">
+<div class="card-top"><span class="num-badge" aria-hidden="true">7</span><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lesson"/></svg>Lesson 7</span></div>
+<h3 id="lesson-07-title"><span class="sr-only">Lesson 7: </span>Circuit Wiring and Breadboarding</h3>
+<p class="subtitle">Building circuits that match the schematic</p>
+<p class="domain-tag d2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d2"/></svg><span class="sr-only">Content domain: </span>Circuit analysis and construction</p>
+<p>You learn how a solderless breadboard’s rows and power rails connect and how to place components neatly with correct polarity. Before you apply power, you verify your build against the schematic with continuity and voltage checks.</p>
+<div><p class="mini-label" id="lesson-07-terms">Key terms</p><ul class="terms" aria-labelledby="lesson-07-terms"><li>Solderless breadboard</li><li>Power rails</li><li>Terminal strip</li><li>Jumper wire</li><li>Wire gauge</li><li>Pre-power check</li></ul></div>
+<div><p class="mini-label" id="lesson-07-out">Outcomes this lesson supports</p><ul class="outcome-badges" aria-labelledby="lesson-07-out"><li><span class="ob ob-clo"><span aria-hidden="true">CLO 2</span><span class="sr-only">Common Learning Outcome 2, Critical Thinking</span></span></li><li><span class="ob ob-plo"><span aria-hidden="true">PLO 5</span><span class="sr-only">Program Learning Outcome 5</span></span></li><li><span class="ob ob-plo"><span aria-hidden="true">PLO 9</span><span class="sr-only">Program Learning Outcome 9</span></span></li></ul></div>
+<div class="card-actions">
+<a class="btn btn-primary" href="lesson07.html">Open lesson<span class="sr-only"> 7: Circuit Wiring and Breadboarding</span></a>
+<a class="btn btn-secondary" href="activity07.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"/></svg>Activity 7<span class="sr-only">: Breadboard layout check</span></a>
+<a class="btn btn-secondary" href="lab07.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 7<span class="sr-only">: Breadboarding from a schematic</span></a>
+</div>
+</article></li>
+<li class="card-item" data-domain="d3" data-search="lesson 8 ac waveforms and using the oscilloscope measuring signals that change over time you describe a sine wave by its amplitude, period, and frequency, and you convert between peak, peak-to-peak, and rms (root mean square) values. you set up a function generator and an oscilloscope to display and measure a waveform. alternating current (ac) sine wave frequency (hertz) period peak and peak-to-peak rms value function generator oscilloscope ac signals, control, and magnetism">
+<article class="card d3" id="lesson-08" aria-labelledby="lesson-08-title">
+<div class="card-top"><span class="num-badge" aria-hidden="true">8</span><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lesson"/></svg>Lesson 8</span></div>
+<h3 id="lesson-08-title"><span class="sr-only">Lesson 8: </span>AC Waveforms and Using the Oscilloscope</h3>
+<p class="subtitle">Measuring signals that change over time</p>
+<p class="domain-tag d3"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d3"/></svg><span class="sr-only">Content domain: </span>AC signals, control, and magnetism</p>
+<p>You describe a sine wave by its amplitude, period, and frequency, and you convert between peak, peak-to-peak, and RMS (root mean square) values. You set up a function generator and an oscilloscope to display and measure a waveform.</p>
+<div><p class="mini-label" id="lesson-08-terms">Key terms</p><ul class="terms" aria-labelledby="lesson-08-terms"><li>Alternating current (AC)</li><li>Sine wave</li><li>Frequency (hertz)</li><li>Period</li><li>Peak and peak-to-peak</li><li>RMS value</li><li>Function generator</li><li>Oscilloscope</li></ul></div>
+<div><p class="mini-label" id="lesson-08-out">Outcomes this lesson supports</p><ul class="outcome-badges" aria-labelledby="lesson-08-out"><li><span class="ob ob-clo"><span aria-hidden="true">CLO 5</span><span class="sr-only">Common Learning Outcome 5, Quantitative Literacy</span></span></li><li><span class="ob ob-plo"><span aria-hidden="true">PLO 4</span><span class="sr-only">Program Learning Outcome 4</span></span></li><li><span class="ob ob-plo"><span aria-hidden="true">PLO 5</span><span class="sr-only">Program Learning Outcome 5</span></span></li></ul></div>
+<div class="card-actions">
+<a class="btn btn-primary" href="lesson08.html">Open lesson<span class="sr-only"> 8: AC Waveforms and Using the Oscilloscope</span></a>
+<a class="btn btn-secondary" href="activity08.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"/></svg>Activity 8<span class="sr-only">: Read the waveform</span></a>
+<a class="btn btn-secondary" href="lab08.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 8<span class="sr-only">: Function generator and oscilloscope measurements</span></a>
+</div>
+</article></li>
+<li class="card-item" data-domain="d3" data-search="lesson 9 switches, latches, and circuit protection controlling and protecting circuits you compare switches by their poles and throws, wire a relay latching circuit with start and stop buttons, and explain how fuses and circuit breakers protect wiring and equipment. these control circuits are building blocks of the machine controls you will maintain on the job. poles and throws normally open (no) normally closed (nc) latching (seal-in) circuit fuse circuit breaker overcurrent ac signals, control, and magnetism">
+<article class="card d3" id="lesson-09" aria-labelledby="lesson-09-title">
+<div class="card-top"><span class="num-badge" aria-hidden="true">9</span><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lesson"/></svg>Lesson 9</span></div>
+<h3 id="lesson-09-title"><span class="sr-only">Lesson 9: </span>Switches, Latches, and Circuit Protection</h3>
+<p class="subtitle">Controlling and protecting circuits</p>
+<p class="domain-tag d3"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d3"/></svg><span class="sr-only">Content domain: </span>AC signals, control, and magnetism</p>
+<p>You compare switches by their poles and throws, wire a relay latching circuit with start and stop buttons, and explain how fuses and circuit breakers protect wiring and equipment. These control circuits are building blocks of the machine controls you will maintain on the job.</p>
+<div><p class="mini-label" id="lesson-09-terms">Key terms</p><ul class="terms" aria-labelledby="lesson-09-terms"><li>Poles and throws</li><li>Normally open (NO)</li><li>Normally closed (NC)</li><li>Latching (seal-in) circuit</li><li>Fuse</li><li>Circuit breaker</li><li>Overcurrent</li></ul></div>
+<div><p class="mini-label" id="lesson-09-out">Outcomes this lesson supports</p><ul class="outcome-badges" aria-labelledby="lesson-09-out"><li><span class="ob ob-clo"><span aria-hidden="true">CLO 2</span><span class="sr-only">Common Learning Outcome 2, Critical Thinking</span></span></li><li><span class="ob ob-plo"><span aria-hidden="true">PLO 9</span><span class="sr-only">Program Learning Outcome 9</span></span></li><li><span class="ob ob-plo"><span aria-hidden="true">PLO 10</span><span class="sr-only">Program Learning Outcome 10</span></span></li></ul></div>
+<div class="card-actions">
+<a class="btn btn-primary" href="lesson09.html">Open lesson<span class="sr-only"> 9: Switches, Latches, and Circuit Protection</span></a>
+<a class="btn btn-secondary" href="activity09.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"/></svg>Activity 9<span class="sr-only">: Protect this circuit</span></a>
+<a class="btn btn-secondary" href="lab09.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 9<span class="sr-only">: Latching relay circuit with fuse protection</span></a>
+</div>
+</article></li>
+<li class="card-item" data-domain="d3" data-search="lesson 10 magnets and magnetism fields, induction, and electromagnetic devices you describe magnetic fields, flux, and flux density, and how current in a coil creates an electromagnet. you explore electromagnetic induction, the principle behind relays, solenoids, motors, generators, and the inductors and transformers you study next. magnetic field magnetic flux flux density electromagnet electromagnetic induction solenoid relay coil ac signals, control, and magnetism">
+<article class="card d3" id="lesson-10" aria-labelledby="lesson-10-title">
+<div class="card-top"><span class="num-badge" aria-hidden="true">10</span><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lesson"/></svg>Lesson 10</span></div>
+<h3 id="lesson-10-title"><span class="sr-only">Lesson 10: </span>Magnets and Magnetism</h3>
+<p class="subtitle">Fields, induction, and electromagnetic devices</p>
+<p class="domain-tag d3"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d3"/></svg><span class="sr-only">Content domain: </span>AC signals, control, and magnetism</p>
+<p>You describe magnetic fields, flux, and flux density, and how current in a coil creates an electromagnet. You explore electromagnetic induction, the principle behind relays, solenoids, motors, generators, and the inductors and transformers you study next.</p>
+<div><p class="mini-label" id="lesson-10-terms">Key terms</p><ul class="terms" aria-labelledby="lesson-10-terms"><li>Magnetic field</li><li>Magnetic flux</li><li>Flux density</li><li>Electromagnet</li><li>Electromagnetic induction</li><li>Solenoid</li><li>Relay coil</li></ul></div>
+<div><p class="mini-label" id="lesson-10-out">Outcomes this lesson supports</p><ul class="outcome-badges" aria-labelledby="lesson-10-out"><li><span class="ob ob-clo"><span aria-hidden="true">CLO 1</span><span class="sr-only">Common Learning Outcome 1, Communication</span></span></li><li><span class="ob ob-clo"><span aria-hidden="true">CLO 2</span><span class="sr-only">Common Learning Outcome 2, Critical Thinking</span></span></li><li><span class="ob ob-plo"><span aria-hidden="true">PLO 7</span><span class="sr-only">Program Learning Outcome 7</span></span></li></ul></div>
+<div class="card-actions">
+<a class="btn btn-primary" href="lesson10.html">Open lesson<span class="sr-only"> 10: Magnets and Magnetism</span></a>
+<a class="btn btn-secondary" href="activity10.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"/></svg>Activity 10<span class="sr-only">: Fields and forces explorer</span></a>
+<a class="btn btn-secondary" href="lab10.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 10<span class="sr-only">: Electromagnetic devices: relays and motors</span></a>
+</div>
+</article></li>
+<li class="card-item" data-domain="d4" data-search="lesson 11 capacitance and rc time constant storing charge and timing circuits you learn how a capacitor stores charge in an electric field, how capacitors combine in series and parallel, and how an rc circuit charges and discharges over five time constants. you also calculate capacitive reactance, a capacitor&#x27;s opposition to ac at a given frequency. capacitance (farad) dielectric equivalent capacitance rc time constant charge and discharge curve capacitive reactance reactive circuits">
+<article class="card d4" id="lesson-11" aria-labelledby="lesson-11-title">
+<div class="card-top"><span class="num-badge" aria-hidden="true">11</span><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lesson"/></svg>Lesson 11</span></div>
+<h3 id="lesson-11-title"><span class="sr-only">Lesson 11: </span>Capacitance and RC Time Constant</h3>
+<p class="subtitle">Storing charge and timing circuits</p>
+<p class="domain-tag d4"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d4"/></svg><span class="sr-only">Content domain: </span>Reactive circuits</p>
+<p>You learn how a capacitor stores charge in an electric field, how capacitors combine in series and parallel, and how an RC circuit charges and discharges over five time constants. You also calculate capacitive reactance, a capacitor’s opposition to AC at a given frequency.</p>
+<div><p class="mini-label" id="lesson-11-terms">Key terms</p><ul class="terms" aria-labelledby="lesson-11-terms"><li>Capacitance (farad)</li><li>Dielectric</li><li>Equivalent capacitance</li><li>RC time constant</li><li>Charge and discharge curve</li><li>Capacitive reactance</li></ul></div>
+<div><p class="mini-label" id="lesson-11-out">Outcomes this lesson supports</p><ul class="outcome-badges" aria-labelledby="lesson-11-out"><li><span class="ob ob-clo"><span aria-hidden="true">CLO 5</span><span class="sr-only">Common Learning Outcome 5, Quantitative Literacy</span></span></li><li><span class="ob ob-plo"><span aria-hidden="true">PLO 6</span><span class="sr-only">Program Learning Outcome 6</span></span></li></ul></div>
+<div class="card-actions">
+<a class="btn btn-primary" href="lesson11.html">Open lesson<span class="sr-only"> 11: Capacitance and RC Time Constant</span></a>
+<a class="btn btn-secondary" href="activity11.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"/></svg>Activity 11<span class="sr-only">: RC time constant predictions</span></a>
+<a class="btn btn-secondary" href="lab11.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 11<span class="sr-only">: Capacitor charge and discharge</span></a>
+</div>
+</article></li>
+<li class="card-item" data-domain="d4" data-search="lesson 12 inductance and rl time constant opposing changes in current you learn how an inductor stores energy in a magnetic field and opposes changes in current, how current rises and decays in an rl circuit, and how to calculate inductive reactance. you also see how mutual inductance lets a transformer step voltage up or down by its turns ratio. inductance (henry) counter voltage (back emf) rl time constant inductive reactance mutual inductance transformer turns ratio reactive circuits">
+<article class="card d4" id="lesson-12" aria-labelledby="lesson-12-title">
+<div class="card-top"><span class="num-badge" aria-hidden="true">12</span><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lesson"/></svg>Lesson 12</span></div>
+<h3 id="lesson-12-title"><span class="sr-only">Lesson 12: </span>Inductance and RL Time Constant</h3>
+<p class="subtitle">Opposing changes in current</p>
+<p class="domain-tag d4"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d4"/></svg><span class="sr-only">Content domain: </span>Reactive circuits</p>
+<p>You learn how an inductor stores energy in a magnetic field and opposes changes in current, how current rises and decays in an RL circuit, and how to calculate inductive reactance. You also see how mutual inductance lets a transformer step voltage up or down by its turns ratio.</p>
+<div><p class="mini-label" id="lesson-12-terms">Key terms</p><ul class="terms" aria-labelledby="lesson-12-terms"><li>Inductance (henry)</li><li>Counter voltage (back EMF)</li><li>RL time constant</li><li>Inductive reactance</li><li>Mutual inductance</li><li>Transformer turns ratio</li></ul></div>
+<div><p class="mini-label" id="lesson-12-out">Outcomes this lesson supports</p><ul class="outcome-badges" aria-labelledby="lesson-12-out"><li><span class="ob ob-clo"><span aria-hidden="true">CLO 5</span><span class="sr-only">Common Learning Outcome 5, Quantitative Literacy</span></span></li><li><span class="ob ob-plo"><span aria-hidden="true">PLO 7</span><span class="sr-only">Program Learning Outcome 7</span></span></li></ul></div>
+<div class="card-actions">
+<a class="btn btn-primary" href="lesson12.html">Open lesson<span class="sr-only"> 12: Inductance and RL Time Constant</span></a>
+<a class="btn btn-secondary" href="activity12.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"/></svg>Activity 12<span class="sr-only">: Inductors and transformers problem set</span></a>
+<a class="btn btn-secondary" href="lab12.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 12<span class="sr-only">: RL circuits and transformer ratios</span></a>
+</div>
+</article></li>
+<li class="card-item" data-domain="d4" data-search="lesson 13 circuit impedance combining resistance and reactance you combine resistance and reactance into impedance for series rc and rl circuits and use phasor diagrams to show the phase angle between current and voltage. you also compare true power, apparent power, and power factor. impedance phasor diagram phase angle leading and lagging current true power apparent power power factor reactive circuits">
+<article class="card d4" id="lesson-13" aria-labelledby="lesson-13-title">
+<div class="card-top"><span class="num-badge" aria-hidden="true">13</span><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lesson"/></svg>Lesson 13</span></div>
+<h3 id="lesson-13-title"><span class="sr-only">Lesson 13: </span>Circuit Impedance</h3>
+<p class="subtitle">Combining resistance and reactance</p>
+<p class="domain-tag d4"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d4"/></svg><span class="sr-only">Content domain: </span>Reactive circuits</p>
+<p>You combine resistance and reactance into impedance for series RC and RL circuits and use phasor diagrams to show the phase angle between current and voltage. You also compare true power, apparent power, and power factor.</p>
+<div><p class="mini-label" id="lesson-13-terms">Key terms</p><ul class="terms" aria-labelledby="lesson-13-terms"><li>Impedance</li><li>Phasor diagram</li><li>Phase angle</li><li>Leading and lagging current</li><li>True power</li><li>Apparent power</li><li>Power factor</li></ul></div>
+<div><p class="mini-label" id="lesson-13-out">Outcomes this lesson supports</p><ul class="outcome-badges" aria-labelledby="lesson-13-out"><li><span class="ob ob-clo"><span aria-hidden="true">CLO 2</span><span class="sr-only">Common Learning Outcome 2, Critical Thinking</span></span></li><li><span class="ob ob-clo"><span aria-hidden="true">CLO 5</span><span class="sr-only">Common Learning Outcome 5, Quantitative Literacy</span></span></li><li><span class="ob ob-plo"><span aria-hidden="true">PLO 8</span><span class="sr-only">Program Learning Outcome 8</span></span></li></ul></div>
+<div class="card-actions">
+<a class="btn btn-primary" href="lesson13.html">Open lesson<span class="sr-only"> 13: Circuit Impedance</span></a>
+<a class="btn btn-secondary" href="activity13.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"/></svg>Activity 13<span class="sr-only">: Impedance and phasor builder</span></a>
+<a class="btn btn-secondary" href="lab13.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 13<span class="sr-only">: Impedance and phase in RC and RL circuits</span></a>
+</div>
+</article></li>
+<li class="card-item" data-domain="d4" data-search="lesson 14 rlc circuits resonance and simple filters you analyze series and parallel rlc circuits and find the resonant frequency, where inductive and capacitive reactance are equal and cancel. you relate bandwidth to quality factor (q) and see how resonance and low-pass, high-pass, and band-pass filters are used in real equipment. rlc circuit resonant frequency bandwidth quality factor (q) low-pass filter high-pass filter band-pass filter reactive circuits">
+<article class="card d4" id="lesson-14" aria-labelledby="lesson-14-title">
+<div class="card-top"><span class="num-badge" aria-hidden="true">14</span><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lesson"/></svg>Lesson 14</span></div>
+<h3 id="lesson-14-title"><span class="sr-only">Lesson 14: </span>RLC Circuits</h3>
+<p class="subtitle">Resonance and simple filters</p>
+<p class="domain-tag d4"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d4"/></svg><span class="sr-only">Content domain: </span>Reactive circuits</p>
+<p>You analyze series and parallel RLC circuits and find the resonant frequency, where inductive and capacitive reactance are equal and cancel. You relate bandwidth to quality factor (Q) and see how resonance and low-pass, high-pass, and band-pass filters are used in real equipment.</p>
+<div><p class="mini-label" id="lesson-14-terms">Key terms</p><ul class="terms" aria-labelledby="lesson-14-terms"><li>RLC circuit</li><li>Resonant frequency</li><li>Bandwidth</li><li>Quality factor (Q)</li><li>Low-pass filter</li><li>High-pass filter</li><li>Band-pass filter</li></ul></div>
+<div><p class="mini-label" id="lesson-14-out">Outcomes this lesson supports</p><ul class="outcome-badges" aria-labelledby="lesson-14-out"><li><span class="ob ob-clo"><span aria-hidden="true">CLO 2</span><span class="sr-only">Common Learning Outcome 2, Critical Thinking</span></span></li><li><span class="ob ob-clo"><span aria-hidden="true">CLO 5</span><span class="sr-only">Common Learning Outcome 5, Quantitative Literacy</span></span></li><li><span class="ob ob-plo"><span aria-hidden="true">PLO 6</span><span class="sr-only">Program Learning Outcome 6</span></span></li><li><span class="ob ob-plo"><span aria-hidden="true">PLO 7</span><span class="sr-only">Program Learning Outcome 7</span></span></li><li><span class="ob ob-plo"><span aria-hidden="true">PLO 8</span><span class="sr-only">Program Learning Outcome 8</span></span></li></ul></div>
+<div class="card-actions">
+<a class="btn btn-primary" href="lesson14.html">Open lesson<span class="sr-only"> 14: RLC Circuits</span></a>
+<a class="btn btn-secondary" href="activity14.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"/></svg>Activity 14<span class="sr-only">: Find the resonant frequency</span></a>
+<a class="btn btn-secondary" href="lab14.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 14<span class="sr-only">: Series RLC resonance</span></a>
+</div>
+</article></li>
+<li class="card-item" data-domain="d5" data-search="lesson 15 troubleshooting finding and fixing faults systematically you follow a systematic process: know what normal looks like, compare expected and measured values, isolate the fault, repair it, and verify the repair. you practice finding opens, shorts, wiring errors, and failed components in dc and ac circuits, and you document what you find. expected versus measured half-splitting open circuit short circuit wiring error failed component repair verification troubleshooting and final assessment">
+<article class="card d5" id="lesson-15" aria-labelledby="lesson-15-title">
+<div class="card-top"><span class="num-badge" aria-hidden="true">15</span><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lesson"/></svg>Lesson 15</span></div>
+<h3 id="lesson-15-title"><span class="sr-only">Lesson 15: </span>Troubleshooting</h3>
+<p class="subtitle">Finding and fixing faults systematically</p>
+<p class="domain-tag d5"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d5"/></svg><span class="sr-only">Content domain: </span>Troubleshooting and final assessment</p>
+<p>You follow a systematic process: know what normal looks like, compare expected and measured values, isolate the fault, repair it, and verify the repair. You practice finding opens, shorts, wiring errors, and failed components in DC and AC circuits, and you document what you find.</p>
+<div><p class="mini-label" id="lesson-15-terms">Key terms</p><ul class="terms" aria-labelledby="lesson-15-terms"><li>Expected versus measured</li><li>Half-splitting</li><li>Open circuit</li><li>Short circuit</li><li>Wiring error</li><li>Failed component</li><li>Repair verification</li></ul></div>
+<div><p class="mini-label" id="lesson-15-out">Outcomes this lesson supports</p><ul class="outcome-badges" aria-labelledby="lesson-15-out"><li><span class="ob ob-clo"><span aria-hidden="true">CLO 1</span><span class="sr-only">Common Learning Outcome 1, Communication</span></span></li><li><span class="ob ob-clo"><span aria-hidden="true">CLO 2</span><span class="sr-only">Common Learning Outcome 2, Critical Thinking</span></span></li><li><span class="ob ob-plo"><span aria-hidden="true">PLO 5</span><span class="sr-only">Program Learning Outcome 5</span></span></li><li><span class="ob ob-plo"><span aria-hidden="true">PLO 10</span><span class="sr-only">Program Learning Outcome 10</span></span></li></ul></div>
+<div class="card-actions">
+<a class="btn btn-primary" href="lesson15.html">Open lesson<span class="sr-only"> 15: Troubleshooting</span></a>
+<a class="btn btn-secondary" href="activity15.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"/></svg>Activity 15<span class="sr-only">: Fault-finding case files</span></a>
+<a class="btn btn-secondary" href="lab15.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 15<span class="sr-only">: Systematic troubleshooting challenge</span></a>
+</div>
+</article></li>
+<li class="card-item" data-domain="d5" data-search="lesson 16 final exam showing what you know and can do you review the whole course, then take a written final exam on dc and ac theory and a cumulative lab practical in which you build, measure, and troubleshoot circuits. your approved testing accommodations apply to both parts. cumulative review written final exam lab practical build and verify troubleshooting troubleshooting and final assessment">
+<article class="card d5" id="lesson-16" aria-labelledby="lesson-16-title">
+<div class="card-top"><span class="num-badge" aria-hidden="true">16</span><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lesson"/></svg>Lesson 16</span></div>
+<h3 id="lesson-16-title"><span class="sr-only">Lesson 16: </span>Final Exam</h3>
+<p class="subtitle">Showing what you know and can do</p>
+<p class="domain-tag d5"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d5"/></svg><span class="sr-only">Content domain: </span>Troubleshooting and final assessment</p>
+<p>You review the whole course, then take a written final exam on DC and AC theory and a cumulative lab practical in which you build, measure, and troubleshoot circuits. Your approved testing accommodations apply to both parts.</p>
+<div><p class="mini-label" id="lesson-16-terms">Key terms</p><ul class="terms" aria-labelledby="lesson-16-terms"><li>Cumulative review</li><li>Written final exam</li><li>Lab practical</li><li>Build and verify</li><li>Troubleshooting</li></ul></div>
+<div><p class="mini-label" id="lesson-16-out">Outcomes this lesson supports</p><ul class="outcome-badges" aria-labelledby="lesson-16-out"><li><span class="ob ob-clo"><span aria-hidden="true">CLO 1</span><span class="sr-only">Common Learning Outcome 1, Communication</span></span></li><li><span class="ob ob-clo"><span aria-hidden="true">CLO 2</span><span class="sr-only">Common Learning Outcome 2, Critical Thinking</span></span></li><li><span class="ob ob-clo"><span aria-hidden="true">CLO 5</span><span class="sr-only">Common Learning Outcome 5, Quantitative Literacy</span></span></li><li><span class="ob ob-plo"><span aria-hidden="true">PLO 1</span><span class="sr-only">Program Learning Outcome 1</span></span></li><li><span class="ob ob-plo"><span aria-hidden="true">PLO 2</span><span class="sr-only">Program Learning Outcome 2</span></span></li><li><span class="ob ob-plo"><span aria-hidden="true">PLO 3</span><span class="sr-only">Program Learning Outcome 3</span></span></li><li><span class="ob ob-plo"><span aria-hidden="true">PLO 4</span><span class="sr-only">Program Learning Outcome 4</span></span></li><li><span class="ob ob-plo"><span aria-hidden="true">PLO 5</span><span class="sr-only">Program Learning Outcome 5</span></span></li><li><span class="ob ob-plo"><span aria-hidden="true">PLO 6</span><span class="sr-only">Program Learning Outcome 6</span></span></li><li><span class="ob ob-plo"><span aria-hidden="true">PLO 7</span><span class="sr-only">Program Learning Outcome 7</span></span></li><li><span class="ob ob-plo"><span aria-hidden="true">PLO 8</span><span class="sr-only">Program Learning Outcome 8</span></span></li><li><span class="ob ob-plo"><span aria-hidden="true">PLO 9</span><span class="sr-only">Program Learning Outcome 9</span></span></li><li><span class="ob ob-plo"><span aria-hidden="true">PLO 10</span><span class="sr-only">Program Learning Outcome 10</span></span></li></ul></div>
+<div class="card-actions">
+<a class="btn btn-primary" href="lesson16.html">Open lesson<span class="sr-only"> 16: Final Exam</span></a>
+<a class="btn btn-secondary" href="activity16.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"/></svg>Activity 16<span class="sr-only">: Comprehensive review practice</span></a>
+<a class="btn btn-secondary" href="lab16.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 16<span class="sr-only">: Final lab practical</span></a>
+</div>
+</article></li>
+        </ul>
+        <p class="empty" id="lesson-empty" hidden>No lessons match. Clear the search or choose All domains.</p>
+      </div>
+    </section>
+
+    <section class="block" id="activities" aria-labelledby="activities-title" data-collapsible>
+      <h2 id="activities-title">Student activities</h2>
+      <div class="section-body" id="activities-body">
+        <p class="section-intro">Activities are untimed practice with instant feedback. Complete each one after its lesson and before its lab.</p>
+        <ul class="card-grid" id="activity-grid">
+<li class="card-item" data-domain="d1" data-search="activity 1 quantities, units, and prefixes match-up match each electrical quantity to its unit and symbol, and convert values between metric prefixes. direct current and electrical quantities electrical safety charge (coulomb) voltage (volt) current (ampere) resistance (ohm) power (watt) metric prefixes resistor color code dc foundations">
+<article class="card d1" id="activity-01" aria-labelledby="activity-01-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"/></svg>Activity 1</span></div>
+<h3 id="activity-01-title"><span class="sr-only">Activity 1: </span>Quantities, units, and prefixes match-up</h3>
+<p class="belongs">For <a href="#lesson-01">Lesson 1: Direct Current and Electrical Quantities</a></p>
+<p class="domain-tag d1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d1"/></svg><span class="sr-only">Content domain: </span>DC foundations</p>
+<p>Match each electrical quantity to its unit and symbol, and convert values between metric prefixes.</p>
+<div class="card-actions"><a class="btn btn-primary" href="activity01.html">Open activity<span class="sr-only"> 1: Quantities, units, and prefixes match-up</span></a></div>
+</article></li>
+<li class="card-item" data-domain="d1" data-search="activity 2 meter setup decision drill choose the function, range, and lead connections for a set of measurement tasks and explain each choice. power supplies and multimeters dc power supply current limit digital multimeter (dmm) meter range continuity polarity meter category (cat) rating dc foundations">
+<article class="card d1" id="activity-02" aria-labelledby="activity-02-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"/></svg>Activity 2</span></div>
+<h3 id="activity-02-title"><span class="sr-only">Activity 2: </span>Meter setup decision drill</h3>
+<p class="belongs">For <a href="#lesson-02">Lesson 2: Power Supplies and Multimeters</a></p>
+<p class="domain-tag d1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d1"/></svg><span class="sr-only">Content domain: </span>DC foundations</p>
+<p>Choose the function, range, and lead connections for a set of measurement tasks and explain each choice.</p>
+<div class="card-actions"><a class="btn btn-primary" href="activity02.html">Open activity<span class="sr-only"> 2: Meter setup decision drill</span></a></div>
+</article></li>
+<li class="card-item" data-domain="d1" data-search="activity 3 ohm&#x27;s law prediction challenge predict current and power for a set of simple circuits, then check each answer with instant feedback. ohm&#x27;s law – simple circuits ohm&#x27;s law direct proportion inverse proportion power formulas wattage rating percent difference dc foundations">
+<article class="card d1" id="activity-03" aria-labelledby="activity-03-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"/></svg>Activity 3</span></div>
+<h3 id="activity-03-title"><span class="sr-only">Activity 3: </span>Ohm’s law prediction challenge</h3>
+<p class="belongs">For <a href="#lesson-03">Lesson 3: Ohm’s Law – Simple Circuits</a></p>
+<p class="domain-tag d1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d1"/></svg><span class="sr-only">Content domain: </span>DC foundations</p>
+<p>Predict current and power for a set of simple circuits, then check each answer with instant feedback.</p>
+<div class="card-actions"><a class="btn btn-primary" href="activity03.html">Open activity<span class="sr-only"> 3: Ohm’s law prediction challenge</span></a></div>
+</article></li>
+<li class="card-item" data-domain="d2" data-search="activity 4 series or parallel? sort and solve identify series and parallel connections, then calculate equivalent resistance, voltage drops, and branch currents. series and parallel circuits series circuit parallel circuit equivalent resistance kirchhoff&#x27;s voltage law (kvl) kirchhoff&#x27;s current law (kcl) voltage divider current divider conductance circuit analysis and construction">
+<article class="card d2" id="activity-04" aria-labelledby="activity-04-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"/></svg>Activity 4</span></div>
+<h3 id="activity-04-title"><span class="sr-only">Activity 4: </span>Series or parallel? Sort and solve</h3>
+<p class="belongs">For <a href="#lesson-04">Lesson 4: Series and Parallel Circuits</a></p>
+<p class="domain-tag d2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d2"/></svg><span class="sr-only">Content domain: </span>Circuit analysis and construction</p>
+<p>Identify series and parallel connections, then calculate equivalent resistance, voltage drops, and branch currents.</p>
+<div class="card-actions"><a class="btn btn-primary" href="activity04.html">Open activity<span class="sr-only"> 4: Series or parallel? Sort and solve</span></a></div>
+</article></li>
+<li class="card-item" data-domain="d2" data-search="activity 5 simplify the network reduce combination circuits one step at a time and check each intermediate result. series-parallel circuits combination circuit network reduction loaded voltage divider bridge circuit total power circuit analysis and construction">
+<article class="card d2" id="activity-05" aria-labelledby="activity-05-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"/></svg>Activity 5</span></div>
+<h3 id="activity-05-title"><span class="sr-only">Activity 5: </span>Simplify the network</h3>
+<p class="belongs">For <a href="#lesson-05">Lesson 5: Series-Parallel Circuits</a></p>
+<p class="domain-tag d2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d2"/></svg><span class="sr-only">Content domain: </span>Circuit analysis and construction</p>
+<p>Reduce combination circuits one step at a time and check each intermediate result.</p>
+<div class="card-actions"><a class="btn btn-primary" href="activity05.html">Open activity<span class="sr-only"> 5: Simplify the network</span></a></div>
+</article></li>
+<li class="card-item" data-domain="d2" data-search="activity 6 schematic symbol scavenger hunt find, name, and describe the components and current paths in a set of schematics. components and electrical schematics schematic symbol reference designator ground symbol polarity marking wiring diagram parts list circuit analysis and construction">
+<article class="card d2" id="activity-06" aria-labelledby="activity-06-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"/></svg>Activity 6</span></div>
+<h3 id="activity-06-title"><span class="sr-only">Activity 6: </span>Schematic symbol scavenger hunt</h3>
+<p class="belongs">For <a href="#lesson-06">Lesson 6: Components and Electrical Schematics</a></p>
+<p class="domain-tag d2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d2"/></svg><span class="sr-only">Content domain: </span>Circuit analysis and construction</p>
+<p>Find, name, and describe the components and current paths in a set of schematics.</p>
+<div class="card-actions"><a class="btn btn-primary" href="activity06.html">Open activity<span class="sr-only"> 6: Schematic symbol scavenger hunt</span></a></div>
+</article></li>
+<li class="card-item" data-domain="d2" data-search="activity 7 breadboard layout check compare breadboard layouts with their schematics and find the wiring errors. circuit wiring and breadboarding solderless breadboard power rails terminal strip jumper wire wire gauge pre-power check circuit analysis and construction">
+<article class="card d2" id="activity-07" aria-labelledby="activity-07-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"/></svg>Activity 7</span></div>
+<h3 id="activity-07-title"><span class="sr-only">Activity 7: </span>Breadboard layout check</h3>
+<p class="belongs">For <a href="#lesson-07">Lesson 7: Circuit Wiring and Breadboarding</a></p>
+<p class="domain-tag d2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d2"/></svg><span class="sr-only">Content domain: </span>Circuit analysis and construction</p>
+<p>Compare breadboard layouts with their schematics and find the wiring errors.</p>
+<div class="card-actions"><a class="btn btn-primary" href="activity07.html">Open activity<span class="sr-only"> 7: Breadboard layout check</span></a></div>
+</article></li>
+<li class="card-item" data-domain="d3" data-search="activity 8 read the waveform measure amplitude, period, and frequency from oscilloscope displays and convert between peak and rms values. ac waveforms and using the oscilloscope alternating current (ac) sine wave frequency (hertz) period peak and peak-to-peak rms value function generator oscilloscope ac signals, control, and magnetism">
+<article class="card d3" id="activity-08" aria-labelledby="activity-08-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"/></svg>Activity 8</span></div>
+<h3 id="activity-08-title"><span class="sr-only">Activity 8: </span>Read the waveform</h3>
+<p class="belongs">For <a href="#lesson-08">Lesson 8: AC Waveforms and Using the Oscilloscope</a></p>
+<p class="domain-tag d3"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d3"/></svg><span class="sr-only">Content domain: </span>AC signals, control, and magnetism</p>
+<p>Measure amplitude, period, and frequency from oscilloscope displays and convert between peak and RMS values.</p>
+<div class="card-actions"><a class="btn btn-primary" href="activity08.html">Open activity<span class="sr-only"> 8: Read the waveform</span></a></div>
+</article></li>
+<li class="card-item" data-domain="d3" data-search="activity 9 protect this circuit choose switches and fuse ratings for workplace scenarios and explain how each choice protects people and equipment. switches, latches, and circuit protection poles and throws normally open (no) normally closed (nc) latching (seal-in) circuit fuse circuit breaker overcurrent ac signals, control, and magnetism">
+<article class="card d3" id="activity-09" aria-labelledby="activity-09-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"/></svg>Activity 9</span></div>
+<h3 id="activity-09-title"><span class="sr-only">Activity 9: </span>Protect this circuit</h3>
+<p class="belongs">For <a href="#lesson-09">Lesson 9: Switches, Latches, and Circuit Protection</a></p>
+<p class="domain-tag d3"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d3"/></svg><span class="sr-only">Content domain: </span>AC signals, control, and magnetism</p>
+<p>Choose switches and fuse ratings for workplace scenarios and explain how each choice protects people and equipment.</p>
+<div class="card-actions"><a class="btn btn-primary" href="activity09.html">Open activity<span class="sr-only"> 9: Protect this circuit</span></a></div>
+</article></li>
+<li class="card-item" data-domain="d3" data-search="activity 10 fields and forces explorer predict field direction and induced voltage for a series of coil and magnet scenarios. magnets and magnetism magnetic field magnetic flux flux density electromagnet electromagnetic induction solenoid relay coil ac signals, control, and magnetism">
+<article class="card d3" id="activity-10" aria-labelledby="activity-10-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"/></svg>Activity 10</span></div>
+<h3 id="activity-10-title"><span class="sr-only">Activity 10: </span>Fields and forces explorer</h3>
+<p class="belongs">For <a href="#lesson-10">Lesson 10: Magnets and Magnetism</a></p>
+<p class="domain-tag d3"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d3"/></svg><span class="sr-only">Content domain: </span>AC signals, control, and magnetism</p>
+<p>Predict field direction and induced voltage for a series of coil and magnet scenarios.</p>
+<div class="card-actions"><a class="btn btn-primary" href="activity10.html">Open activity<span class="sr-only"> 10: Fields and forces explorer</span></a></div>
+</article></li>
+<li class="card-item" data-domain="d4" data-search="activity 11 rc time constant predictions predict capacitor voltage at each time constant and compare your answers with a charging curve. capacitance and rc time constant capacitance (farad) dielectric equivalent capacitance rc time constant charge and discharge curve capacitive reactance reactive circuits">
+<article class="card d4" id="activity-11" aria-labelledby="activity-11-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"/></svg>Activity 11</span></div>
+<h3 id="activity-11-title"><span class="sr-only">Activity 11: </span>RC time constant predictions</h3>
+<p class="belongs">For <a href="#lesson-11">Lesson 11: Capacitance and RC Time Constant</a></p>
+<p class="domain-tag d4"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d4"/></svg><span class="sr-only">Content domain: </span>Reactive circuits</p>
+<p>Predict capacitor voltage at each time constant and compare your answers with a charging curve.</p>
+<div class="card-actions"><a class="btn btn-primary" href="activity11.html">Open activity<span class="sr-only"> 11: RC time constant predictions</span></a></div>
+</article></li>
+<li class="card-item" data-domain="d4" data-search="activity 12 inductors and transformers problem set calculate rl time constants, inductive reactance, and transformer voltages with step-by-step feedback. inductance and rl time constant inductance (henry) counter voltage (back emf) rl time constant inductive reactance mutual inductance transformer turns ratio reactive circuits">
+<article class="card d4" id="activity-12" aria-labelledby="activity-12-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"/></svg>Activity 12</span></div>
+<h3 id="activity-12-title"><span class="sr-only">Activity 12: </span>Inductors and transformers problem set</h3>
+<p class="belongs">For <a href="#lesson-12">Lesson 12: Inductance and RL Time Constant</a></p>
+<p class="domain-tag d4"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d4"/></svg><span class="sr-only">Content domain: </span>Reactive circuits</p>
+<p>Calculate RL time constants, inductive reactance, and transformer voltages with step-by-step feedback.</p>
+<div class="card-actions"><a class="btn btn-primary" href="activity12.html">Open activity<span class="sr-only"> 12: Inductors and transformers problem set</span></a></div>
+</article></li>
+<li class="card-item" data-domain="d4" data-search="activity 13 impedance and phasor builder build phasor diagrams for rc and rl circuits and calculate impedance, current, and phase angle. circuit impedance impedance phasor diagram phase angle leading and lagging current true power apparent power power factor reactive circuits">
+<article class="card d4" id="activity-13" aria-labelledby="activity-13-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"/></svg>Activity 13</span></div>
+<h3 id="activity-13-title"><span class="sr-only">Activity 13: </span>Impedance and phasor builder</h3>
+<p class="belongs">For <a href="#lesson-13">Lesson 13: Circuit Impedance</a></p>
+<p class="domain-tag d4"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d4"/></svg><span class="sr-only">Content domain: </span>Reactive circuits</p>
+<p>Build phasor diagrams for RC and RL circuits and calculate impedance, current, and phase angle.</p>
+<div class="card-actions"><a class="btn btn-primary" href="activity13.html">Open activity<span class="sr-only"> 13: Impedance and phasor builder</span></a></div>
+</article></li>
+<li class="card-item" data-domain="d4" data-search="activity 14 find the resonant frequency calculate resonant frequency and bandwidth for rlc circuits and predict how changing a part shifts them. rlc circuits rlc circuit resonant frequency bandwidth quality factor (q) low-pass filter high-pass filter band-pass filter reactive circuits">
+<article class="card d4" id="activity-14" aria-labelledby="activity-14-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"/></svg>Activity 14</span></div>
+<h3 id="activity-14-title"><span class="sr-only">Activity 14: </span>Find the resonant frequency</h3>
+<p class="belongs">For <a href="#lesson-14">Lesson 14: RLC Circuits</a></p>
+<p class="domain-tag d4"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d4"/></svg><span class="sr-only">Content domain: </span>Reactive circuits</p>
+<p>Calculate resonant frequency and bandwidth for RLC circuits and predict how changing a part shifts them.</p>
+<div class="card-actions"><a class="btn btn-primary" href="activity14.html">Open activity<span class="sr-only"> 14: Find the resonant frequency</span></a></div>
+</article></li>
+<li class="card-item" data-domain="d5" data-search="activity 15 fault-finding case files work through troubleshooting case studies and write a short report for each fault you find. troubleshooting expected versus measured half-splitting open circuit short circuit wiring error failed component repair verification troubleshooting and final assessment">
+<article class="card d5" id="activity-15" aria-labelledby="activity-15-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"/></svg>Activity 15</span></div>
+<h3 id="activity-15-title"><span class="sr-only">Activity 15: </span>Fault-finding case files</h3>
+<p class="belongs">For <a href="#lesson-15">Lesson 15: Troubleshooting</a></p>
+<p class="domain-tag d5"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d5"/></svg><span class="sr-only">Content domain: </span>Troubleshooting and final assessment</p>
+<p>Work through troubleshooting case studies and write a short report for each fault you find.</p>
+<div class="card-actions"><a class="btn btn-primary" href="activity15.html">Open activity<span class="sr-only"> 15: Fault-finding case files</span></a></div>
+</article></li>
+<li class="card-item" data-domain="d5" data-search="activity 16 comprehensive review practice practice mixed questions from every lesson, with explanations, at your own pace. final exam cumulative review written final exam lab practical build and verify troubleshooting troubleshooting and final assessment">
+<article class="card d5" id="activity-16" aria-labelledby="activity-16-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"/></svg>Activity 16</span></div>
+<h3 id="activity-16-title"><span class="sr-only">Activity 16: </span>Comprehensive review practice</h3>
+<p class="belongs">For <a href="#lesson-16">Lesson 16: Final Exam</a></p>
+<p class="domain-tag d5"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d5"/></svg><span class="sr-only">Content domain: </span>Troubleshooting and final assessment</p>
+<p>Practice mixed questions from every lesson, with explanations, at your own pace.</p>
+<div class="card-actions"><a class="btn btn-primary" href="activity16.html">Open activity<span class="sr-only"> 16: Comprehensive review practice</span></a></div>
+</article></li>
+        </ul>
+        <p class="empty" id="activity-empty" hidden>No activities match. Clear the search or choose All domains.</p>
+      </div>
+    </section>
+
+    <section class="block" id="labs" aria-labelledby="labs-title" data-collapsible>
+      <h2 id="labs-title">Labs</h2>
+      <div class="section-body" id="labs-body">
+        <p class="section-intro">Labs use TinkerCad Circuits, a free browser-based circuit simulator, and the equipment in Room T800A. Each lab page lists its hands-on demands and accessible alternatives.</p>
+        <ul class="card-grid" id="lab-grid">
+<li class="card-item" data-domain="d1" data-search="lab 1 lab safety and resistor color codes complete the lab safety check, then read resistor color codes and confirm each value with a simulated ohmmeter. direct current and electrical quantities electrical safety charge (coulomb) voltage (volt) current (ampere) resistance (ohm) power (watt) metric prefixes resistor color code dc foundations">
+<article class="card d1" id="lab-01" aria-labelledby="lab-01-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 1</span></div>
+<h3 id="lab-01-title"><span class="sr-only">Lab 1: </span>Lab safety and resistor color codes</h3>
+<p class="belongs">For <a href="#lesson-01">Lesson 1: Direct Current and Electrical Quantities</a></p>
+<p class="domain-tag d1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d1"/></svg><span class="sr-only">Content domain: </span>DC foundations</p>
+<p>Complete the lab safety check, then read resistor color codes and confirm each value with a simulated ohmmeter.</p><p class="platform">Platform: TinkerCad Circuits simulation</p>
+<div class="card-actions"><a class="btn btn-primary" href="lab01.html">Open lab<span class="sr-only"> 1: Lab safety and resistor color codes</span></a></div>
+</article></li>
+<li class="card-item" data-domain="d1" data-search="lab 2 measuring with a dmm and dc power supply set a dc supply, then measure voltage, current, resistance, and continuity in a simulated circuit. power supplies and multimeters dc power supply current limit digital multimeter (dmm) meter range continuity polarity meter category (cat) rating dc foundations">
+<article class="card d1" id="lab-02" aria-labelledby="lab-02-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 2</span></div>
+<h3 id="lab-02-title"><span class="sr-only">Lab 2: </span>Measuring with a DMM and DC power supply</h3>
+<p class="belongs">For <a href="#lesson-02">Lesson 2: Power Supplies and Multimeters</a></p>
+<p class="domain-tag d1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d1"/></svg><span class="sr-only">Content domain: </span>DC foundations</p>
+<p>Set a DC supply, then measure voltage, current, resistance, and continuity in a simulated circuit.</p><p class="platform">Platform: TinkerCad Circuits simulation</p>
+<div class="card-actions"><a class="btn btn-primary" href="lab02.html">Open lab<span class="sr-only"> 2: Measuring with a DMM and DC power supply</span></a></div>
+</article></li>
+<li class="card-item" data-domain="d1" data-search="lab 3 verifying ohm&#x27;s law vary voltage and resistance, record the current, and compare your measurements with calculated values. ohm&#x27;s law – simple circuits ohm&#x27;s law direct proportion inverse proportion power formulas wattage rating percent difference dc foundations">
+<article class="card d1" id="lab-03" aria-labelledby="lab-03-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 3</span></div>
+<h3 id="lab-03-title"><span class="sr-only">Lab 3: </span>Verifying Ohm’s law</h3>
+<p class="belongs">For <a href="#lesson-03">Lesson 3: Ohm’s Law – Simple Circuits</a></p>
+<p class="domain-tag d1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d1"/></svg><span class="sr-only">Content domain: </span>DC foundations</p>
+<p>Vary voltage and resistance, record the current, and compare your measurements with calculated values.</p><p class="platform">Platform: TinkerCad Circuits simulation</p>
+<div class="card-actions"><a class="btn btn-primary" href="lab03.html">Open lab<span class="sr-only"> 3: Verifying Ohm’s law</span></a></div>
+</article></li>
+<li class="card-item" data-domain="d2" data-search="lab 4 series and parallel circuit measurements build series and parallel circuits and confirm kirchhoff&#x27;s voltage and current laws with your meter readings. series and parallel circuits series circuit parallel circuit equivalent resistance kirchhoff&#x27;s voltage law (kvl) kirchhoff&#x27;s current law (kcl) voltage divider current divider conductance circuit analysis and construction">
+<article class="card d2" id="lab-04" aria-labelledby="lab-04-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 4</span></div>
+<h3 id="lab-04-title"><span class="sr-only">Lab 4: </span>Series and parallel circuit measurements</h3>
+<p class="belongs">For <a href="#lesson-04">Lesson 4: Series and Parallel Circuits</a></p>
+<p class="domain-tag d2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d2"/></svg><span class="sr-only">Content domain: </span>Circuit analysis and construction</p>
+<p>Build series and parallel circuits and confirm Kirchhoff’s voltage and current laws with your meter readings.</p><p class="platform">Platform: TinkerCad Circuits simulation</p>
+<div class="card-actions"><a class="btn btn-primary" href="lab04.html">Open lab<span class="sr-only"> 4: Series and parallel circuit measurements</span></a></div>
+</article></li>
+<li class="card-item" data-domain="d2" data-search="lab 5 loaded voltage divider and bridge circuit measure how a load changes a divider&#x27;s output voltage, then balance a bridge circuit. series-parallel circuits combination circuit network reduction loaded voltage divider bridge circuit total power circuit analysis and construction">
+<article class="card d2" id="lab-05" aria-labelledby="lab-05-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 5</span></div>
+<h3 id="lab-05-title"><span class="sr-only">Lab 5: </span>Loaded voltage divider and bridge circuit</h3>
+<p class="belongs">For <a href="#lesson-05">Lesson 5: Series-Parallel Circuits</a></p>
+<p class="domain-tag d2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d2"/></svg><span class="sr-only">Content domain: </span>Circuit analysis and construction</p>
+<p>Measure how a load changes a divider’s output voltage, then balance a bridge circuit.</p><p class="platform">Platform: TinkerCad Circuits simulation</p>
+<div class="card-actions"><a class="btn btn-primary" href="lab05.html">Open lab<span class="sr-only"> 5: Loaded voltage divider and bridge circuit</span></a></div>
+</article></li>
+<li class="card-item" data-domain="d2" data-search="lab 6 from schematic to simulation recreate a circuit from its schematic, label every part, and confirm it works as the schematic predicts. components and electrical schematics schematic symbol reference designator ground symbol polarity marking wiring diagram parts list circuit analysis and construction">
+<article class="card d2" id="lab-06" aria-labelledby="lab-06-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 6</span></div>
+<h3 id="lab-06-title"><span class="sr-only">Lab 6: </span>From schematic to simulation</h3>
+<p class="belongs">For <a href="#lesson-06">Lesson 6: Components and Electrical Schematics</a></p>
+<p class="domain-tag d2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d2"/></svg><span class="sr-only">Content domain: </span>Circuit analysis and construction</p>
+<p>Recreate a circuit from its schematic, label every part, and confirm it works as the schematic predicts.</p><p class="platform">Platform: TinkerCad Circuits simulation</p>
+<div class="card-actions"><a class="btn btn-primary" href="lab06.html">Open lab<span class="sr-only"> 6: From schematic to simulation</span></a></div>
+</article></li>
+<li class="card-item" data-domain="d2" data-search="lab 7 breadboarding from a schematic build a multi-component circuit on a breadboard and verify every connection before you apply power. circuit wiring and breadboarding solderless breadboard power rails terminal strip jumper wire wire gauge pre-power check circuit analysis and construction">
+<article class="card d2" id="lab-07" aria-labelledby="lab-07-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 7</span></div>
+<h3 id="lab-07-title"><span class="sr-only">Lab 7: </span>Breadboarding from a schematic</h3>
+<p class="belongs">For <a href="#lesson-07">Lesson 7: Circuit Wiring and Breadboarding</a></p>
+<p class="domain-tag d2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d2"/></svg><span class="sr-only">Content domain: </span>Circuit analysis and construction</p>
+<p>Build a multi-component circuit on a breadboard and verify every connection before you apply power.</p><p class="platform">Platform: TinkerCad Circuits simulation</p>
+<div class="card-actions"><a class="btn btn-primary" href="lab07.html">Open lab<span class="sr-only"> 7: Breadboarding from a schematic</span></a></div>
+</article></li>
+<li class="card-item" data-domain="d3" data-search="lab 8 function generator and oscilloscope measurements generate sine waves and measure their amplitude, period, and frequency on the oscilloscope. ac waveforms and using the oscilloscope alternating current (ac) sine wave frequency (hertz) period peak and peak-to-peak rms value function generator oscilloscope ac signals, control, and magnetism">
+<article class="card d3" id="lab-08" aria-labelledby="lab-08-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 8</span></div>
+<h3 id="lab-08-title"><span class="sr-only">Lab 8: </span>Function generator and oscilloscope measurements</h3>
+<p class="belongs">For <a href="#lesson-08">Lesson 8: AC Waveforms and Using the Oscilloscope</a></p>
+<p class="domain-tag d3"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d3"/></svg><span class="sr-only">Content domain: </span>AC signals, control, and magnetism</p>
+<p>Generate sine waves and measure their amplitude, period, and frequency on the oscilloscope.</p><p class="platform">Platform: TinkerCad Circuits simulation</p>
+<div class="card-actions"><a class="btn btn-primary" href="lab08.html">Open lab<span class="sr-only"> 8: Function generator and oscilloscope measurements</span></a></div>
+</article></li>
+<li class="card-item" data-domain="d3" data-search="lab 9 latching relay circuit with fuse protection wire a start-stop latching relay circuit with a fuse and test how it behaves in normal and fault conditions. switches, latches, and circuit protection poles and throws normally open (no) normally closed (nc) latching (seal-in) circuit fuse circuit breaker overcurrent ac signals, control, and magnetism">
+<article class="card d3" id="lab-09" aria-labelledby="lab-09-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 9</span></div>
+<h3 id="lab-09-title"><span class="sr-only">Lab 9: </span>Latching relay circuit with fuse protection</h3>
+<p class="belongs">For <a href="#lesson-09">Lesson 9: Switches, Latches, and Circuit Protection</a></p>
+<p class="domain-tag d3"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d3"/></svg><span class="sr-only">Content domain: </span>AC signals, control, and magnetism</p>
+<p>Wire a start-stop latching relay circuit with a fuse and test how it behaves in normal and fault conditions.</p><p class="platform">Platform: TinkerCad Circuits simulation</p>
+<div class="card-actions"><a class="btn btn-primary" href="lab09.html">Open lab<span class="sr-only"> 9: Latching relay circuit with fuse protection</span></a></div>
+</article></li>
+<li class="card-item" data-domain="d3" data-search="lab 10 electromagnetic devices: relays and motors energize relay coils and a dc motor and observe how coil current controls contacts and loads. magnets and magnetism magnetic field magnetic flux flux density electromagnet electromagnetic induction solenoid relay coil ac signals, control, and magnetism">
+<article class="card d3" id="lab-10" aria-labelledby="lab-10-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 10</span></div>
+<h3 id="lab-10-title"><span class="sr-only">Lab 10: </span>Electromagnetic devices: relays and motors</h3>
+<p class="belongs">For <a href="#lesson-10">Lesson 10: Magnets and Magnetism</a></p>
+<p class="domain-tag d3"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d3"/></svg><span class="sr-only">Content domain: </span>AC signals, control, and magnetism</p>
+<p>Energize relay coils and a DC motor and observe how coil current controls contacts and loads.</p><p class="platform">Platform: TinkerCad Circuits simulation</p>
+<div class="card-actions"><a class="btn btn-primary" href="lab10.html">Open lab<span class="sr-only"> 10: Electromagnetic devices: relays and motors</span></a></div>
+</article></li>
+<li class="card-item" data-domain="d4" data-search="lab 11 capacitor charge and discharge measure a capacitor&#x27;s voltage as it charges and discharges, and compare it with the rc time constant. capacitance and rc time constant capacitance (farad) dielectric equivalent capacitance rc time constant charge and discharge curve capacitive reactance reactive circuits">
+<article class="card d4" id="lab-11" aria-labelledby="lab-11-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 11</span></div>
+<h3 id="lab-11-title"><span class="sr-only">Lab 11: </span>Capacitor charge and discharge</h3>
+<p class="belongs">For <a href="#lesson-11">Lesson 11: Capacitance and RC Time Constant</a></p>
+<p class="domain-tag d4"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d4"/></svg><span class="sr-only">Content domain: </span>Reactive circuits</p>
+<p>Measure a capacitor’s voltage as it charges and discharges, and compare it with the RC time constant.</p><p class="platform">Platform: TinkerCad Circuits simulation</p>
+<div class="card-actions"><a class="btn btn-primary" href="lab11.html">Open lab<span class="sr-only"> 11: Capacitor charge and discharge</span></a></div>
+</article></li>
+<li class="card-item" data-domain="d4" data-search="lab 12 rl circuits and transformer ratios observe current rise in an rl circuit, then measure primary and secondary voltages to confirm a turns ratio. inductance and rl time constant inductance (henry) counter voltage (back emf) rl time constant inductive reactance mutual inductance transformer turns ratio reactive circuits">
+<article class="card d4" id="lab-12" aria-labelledby="lab-12-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 12</span></div>
+<h3 id="lab-12-title"><span class="sr-only">Lab 12: </span>RL circuits and transformer ratios</h3>
+<p class="belongs">For <a href="#lesson-12">Lesson 12: Inductance and RL Time Constant</a></p>
+<p class="domain-tag d4"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d4"/></svg><span class="sr-only">Content domain: </span>Reactive circuits</p>
+<p>Observe current rise in an RL circuit, then measure primary and secondary voltages to confirm a turns ratio.</p><p class="platform">Platform: TinkerCad Circuits simulation</p>
+<div class="card-actions"><a class="btn btn-primary" href="lab12.html">Open lab<span class="sr-only"> 12: RL circuits and transformer ratios</span></a></div>
+</article></li>
+<li class="card-item" data-domain="d4" data-search="lab 13 impedance and phase in rc and rl circuits measure voltage drops and current in ac rc and rl circuits and compare them with your impedance calculations. circuit impedance impedance phasor diagram phase angle leading and lagging current true power apparent power power factor reactive circuits">
+<article class="card d4" id="lab-13" aria-labelledby="lab-13-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 13</span></div>
+<h3 id="lab-13-title"><span class="sr-only">Lab 13: </span>Impedance and phase in RC and RL circuits</h3>
+<p class="belongs">For <a href="#lesson-13">Lesson 13: Circuit Impedance</a></p>
+<p class="domain-tag d4"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d4"/></svg><span class="sr-only">Content domain: </span>Reactive circuits</p>
+<p>Measure voltage drops and current in AC RC and RL circuits and compare them with your impedance calculations.</p><p class="platform">Platform: TinkerCad Circuits simulation</p>
+<div class="card-actions"><a class="btn btn-primary" href="lab13.html">Open lab<span class="sr-only"> 13: Impedance and phase in RC and RL circuits</span></a></div>
+</article></li>
+<li class="card-item" data-domain="d4" data-search="lab 14 series rlc resonance sweep the frequency of a series rlc circuit and locate its resonant peak. rlc circuits rlc circuit resonant frequency bandwidth quality factor (q) low-pass filter high-pass filter band-pass filter reactive circuits">
+<article class="card d4" id="lab-14" aria-labelledby="lab-14-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 14</span></div>
+<h3 id="lab-14-title"><span class="sr-only">Lab 14: </span>Series RLC resonance</h3>
+<p class="belongs">For <a href="#lesson-14">Lesson 14: RLC Circuits</a></p>
+<p class="domain-tag d4"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d4"/></svg><span class="sr-only">Content domain: </span>Reactive circuits</p>
+<p>Sweep the frequency of a series RLC circuit and locate its resonant peak.</p><p class="platform">Platform: TinkerCad Circuits simulation</p>
+<div class="card-actions"><a class="btn btn-primary" href="lab14.html">Open lab<span class="sr-only"> 14: Series RLC resonance</span></a></div>
+</article></li>
+<li class="card-item" data-domain="d5" data-search="lab 15 systematic troubleshooting challenge locate and repair faults planted in simulated circuits, then verify each repair with measurements. troubleshooting expected versus measured half-splitting open circuit short circuit wiring error failed component repair verification troubleshooting and final assessment">
+<article class="card d5" id="lab-15" aria-labelledby="lab-15-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 15</span></div>
+<h3 id="lab-15-title"><span class="sr-only">Lab 15: </span>Systematic troubleshooting challenge</h3>
+<p class="belongs">For <a href="#lesson-15">Lesson 15: Troubleshooting</a></p>
+<p class="domain-tag d5"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d5"/></svg><span class="sr-only">Content domain: </span>Troubleshooting and final assessment</p>
+<p>Locate and repair faults planted in simulated circuits, then verify each repair with measurements.</p><p class="platform">Platform: TinkerCad Circuits simulation</p>
+<div class="card-actions"><a class="btn btn-primary" href="lab15.html">Open lab<span class="sr-only"> 15: Systematic troubleshooting challenge</span></a></div>
+</article></li>
+<li class="card-item" data-domain="d5" data-search="lab 16 final lab practical build a circuit from a schematic, take measurements, and troubleshoot a planted fault. final exam cumulative review written final exam lab practical build and verify troubleshooting troubleshooting and final assessment">
+<article class="card d5" id="lab-16" aria-labelledby="lab-16-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 16</span></div>
+<h3 id="lab-16-title"><span class="sr-only">Lab 16: </span>Final lab practical</h3>
+<p class="belongs">For <a href="#lesson-16">Lesson 16: Final Exam</a></p>
+<p class="domain-tag d5"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d5"/></svg><span class="sr-only">Content domain: </span>Troubleshooting and final assessment</p>
+<p>Build a circuit from a schematic, take measurements, and troubleshoot a planted fault.</p><p class="platform">Platform: TinkerCad Circuits simulation</p>
+<div class="card-actions"><a class="btn btn-primary" href="lab16.html">Open lab<span class="sr-only"> 16: Final lab practical</span></a></div>
+</article></li>
+        </ul>
+        <p class="empty" id="lab-empty" hidden>No labs match. Clear the search or choose All domains.</p>
+      </div>
+    </section>
+
+    <section class="block" id="outcomes" aria-labelledby="outcomes-title" data-collapsible>
+      <h2 id="outcomes-title">Learning outcomes</h2>
+      <div class="section-body" id="outcomes-body">
+        <p class="section-intro">This course builds three of the college’s Common Learning Outcomes (CLOs) and all ten Program Learning Outcomes (PLOs) for the Industrial Maintenance Technician Certificate. Each lesson card shows the outcomes it supports.</p>
+        <div class="outcome-cols">
+          <div>
+            <h3>Common Learning Outcomes</h3>
+            <ul class="outcome-list">
+<li><span class="o-badge clo" aria-hidden="true">CLO 1</span><div><p class="o-text"><span class="sr-only">Common Learning Outcome 1: </span><strong>Communication</strong></p><p class="o-meta">Developed in <a href="#lesson-01">Lesson 1</a>, <a href="#lesson-06">Lesson 6</a>, <a href="#lesson-10">Lesson 10</a>, <a href="#lesson-15">Lesson 15</a>, <a href="#lesson-16">Lesson 16</a></p></div></li>
+<li><span class="o-badge clo" aria-hidden="true">CLO 2</span><div><p class="o-text"><span class="sr-only">Common Learning Outcome 2: </span><strong>Critical Thinking</strong></p><p class="o-meta">Developed in <a href="#lesson-03">Lesson 3</a>, <a href="#lesson-04">Lesson 4</a>, <a href="#lesson-05">Lesson 5</a>, <a href="#lesson-06">Lesson 6</a>, <a href="#lesson-07">Lesson 7</a>, <a href="#lesson-09">Lesson 9</a>, <a href="#lesson-10">Lesson 10</a>, <a href="#lesson-13">Lesson 13</a>, <a href="#lesson-14">Lesson 14</a>, <a href="#lesson-15">Lesson 15</a>, <a href="#lesson-16">Lesson 16</a></p></div></li>
+<li class="not-targeted"><span class="o-badge clo" aria-hidden="true">CLO 3</span><div><p class="o-text"><span class="sr-only">Common Learning Outcome 3: </span><strong>Diverse Perspectives</strong></p><p class="o-meta">Not targeted in this course</p></div></li>
+<li class="not-targeted"><span class="o-badge clo" aria-hidden="true">CLO 4</span><div><p class="o-text"><span class="sr-only">Common Learning Outcome 4: </span><strong>Information and Technology Literacy</strong></p><p class="o-meta">Not targeted in this course</p></div></li>
+<li><span class="o-badge clo" aria-hidden="true">CLO 5</span><div><p class="o-text"><span class="sr-only">Common Learning Outcome 5: </span><strong>Quantitative Literacy</strong></p><p class="o-meta">Developed in <a href="#lesson-01">Lesson 1</a>, <a href="#lesson-02">Lesson 2</a>, <a href="#lesson-03">Lesson 3</a>, <a href="#lesson-04">Lesson 4</a>, <a href="#lesson-05">Lesson 5</a>, <a href="#lesson-08">Lesson 8</a>, <a href="#lesson-11">Lesson 11</a>, <a href="#lesson-12">Lesson 12</a>, <a href="#lesson-13">Lesson 13</a>, <a href="#lesson-14">Lesson 14</a>, <a href="#lesson-16">Lesson 16</a></p></div></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Program Learning Outcomes</h3>
+            <ul class="outcome-list">
+<li><span class="o-badge plo" aria-hidden="true">PLO 1</span><div><p class="o-text"><span class="sr-only">Program Learning Outcome 1: </span>Perform voltage, current, resistance, and power calculations and describe each quantity, identify its unit of measurement, and explain its role in a circuit.</p><p class="o-meta">Developed in <a href="#lesson-01">Lesson 1</a>, <a href="#lesson-02">Lesson 2</a>, <a href="#lesson-03">Lesson 3</a>, <a href="#lesson-16">Lesson 16</a></p></div></li>
+<li><span class="o-badge plo" aria-hidden="true">PLO 2</span><div><p class="o-text"><span class="sr-only">Program Learning Outcome 2: </span>Apply Ohm’s law and electrical power formulas to calculate voltage, current, resistance, and power in DC circuits.</p><p class="o-meta">Developed in <a href="#lesson-03">Lesson 3</a>, <a href="#lesson-04">Lesson 4</a>, <a href="#lesson-05">Lesson 5</a>, <a href="#lesson-16">Lesson 16</a></p></div></li>
+<li><span class="o-badge plo" aria-hidden="true">PLO 3</span><div><p class="o-text"><span class="sr-only">Program Learning Outcome 3: </span>Analyze series, parallel, and series-parallel circuits to determine equivalent resistance, voltage drops, branch currents, and total power.</p><p class="o-meta">Developed in <a href="#lesson-04">Lesson 4</a>, <a href="#lesson-05">Lesson 5</a>, <a href="#lesson-16">Lesson 16</a></p></div></li>
+<li><span class="o-badge plo" aria-hidden="true">PLO 4</span><div><p class="o-text"><span class="sr-only">Program Learning Outcome 4: </span>Interpret DC and AC waveforms by identifying polarity, amplitude, period, frequency, and the RMS value of a sinusoidal signal.</p><p class="o-meta">Developed in <a href="#lesson-08">Lesson 8</a>, <a href="#lesson-16">Lesson 16</a></p></div></li>
+<li><span class="o-badge plo" aria-hidden="true">PLO 5</span><div><p class="o-text"><span class="sr-only">Program Learning Outcome 5: </span>Use electrical test equipment safely by selecting appropriate settings and connections on a digital multimeter and an oscilloscope to measure voltage, current, resistance, continuity, and basic waveform characteristics.</p><p class="o-meta">Developed in <a href="#lesson-02">Lesson 2</a>, <a href="#lesson-07">Lesson 7</a>, <a href="#lesson-08">Lesson 8</a>, <a href="#lesson-15">Lesson 15</a>, <a href="#lesson-16">Lesson 16</a></p></div></li>
+<li><span class="o-badge plo" aria-hidden="true">PLO 6</span><div><p class="o-text"><span class="sr-only">Program Learning Outcome 6: </span>Analyze capacitor behavior by calculating equivalent capacitance, predicting charging and discharging in RC circuits, and determining capacitive reactance at a given frequency.</p><p class="o-meta">Developed in <a href="#lesson-11">Lesson 11</a>, <a href="#lesson-14">Lesson 14</a>, <a href="#lesson-16">Lesson 16</a></p></div></li>
+<li><span class="o-badge plo" aria-hidden="true">PLO 7</span><div><p class="o-text"><span class="sr-only">Program Learning Outcome 7: </span>Analyze inductor behavior by explaining how inductors oppose changes in current, predicting current rise and decay in RL circuits, and determining inductive reactance at a given frequency.</p><p class="o-meta">Developed in <a href="#lesson-10">Lesson 10</a>, <a href="#lesson-12">Lesson 12</a>, <a href="#lesson-14">Lesson 14</a>, <a href="#lesson-16">Lesson 16</a></p></div></li>
+<li><span class="o-badge plo" aria-hidden="true">PLO 8</span><div><p class="o-text"><span class="sr-only">Program Learning Outcome 8: </span>Determine impedance in basic AC circuits by combining resistance and reactance in series RL, RC, and RLC circuits and predicting the magnitude of current and its phase relationship to voltage.</p><p class="o-meta">Developed in <a href="#lesson-13">Lesson 13</a>, <a href="#lesson-14">Lesson 14</a>, <a href="#lesson-16">Lesson 16</a></p></div></li>
+<li><span class="o-badge plo" aria-hidden="true">PLO 9</span><div><p class="o-text"><span class="sr-only">Program Learning Outcome 9: </span>Wire and verify low-voltage AC and DC circuits from schematic diagrams using proper component placement, polarity, and connections.</p><p class="o-meta">Developed in <a href="#lesson-06">Lesson 6</a>, <a href="#lesson-07">Lesson 7</a>, <a href="#lesson-09">Lesson 9</a>, <a href="#lesson-16">Lesson 16</a></p></div></li>
+<li><span class="o-badge plo" aria-hidden="true">PLO 10</span><div><p class="o-text"><span class="sr-only">Program Learning Outcome 10: </span>Troubleshoot basic AC and DC circuits by comparing expected and measured values to isolate open circuits, short circuits, wiring errors, and faulty components, then verifying the repair.</p><p class="o-meta">Developed in <a href="#lesson-09">Lesson 9</a>, <a href="#lesson-15">Lesson 15</a>, <a href="#lesson-16">Lesson 16</a></p></div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="assessment" aria-labelledby="assessment-title" data-collapsible>
+      <h2 id="assessment-title">Assessment overview</h2>
+      <div class="section-body" id="assessment-body">
+        <p class="section-intro">Your grade comes from practice, hands-on labs, and a final exam with two parts. There is no midterm exam.</p>
+        <div class="table-wrap" role="region" aria-labelledby="grade-caption" tabindex="0">
+          <table>
+            <caption id="grade-caption">How your grade is calculated</caption>
+            <thead><tr><th scope="col">Component</th><th scope="col">What it includes</th><th scope="col">Weight</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Student activities</th><td>Activities 1 to 16: untimed practice with instant feedback</td><td><span class="placeholder">[WEIGHT: instructor to provide]</span></td></tr>
+              <tr><th scope="row">Labs</th><td>Labs 1 to 15: circuit builds, measurements, and short lab reports</td><td><span class="placeholder">[WEIGHT: instructor to provide]</span></td></tr>
+              <tr><th scope="row">Final lab practical</th><td>Lab 16: build, measure, and troubleshoot a circuit from a schematic</td><td><span class="placeholder">[WEIGHT: instructor to provide]</span></td></tr>
+              <tr><th scope="row">Final written exam</th><td>Lesson 16: cumulative DC and AC theory and calculations</td><td><span class="placeholder">[WEIGHT: instructor to provide]</span></td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">Total</th><td>All components</td><td>100%</td></tr></tfoot>
+          </table>
+        </div>
+        <h3>How activities and labs count</h3>
+        <p>Activities let you practice each lesson’s skills before the lab, so you can find and fix mistakes while they cost you little. Labs show that you can apply the lesson with real measurements and explain what you found in writing. <span class="verify">[VERIFY: attempt limits, late-work policy, and grading scale]</span></p>
+        <h3>Accommodations and exams</h3>
+        <p>Approved accommodations such as extended time, breaks, a reduced-distraction setting, and assistive technology apply to the written exam and the lab practical. Speed is not used as a measure of mastery.</p>
+      </div>
+    </section>
+
+    <section class="block" id="faculty-tools" aria-labelledby="tools-title" data-collapsible>
+      <h2 id="tools-title">Content development tools for faculty</h2>
+      <div class="section-body" id="tools-body">
+        <p class="section-intro">Students can skip this section. Faculty can use this prompt builder to draft AI prompts for the lesson, activity, and lab pages so they match this homepage’s outcomes, design, and accessibility standards. Review every AI draft for accuracy and accessibility before you publish it.</p>
+        <form class="tool" id="prompt-tool" novalidate>
+          <div class="tool-grid">
+            <fieldset>
+              <legend>Page to build</legend>
+              <div class="choice"><input type="radio" id="pt-lesson" name="ptype" value="lesson" checked><label for="pt-lesson">Lesson page</label></div>
+              <div class="choice"><input type="radio" id="pt-activity" name="ptype" value="activity"><label for="pt-activity">Student activity</label></div>
+              <div class="choice"><input type="radio" id="pt-lab" name="ptype" value="lab"><label for="pt-lab">Lab</label></div>
+            </fieldset>
+            <div class="field">
+              <label for="pt-num">Lesson</label>
+              <select id="pt-num"><option value="1">Lesson 1: Direct Current and Electrical Quantities</option><option value="2">Lesson 2: Power Supplies and Multimeters</option><option value="3">Lesson 3: Ohm’s Law – Simple Circuits</option><option value="4">Lesson 4: Series and Parallel Circuits</option><option value="5">Lesson 5: Series-Parallel Circuits</option><option value="6">Lesson 6: Components and Electrical Schematics</option><option value="7">Lesson 7: Circuit Wiring and Breadboarding</option><option value="8">Lesson 8: AC Waveforms and Using the Oscilloscope</option><option value="9">Lesson 9: Switches, Latches, and Circuit Protection</option><option value="10">Lesson 10: Magnets and Magnetism</option><option value="11">Lesson 11: Capacitance and RC Time Constant</option><option value="12">Lesson 12: Inductance and RL Time Constant</option><option value="13">Lesson 13: Circuit Impedance</option><option value="14">Lesson 14: RLC Circuits</option><option value="15">Lesson 15: Troubleshooting</option><option value="16">Lesson 16: Final Exam</option></select>
+            </div>
+            <fieldset>
+              <legend>Include</legend>
+              <div class="choice"><input type="checkbox" id="opt-safety" checked><label for="opt-safety">Electrical safety callout</label></div>
+              <div class="choice"><input type="checkbox" id="opt-quiz" checked><label for="opt-quiz">Self-check quiz with feedback</label></div>
+              <div class="choice"><input type="checkbox" id="opt-print"><label for="opt-print">Printable worksheet section</label></div>
+            </fieldset>
+          </div>
+          <div class="tool-actions">
+            <button type="submit" class="btn btn-primary">Build prompt</button>
+            <button type="button" class="btn btn-secondary" id="copy-prompt">Copy prompt</button>
+          </div>
+          <div class="field">
+            <label for="prompt-out">Your prompt (you can edit it before you copy it)</label>
+            <textarea id="prompt-out" spellcheck="false"></textarea>
+          </div>
+          <p class="status" id="tool-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="block" id="accessibility" aria-labelledby="a11y-title" data-collapsible>
+      <h2 id="a11y-title">Accessibility and accommodations</h2>
+      <div class="section-body" id="a11y-body">
+        <div class="a11y-grid">
+          <div class="panel">
+            <h3>Accessibility statement <span class="verify">[VERIFY]</span></h3>
+            <p>This course is designed so every student can take part fully. Course pages work with a keyboard, screen readers, text-to-speech, magnification, and voice control, and every video will have accurate captions. If something in this course does not work for you, please tell us so we can fix it.</p>
+            <p class="verify">[VERIFY: replace with the college’s approved accessibility statement]</p>
+          </div>
+          <div class="panel">
+            <h3>Request accommodations</h3>
+            <p>Accommodations are arranged through the disability services office, not through your instructor. You never need to share a diagnosis with your instructor.</p>
+            <ol>
+              <li>Contact <strong>[DISABILITY SERVICES OFFICE NAME: insert]</strong> at <strong>[CONTACT: insert]</strong>.</li>
+              <li>Request accommodations as early as you can, ideally before the first week, since this is an eight-week course.</li>
+              <li>Share your accommodation letter with your instructor so it can be applied to activities, labs, and exams.</li>
+            </ol>
+            <p>Live captioning (CART), sign language interpreters, and materials shared before class can be arranged for in-person meetings.</p>
+          </div>
+          <div class="panel">
+            <h3>Hands-on demands and alternatives</h3>
+            <p>Labs involve using a mouse or trackpad to place parts in TinkerCad, reading small on-screen values and color codes, and, in Room T800A, fine hand movements with probes and breadboards while seated or standing.</p>
+            <ul>
+              <li>Resistor values are always given in text as well as by color code.</li>
+              <li>You may work in a defined lab-partner role, directing the build and recording measurements while a partner places parts.</li>
+              <li>Adaptive tools, screen magnification, and extra time can be used in every lab.</li>
+              <li>The lab supply voltages are low, but the safety rules still apply to every alternative method.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>Essential skills and flexible methods</h3>
+            <p><strong>Essential:</strong> choosing correct meter settings, predicting circuit values, comparing expected and measured values, and isolating faults. These come from the program outcomes.</p>
+            <p><strong>Flexible:</strong> how you place parts, record data, and show your work. Ask about other ways to show the same skill. <span class="verify">[VERIFY with the disability services office]</span></p>
+          </div>
+          <div class="panel">
+            <h3>Third-party tools</h3>
+            <p>This course uses TinkerCad Circuits, made by Autodesk. Its drag-and-drop circuit editor may not be fully usable by keyboard or screen reader. <span class="verify">[VERIFY: review the TinkerCad Accessibility Conformance Report (VPAT) before adoption]</span> If it does not work for you, tell your instructor right away so an equivalent option can be arranged.</p>
+          </div>
+          <div class="panel">
+            <h3>Report an accessibility barrier</h3>
+            <p>If any page, file, video, or tool in this course is hard to use, email <strong>[INSTRUCTOR EMAIL: insert]</strong>. Include the page name, what you were trying to do, and the device or assistive technology you use. You will get a reply and an accessible alternative as quickly as possible.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p><strong>ELT101: Electricity and Electronics</strong></p>
+      <p>Moraine Valley Community College, Palos Hills, Illinois</p>
+      <p>Computer Integrated Technologies, Industrial Maintenance Technician Certificate</p>
+    </div>
+    <div>
+      <p>Hybrid. 16 lessons over eight weeks, March 22 to May 12, 2027</p>
+      <p>3 credit hours, 4 contact hours</p>
+      <p><a href="#accessibility">Accessibility and accommodations contact</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+var COURSE = {"lessons": [{"n": 1, "title": "Direct Current and Electrical Quantities", "sub": "Safety, charge, and the basic electrical quantities", "domain": "DC foundations", "desc": "You start with lab safety and the atomic basis of electric charge, then meet the quantities you will use every week: voltage, current, resistance, and power. You learn each unit and the metric prefixes that scale it, and you read resistor values from color codes.", "terms": ["Electrical safety", "Charge (coulomb)", "Voltage (volt)", "Current (ampere)", "Resistance (ohm)", "Power (watt)", "Metric prefixes", "Resistor color code"], "clos": [1, 5], "plos": [1], "act": ["Quantities, units, and prefixes match-up", "Match each electrical quantity to its unit and symbol, and convert values between metric prefixes."], "lab": ["Lab safety and resistor color codes", "Complete the lab safety check, then read resistor color codes and confirm each value with a simulated ohmmeter."]}, {"n": 2, "title": "Power Supplies and Multimeters", "sub": "Setting up and reading your test equipment", "domain": "DC foundations", "desc": "You learn how a DC power supply delivers a set voltage with a current limit and how to choose the right function, range, and lead jacks on a digital multimeter (DMM). You practice measuring voltage across a component, current in series with it, and resistance and continuity with the power off.", "terms": ["DC power supply", "Current limit", "Digital multimeter (DMM)", "Meter range", "Continuity", "Polarity", "Meter category (CAT) rating"], "clos": [5], "plos": [1, 5], "act": ["Meter setup decision drill", "Choose the function, range, and lead connections for a set of measurement tasks and explain each choice."], "lab": ["Measuring with a DMM and DC power supply", "Set a DC supply, then measure voltage, current, resistance, and continuity in a simulated circuit."]}, {"n": 3, "title": "Ohm’s Law – Simple Circuits", "sub": "Predicting voltage, current, and power", "domain": "DC foundations", "desc": "You apply Ohm’s law (voltage equals current times resistance) and the power formulas to a single-load circuit. You predict values before you measure, compare predicted and measured results, and pick a resistor wattage rating with a safety margin.", "terms": ["Ohm’s law", "Direct proportion", "Inverse proportion", "Power formulas", "Wattage rating", "Percent difference"], "clos": [2, 5], "plos": [1, 2], "act": ["Ohm’s law prediction challenge", "Predict current and power for a set of simple circuits, then check each answer with instant feedback."], "lab": ["Verifying Ohm’s law", "Vary voltage and resistance, record the current, and compare your measurements with calculated values."]}, {"n": 4, "title": "Series and Parallel Circuits", "sub": "Kirchhoff’s laws and divider rules", "domain": "Circuit analysis and construction", "desc": "In a series circuit, current is the same everywhere and the voltage drops add up to the source voltage (Kirchhoff’s voltage law). In a parallel circuit, every branch has the same voltage and the branch currents add up to the total (Kirchhoff’s current law). You use divider rules and see what an open or a short does to each type.", "terms": ["Series circuit", "Parallel circuit", "Equivalent resistance", "Kirchhoff’s voltage law (KVL)", "Kirchhoff’s current law (KCL)", "Voltage divider", "Current divider", "Conductance"], "clos": [2, 5], "plos": [2, 3], "act": ["Series or parallel? Sort and solve", "Identify series and parallel connections, then calculate equivalent resistance, voltage drops, and branch currents."], "lab": ["Series and parallel circuit measurements", "Build series and parallel circuits and confirm Kirchhoff’s voltage and current laws with your meter readings."]}, {"n": 5, "title": "Series-Parallel Circuits", "sub": "Reducing combination networks", "domain": "Circuit analysis and construction", "desc": "You simplify combination resistor networks one step at a time to find total resistance, then work back out to find every voltage drop, branch current, and the total power. You also analyze a loaded voltage divider and a balanced bridge circuit.", "terms": ["Combination circuit", "Network reduction", "Loaded voltage divider", "Bridge circuit", "Total power"], "clos": [2, 5], "plos": [2, 3], "act": ["Simplify the network", "Reduce combination circuits one step at a time and check each intermediate result."], "lab": ["Loaded voltage divider and bridge circuit", "Measure how a load changes a divider’s output voltage, then balance a bridge circuit."]}, {"n": 6, "title": "Components and Electrical Schematics", "sub": "Reading the language of circuits", "domain": "Circuit analysis and construction", "desc": "You identify common components, such as resistors, capacitors, inductors, switches, fuses, lamps, and relays, by their schematic symbols and part markings. You trace current paths on a schematic and match each symbol to the physical part, including its polarity.", "terms": ["Schematic symbol", "Reference designator", "Ground symbol", "Polarity marking", "Wiring diagram", "Parts list"], "clos": [1, 2], "plos": [9], "act": ["Schematic symbol scavenger hunt", "Find, name, and describe the components and current paths in a set of schematics."], "lab": ["From schematic to simulation", "Recreate a circuit from its schematic, label every part, and confirm it works as the schematic predicts."]}, {"n": 7, "title": "Circuit Wiring and Breadboarding", "sub": "Building circuits that match the schematic", "domain": "Circuit analysis and construction", "desc": "You learn how a solderless breadboard’s rows and power rails connect and how to place components neatly with correct polarity. Before you apply power, you verify your build against the schematic with continuity and voltage checks.", "terms": ["Solderless breadboard", "Power rails", "Terminal strip", "Jumper wire", "Wire gauge", "Pre-power check"], "clos": [2], "plos": [5, 9], "act": ["Breadboard layout check", "Compare breadboard layouts with their schematics and find the wiring errors."], "lab": ["Breadboarding from a schematic", "Build a multi-component circuit on a breadboard and verify every connection before you apply power."]}, {"n": 8, "title": "AC Waveforms and Using the Oscilloscope", "sub": "Measuring signals that change over time", "domain": "AC signals, control, and magnetism", "desc": "You describe a sine wave by its amplitude, period, and frequency, and you convert between peak, peak-to-peak, and RMS (root mean square) values. You set up a function generator and an oscilloscope to display and measure a waveform.", "terms": ["Alternating current (AC)", "Sine wave", "Frequency (hertz)", "Period", "Peak and peak-to-peak", "RMS value", "Function generator", "Oscilloscope"], "clos": [5], "plos": [4, 5], "act": ["Read the waveform", "Measure amplitude, period, and frequency from oscilloscope displays and convert between peak and RMS values."], "lab": ["Function generator and oscilloscope measurements", "Generate sine waves and measure their amplitude, period, and frequency on the oscilloscope."]}, {"n": 9, "title": "Switches, Latches, and Circuit Protection", "sub": "Controlling and protecting circuits", "domain": "AC signals, control, and magnetism", "desc": "You compare switches by their poles and throws, wire a relay latching circuit with start and stop buttons, and explain how fuses and circuit breakers protect wiring and equipment. These control circuits are building blocks of the machine controls you will maintain on the job.", "terms": ["Poles and throws", "Normally open (NO)", "Normally closed (NC)", "Latching (seal-in) circuit", "Fuse", "Circuit breaker", "Overcurrent"], "clos": [2], "plos": [9, 10], "act": ["Protect this circuit", "Choose switches and fuse ratings for workplace scenarios and explain how each choice protects people and equipment."], "lab": ["Latching relay circuit with fuse protection", "Wire a start-stop latching relay circuit with a fuse and test how it behaves in normal and fault conditions."]}, {"n": 10, "title": "Magnets and Magnetism", "sub": "Fields, induction, and electromagnetic devices", "domain": "AC signals, control, and magnetism", "desc": "You describe magnetic fields, flux, and flux density, and how current in a coil creates an electromagnet. You explore electromagnetic induction, the principle behind relays, solenoids, motors, generators, and the inductors and transformers you study next.", "terms": ["Magnetic field", "Magnetic flux", "Flux density", "Electromagnet", "Electromagnetic induction", "Solenoid", "Relay coil"], "clos": [1, 2], "plos": [7], "act": ["Fields and forces explorer", "Predict field direction and induced voltage for a series of coil and magnet scenarios."], "lab": ["Electromagnetic devices: relays and motors", "Energize relay coils and a DC motor and observe how coil current controls contacts and loads."]}, {"n": 11, "title": "Capacitance and RC Time Constant", "sub": "Storing charge and timing circuits", "domain": "Reactive circuits", "desc": "You learn how a capacitor stores charge in an electric field, how capacitors combine in series and parallel, and how an RC circuit charges and discharges over five time constants. You also calculate capacitive reactance, a capacitor’s opposition to AC at a given frequency.", "terms": ["Capacitance (farad)", "Dielectric", "Equivalent capacitance", "RC time constant", "Charge and discharge curve", "Capacitive reactance"], "clos": [5], "plos": [6], "act": ["RC time constant predictions", "Predict capacitor voltage at each time constant and compare your answers with a charging curve."], "lab": ["Capacitor charge and discharge", "Measure a capacitor’s voltage as it charges and discharges, and compare it with the RC time constant."]}, {"n": 12, "title": "Inductance and RL Time Constant", "sub": "Opposing changes in current", "domain": "Reactive circuits", "desc": "You learn how an inductor stores energy in a magnetic field and opposes changes in current, how current rises and decays in an RL circuit, and how to calculate inductive reactance. You also see how mutual inductance lets a transformer step voltage up or down by its turns ratio.", "terms": ["Inductance (henry)", "Counter voltage (back EMF)", "RL time constant", "Inductive reactance", "Mutual inductance", "Transformer turns ratio"], "clos": [5], "plos": [7], "act": ["Inductors and transformers problem set", "Calculate RL time constants, inductive reactance, and transformer voltages with step-by-step feedback."], "lab": ["RL circuits and transformer ratios", "Observe current rise in an RL circuit, then measure primary and secondary voltages to confirm a turns ratio."]}, {"n": 13, "title": "Circuit Impedance", "sub": "Combining resistance and reactance", "domain": "Reactive circuits", "desc": "You combine resistance and reactance into impedance for series RC and RL circuits and use phasor diagrams to show the phase angle between current and voltage. You also compare true power, apparent power, and power factor.", "terms": ["Impedance", "Phasor diagram", "Phase angle", "Leading and lagging current", "True power", "Apparent power", "Power factor"], "clos": [2, 5], "plos": [8], "act": ["Impedance and phasor builder", "Build phasor diagrams for RC and RL circuits and calculate impedance, current, and phase angle."], "lab": ["Impedance and phase in RC and RL circuits", "Measure voltage drops and current in AC RC and RL circuits and compare them with your impedance calculations."]}, {"n": 14, "title": "RLC Circuits", "sub": "Resonance and simple filters", "domain": "Reactive circuits", "desc": "You analyze series and parallel RLC circuits and find the resonant frequency, where inductive and capacitive reactance are equal and cancel. You relate bandwidth to quality factor (Q) and see how resonance and low-pass, high-pass, and band-pass filters are used in real equipment.", "terms": ["RLC circuit", "Resonant frequency", "Bandwidth", "Quality factor (Q)", "Low-pass filter", "High-pass filter", "Band-pass filter"], "clos": [2, 5], "plos": [6, 7, 8], "act": ["Find the resonant frequency", "Calculate resonant frequency and bandwidth for RLC circuits and predict how changing a part shifts them."], "lab": ["Series RLC resonance", "Sweep the frequency of a series RLC circuit and locate its resonant peak."]}, {"n": 15, "title": "Troubleshooting", "sub": "Finding and fixing faults systematically", "domain": "Troubleshooting and final assessment", "desc": "You follow a systematic process: know what normal looks like, compare expected and measured values, isolate the fault, repair it, and verify the repair. You practice finding opens, shorts, wiring errors, and failed components in DC and AC circuits, and you document what you find.", "terms": ["Expected versus measured", "Half-splitting", "Open circuit", "Short circuit", "Wiring error", "Failed component", "Repair verification"], "clos": [1, 2], "plos": [5, 10], "act": ["Fault-finding case files", "Work through troubleshooting case studies and write a short report for each fault you find."], "lab": ["Systematic troubleshooting challenge", "Locate and repair faults planted in simulated circuits, then verify each repair with measurements."]}, {"n": 16, "title": "Final Exam", "sub": "Showing what you know and can do", "domain": "Troubleshooting and final assessment", "desc": "You review the whole course, then take a written final exam on DC and AC theory and a cumulative lab practical in which you build, measure, and troubleshoot circuits. Your approved testing accommodations apply to both parts.", "terms": ["Cumulative review", "Written final exam", "Lab practical", "Build and verify", "Troubleshooting"], "clos": [1, 2, 5], "plos": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "act": ["Comprehensive review practice", "Practice mixed questions from every lesson, with explanations, at your own pace."], "lab": ["Final lab practical", "Build a circuit from a schematic, take measurements, and troubleshoot a planted fault."]}], "plos": ["Perform voltage, current, resistance, and power calculations and describe each quantity, identify its unit of measurement, and explain its role in a circuit.", "Apply Ohm’s law and electrical power formulas to calculate voltage, current, resistance, and power in DC circuits.", "Analyze series, parallel, and series-parallel circuits to determine equivalent resistance, voltage drops, branch currents, and total power.", "Interpret DC and AC waveforms by identifying polarity, amplitude, period, frequency, and the RMS value of a sinusoidal signal.", "Use electrical test equipment safely by selecting appropriate settings and connections on a digital multimeter and an oscilloscope to measure voltage, current, resistance, continuity, and basic waveform characteristics.", "Analyze capacitor behavior by calculating equivalent capacitance, predicting charging and discharging in RC circuits, and determining capacitive reactance at a given frequency.", "Analyze inductor behavior by explaining how inductors oppose changes in current, predicting current rise and decay in RL circuits, and determining inductive reactance at a given frequency.", "Determine impedance in basic AC circuits by combining resistance and reactance in series RL, RC, and RLC circuits and predicting the magnitude of current and its phase relationship to voltage.", "Wire and verify low-voltage AC and DC circuits from schematic diagrams using proper component placement, polarity, and connections.", "Troubleshoot basic AC and DC circuits by comparing expected and measured values to isolate open circuits, short circuits, wiring errors, and faulty components, then verifying the repair."], "clos": {"1": "Communication", "2": "Critical Thinking", "3": "Diverse Perspectives", "4": "Information and Technology Literacy", "5": "Quantitative Literacy"}};
+(function () {
+  'use strict';
+  var root = document.documentElement;
+
+  /* Theme toggle, saved in localStorage */
+  var themeBtn = document.getElementById('theme-toggle');
+  function applyTheme(t) {
+    root.setAttribute('data-theme', t);
+    themeBtn.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+  }
+  applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+  themeBtn.addEventListener('click', function () {
+    var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(t);
+    try { localStorage.setItem('elt101-theme', t); } catch (e) { /* storage unavailable */ }
+  });
+
+  /* Collapsible sections (progressive enhancement: headings become disclosure buttons) */
+  function setOpen(btn, open) {
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.getElementById(btn.getAttribute('aria-controls')).hidden = !open;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-collapsible]'), function (sec) {
+    var h = sec.querySelector('h2');
+    var body = sec.querySelector('.section-body');
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'section-toggle';
+    btn.setAttribute('aria-expanded', 'true');
+    btn.setAttribute('aria-controls', body.id);
+    btn.innerHTML = '<svg class="icon chev" aria-hidden="true" focusable="false"><use href="#i-chev"/></svg><span></span>';
+    btn.lastChild.textContent = h.textContent;
+    h.textContent = '';
+    h.appendChild(btn);
+    btn.addEventListener('click', function () { setOpen(btn, btn.getAttribute('aria-expanded') !== 'true'); });
+  });
+
+  /* Domain filter and search */
+  var state = { domain: 'all', q: '' };
+  var groups = [
+    { list: document.getElementById('lesson-grid'), empty: document.getElementById('lesson-empty'), noun: 'lessons' },
+    { list: document.getElementById('activity-grid'), empty: document.getElementById('activity-empty'), noun: 'activities' },
+    { list: document.getElementById('lab-grid'), empty: document.getElementById('lab-empty'), noun: 'labs' }
+  ];
+  var search = document.getElementById('card-search');
+  var statusEl = document.getElementById('filter-status');
+  var filterBtns = document.querySelectorAll('.filter-btn');
+  var timer = null;
+
+  function applyFilters(announceNow) {
+    var words = state.q.toLowerCase().replace(/\u2019/g, "'").split(/\s+/).filter(Boolean);
+    var parts = [];
+    var allShown = true;
+    groups.forEach(function (g) {
+      var items = g.list.children, shown = 0;
+      for (var i = 0; i < items.length; i++) {
+        var li = items[i];
+        var ok = (state.domain === 'all' || li.getAttribute('data-domain') === state.domain) &&
+          words.every(function (w) { return li.getAttribute('data-search').indexOf(w) > -1; });
+        li.hidden = !ok;
+        if (ok) { shown++; }
+      }
+      g.empty.hidden = shown !== 0;
+      if (shown !== items.length) { allShown = false; }
+      parts.push(shown + ' of ' + items.length + ' ' + g.noun);
+    });
+    var msg = allShown ? 'Showing all 16 lessons, 16 activities, and 16 labs.' :
+      'Showing ' + parts[0] + ', ' + parts[1] + ', and ' + parts[2] + '.';
+    clearTimeout(timer);
+    if (announceNow) { statusEl.textContent = msg; }
+    else { timer = setTimeout(function () { statusEl.textContent = msg; }, 500); }
+  }
+  function setDomain(d) {
+    state.domain = d;
+    Array.prototype.forEach.call(filterBtns, function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-filter') === d ? 'true' : 'false');
+    });
+  }
+  Array.prototype.forEach.call(filterBtns, function (b) {
+    b.addEventListener('click', function () { setDomain(b.getAttribute('data-filter')); applyFilters(true); });
+  });
+  search.addEventListener('input', function () { state.q = search.value; applyFilters(false); });
+  function resetFilters() { search.value = ''; state.q = ''; setDomain('all'); applyFilters(true); }
+  document.getElementById('clear-filters').addEventListener('click', function () { resetFilters(); search.focus(); });
+
+  /* Make sure in-page link targets are visible before the browser scrolls to them */
+  function reveal(el) {
+    var li = el.closest('li[data-domain]');
+    if (li && li.hidden) { resetFilters(); }
+    var sec = el.closest('[data-collapsible]');
+    if (sec) {
+      var b = sec.querySelector('.section-toggle');
+      if (b && b.getAttribute('aria-expanded') !== 'true') { setOpen(b, true); }
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (!a) { return; }
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (el) { reveal(el); }
+  });
+  if (location.hash.length > 1) {
+    var t0 = document.getElementById(location.hash.slice(1));
+    if (t0) { reveal(t0); t0.scrollIntoView(); }
+  }
+
+  /* Faculty prompt builder */
+  var form = document.getElementById('prompt-tool');
+  var out = document.getElementById('prompt-out');
+  var toolStatus = document.getElementById('tool-status');
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+
+  function buildPrompt() {
+    var type = form.querySelector('input[name="ptype"]:checked').value;
+    var L = COURSE.lessons[Number(document.getElementById('pt-num').value) - 1];
+    var k = pad(L.n);
+    var safety = document.getElementById('opt-safety').checked;
+    var quiz = document.getElementById('opt-quiz').checked;
+    var print = document.getElementById('opt-print').checked;
+    var outcomes = L.plos.map(function (p) { return '- PLO ' + p + '. ' + COURSE.plos[p - 1]; })
+      .concat(L.clos.map(function (c) { return '- CLO ' + c + '. ' + COURSE.clos[c]; })).join('\n');
+    var file = type === 'lesson' ? 'lesson' + k + '.html' : type === 'activity' ? 'activity' + k + '.html' : 'lab' + k + '.html';
+    var lines = [
+      'Act as a course development team (electronics subject matter expert, instructional designer, ADA and digital accessibility specialist, graphic designer, web developer, and editor) building one standalone page for ELT101 Electricity and Electronics, Moraine Valley Community College, Industrial Maintenance Technician Certificate. Students are taking their first course in electricity and electronics. Delivery is hybrid; labs use TinkerCad Circuits and Room T800A.',
+      ''
+    ];
+    if (type === 'lesson') {
+      lines.push('Build ' + file + ' for Lesson ' + L.n + ': ' + L.title + ' (' + L.sub + ').',
+        'Content domain: ' + L.domain + '.',
+        'What the lesson covers: ' + L.desc,
+        'Key terms: ' + L.terms.join('; ') + '.',
+        '',
+        'Outcomes this lesson supports (use the PLO wording exactly):', outcomes,
+        '',
+        'Page structure: measurable lesson objectives tied to the outcomes; short explanations with real-world industrial maintenance examples; worked examples; equations as real text with a plain-language reading (spell out symbols such as ohms, micro, and Greek letters); check-for-understanding questions; a flip-card glossary of the key terms; and links to activity' + k + '.html, lab' + k + '.html, and index.html as bare relative file names.');
+    } else if (type === 'activity') {
+      lines.push('Build ' + file + ' for Activity ' + L.n + ': ' + L.act[0] + ', which supports Lesson ' + L.n + ': ' + L.title + '.',
+        'Purpose: ' + L.act[1],
+        'Key terms to practice: ' + L.terms.join('; ') + '.',
+        '',
+        'Outcomes this activity supports (use the PLO wording exactly):', outcomes,
+        '',
+        'Make it self-paced and untimed, with instant feedback that explains why each answer is right or wrong, unlimited retries, and results stated in text rather than by color alone. Link back to lesson' + k + '.html and forward to lab' + k + '.html, and to index.html, as bare relative file names.');
+    } else {
+      lines.push('Build ' + file + ' for Lab ' + L.n + ': ' + L.lab[0] + ', which supports Lesson ' + L.n + ': ' + L.title + '.',
+        'Purpose: ' + L.lab[1],
+        'Platform: TinkerCad Circuits. Confirm every part used is available in TinkerCad and suggest a bench alternative where it is not.',
+        '',
+        'Outcomes this lab supports (use the PLO wording exactly):', outcomes,
+        '',
+        'Include: objectives; a parts and equipment list; a schematic with alt text and a text description of every connection; a prediction table to complete before measuring; a measurement data table with header cells and a caption; analysis questions comparing predicted and measured values; and a verification checklist. List the lab\u2019s physical and sensory demands (fine motor, vision, hearing, standing) with accessible alternatives such as a defined lab-partner role, and separate essential skills from flexible methods. Flag TinkerCad for an Accessibility Conformance Report (VPAT) review. Link back to lesson' + k + '.html and activity' + k + '.html, and to index.html, as bare relative file names.');
+    }
+    if (safety) { lines.push('Add a clearly labeled electrical safety callout suited to this topic.'); }
+    if (quiz) { lines.push('Add a short self-check quiz with explanatory feedback, no time limit, and keyboard-operable answer choices.'); }
+    if (print) { lines.push('Add a printable worksheet section with a print stylesheet.'); }
+    lines.push('',
+      'Build standards: one self-contained HTML5 file with embedded CSS and JavaScript and no external dependencies. Clean academic style: primary #0047AB and accent #00a86b (darken tints where needed for contrast), Georgia headings, Arial/Helvetica body, light theme by default with a dark-mode toggle saved in localStorage under the key elt101-theme so it matches the course homepage.',
+      'Accessibility: conform to WCAG 2.2 Level AA, including heading order and landmarks, a skip link, full keyboard operation with visible focus, 4.5:1 text contrast in both themes, no meaning conveyed by color alone, alt text for every diagram and schematic, no time limits, reduced-motion support, and reflow at 320 CSS pixels. Use second person, sentence-case headings, and plain language, and spell out abbreviations on first use.',
+      'Finish with a short report of keyboard, screen reader, zoom, and contrast checks, marking anything not verified [VERIFY].');
+    return lines.join('\n');
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    out.value = buildPrompt();
+    var type = form.querySelector('input[name="ptype"]:checked').value;
+    toolStatus.textContent = 'Prompt built for the ' + type + ' page of Lesson ' + document.getElementById('pt-num').value + '. It is in the text box above.';
+  });
+  document.getElementById('copy-prompt').addEventListener('click', function () {
+    if (!out.value) { out.value = buildPrompt(); }
+    var done = function () { toolStatus.textContent = 'Prompt copied to the clipboard.'; };
+    var fail = function () {
+      out.focus(); out.select();
+      toolStatus.textContent = 'The browser blocked copying. The prompt is selected; press Control+C, or Command+C on a Mac, to copy it.';
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(out.value).then(done, fail);
+    } else { fail(); }
+  });
+  out.value = buildPrompt();
+})();
+
+</script>
+</body>
+</html>
