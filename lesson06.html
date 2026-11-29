@@ -1,0 +1,2058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson 5: Components and Electrical Schematics | ELT101 Electricity and Electronics</title>
+<meta name="description" content="ELT101 Lesson 5: schematic symbols, reference designators, ground symbols, part markings, polarity, testing components with a power supply and multimeter, and tracing current paths.">
+<script>(function(){var t='light';try{var s=localStorage.getItem('elt101-theme');if(s==='dark'||s==='light'){t=s;}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#ffffff; --surface:#f3f6fb; --card:#ffffff; --header-bg:#ffffff;
+  --text:#1a2233; --heading:#10213f; --muted:#48536a;
+  --border:#d3dbe8; --border-strong:#8d98ae; --control-border:#6b7690; --input-bg:#ffffff;
+  --primary:#0047ab; --on-primary:#ffffff; --link:#0047ab;
+  --accent:#007a4d; --on-accent:#ffffff; --accent-brand:#00a86b; --accent-tint:#e7f6ee;
+  --focus:#c2410c; --dot:#c9d3e4; --footer-bg:#0d2b5c; --footer-text:#ffffff;
+  --d1:#0047ab; --d1-bg:#e7eefb; --d2:#006a43; --d2-bg:#e3f4ec; --d3:#8a4b00; --d3-bg:#fbefe0;
+  --d4:#6a3fb5; --d4-bg:#f0eafb; --d5:#b0233a; --d5-bg:#fbe8eb;
+  color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1623; --surface:#141d2d; --card:#182234; --header-bg:#111a29;
+  --text:#e8edf6; --heading:#f3f6fc; --muted:#aab5c9;
+  --border:#2e3b53; --border-strong:#7c89a3; --control-border:#8a96ad; --input-bg:#0f1623;
+  --primary:#8db8ff; --on-primary:#0f1623; --link:#9cc2ff;
+  --accent:#4fdba0; --on-accent:#0f1623; --accent-brand:#4fdba0; --accent-tint:#13302a;
+  --focus:#ffd166; --dot:#26324a; --footer-bg:#0a101b; --footer-text:#e8edf6;
+  --d1:#8db8ff; --d1-bg:#1a2a47; --d2:#5fd6a0; --d2-bg:#143328; --d3:#f2b766; --d3-bg:#34271a;
+  --d4:#c4a8ff; --d4-bg:#2a2245; --d5:#ff95a5; --d5-bg:#3a1d25;
+  color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f1623; --surface:#141d2d; --card:#182234; --header-bg:#111a29;
+  --text:#e8edf6; --heading:#f3f6fc; --muted:#aab5c9;
+  --border:#2e3b53; --border-strong:#7c89a3; --control-border:#8a96ad; --input-bg:#0f1623;
+  --primary:#8db8ff; --on-primary:#0f1623; --link:#9cc2ff;
+  --accent:#4fdba0; --on-accent:#0f1623; --accent-brand:#4fdba0; --accent-tint:#13302a;
+  --focus:#ffd166; --dot:#26324a; --footer-bg:#0a101b; --footer-text:#e8edf6;
+  --d1:#8db8ff; --d1-bg:#1a2a47; --d2:#5fd6a0; --d2-bg:#143328; --d3:#f2b766; --d3-bg:#34271a;
+  --d4:#c4a8ff; --d4-bg:#2a2245; --d5:#ff95a5; --d5-bg:#3a1d25;
+  color-scheme:dark;}
+html{scroll-padding-top:calc(5.5rem + env(safe-area-inset-top,0px));-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;font-size:1.0625rem;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--header-bg)}
+[hidden]{display:none!important}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;color:var(--heading);line-height:1.25;margin:0 0 .5em}
+h1{font-size:clamp(2rem,1.35rem + 2.6vw,3.1rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,1.25rem + 1vw,1.9rem)}
+h3{font-size:1.2rem}
+p{margin:0 0 .9em;max-width:70ch}
+a{color:var(--link);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.icon{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em}
+.wrap{max-width:76rem;margin:0 auto;padding:0 clamp(1rem,3vw,2rem)}
+.skip-link{position:absolute;left:1rem;top:-10rem;z-index:40;background:var(--primary);color:var(--on-primary);padding:.75rem 1rem;border-radius:.375rem;font-weight:700}
+.skip-link:focus{top:calc(.75rem + env(safe-area-inset-top,0px))}
+
+/* header */
+.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--header-bg);border-bottom:1px solid var(--border)}
+.header-inner{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;padding-top:.6rem;padding-bottom:.6rem}
+.code-badge{font-family:Georgia,serif;font-weight:700;font-size:1.05rem;background:var(--primary);color:var(--on-primary);padding:.3rem .65rem;border-radius:.35rem}
+.header-text{flex:1 1 16rem;min-width:0}
+.site-title{font-family:Georgia,serif;font-weight:700;font-size:1.15rem;color:var(--heading);margin:0;line-height:1.3}
+.site-meta{margin:0;font-size:.9rem;color:var(--muted)}
+.btn,.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:2.75rem;padding:.5rem 1rem;border-radius:.4rem;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none;line-height:1.2}
+.theme-toggle{background:var(--card);color:var(--text);border:2px solid var(--control-border)}
+.theme-toggle[aria-pressed="true"]{border-color:var(--primary)}
+@media (max-width:40rem),(max-height:32rem){.site-header{position:static}html{scroll-padding-top:1rem}}
+
+/* page nav */
+.page-nav{border-bottom:1px solid var(--border);background:var(--surface)}
+.page-nav ul{list-style:none;margin:0;padding:.35rem 0;display:flex;flex-wrap:wrap;gap:.15rem 1.1rem}
+.page-nav a{display:inline-block;padding:.45rem .1rem;font-weight:700;font-size:.95rem}
+
+/* hero */
+.hero{background-color:var(--surface);background-image:radial-gradient(var(--dot) 1.3px,transparent 1.6px);background-size:20px 20px;border-bottom:1px solid var(--border)}
+.hero-inner{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:2rem;align-items:center;padding-top:clamp(2rem,5vw,3.5rem);padding-bottom:clamp(2rem,5vw,3.5rem)}
+.hero-kicker{font-weight:700;color:var(--accent);margin-bottom:.35rem}
+.hero-summary{font-size:1.1rem}
+.hero-art{width:100%;height:auto;color:var(--primary)}
+.chips{list-style:none;margin:1.1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.chips li{background:var(--card);border:1px solid var(--border-strong);border-radius:999px;padding:.3rem .8rem;font-size:.92rem;font-weight:700}
+@media (max-width:52rem){.hero-inner{grid-template-columns:1fr}.hero-art{max-width:26rem}}
+
+/* sections */
+main section.block{padding:clamp(2rem,4vw,3rem) 0;border-bottom:1px solid var(--border)}
+.section-intro{color:var(--muted)}
+.section-toggle{display:inline-flex;align-items:center;gap:.6rem;background:none;border:0;padding:.2rem 0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:left;min-height:2.75rem}
+.section-toggle .chev{width:1.1em;height:1.1em}
+@media (prefers-reduced-motion:no-preference){.section-toggle .chev{transition:transform .2s ease}}
+.section-toggle[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+
+/* domain map */
+.domain-list{list-style:none;margin:0;padding:0;display:grid;gap:.85rem}
+.domain-row{display:grid;grid-template-columns:minmax(12rem,1fr) minmax(0,2fr);gap:.5rem 1.5rem;align-items:center;background:var(--card);border:1px solid var(--border);border-left:6px solid var(--dom);border-radius:.4rem;padding:.85rem 1rem}
+.domain-row h3{display:flex;align-items:center;gap:.5rem;margin:0;font-size:1.05rem;color:var(--dom)}
+.domain-range{margin:.15rem 0 0;font-size:.92rem;color:var(--muted)}
+.strip{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;margin-bottom:.45rem}
+.strip span{height:.7rem;border-radius:2px;background:var(--border)}
+.strip span.on{background:var(--dom)}
+.domain-links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.1rem 1rem;font-size:.95rem}
+.domain-links a{display:inline-block;padding:.2rem 0}
+@media (max-width:44rem){.domain-row{grid-template-columns:1fr}}
+.d1{--dom:var(--d1);--dom-bg:var(--d1-bg)}.d2{--dom:var(--d2);--dom-bg:var(--d2-bg)}.d3{--dom:var(--d3);--dom-bg:var(--d3-bg)}.d4{--dom:var(--d4);--dom-bg:var(--d4-bg)}.d5{--dom:var(--d5);--dom-bg:var(--d5-bg)}
+
+/* notice */
+.notice{background:var(--accent-tint);border:1px solid var(--accent);border-left:8px solid var(--accent);border-radius:.4rem;padding:1.25rem 1.4rem}
+.notice h2{display:flex;align-items:center;gap:.6rem;font-size:1.4rem}
+.notice ol{margin:0;padding-left:1.4rem}
+.notice li{margin:.35rem 0;max-width:70ch}
+
+/* finder */
+.finder{display:grid;gap:1rem;background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1.1rem 1.25rem}
+.field label,.field-label{display:block;font-weight:700;margin-bottom:.3rem}
+.hint{font-size:.92rem;color:var(--muted);margin:.3rem 0 0}
+input[type="search"],select,textarea{width:100%;font:inherit;color:var(--text);background:var(--input-bg);border:2px solid var(--control-border);border-radius:.4rem;padding:.55rem .7rem;min-height:2.75rem}
+.filter-group{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;border:0}
+.filter-btn{display:inline-flex;align-items:center;gap:.4rem;min-height:2.75rem;padding:.4rem .85rem;border-radius:999px;border:2px solid var(--control-border);background:var(--card);color:var(--text);font:inherit;font-size:.93rem;font-weight:700;cursor:pointer}
+.filter-btn[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.filter-btn[aria-pressed="true"]::before{content:"\2713";font-weight:700}
+.finder-foot{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center}
+.status{margin:0;font-weight:700}
+.btn-plain{background:none;border:2px solid var(--control-border);color:var(--text)}
+
+/* cards */
+.card-grid{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr))}
+.card{height:100%;display:flex;flex-direction:column;gap:.7rem;background:var(--card);border:1px solid var(--border);border-left:6px solid var(--dom);border-radius:.45rem;padding:1.1rem 1.15rem 1.2rem;scroll-margin-top:6rem}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.type-label{display:inline-flex;align-items:center;gap:.4rem;font-weight:700;font-size:.92rem;color:var(--muted)}
+.num-badge{display:inline-grid;place-items:center;min-width:2.4rem;height:2.4rem;padding:0 .4rem;border-radius:.4rem;background:var(--primary);color:var(--on-primary);font-family:Georgia,serif;font-weight:700;font-size:1.15rem}
+.card h3{margin:0;font-size:1.18rem}
+.card .subtitle{margin:-.35rem 0 0;font-style:italic;color:var(--muted)}
+.card p{margin:0}
+.domain-tag{display:inline-flex;align-items:center;gap:.35rem;align-self:flex-start;font-size:.86rem;font-weight:700;color:var(--dom);background:var(--dom-bg);border:1px solid var(--dom);border-radius:999px;padding:.12rem .6rem}
+.belongs{font-size:.93rem;color:var(--muted)}
+.mini-label{font-size:.86rem;font-weight:700;color:var(--muted);margin:0 0 .3rem!important}
+.terms,.outcome-badges{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem}
+.terms li{font-size:.86rem;background:var(--surface);border:1px solid var(--border);border-radius:.3rem;padding:.1rem .5rem}
+.ob{display:inline-block;font-size:.82rem;font-weight:700;border-radius:.3rem;padding:.08rem .45rem;border:1.5px solid var(--primary)}
+.ob-clo{color:var(--primary);background:var(--card)}
+.ob-plo{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.card-actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:.5rem;padding-top:.4rem}
+.btn-primary{background:var(--primary);color:var(--on-primary);border:2px solid var(--primary)}
+.btn-secondary{background:var(--card);color:var(--link);border:2px solid var(--control-border)}
+.btn-primary:hover,.btn-secondary:hover{text-decoration:underline}
+.empty{margin-top:1rem;font-weight:700}
+.platform{font-size:.86rem;color:var(--muted)}
+
+/* outcomes */
+.outcome-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:2rem}
+@media (max-width:56rem){.outcome-cols{grid-template-columns:1fr}}
+.outcome-list{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
+.outcome-list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.75rem;align-items:start;background:var(--card);border:1px solid var(--border);border-radius:.4rem;padding:.8rem .9rem}
+.o-badge{display:inline-grid;place-items:center;min-width:3.6rem;padding:.3rem .45rem;border-radius:.35rem;font-weight:700;font-size:.9rem;font-family:Georgia,serif}
+.o-badge.clo{border:2px solid var(--primary);color:var(--primary)}
+.o-badge.plo{background:var(--accent);color:var(--on-accent)}
+.o-text{margin:0 0 .25rem}
+.o-meta{margin:0;font-size:.92rem;color:var(--muted)}
+.o-meta a{display:inline-block;padding:.1rem 0}
+.not-targeted{opacity:1;background:var(--surface)!important}
+
+/* tables */
+.table-wrap{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;min-width:34rem;background:var(--card)}
+caption{text-align:left;font-weight:700;font-family:Georgia,serif;font-size:1.05rem;padding-bottom:.5rem;color:var(--heading)}
+th,td{border:1px solid var(--border-strong);padding:.6rem .7rem;text-align:left;vertical-align:top}
+thead th{background:var(--surface)}
+.placeholder{font-weight:700;color:var(--d5)}
+
+/* tools */
+.tool{background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1.25rem;display:grid;gap:1rem}
+.tool fieldset{border:1px solid var(--border-strong);border-radius:.4rem;padding:.6rem .9rem .8rem;margin:0}
+.tool legend{font-weight:700;padding:0 .3rem}
+.choice{display:flex;align-items:center;gap:.5rem;min-height:2.5rem}
+.choice input{width:1.25rem;height:1.25rem;accent-color:var(--primary);margin:0}
+.choice-row{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+.tool-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+textarea{min-height:16rem;line-height:1.5;font-size:.95rem;resize:vertical}
+
+/* accessibility */
+.a11y-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1.5rem}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:.45rem;padding:1.1rem 1.2rem}
+.panel ul,.panel ol{padding-left:1.25rem;margin:.3rem 0 .8rem}
+.panel li{margin:.25rem 0}
+.verify{font-weight:700;color:var(--d5)}
+
+/* footer */
+.site-footer{background:var(--footer-bg);color:var(--footer-text);padding:2rem 0}
+.site-footer a{color:var(--footer-text)}
+.site-footer p{margin:.25rem 0;max-width:none}
+.footer-grid{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;justify-content:space-between}
+.site-footer :focus-visible{outline-color:#ffd166}
+@media print{.site-header{position:static}.page-nav,.finder,.theme-toggle,.tool{display:none}}
+
+.table-wrap{position:relative}
+.nav-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.25rem 1.5rem}
+.crumbs,.nav-links{list-style:none;margin:0;padding:.35rem 0;display:flex;flex-wrap:wrap;gap:.15rem 1rem}
+.crumbs li+li::before{content:"/";margin-right:.6rem;color:var(--muted)}
+.crumbs a,.nav-links a{display:inline-block;padding:.45rem .1rem;font-weight:700;font-size:.95rem}
+.crumbs a[aria-current="page"]{color:var(--text);text-decoration:none}
+.lesson-hero .hero-inner{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.hero-badges{display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem;flex-wrap:wrap}
+.hero-badges .domain-tag{--dom:var(--d1);--dom-bg:var(--d1-bg)}
+.num-badge.big{min-width:3.2rem;height:3.2rem;font-size:1.6rem}
+.hero-sub{font-family:Georgia,serif;font-style:italic;font-size:1.2rem;color:var(--muted);margin-top:-.25rem}
+.hero-outcomes{margin-top:1rem}
+.callout{border:1px solid var(--border);border-left:8px solid var(--d5);background:var(--d5-bg);border-radius:.45rem;padding:1rem 1.25rem;margin:1.75rem 0}
+.callout h2,.callout h3{display:flex;align-items:center;gap:.5rem;font-size:1.25rem}
+.callout.tip{border-left-color:var(--primary);background:var(--d1-bg)}
+.lesson-layout{display:grid;grid-template-columns:17rem minmax(0,1fr);gap:2.5rem;align-items:start;padding-bottom:2rem}
+.roadmap{position:sticky;top:calc(5.75rem + env(safe-area-inset-top,0px));background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1rem;max-height:calc(100vh - 7rem);overflow:auto}
+.roadmap h2{font-size:1.15rem}
+.roadmap-list{margin:.5rem 0;padding-left:1.4rem}
+.roadmap-list li{margin:.15rem 0}
+.roadmap-list a{display:inline;padding:.15rem 0}
+.roadmap-list li{padding:.2rem 0}
+.rm-done{font-size:.85rem;font-weight:700;color:var(--accent)}
+progress{width:100%;height:.9rem;accent-color:var(--accent)}
+.progress-text{margin:.3rem 0 0;font-size:.9rem;font-weight:700}
+@media (max-width:64rem){.lesson-layout{grid-template-columns:minmax(0,1fr)}.roadmap{position:static;max-height:none}}
+.lesson-section{padding:2.25rem 0;border-bottom:1px solid var(--border);scroll-margin-top:6rem}
+.lesson-section h2{display:flex;align-items:center;gap:.75rem}
+.sec-num{display:inline-grid;place-items:center;flex:none;width:2.3rem;height:2.3rem;border-radius:50%;background:var(--primary);color:var(--on-primary);font-size:1.1rem}
+.lesson-section h3{margin-top:1.5rem}
+.scenario{background:var(--surface);border:1px solid var(--border);border-radius:.45rem;padding:1rem 1.2rem}
+.scenario h3{margin-top:0}
+.warmups{display:grid;gap:.6rem}
+.warmup{background:var(--card);border:1px solid var(--border-strong);border-radius:.4rem;padding:.2rem 1rem}
+.warmup summary{cursor:pointer;font-weight:700;padding:.6rem 0;min-height:2.75rem}
+.warmup p{margin:.25rem 0 .8rem}
+.objectives li{margin:.35rem 0;max-width:70ch}
+.done-row{display:flex;align-items:center;gap:.6rem;margin-top:1.5rem;padding:.6rem .9rem;background:var(--accent-tint);border:1px solid var(--accent);border-radius:.4rem;width:fit-content;max-width:100%}
+.done-row input{width:1.35rem;height:1.35rem;accent-color:var(--accent);margin:0}
+.done-row label{font-weight:700}
+.timeline{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:1.25rem;align-items:start}
+@media (max-width:48rem){.timeline{grid-template-columns:1fr}}
+.timeline-list{list-style:none;margin:0;padding:0 0 0 1rem;border-left:3px solid var(--border-strong);display:grid;gap:.35rem}
+.tl-btn{position:relative;display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;background:var(--card);color:var(--text);border:2px solid var(--border);border-radius:.4rem;padding:.4rem .7rem;font:inherit;cursor:pointer;min-height:2.75rem}
+.tl-btn::before{content:"";position:absolute;left:calc(-1rem - 9px);top:50%;width:13px;height:13px;margin-top:-6.5px;border-radius:50%;background:var(--card);border:3px solid var(--border-strong)}
+.tl-btn[aria-pressed="true"]{border-color:var(--primary);background:var(--d1-bg)}
+.tl-btn[aria-pressed="true"]::before{background:var(--primary);border-color:var(--primary)}
+.tl-btn-year{font-weight:700;font-size:.85rem;color:var(--muted)}
+.tl-btn-name{font-size:.95rem}
+.timeline-panel{position:sticky;top:7rem;background:var(--card);border:1px solid var(--border);border-top:6px solid var(--primary);border-radius:.45rem;padding:1.1rem 1.25rem}
+@media (max-width:48rem){.timeline-panel{position:static}}
+.tl-year{font-weight:700;color:var(--accent);margin-bottom:.2rem}
+.tl-unit{font-weight:700;background:var(--accent-tint);border-radius:.3rem;padding:.4rem .6rem}
+.tl-nav{display:flex;flex-wrap:wrap;gap:.5rem}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.explorer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:1.5rem;align-items:start;background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1.1rem}
+@media (max-width:48rem){.explorer{grid-template-columns:1fr}}
+.explorer fieldset,.sim fieldset,.tool-box fieldset{border:1px solid var(--border-strong);border-radius:.4rem;padding:.5rem .9rem .7rem;margin:0 0 .75rem}
+legend{font-weight:700;padding:0 .3rem}
+.choice{display:flex;align-items:center;gap:.5rem;min-height:2.5rem}
+.choice input{width:1.2rem;height:1.2rem;accent-color:var(--primary);margin:0;flex:none}
+.choice-row{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}
+.legend{list-style:none;margin:0;padding:0;font-size:.92rem}
+.legend li{display:flex;align-items:center;gap:.5rem}
+.legend svg{width:1.4rem;height:1.4rem}
+.atom-figure,.sim-figure,.res-figure,.graph-figure{margin:0}
+#atom-svg{width:100%;max-width:340px;display:block;margin:0 auto}
+.shell{fill:none;stroke:var(--border-strong);stroke-width:1.5}
+.valence-shell{stroke:var(--accent);stroke-dasharray:5 4}
+.e-inner{fill:var(--primary)}
+.e-valence{fill:var(--accent);stroke:var(--text);stroke-width:2}
+.nucleus{fill:var(--d3-bg);stroke:var(--d3);stroke-width:2}
+.nuc-sym{font:700 20px Georgia,serif;fill:var(--text)}
+.nuc-z{font:700 12px Arial,sans-serif;fill:var(--text)}
+figcaption{font-size:.95rem;margin-top:.5rem}
+.three-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem;margin:1.25rem 0}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.25rem;align-items:start;margin:1rem 0}
+.mini-card{background:var(--card);border:1px solid var(--border);border-radius:.45rem;padding:1rem 1.1rem}
+.mini-card h3{margin-top:0;font-size:1.08rem}
+.mini-card p:last-child,.mini-card ul:last-child,.mini-card ol:last-child{margin-bottom:0}
+.mini-card ul,.mini-card ol{padding-left:1.25rem}
+.mini-card li{margin:.25rem 0}
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:1.25rem;background:var(--card);border:1px solid var(--border);border-top:6px solid var(--d1);border-radius:.5rem;padding:1.1rem;margin:1rem 0 1.5rem}
+@media (max-width:52rem){.sim{grid-template-columns:1fr}}
+.sim .readouts{grid-column:1/-1}
+input[type="range"]{width:100%;min-height:2.75rem;accent-color:var(--primary)}
+output{font-weight:700;color:var(--primary)}
+#circuit-svg{width:100%;height:auto;display:block}
+.wire{fill:none;stroke:var(--text);stroke-width:3}
+.gap{fill:var(--card)}
+.part{fill:none;stroke:var(--text);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.part.hot{stroke:var(--d5);stroke-width:5}
+.meter{fill:var(--card);stroke:var(--text);stroke-width:3}
+.svg-label{font:700 18px Arial,sans-serif;fill:var(--text)}
+.svg-small{font:13px Arial,sans-serif;fill:var(--muted)}
+.electron{fill:var(--primary);stroke:var(--card);stroke-width:1.5}
+.flow-arrow{fill:var(--accent);stroke:var(--card);stroke-width:1}
+.readout-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.6rem;margin:0}
+.readout-list div{background:var(--surface);border:1px solid var(--border);border-radius:.4rem;padding:.5rem .7rem}
+.readout-list dt{font-size:.85rem;font-weight:700;color:var(--muted)}
+.readout-list dd{margin:0;font-family:Georgia,serif;font-size:1.35rem;font-weight:700}
+.rating{font-weight:700;margin:.75rem 0 .25rem;padding:.45rem .7rem;border-radius:.35rem}
+.rating.ok{background:var(--accent-tint);color:var(--text)}
+.rating.over{background:var(--d5-bg);color:var(--text);border-left:5px solid var(--d5)}
+.quantity-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem}
+.q-card{background:var(--card);border:1px solid var(--border);border-top:5px solid var(--primary);border-radius:.45rem;padding:1rem 1.1rem}
+.q-card h3{margin:0 0 .25rem}
+.q-meta{font-weight:700;font-size:.92rem;color:var(--accent);margin-bottom:.4rem}
+.q-card p{margin:0 0 .5rem}
+.axis{stroke:var(--border-strong);stroke-width:1.5}
+.dc-line{stroke:var(--primary);stroke-width:4}
+.ac-line{fill:none;stroke:var(--accent);stroke-width:4;stroke-dasharray:9 6}
+.worked{background:var(--surface);border-left:6px solid var(--primary);border-radius:.4rem;padding:1rem 1.2rem;margin:1.25rem 0}
+.worked h3{margin-top:0}
+.tool-box{background:var(--card);border:1px solid var(--border);border-top:6px solid var(--accent);border-radius:.5rem;padding:1.1rem 1.2rem;margin:1.25rem 0}
+.tool-box h3{margin-top:0}
+.conv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.9rem}
+input[type="text"]{width:100%;font:inherit;color:var(--text);background:var(--input-bg);border:2px solid var(--control-border);border-radius:.4rem;padding:.55rem .7rem;min-height:2.75rem}
+input[aria-invalid="true"]{border-color:var(--d5)}
+.error{color:var(--d5);font-weight:700;margin:.3rem 0 0}
+.conv-out,.res-out{margin-top:.9rem;background:var(--surface);border-radius:.4rem;padding:.75rem 1rem}
+.conv-out p,.res-out p{margin:.2rem 0}
+.conv-main{font-size:1.15rem}
+.inline-form{display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-end}
+.inline-form .field{flex:1 1 12rem}
+.practice-q{font-size:1.1rem}
+.feedback:empty{display:none}
+.feedback{margin-top:.75rem;border-radius:.4rem;padding:.6rem .9rem}
+.feedback p{margin:0}
+.fb-correct{background:var(--accent-tint);border-left:6px solid var(--accent)}
+.fb-wrong{background:var(--d5-bg);border-left:6px solid var(--d5)}
+.inline-fieldset{display:inline-block}
+.band-selects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.75rem;margin-bottom:.75rem}
+#res-svg,#rq-svg{width:100%;max-width:460px;display:block;margin:0 auto}
+.lead{stroke:#8a8f99;stroke-width:4;stroke-linecap:round}
+.res-body{fill:#e8d3a7;stroke:#6b5a3a;stroke-width:2}
+.band{stroke:#333;stroke-width:1}
+.answer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.5rem}
+.answer-btn{width:100%}
+.tool-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.75rem}
+.tool-actions .hint{margin:0}
+.cc-table{min-width:26rem}
+.swatch{display:inline-block;width:1.4rem;height:1.1rem;border:1px solid #333;border-radius:.2rem;margin-right:.5rem;vertical-align:-.2rem}
+.swatch.none{background:repeating-linear-gradient(45deg,transparent 0 3px,var(--border-strong) 3px 5px)}
+.scenarios{padding-left:1.4rem;display:grid;gap:.9rem}
+.scenario-item p{margin:0}
+.scenario-item .tool-actions{margin-top:.4rem}
+.esd{margin-top:1rem;border-left:6px solid var(--d4)}
+.verify{font-weight:700;color:var(--d5)}
+.flip-grid{list-style:none;margin:1rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,14rem),1fr));gap:.8rem}
+.flip-card{background:var(--card);border:2px solid var(--border-strong);border-radius:.5rem;overflow:hidden}
+.flip-card.open{border-color:var(--primary)}
+.flip{display:flex;flex-direction:column;gap:.25rem;width:100%;text-align:left;background:none;border:0;padding:.9rem 1rem;font:inherit;color:var(--text);cursor:pointer;min-height:4.5rem}
+.flip-term{font-family:Georgia,serif;font-weight:700;font-size:1.08rem}
+.flip-hint{font-size:.85rem;color:var(--link);font-weight:700;text-decoration:underline}
+.flip-def{margin:0;padding:.75rem 1rem 1rem;background:var(--d1-bg);border-top:1px solid var(--border)}
+@media (prefers-reduced-motion:no-preference){.flip-card.open .flip-def{animation:reveal .25s ease}@keyframes reveal{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+.quiz-q{border:1px solid var(--border);border-radius:.45rem;padding:.8rem 1rem 1rem;margin:0 0 1rem;background:var(--card)}
+.quiz-q legend{font-weight:700;padding:0 .3rem;max-width:100%}
+.qnum{display:inline-block;background:var(--primary);color:var(--on-primary);border-radius:.3rem;padding:0 .45rem;margin-right:.35rem;font-size:.85rem}
+.quiz-result p{font-size:1.1rem;margin-top:1rem}
+.next-steps{border-bottom:0}
+
+/* ---------- Lesson 5 additions ---------- */
+.hero-badges .domain-tag{--dom:var(--d2);--dom-bg:var(--d2-bg)}
+.sym{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.sym .fillc{fill:currentColor;stroke:none}
+.sym .thick{stroke-width:7;stroke-linecap:butt}
+.sym text{fill:currentColor;stroke:none;font:700 17px Arial,sans-serif}
+.phys{display:block;width:100%;height:auto}
+.mat{background:#e9edf2;border:1px solid #8d98ae;color:#1a2233}
+
+/* tabs */
+.tablist{display:flex;flex-wrap:wrap;gap:.4rem;border-bottom:2px solid var(--border-strong)}
+.tab{min-height:2.75rem;padding:.5rem 1rem;border:2px solid var(--control-border);border-bottom:0;border-radius:.4rem .4rem 0 0;background:var(--surface);color:var(--text);font:inherit;font-weight:700;cursor:pointer;margin-bottom:-2px}
+.tab[aria-selected="true"]{background:var(--card);border-color:var(--primary);color:var(--primary);box-shadow:inset 0 4px 0 var(--primary)}
+.tabpanel{background:var(--card);border:2px solid var(--border-strong);border-top:0;border-radius:0 0 .45rem .45rem;padding:1rem 1.1rem}
+.diagram{width:100%;height:auto;display:block;max-width:620px;margin:0 auto}
+.diagram-mat{border-radius:.4rem;padding:.5rem}
+.parts-table{min-width:30rem}
+
+/* pickers */
+.doc-pick{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.8rem}
+.pick-item{background:var(--card);border:1px solid var(--border);border-radius:.45rem;padding:.75rem 1rem}
+.pick-item p{margin:0 0 .45rem}
+.btn-row{display:flex;flex-wrap:wrap;gap:.5rem}
+
+/* component explorer */
+.comp-explorer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:1.25rem;align-items:start;background:var(--card);border:1px solid var(--border);border-top:6px solid var(--d2);border-radius:.5rem;padding:1.1rem;margin:1rem 0 1.5rem}
+@media (max-width:58rem){.comp-explorer{grid-template-columns:1fr}}
+.comp-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(7.6rem,1fr));gap:.45rem}
+.comp-btn{display:flex;flex-direction:column;align-items:center;gap:.25rem;width:100%;min-height:5rem;padding:.45rem .35rem;background:var(--surface);color:var(--text);border:2px solid var(--border);border-radius:.4rem;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;text-align:center;line-height:1.2}
+.comp-btn svg{width:4.4rem;height:2.2rem}
+.comp-btn:hover{border-color:var(--control-border)}
+.comp-btn[aria-pressed="true"]{border-color:var(--primary);background:var(--d1-bg)}
+.comp-detail h3{margin-top:0;font-size:1.35rem}
+.comp-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.75rem;margin:.5rem 0 1rem}
+.fig-box{margin:0;padding:.6rem;border-radius:.45rem;border:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between}
+.fig-box svg{width:100%;height:auto;display:block;max-height:8.5rem}
+.fig-box figcaption{margin-top:.35rem;font-size:.9rem;font-weight:700}
+.fig-sym{background:var(--surface);color:var(--text)}
+.fig-phys figcaption{color:#1a2233}
+.facts{display:grid;grid-template-columns:minmax(8.5rem,auto) minmax(0,1fr);gap:.45rem 1rem;margin:0}
+.facts dt{font-weight:700;color:var(--muted)}
+.facts dd{margin:0}
+@media (max-width:30rem){.facts{grid-template-columns:1fr}.facts dd{margin-bottom:.35rem}}
+.ref-table{min-width:46rem}
+.ref-table td svg{width:4.5rem;height:2.25rem;display:block;color:var(--text)}
+.ref-table td{font-size:.95rem}
+.contacts-row{display:flex;gap:1rem;flex-wrap:wrap}
+.contacts-row figure{margin:0;flex:1 1 6rem}
+
+/* speed round */
+.speed{background:var(--card);border:1px solid var(--border);border-top:6px solid var(--accent);border-radius:.5rem;padding:1.1rem 1.2rem;margin:1rem 0}
+.speed h3{margin-top:0}
+.speed-sym{display:grid;place-items:center;background:var(--surface);border:1px solid var(--border);border-radius:.45rem;padding:1rem;margin:.6rem 0;color:var(--text)}
+.speed-sym svg{width:min(100%,15rem);height:auto}
+.score-line{font-weight:700;margin:.5rem 0}
+
+/* designators + ground */
+.desig-rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.6rem;margin:.75rem 0}
+.desig-row{display:grid;grid-template-columns:3.6rem minmax(0,1fr);align-items:center;gap:.6rem;background:var(--card);border:1px solid var(--border);border-radius:.4rem;padding:.45rem .7rem}
+.desig-code{font-family:Georgia,serif;font-weight:700;font-size:1.25rem;color:var(--primary)}
+.row-mark{grid-column:1/-1;margin:0;font-size:.92rem;font-weight:700}
+.row-mark:empty{display:none}
+.ground-grid .mini-card svg{width:5.2rem;height:5.2rem;display:block;margin:0 auto .5rem;color:var(--text)}
+.ground-grid .mini-card h3{text-align:center}
+
+/* markings */
+.label-tag{display:inline-block;font-family:"Courier New",Courier,monospace;font-weight:700;font-size:1.15rem;background:#f4f1e6;color:#1a1a1a;border:1px solid #8a8370;border-radius:.3rem;padding:.15rem .6rem}
+.mark-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem;margin-top:1rem}
+.mark-card{background:var(--card);border:1px solid var(--border);border-radius:.45rem;padding:.9rem 1rem}
+.mark-card p{margin:.35rem 0 .6rem}
+.mark-card .choice{align-items:flex-start;min-height:2.2rem}
+.mark-card .choice input{margin-top:.2rem}
+.steps-out{margin:.4rem 0 0;padding-left:1.3rem}
+.steps-out li{margin:.2rem 0}
+
+/* polarity */
+.polar-grid .mini-card svg{width:100%;height:auto;max-height:7.5rem;display:block}
+.polar-figs{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.6rem;align-items:center}
+.polar-figs .sym-wrap{color:var(--text)}
+.polar-figs .mat{border-radius:.35rem;padding:.25rem}
+.polar-challenge{background:var(--card);border:1px solid var(--border);border-top:6px solid var(--d5);border-radius:.5rem;padding:1.1rem;margin:1.25rem 0}
+.polar-challenge h3{margin-top:0}
+#polar-svg{width:100%;max-width:560px;height:auto;display:block;margin:0 auto;color:var(--text)}
+
+/* bench */
+.bench{background:var(--card);border:1px solid var(--border);border-top:6px solid var(--d3);border-radius:.5rem;padding:1.1rem;margin:1rem 0 1.5rem}
+.bench-figure{margin:0 0 1rem}
+#bench-svg{width:100%;height:auto;display:block;border-radius:.4rem;background:#2d3643}
+.bench-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+.bench-controls fieldset{border:1px solid var(--border-strong);border-radius:.4rem;padding:.5rem .9rem .85rem;margin:0;min-width:0}
+.bench-controls select{margin-bottom:.4rem}
+.fn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 .75rem}
+.ctl-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+.btn-toggle[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.slider-label{display:flex;justify-content:space-between;gap:.5rem;font-weight:700;margin-top:.4rem}
+.bench .readout-list{margin-top:1rem}
+.bench .readout-list dd{font-size:1.15rem}
+.bench-notes{margin-top:1rem;border-left:6px solid var(--primary);background:var(--d1-bg);border-radius:.4rem;padding:.6rem .9rem}
+.bench-notes.warn{border-left-color:var(--d5);background:var(--d5-bg)}
+.bench-notes p{margin:.25rem 0}
+.tasks{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.9rem}
+.task{background:var(--surface);border:1px solid var(--border);border-radius:.45rem;padding:.8rem 1rem}
+.task h4{margin:0 0 .3rem;font-size:1.05rem}
+.task p{margin:0 0 .5rem}
+.unit-input{display:flex;align-items:center;gap:.5rem;max-width:15rem}
+.unit-input span{font-weight:700;white-space:nowrap}
+.task .inline-form{align-items:center}
+
+/* tracer */
+.tracer{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:1.25rem;align-items:start;background:var(--card);border:1px solid var(--border);border-top:6px solid var(--d2);border-radius:.5rem;padding:1.1rem;margin:1rem 0 1.5rem}
+@media (max-width:62rem){.tracer{grid-template-columns:1fr}}
+#ladder-svg{width:100%;height:auto;display:block;color:var(--text)}
+.w{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}
+.w.hot{stroke:var(--accent);stroke-width:5}
+@media (prefers-reduced-motion:no-preference){.w.hot{stroke-dasharray:10 7;animation:flow .9s linear infinite}@keyframes flow{to{stroke-dashoffset:-17}}}
+.lsym{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.lfill{fill:currentColor}
+.ltext{font:700 14px Arial,sans-serif;fill:currentColor}
+.lsmall{font:13px Arial,sans-serif;fill:var(--muted)}
+.hit{cursor:pointer}
+.hitbox{fill:transparent;stroke:none}
+.hit.sel .hitbox{fill:var(--d1-bg);stroke:var(--primary);stroke-width:2;stroke-dasharray:5 3}
+.glow{opacity:0}
+.glow.on{opacity:1}
+.coil-on{fill:var(--accent-tint)}
+.fuse-x{stroke:var(--d5);stroke-width:4;opacity:0}
+.fuse-x.on{opacity:1}
+.part-btns{display:flex;flex-wrap:wrap;gap:.35rem;list-style:none;margin:.5rem 0 0;padding:0}
+.part-btn{min-height:2.5rem;padding:.25rem .6rem;border:2px solid var(--control-border);background:var(--card);color:var(--text);border-radius:.35rem;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
+.part-btn[aria-pressed="true"]{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.info-panel{background:var(--surface);border:1px solid var(--border);border-top:5px solid var(--primary);border-radius:.45rem;padding:.9rem 1rem}
+.info-panel h4{margin:0 0 .3rem;font-size:1.1rem}
+.info-panel p{margin:.25rem 0}
+.trace-status{font-weight:700;background:var(--accent-tint);border-left:6px solid var(--accent);border-radius:.35rem;padding:.5rem .8rem;margin:.75rem 0}
+
+/* matching */
+.match-gallery{list-style:none;margin:1rem 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,9.5rem),1fr));gap:.6rem}
+.match-gallery figure{margin:0;border-radius:.4rem;padding:.35rem}
+.match-gallery figcaption{font-weight:700;text-align:center;color:#1a2233;font-family:Georgia,serif;font-size:1.1rem}
+.match-rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:.6rem}
+.match-row{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:.8rem;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:.4rem;padding:.5rem .8rem}
+.match-row svg{width:6rem;height:3rem;color:var(--text)}
+.match-row label{font-weight:700;display:block;margin-bottom:.2rem}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="i-lesson" viewBox="0 0 24 24"><path d="M3 5.5C3 4.7 3.7 4 4.5 4H10c1.1 0 2 .9 2 2v14c0-1.1-.9-2-2-2H3zM21 5.5c0-.8-.7-1.5-1.5-1.5H14c-1.1 0-2 .9-2 2v14c0-1.1.9-2 2-2h7z"/></symbol>
+<symbol id="i-activity" viewBox="0 0 24 24"><path d="M4 20l4.5-1L19 8.5 15.5 5 5 15.5zM13.5 7l3.5 3.5"/></symbol>
+<symbol id="i-lab" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6.5L4.6 18.4A1.8 1.8 0 0 0 6.2 21h11.6a1.8 1.8 0 0 0 1.6-2.6L14 9.5V3M7.2 15h9.6"/></symbol>
+<symbol id="i-d1" viewBox="0 0 24 24"><path d="M3 8h15v8H3zM18 11h2.5v2H18M6.5 10.5v3M5 12h3M12 12h3"/></symbol>
+<symbol id="i-d2" viewBox="0 0 24 24"><path d="M1.5 12h4l1.6-4 2.6 8 2.6-8 2.6 8 1.6-4h4"/></symbol>
+<symbol id="i-d3" viewBox="0 0 24 24"><path d="M2 12c1.7-6 3.3-6 5 0s3.3 6 5 0 3.3-6 5 0 3.3 6 5 0"/></symbol>
+<symbol id="i-d4" viewBox="0 0 24 24"><path d="M2 12h8M10 5.5v13M14 5.5v13M14 12h8"/></symbol>
+<symbol id="i-d5" viewBox="0 0 24 24"><path d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.3 15.3 21 21M8 10.5h5"/></symbol>
+<symbol id="i-theme" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-start" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19zM10 8l6 4-6 4z"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4.5M12 17.2v.3"/></symbol>
+</svg>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <span class="code-badge" aria-hidden="true">ELT101</span>
+    <div class="header-text">
+      <p class="site-title"><span class="sr-only">ELT101 </span>Lesson 5: Components and Electrical Schematics</p>
+      <p class="site-meta">Electricity and Electronics, section 170, spring 2027</p>
+    </div>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-theme"/></svg>Dark theme</button>
+  </div>
+</header>
+
+<nav class="page-nav" aria-label="Course">
+  <div class="wrap nav-row">
+    <ol class="crumbs">
+      <li><a href="index.html">Course home</a></li>
+      <li><a href="index.html#lessons">Lessons</a></li>
+      <li><a href="lesson05.html" aria-current="page">Lesson 5</a></li>
+    </ol>
+    <ul class="nav-links">
+      <li><a href="activity05.html">Activity 5</a></li>
+      <li><a href="lab05.html">Lab 5</a></li>
+      <li><a href="lesson06.html">Next: Lesson 6</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+  <section class="hero lesson-hero" aria-labelledby="page-title">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="hero-badges">
+          <span class="num-badge big" aria-hidden="true">5</span>
+          <p class="domain-tag d2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d2"/></svg><span class="sr-only">Content domain: </span>Circuit analysis and construction</p>
+        </div>
+        <h1 id="page-title"><span class="sr-only">Lesson 5: </span>Components and Electrical Schematics</h1>
+        <p class="hero-sub">Reading the language of circuits</p>
+        <p class="hero-summary">A schematic is a map written in symbols. In this lesson you learn to read that map: you name each component from its symbol and its part markings, find which way polarized parts go in, test real parts on a bench with a power supply and a multimeter, and trace current through an industrial control circuit.</p>
+        <h2 class="sr-only">Lesson facts</h2>
+        <ul class="chips">
+          <li>10 sections</li>
+          <li>8 learning objectives</li>
+          <li>12 interactive tools</li>
+          <li>10-question self-check</li>
+        </ul>
+        <div class="hero-outcomes">
+          <p class="mini-label" id="hero-out">Outcomes this lesson supports</p>
+          <ul class="outcome-badges" aria-labelledby="hero-out">
+            <li><span class="ob ob-clo"><span aria-hidden="true">CLO 1</span><span class="sr-only">Common Learning Outcome 1, Communication</span></span></li>
+            <li><span class="ob ob-clo"><span aria-hidden="true">CLO 2</span><span class="sr-only">Common Learning Outcome 2, Critical Thinking</span></span></li>
+            <li><span class="ob ob-plo"><span aria-hidden="true">PLO 9</span><span class="sr-only">Program Learning Outcome 9</span></span></li>
+          </ul>
+        </div>
+      </div>
+      <svg class="hero-art" viewBox="0 0 400 290" aria-hidden="true" focusable="false">
+        <g class="sym" transform="translate(30 20) scale(1.25)"><path d="M2 30H30l5-10 10 20 10-20 10 20 10-20 10 20 5-10H118"/></g>
+        <g class="sym" transform="translate(225 20) scale(1.25)"><path d="M2 30H54M54 12V48M72 12Q60 30 72 48M66 30H118"/><text x="36" y="18">+</text></g>
+        <path d="M105 92V140M300 92V128" stroke="var(--accent-brand)" stroke-width="3" stroke-dasharray="6 6"/>
+        <g transform="translate(25 140)">
+          <path d="M8 50H40M120 50H152" stroke="#8a8f99" stroke-width="4" stroke-linecap="round"/>
+          <rect x="40" y="34" width="80" height="32" rx="13" fill="#e8d3a7" stroke="#6b5a3a" stroke-width="2"/>
+          <rect x="52" y="34" width="9" height="32" fill="#fdd835"/><rect x="67" y="34" width="9" height="32" fill="#7b1fa2"/><rect x="82" y="34" width="9" height="32" fill="#d32f2f"/><rect x="102" y="34" width="9" height="32" fill="#c9a227"/>
+        </g>
+        <g transform="translate(225 130)">
+          <rect x="52" y="0" width="56" height="74" rx="7" fill="#1f4fa0" stroke="#0f2b5c" stroke-width="2"/>
+          <rect x="88" y="0" width="17" height="74" fill="#c9d6ea"/>
+          <text x="96.5" y="26" font-family="Arial" font-weight="700" font-size="18" fill="#1f4fa0" text-anchor="middle">−</text>
+          <text x="96.5" y="52" font-family="Arial" font-weight="700" font-size="18" fill="#1f4fa0" text-anchor="middle">−</text>
+          <path d="M66 74V112M98 74V100" stroke="#8a8f99" stroke-width="4" stroke-linecap="round"/>
+        </g>
+        <text x="105" y="280" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="currentColor">R1  4.7 kΩ</text>
+        <text x="300" y="280" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="currentColor">C1  100 µF</text>
+      </svg>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <aside class="callout safety-first" aria-labelledby="sf-title">
+      <h2 id="sf-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-warn"/></svg>Safety comes first</h2>
+      <p>Three bench habits apply to everything in this lesson: turn the power off before you measure resistance or continuity, discharge capacitors before you handle or test them, and check polarity before you apply power. A reversed electrolytic capacitor can overheat and vent. The test bench in section 7 lets you see why, safely.</p>
+    </aside>
+
+    <div class="lesson-layout">
+      <nav class="roadmap" aria-labelledby="roadmap-title">
+        <h2 id="roadmap-title">Lesson roadmap</h2>
+        <div class="progress-wrap">
+          <label for="lesson-progress" class="mini-label">Your progress</label>
+          <progress id="lesson-progress" max="10" value="0"></progress>
+          <p class="progress-text" id="progress-text" role="status" aria-live="polite">0 of 10 sections marked done.</p>
+        </div>
+        <ol class="roadmap-list" id="roadmap-list">
+<li><a href="#start">Why this matters and objectives</a> <span class="rm-done" id="rm-start" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#documents">Schematics, wiring diagrams, and parts lists</a> <span class="rm-done" id="rm-documents" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#components">Meet the components</a> <span class="rm-done" id="rm-components" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#designators">Reference designators and ground symbols</a> <span class="rm-done" id="rm-designators" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#markings">Reading part markings</a> <span class="rm-done" id="rm-markings" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#polarity">Polarity markings</a> <span class="rm-done" id="rm-polarity" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#bench">Test bench: power supply and multimeter</a> <span class="rm-done" id="rm-bench" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#trace">Trace a real schematic</a> <span class="rm-done" id="rm-trace" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#glossary">Key terms</a> <span class="rm-done" id="rm-glossary" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#quiz">Check your understanding</a> <span class="rm-done" id="rm-quiz" hidden><span aria-hidden="true">✓</span> done</span></li>
+        </ol>
+        <p class="hint">Check off each section when you finish it. Your progress is saved in this browser only.</p>
+      </nav>
+
+      <div class="lesson-content">
+
+        <!-- 1 -->
+        <section class="lesson-section" id="start" aria-labelledby="start-title">
+          <h2 id="start-title"><span class="sec-num" aria-hidden="true">1</span>Why this matters and what you will learn</h2>
+          <div class="scenario">
+            <h3>On the job</h3>
+            <p>A packaging line’s green RUN light won’t come on, but the conveyor runs. The print says the light, DS1, is fed through relay contact K1-2. Inside the panel you find a row of relays, a fuse block, and a dozen wires. The technician who reads the print, finds K1 on the DIN rail, and checks the right two terminals fixes it in ten minutes. That skill starts here: matching each symbol on paper to the part in your hand.</p>
+          </div>
+          <h3>Warm-up: what you already know</h3>
+          <p>Think about each question, then reveal a short answer.</p>
+          <div class="warmups">
+<details class="warmup"><summary>Why does a road map use symbols instead of photos of every building?</summary><p>Symbols leave out detail that doesn’t matter for finding your way. A schematic does the same thing: it shows how parts are connected, not what they look like or where they sit.</p></details>
+<details class="warmup"><summary>Flashlight batteries only work one way around. Why?</summary><p>A battery has a positive and a negative terminal, and many parts, such as LEDs, only conduct in one direction. Getting the direction right is called observing polarity, which you study in section 6.</p></details>
+<details class="warmup"><summary>In Lesson 1 you read resistor color codes. What other parts might carry markings?</summary><p>Almost all of them. Capacitors, fuses, relays, lamps, and diodes are marked with values, ratings, and polarity. Section 5 teaches you to decode them.</p></details>
+          </div>
+          <h3 id="objectives">Learning objectives</h3>
+          <p>By the end of this lesson, you will be able to:</p>
+          <ol class="objectives">
+            <li>Distinguish a schematic diagram, a wiring diagram, and a parts list, and choose the right one for a maintenance task.</li>
+            <li>Identify resistors, capacitors, inductors, switches, pushbuttons, fuses, lamps, relays, diodes, LEDs, and batteries by their schematic symbols.</li>
+            <li>State each component’s reference designator, unit of measure or rating, and purpose in a circuit.</li>
+            <li>Interpret earth, chassis, and signal ground symbols, and explain how ground symbols on one schematic relate to each other.</li>
+            <li>Decode common part markings, including capacitor and surface-mount codes, fuse ratings, and relay coil ratings.</li>
+            <li>Locate the polarity marking on electrolytic capacitors, diodes, LEDs, and batteries, and orient each part correctly.</li>
+            <li>Test components with a DC power supply and a digital multimeter, and decide from the readings whether a part is good.</li>
+            <li>Trace current paths on a schematic, predict which loads are on for a given switch and relay state, and match each symbol to its physical part.</li>
+          </ol>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-start" data-sec="start"><label for="done-start">I finished this section<span class="sr-only">: Why this matters and objectives</span></label></div>
+        </section>
+
+        <!-- 2 -->
+        <section class="lesson-section" id="documents" aria-labelledby="documents-title">
+          <h2 id="documents-title"><span class="sec-num" aria-hidden="true">2</span>Schematics, wiring diagrams, and parts lists</h2>
+          <p>Equipment usually ships with three related documents. They describe the <strong>same circuit</strong> in three ways, and each one answers a different question. Below is one simple circuit, a 12-volt battery that lights a lamp through a fuse and a switch, shown all three ways. Use the tabs, or the left and right arrow keys once a tab has focus.</p>
+
+          <div class="tablist" role="tablist" aria-label="Three views of the same circuit">
+            <button type="button" class="tab" role="tab" id="tab-sch" aria-selected="true" aria-controls="panel-sch">Schematic</button>
+            <button type="button" class="tab" role="tab" id="tab-wir" aria-selected="false" aria-controls="panel-wir" tabindex="-1">Wiring diagram</button>
+            <button type="button" class="tab" role="tab" id="tab-pl" aria-selected="false" aria-controls="panel-pl" tabindex="-1">Parts list</button>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="panel-sch" aria-labelledby="tab-sch" tabindex="0">
+            <svg class="diagram" viewBox="0 0 480 230" role="img" aria-labelledby="sch-desc" style="color:var(--text)">
+              <title id="sch-desc">Schematic: battery BT1, 12 volts, positive terminal at top, connects through fuse F1, 1 ampere, and open switch S1 to lamp DS1, which returns to the battery’s negative terminal.</title>
+              <g class="sym">
+                <path d="M60 96V40H130M190 40H243M287 40H370V102M370 138V195H60V126"/>
+                <path d="M40 96H80M40 116H80"/><path class="thick" d="M50 106H70M50 126H70"/>
+                <rect x="130" y="31" width="60" height="18"/><path d="M130 40H190"/>
+                <circle cx="246" cy="40" r="3"/><circle cx="284" cy="40" r="3"/><path d="M248 39L281 22"/>
+                <circle cx="370" cy="120" r="18"/><path d="M357.3 107.3L382.7 132.7M382.7 107.3L357.3 132.7"/>
+              </g>
+              <text x="26" y="100" class="ltext">+</text>
+              <text x="92" y="106" class="ltext">BT1</text><text x="92" y="124" class="lsmall">12 V</text>
+              <text x="160" y="22" class="ltext" text-anchor="middle">F1</text><text x="160" y="70" class="lsmall" text-anchor="middle">1 A</text>
+              <text x="265" y="14" class="ltext" text-anchor="middle">S1</text>
+              <text x="396" y="116" class="ltext">DS1</text><text x="396" y="134" class="lsmall">12 V 5 W</text>
+            </svg>
+            <p class="hint">A schematic shows <strong>how the circuit works electrically</strong>: every connection, every part by its symbol and reference designator. Parts are placed for easy reading, not where they sit in the box.</p>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="panel-wir" aria-labelledby="tab-wir" tabindex="0" hidden>
+            <div class="mat diagram-mat">
+            <svg class="diagram" viewBox="0 0 440 250" role="img" aria-labelledby="wir-desc">
+              <title id="wir-desc">Wiring diagram: a red wire runs from the battery positive post to an in-line fuse holder, then to terminal S1-1 of a toggle switch. A second red wire runs from S1-2 to lamp socket terminal DS1-1. A black wire runs from the battery negative post to DS1-2.</title>
+              <rect x="30" y="140" width="100" height="80" rx="6" fill="#2b2f36"/>
+              <text x="80" y="190" fill="#fff" font-family="Arial" font-weight="700" font-size="16" text-anchor="middle">12 V</text>
+              <circle cx="55" cy="140" r="9" fill="#c62828"/><circle cx="105" cy="140" r="9" fill="#222" stroke="#999"/>
+              <text x="36" y="146" font-family="Arial" font-weight="700" font-size="18" text-anchor="middle" fill="#c62828">+</text>
+              <text x="124" y="146" font-family="Arial" font-weight="700" font-size="18" text-anchor="middle" fill="#222">−</text>
+              <rect x="150" y="48" width="70" height="22" rx="10" fill="#333"/><rect x="168" y="52" width="34" height="14" rx="4" fill="#d7e8f5"/>
+              <text x="185" y="40" font-family="Arial" font-size="13" text-anchor="middle" fill="#1a2233">F1 holder</text>
+              <rect x="250" y="40" width="60" height="40" rx="4" fill="#3a3f45"/><path d="M280 40L292 18" stroke="#bbb" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="262" cy="86" r="5" fill="#c0a050"/><circle cx="298" cy="86" r="5" fill="#c0a050"/>
+              <text x="248" y="108" font-family="Arial" font-size="12" fill="#1a2233">S1-1</text><text x="290" y="108" font-family="Arial" font-size="12" fill="#1a2233">S1-2</text>
+              <circle cx="380" cy="160" r="22" fill="#fff8d0" stroke="#8899aa" stroke-width="2"/><rect x="364" y="182" width="32" height="20" fill="#b8bcc0"/>
+              <circle cx="368" cy="210" r="5" fill="#c0a050"/><circle cx="392" cy="210" r="5" fill="#c0a050"/>
+              <text x="336" y="234" font-family="Arial" font-size="12" fill="#1a2233">DS1-1</text><text x="388" y="234" font-family="Arial" font-size="12" fill="#1a2233">DS1-2</text>
+              <path d="M55 140C55 90 120 59 150 59M220 59C240 59 250 95 262 86" fill="none" stroke="#c62828" stroke-width="4"/>
+              <path d="M298 86C330 100 350 200 368 210" fill="none" stroke="#c62828" stroke-width="4"/>
+              <path d="M105 140C110 245 300 245 392 210" fill="none" stroke="#222" stroke-width="4"/>
+              <text x="100" y="116" font-family="Arial" font-size="12" fill="#a01818">Red 18 AWG</text>
+              <text x="150" y="206" font-family="Arial" font-size="12" fill="#222">Black 18 AWG</text>
+            </svg>
+            </div>
+            <p class="hint">A wiring diagram shows <strong>where things physically are and how the wires run</strong>: wire colors and gauges, terminal numbers, and part positions. Use it to build the circuit or find a specific wire.</p>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="panel-pl" aria-labelledby="tab-pl" tabindex="0" hidden>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Parts list, scrolls sideways on small screens">
+              <table class="parts-table">
+                <caption>Parts list for the lamp circuit</caption>
+                <thead><tr><th scope="col">Item</th><th scope="col">Reference designator</th><th scope="col">Qty</th><th scope="col">Description</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td>BT1</td><td>1</td><td>Battery, 12 V DC, sealed lead-acid, 7 Ah</td></tr>
+                  <tr><td>2</td><td>F1</td><td>1</td><td>Fuse, 1 A, fast-acting, 5 × 20 mm, with in-line holder</td></tr>
+                  <tr><td>3</td><td>S1</td><td>1</td><td>Toggle switch, SPST, contacts rated 6 A at 12 V DC</td></tr>
+                  <tr><td>4</td><td>DS1</td><td>1</td><td>Lamp, 12 V, 5 W, with socket</td></tr>
+                  <tr><td>5</td><td>—</td><td>2 m</td><td>Hook-up wire, 18 AWG, red and black</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="hint">A parts list, also called a bill of materials (BOM), ties each <strong>reference designator to an exact part</strong> with its value and ratings. Use it to order or replace a part.</p>
+          </div>
+
+          <h3>Which document would you grab?</h3>
+          <p>For each task, choose the document that answers it fastest.</p>
+          <ol class="doc-pick" id="doc-pick"></ol>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-documents" data-sec="documents"><label for="done-documents">I finished this section<span class="sr-only">: Schematics, wiring diagrams, and parts lists</span></label></div>
+        </section>
+
+        <!-- 3 -->
+        <section class="lesson-section" id="components" aria-labelledby="components-title">
+          <h2 id="components-title"><span class="sec-num" aria-hidden="true">3</span>Meet the components</h2>
+          <p>Every component has three identities you need to connect: its <strong>schematic symbol</strong> on the print, its <strong>physical appearance</strong> on the bench, and its <strong>value or rating</strong> with a unit of measure. Choose a component to see all three, plus its purpose and polarity.</p>
+          <div class="comp-explorer">
+            <div>
+              <h3 class="mini-label" id="comp-list-label">Components</h3>
+              <ul class="comp-list" id="comp-list" aria-labelledby="comp-list-label"></ul>
+            </div>
+            <div class="comp-detail" id="comp-detail" aria-live="polite"></div>
+          </div>
+
+          <h3>Quick reference</h3>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Component quick reference table, scrolls sideways on small screens">
+            <table class="ref-table">
+              <caption>Components, symbols, designators, and units</caption>
+              <thead><tr><th scope="col">Component</th><th scope="col">Symbol</th><th scope="col">Designator</th><th scope="col">Unit or rating</th><th scope="col">Purpose</th><th scope="col">Polarized?</th></tr></thead>
+              <tbody id="ref-body"></tbody>
+            </table>
+          </div>
+
+          <div class="speed" id="speed">
+            <h3>Speed round: name that symbol</h3>
+            <p>Ten symbols, untimed. Name each one. Getting fast at this is what lets you read a print at a glance.</p>
+            <div class="speed-sym" id="speed-sym" role="img" aria-label=""></div>
+            <p class="score-line" id="speed-prompt">Symbol 1 of 10: which component is this?</p>
+            <div class="answer-grid" id="speed-opts"></div>
+            <div class="feedback" id="speed-fb" role="status" aria-live="polite"></div>
+            <div class="tool-actions"><button type="button" class="btn btn-primary" id="speed-next" hidden>Next symbol</button><button type="button" class="btn btn-secondary" id="speed-restart">Start over</button><p class="score-line" id="speed-score">Score: 0 of 0</p></div>
+          </div>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-components" data-sec="components"><label for="done-components">I finished this section<span class="sr-only">: Meet the components</span></label></div>
+        </section>
+
+        <!-- 4 -->
+        <section class="lesson-section" id="designators" aria-labelledby="designators-title">
+          <h2 id="designators-title"><span class="sec-num" aria-hidden="true">4</span>Reference designators and ground symbols</h2>
+          <h3>Reference designators</h3>
+          <p>A <strong>reference designator</strong> is the short name printed next to each symbol, such as R3 or K1. The letter tells you the kind of part and the number tells you which one. The same designator appears on the parts list, on the circuit board silkscreen, and often on a label in the panel, so it is the thread that ties the documents to the hardware. Common letters follow the IEEE 315 and ASME Y14.44 standards.</p>
+          <div class="callout tip">
+            <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-warn"/></svg>Watch for “CR”</h3>
+            <p>On industrial ladder diagrams (NEMA style), CR means a <em>control relay</em>. On older electronics prints, CR meant a <em>diode</em> (crystal rectifier). Always check the symbol, not just the letters.</p>
+          </div>
+          <p>Practice: choose what each designator identifies.</p>
+          <div class="desig-rows" id="desig-rows"></div>
+          <div class="tool-actions"><button type="button" class="btn btn-primary" id="desig-check">Check my answers</button><button type="button" class="btn btn-secondary" id="desig-reset">Clear</button></div>
+          <div class="feedback" id="desig-fb" role="status" aria-live="polite"></div>
+
+          <h3>Ground symbols</h3>
+          <p>Ground symbols mark the circuit’s reference point, the place every voltage is measured from. They save drawing a return wire to every part. <strong>All ground symbols of the same type on one schematic are connected together</strong>, even though no wire is drawn between them.</p>
+          <div class="three-col ground-grid">
+            <article class="mini-card"><svg class="sym" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><path d="M30 2V26M12 26H48M18 35H42M24 44H36"/></svg><h3>Earth ground</h3><p>Three shrinking lines. A connection to the earth through the building’s grounding system. It protects people by giving fault current a path back to the source so the breaker or fuse opens.</p></article>
+            <article class="mini-card"><svg class="sym" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><path d="M30 2V26M10 26H50M10 26L3 40M30 26L23 40M50 26L43 40"/></svg><h3>Chassis (frame) ground</h3><p>A line with slanted legs. A connection to the metal enclosure or frame. In panels, the frame is bonded to earth ground through the equipment grounding conductor.</p></article>
+            <article class="mini-card"><svg class="sym" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><path d="M30 2V26M14 26H46L30 46Z"/></svg><h3>Signal ground (common)</h3><p>A triangle. The 0-volt return of a circuit, often labeled 0 V or COM. It may or may not be tied to earth, so check the print before assuming.</p></article>
+          </div>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-designators" data-sec="designators"><label for="done-designators">I finished this section<span class="sr-only">: Reference designators and ground symbols</span></label></div>
+        </section>
+
+        <!-- 5 -->
+        <section class="lesson-section" id="markings" aria-labelledby="markings-title">
+          <h2 id="markings-title"><span class="sec-num" aria-hidden="true">5</span>Reading part markings</h2>
+          <p>Parts are too small to print “one hundred nanofarads,” so manufacturers use short codes. You already know the resistor color code from Lesson 1. The most common code after that is the <strong>three-digit code</strong> used on ceramic capacitors, surface-mount resistors, and small inductors:</p>
+          <div class="worked">
+            <h3>The three-digit code</h3>
+            <p>The first two digits are the significant figures. The third digit is the number of zeros to add. The result is in <strong>picofarads</strong> for capacitors, <strong>ohms</strong> for resistors, and <strong>microhenries</strong> for inductors.</p>
+            <p>Example: a ceramic capacitor marked <span class="label-tag">104</span> is 10 followed by 4 zeros = 100,000 picofarads = 100 nanofarads = 0.1 microfarad. A trailing letter gives tolerance: J is plus or minus 5%, K is 10%, M is 20%. On resistors, an R marks the decimal point: 4R7 means 4.7 ohms.</p>
+          </div>
+          <div class="tool-box">
+            <h3>Code decoder</h3>
+            <div class="inline-form">
+              <div class="field"><label for="code-in">Marking</label><input type="text" id="code-in" value="104" autocomplete="off" spellcheck="false" aria-describedby="code-hint code-err"><p class="hint" id="code-hint">Try 104, 473J, 222, 4R7, 101, or 1002.</p><p class="error" id="code-err" hidden></p></div>
+              <div class="field"><label for="code-type">Part type</label><select id="code-type"><option value="cap">Capacitor (picofarads)</option><option value="res">Surface-mount resistor (ohms)</option><option value="ind">Inductor (microhenries)</option></select></div>
+              <button type="button" class="btn btn-primary" id="code-go">Decode</button>
+            </div>
+            <div class="conv-out" id="code-out" aria-live="polite"></div>
+          </div>
+
+          <h3>Read the label</h3>
+          <p>Real parts carry ratings, not just values. Read each label and choose the best answer.</p>
+          <div class="mark-grid" id="mark-grid"></div>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-markings" data-sec="markings"><label for="done-markings">I finished this section<span class="sr-only">: Reading part markings</span></label></div>
+        </section>
+
+        <!-- 6 -->
+        <section class="lesson-section" id="polarity" aria-labelledby="polarity-title">
+          <h2 id="polarity-title"><span class="sec-num" aria-hidden="true">6</span>Polarity markings</h2>
+          <p>A <strong>polarized</strong> part works only when it is installed one way around. Its <strong>polarity marking</strong> tells you which lead goes toward the more positive point. Resistors, ceramic capacitors, fuses, lamps, and most switches are not polarized. These are:</p>
+          <div class="two-col polar-grid" id="polar-grid"></div>
+
+          <div class="polar-challenge">
+            <h3>Orient the parts</h3>
+            <p>This circuit should light LED D1, and C1 smooths the battery voltage. Two parts were installed by someone in a hurry. Flip any part you think is backward, then apply power.</p>
+            <svg id="polar-svg" viewBox="0 0 540 260" role="img" aria-labelledby="polar-title"><title id="polar-title">Polarity challenge circuit</title><g id="polar-g"></g></svg>
+            <div class="tool-actions">
+              <button type="button" class="btn btn-secondary" id="flip-c1">Flip C1</button>
+              <button type="button" class="btn btn-secondary" id="flip-d1">Flip D1</button>
+              <button type="button" class="btn btn-primary" id="polar-power">Apply power</button>
+            </div>
+            <p id="polar-state" class="hint"></p>
+            <div class="feedback" id="polar-fb" role="status" aria-live="polite"></div>
+          </div>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-polarity" data-sec="polarity"><label for="done-polarity">I finished this section<span class="sr-only">: Polarity markings</span></label></div>
+        </section>
+
+        <!-- 7 -->
+        <section class="lesson-section" id="bench" aria-labelledby="bench-title">
+          <h2 id="bench-title"><span class="sec-num" aria-hidden="true">7</span>Test bench: power supply and multimeter</h2>
+          <p>Symbols and markings tell you what a part <em>should</em> be. A test tells you what it <em>is</em>. Two instruments do most of the work:</p>
+          <div class="two-col">
+            <div class="mini-card"><h3>Digital multimeter (DMM)</h3><ul><li><strong>Resistance (Ω), continuity, diode test, capacitance:</strong> power <em>off</em>, leads <em>across</em> the part. The meter supplies its own small test current.</li><li><strong>DC volts:</strong> leads <em>across</em> the part (in parallel).</li><li><strong>DC amperes:</strong> meter <em>in series</em>, in the current path. Its mA input is fused at 400 mA.</li><li>Red lead is positive, black (COM) is negative.</li></ul></div>
+            <div class="mini-card"><h3>DC power supply</h3><ul><li><strong>Voltage knob</strong> sets the output voltage.</li><li><strong>Current-limit knob</strong> sets the most current the supply will deliver. Set it low first to protect parts.</li><li><strong>CV</strong> (constant voltage) means the part draws less than the limit. <strong>CC</strong> (constant current) means it hit the limit, and the supply lowered its voltage.</li></ul></div>
+          </div>
+
+          <div class="bench" id="bench-box">
+            <figure class="bench-figure">
+              <svg id="bench-svg" viewBox="0 0 900 400" aria-hidden="true" focusable="false"></svg>
+              <figcaption class="sr-only">The bench drawing is visual only. Every reading appears as text in the readouts below.</figcaption>
+            </figure>
+            <div class="bench-controls">
+              <fieldset>
+                <legend>Part on the bench</legend>
+                <label for="b-part" class="field-label">Component</label>
+                <select id="b-part"></select>
+                <div id="b-relay-wrap" hidden><label for="b-tp" class="field-label">Meter leads on</label><select id="b-tp"><option value="coil">Coil terminals</option><option value="no">COM and NO contacts</option><option value="nc">COM and NC contacts</option></select></div>
+                <div class="ctl-row">
+                  <button type="button" class="btn btn-secondary" id="b-rev">Turn part around</button>
+                  <button type="button" class="btn btn-secondary" id="b-sw" hidden aria-pressed="false">Toggle switch: off</button>
+                  <button type="button" class="btn btn-secondary" id="b-dis" hidden>Discharge capacitor</button>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>DC power supply</legend>
+                <label for="b-v" class="slider-label"><span>Voltage set</span><output id="b-v-out" for="b-v">5.0 V</output></label>
+                <input type="range" id="b-v" min="0" max="30" step="0.1" value="5">
+                <label for="b-i" class="slider-label"><span>Current limit</span><output id="b-i-out" for="b-i">0.100 A</output></label>
+                <input type="range" id="b-i" min="0.005" max="1" step="0.005" value="0.1">
+                <div class="ctl-row"><button type="button" class="btn btn-secondary btn-toggle" id="b-on" aria-pressed="false">Output off</button></div>
+              </fieldset>
+              <fieldset>
+                <legend>Digital multimeter</legend>
+                <div class="fn-grid" role="radiogroup" aria-label="Meter function">
+                  <div class="choice"><input type="radio" name="b-fn" id="fn-ohm" value="ohm" checked><label for="fn-ohm">Resistance (Ω)</label></div>
+                  <div class="choice"><input type="radio" name="b-fn" id="fn-cont" value="cont"><label for="fn-cont">Continuity</label></div>
+                  <div class="choice"><input type="radio" name="b-fn" id="fn-diode" value="diode"><label for="fn-diode">Diode test</label></div>
+                  <div class="choice"><input type="radio" name="b-fn" id="fn-cap" value="cap"><label for="fn-cap">Capacitance</label></div>
+                  <div class="choice"><input type="radio" name="b-fn" id="fn-vdc" value="vdc"><label for="fn-vdc">DC volts</label></div>
+                  <div class="choice"><input type="radio" name="b-fn" id="fn-adc" value="adc"><label for="fn-adc">DC milliamps</label></div>
+                </div>
+                <p class="field-label" id="conn-label">Meter connection</p>
+                <div class="choice-row" role="radiogroup" aria-labelledby="conn-label">
+                  <div class="choice"><input type="radio" name="b-conn" id="conn-across" value="across" checked><label for="conn-across">Across the part</label></div>
+                  <div class="choice"><input type="radio" name="b-conn" id="conn-series" value="series"><label for="conn-series">In series</label></div>
+                </div>
+                <div class="ctl-row"><button type="button" class="btn btn-secondary" id="b-swap" aria-pressed="false">Swap meter leads</button></div>
+              </fieldset>
+            </div>
+            <dl class="readout-list" aria-live="polite">
+              <div><dt>Meter reads</dt><dd id="r-meter">—</dd></div>
+              <div><dt>Supply output</dt><dd id="r-supply">—</dd></div>
+              <div><dt>Supply mode</dt><dd id="r-mode">—</dd></div>
+              <div><dt>Part status</dt><dd id="r-part">—</dd></div>
+            </dl>
+            <div class="bench-notes" id="b-notes"></div>
+            <div class="tool-actions"><button type="button" class="btn btn-secondary" id="b-reset">Reset the bench and replace damaged parts</button></div>
+          </div>
+
+          <h3>Bench tasks</h3>
+          <p>Use the bench to answer each task. Each check tells you why the reading makes sense.</p>
+          <ol class="tasks" id="tasks"></ol>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-bench" data-sec="bench"><label for="done-bench">I finished this section<span class="sr-only">: Test bench</span></label></div>
+        </section>
+
+        <!-- 8 -->
+        <section class="lesson-section" id="trace" aria-labelledby="trace-title">
+          <h2 id="trace-title"><span class="sec-num" aria-hidden="true">8</span>Trace a real schematic</h2>
+          <p>This is a typical 24-volt DC start/stop control circuit. Read it like a ladder: power comes down the left side, flows across each rung through switches and contacts, passes through a load, and returns on the right to 0 V. Relay contacts are always drawn in the <strong>de-energized</strong> (shelf) state, even when the relay is on.</p>
+          <div class="tracer">
+            <div>
+              <svg id="ladder-svg" viewBox="0 0 760 480" role="img" aria-labelledby="ladder-title"><title id="ladder-title">24-volt start/stop relay circuit. Use the part buttons to explore it; the status line describes what is energized.</title>
+                <defs>
+                  <radialGradient id="g-lamp"><stop offset="0" stop-color="#ffe066"/><stop offset="1" stop-color="#ffe066" stop-opacity="0"/></radialGradient>
+                  <radialGradient id="g-led"><stop offset="0" stop-color="#ff5252"/><stop offset="1" stop-color="#ff5252" stop-opacity="0"/></radialGradient>
+                </defs>
+                <g id="hits"></g>
+                <!-- wires -->
+                <path class="w" id="w-t1" d="M50 216V40H75"/>
+                <path class="w" id="w-t2" d="M135 40H155"/>
+                <path class="w" id="w-t3" d="M211 40H260"/>
+                <path class="w" id="w-c1a" d="M232 40V228"/>
+                <path class="w" id="w-c1b" d="M232 237V440"/>
+                <path class="w" id="lr1" d="M260 40V110"/><path class="w" id="lr2" d="M260 110V230"/><path class="w" id="lr3" d="M260 230V300"/><path class="w" id="lr4" d="M260 300V370"/>
+                <path class="w" id="rr1" d="M700 110V230"/><path class="w" id="rr2" d="M700 230V300"/><path class="w" id="rr3" d="M700 300V370"/><path class="w" id="rr4" d="M700 370V440"/>
+                <path class="w" id="w-bot" d="M700 440H50V264"/>
+                <path class="w" id="r1a" d="M260 110H293"/>
+                <path class="w" id="r1b" d="M347 110H393"/>
+                <path class="w" id="r1d" d="M447 110H570"/>
+                <path class="w" id="r1g" d="M620 110H700"/>
+                <path class="w" id="s1" d="M375 110V160H405"/><path class="w" id="s2" d="M421 160H470V110"/>
+                <path class="w" id="d2a" d="M540 110V170H574"/><path class="w" id="d2b" d="M602 170H640V110"/>
+                <path class="w" id="r2a" d="M260 230H330"/><path class="w" id="r2b" d="M346 230H580"/><path class="w" id="r2c" d="M620 230H700"/>
+                <path class="w" id="r3a" d="M260 300H330"/><path class="w" id="r3b" d="M346 300H580"/><path class="w" id="r3c" d="M620 300H700"/>
+                <path class="w" id="r4a" d="M260 370H330"/><path class="w" id="r4b" d="M410 370H570"/><path class="w" id="r4c" d="M598 370H700"/>
+                <!-- symbols -->
+                <circle class="lsym" cx="50" cy="240" r="24"/><text class="ltext" x="50" y="236" text-anchor="middle">+</text><text class="ltext" x="50" y="256" text-anchor="middle">−</text>
+                <rect class="lsym" x="85" y="31" width="40" height="18"/><path class="lsym" d="M75 40H135"/>
+                <path class="fuse-x" id="fuse-x" d="M95 26L115 54M115 26L95 54"/>
+                <path class="lsym" d="M155 40a7 7 0 0 1 14 0a7 7 0 0 1 14 0a7 7 0 0 1 14 0a7 7 0 0 1 14 0"/>
+                <path class="lsym" d="M217 228H247M217 240Q232 234 247 240"/><text class="ltext" x="208" y="222">+</text>
+                <circle class="lsym" cx="296" cy="110" r="3"/><circle class="lsym" cx="344" cy="110" r="3"/>
+                <g id="s1-bar"><path class="lsym" d="M288 115H352M320 115V90M310 90H330"/></g>
+                <circle class="lsym" cx="396" cy="110" r="3"/><circle class="lsym" cx="444" cy="110" r="3"/>
+                <g id="s2-bar"><path class="lsym" d="M388 98H452M420 98V80M410 80H430"/></g>
+                <rect class="lsym" id="k1-coil" x="570" y="96" width="50" height="28"/>
+                <path class="lsym" d="M405 146V174M421 146V174"/>
+                <path class="lsym" d="M574 156V184"/><path class="lfill" d="M602 156V184L574 170Z"/>
+                <path class="lsym" d="M330 216V244M346 216V244"/>
+                <path class="lsym" d="M330 286V314M346 286V314M324 318L352 282"/>
+                <circle class="glow" id="glow-ds1" cx="600" cy="230" r="34" fill="url(#g-lamp)"/>
+                <circle class="lsym" cx="600" cy="230" r="20"/><path class="lsym" d="M585.9 215.9L614.1 244.1M614.1 215.9L585.9 244.1"/>
+                <circle class="glow" id="glow-ds2" cx="600" cy="300" r="34" fill="url(#g-lamp)"/>
+                <circle class="lsym" cx="600" cy="300" r="20"/><path class="lsym" d="M585.9 285.9L614.1 314.1M614.1 285.9L585.9 314.1"/>
+                <path class="lsym" d="M330 370l5-10 10 20 10-20 10 20 10-20 10 20 10-20 10 20 5-10"/>
+                <circle class="glow" id="glow-d1" cx="584" cy="370" r="28" fill="url(#g-led)"/>
+                <path class="lfill" d="M570 356V384L598 370Z"/><path class="lsym" d="M598 356V384M588 352l9-11M597 357l9-11"/>
+                <path class="lfill" d="M597 341l-6 1 4 5zM606 346l-6 1 4 5z"/>
+                <path class="lsym" d="M380 440V452M366 452H394L380 468Z"/>
+                <!-- labels -->
+                <text class="ltext" x="82" y="236">PS1</text><text class="lsmall" x="82" y="254">24 V DC</text>
+                <text class="ltext" x="105" y="22" text-anchor="middle">F1</text><text class="lsmall" x="105" y="68" text-anchor="middle">1 A</text>
+                <text class="ltext" x="183" y="22" text-anchor="middle">L1</text><text class="lsmall" x="183" y="62" text-anchor="middle">1 mH</text>
+                <text class="ltext" x="205" y="262" text-anchor="end">C1</text><text class="lsmall" x="205" y="280" text-anchor="end">100 µF</text>
+                <text class="ltext" x="320" y="76" text-anchor="middle">S1 STOP</text>
+                <text class="ltext" x="420" y="68" text-anchor="middle">S2 START</text>
+                <text class="ltext" x="595" y="88" text-anchor="middle">K1</text>
+                <text class="ltext" x="413" y="192" text-anchor="middle">K1-1</text>
+                <text class="ltext" x="588" y="204" text-anchor="middle">D2</text>
+                <text class="ltext" x="292" y="222" text-anchor="middle">K1-2</text>
+                <text class="ltext" x="292" y="292" text-anchor="middle">K1-3</text>
+                <text class="ltext" x="626" y="222">DS1</text><text class="lsmall" x="626" y="252">RUN</text>
+                <text class="ltext" x="626" y="292">DS2</text><text class="lsmall" x="626" y="322">STOPPED</text>
+                <text class="ltext" x="370" y="350" text-anchor="middle">R1</text><text class="lsmall" x="370" y="398" text-anchor="middle">2.2 kΩ</text>
+                <text class="ltext" x="584" y="404" text-anchor="middle">D1</text><text class="lsmall" x="584" y="420" text-anchor="middle">POWER</text>
+                <text class="lsmall" x="404" y="466">0 V common</text>
+              </svg>
+              <div class="tool-actions">
+                <button type="button" class="btn btn-primary" id="t-start">Press START (S2)</button>
+                <button type="button" class="btn btn-secondary" id="t-stop">Press STOP (S1)</button>
+                <button type="button" class="btn btn-secondary" id="t-fuse" aria-pressed="false">Open fuse F1</button>
+              </div>
+              <p class="trace-status" id="t-status" role="status" aria-live="polite"></p>
+            </div>
+            <div>
+              <h3 class="mini-label" id="pb-label">Parts on this schematic</h3>
+              <ul class="part-btns" id="part-btns" aria-labelledby="pb-label"></ul>
+              <div class="info-panel" id="t-info" aria-live="polite" style="margin-top:.9rem"></div>
+            </div>
+          </div>
+
+          <h3>Predict, then test</h3>
+          <p>Answer from the schematic first. Then use the buttons above to check your prediction.</p>
+          <form id="pred-form" novalidate>
+            <div id="pred-items"></div>
+            <div class="tool-actions"><button type="submit" class="btn btn-primary">Check my predictions</button></div>
+            <div id="pred-result" role="status" aria-live="polite"></div>
+          </form>
+
+          <h3>Match each symbol to its part</h3>
+          <p>The parts below came out of this panel. Match each schematic symbol to the lettered part.</p>
+          <ul class="match-gallery" id="match-gallery"></ul>
+          <div class="match-rows" id="match-rows"></div>
+          <div class="tool-actions"><button type="button" class="btn btn-primary" id="match-check">Check my matches</button><button type="button" class="btn btn-secondary" id="match-reset">Clear</button></div>
+          <div class="feedback" id="match-fb" role="status" aria-live="polite"></div>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-trace" data-sec="trace"><label for="done-trace">I finished this section<span class="sr-only">: Trace a real schematic</span></label></div>
+        </section>
+
+        <!-- 9 -->
+        <section class="lesson-section" id="glossary" aria-labelledby="glossary-title">
+          <h2 id="glossary-title"><span class="sec-num" aria-hidden="true">9</span>Key terms</h2>
+          <p>Say the definition to yourself before you flip each card. Retrieving it from memory is what makes it stick.</p>
+          <div class="tool-actions"><button type="button" class="btn btn-secondary" id="flip-all" aria-pressed="false">Show all definitions</button></div>
+          <ul class="flip-grid" id="flip-grid"></ul>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-glossary" data-sec="glossary"><label for="done-glossary">I finished this section<span class="sr-only">: Key terms</span></label></div>
+        </section>
+
+        <!-- 10 -->
+        <section class="lesson-section" id="quiz" aria-labelledby="quiz-title">
+          <h2 id="quiz-title"><span class="sec-num" aria-hidden="true">10</span>Check your understanding</h2>
+          <p>Ten questions, no time limit, and you can retry as often as you like. This self-check does not count toward your grade.</p>
+          <form id="quiz-form" novalidate>
+            <div id="quiz-items"></div>
+            <div class="tool-actions">
+              <button type="submit" class="btn btn-primary">Check my answers</button>
+              <button type="button" class="btn btn-secondary" id="quiz-reset">Clear and try again</button>
+            </div>
+            <div class="quiz-result" id="quiz-result" role="status" aria-live="polite"></div>
+          </form>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-quiz" data-sec="quiz"><label for="done-quiz">I finished this section<span class="sr-only">: Check your understanding</span></label></div>
+        </section>
+
+        <section class="lesson-section next-steps" id="next" aria-labelledby="next-title">
+          <h2 id="next-title">Next steps</h2>
+          <ul class="card-grid">
+            <li><article class="card d2"><div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"/></svg>Activity 5</span></div><h3>Schematic symbol scavenger hunt</h3><p>Find, name, and describe the components and current paths in a set of schematics.</p><div class="card-actions"><a class="btn btn-primary" href="activity05.html">Open activity<span class="sr-only"> 5: Schematic symbol scavenger hunt</span></a></div></article></li>
+            <li><article class="card d2"><div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 5</span></div><h3>From schematic to simulation</h3><p>Recreate a circuit from its schematic in TinkerCad, label every part, and confirm it works as the schematic predicts.</p><div class="card-actions"><a class="btn btn-primary" href="lab05.html">Open lab<span class="sr-only"> 5: From schematic to simulation</span></a></div></article></li>
+            <li><article class="card d2"><div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lesson"/></svg>Lesson 6</span></div><h3>Continue the course</h3><p>Carry your schematic-reading skills into the next lesson.</p><div class="card-actions"><a class="btn btn-primary" href="lesson06.html">Open lesson 6</a><a class="btn btn-secondary" href="index.html">Course home</a></div></article></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p><strong>ELT101: Electricity and Electronics</strong>, Lesson 5 of 16</p>
+      <p>Moraine Valley Community College, Palos Hills, Illinois</p>
+      <p>Computer Integrated Technologies, Industrial Maintenance Technician Certificate</p>
+    </div>
+    <div>
+      <p>Hybrid. 16 lessons over eight weeks, March 22 to May 12, 2027</p>
+      <p><a href="index.html">Course home</a></p>
+      <p><a href="index.html#accessibility">Accessibility and accommodations contact</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function sr(vis, spoken) { return '<span aria-hidden="true">' + vis + '</span><span class="sr-only">' + spoken + '</span>'; }
+  function storeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function storeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* unavailable */ } }
+  function fb(el, ok, html) {
+    el.className = 'feedback ' + (ok ? 'fb-correct' : 'fb-wrong');
+    el.innerHTML = '<p><strong>' + (ok ? 'Correct.' : 'Not quite.') + '</strong> ' + html + '</p>';
+  }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+
+  /* ---------- Theme (shared key with the course homepage) ---------- */
+  var themeBtn = $('theme-toggle');
+  function applyTheme(t) { root.setAttribute('data-theme', t); themeBtn.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false'); }
+  applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+  themeBtn.addEventListener('click', function () {
+    var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(t); storeSet('elt101-theme', t);
+  });
+
+  /* ---------- Progress ---------- */
+  var PKEY = 'elt101-l05-progress';
+  var boxes = document.querySelectorAll('.done-box');
+  var done = [];
+  try { done = JSON.parse(storeGet(PKEY) || '[]') || []; } catch (e) { done = []; }
+  function renderProgress() {
+    var n = 0;
+    each(boxes, function (b) {
+      var id = b.getAttribute('data-sec'), on = done.indexOf(id) > -1;
+      b.checked = on; $('rm-' + id).hidden = !on; if (on) { n++; }
+    });
+    $('lesson-progress').value = n;
+    var msg = n + ' of ' + boxes.length + ' sections marked done.' + (n === boxes.length ? ' Lesson complete. Nice work.' : '');
+    if ($('progress-text').textContent !== msg) { $('progress-text').textContent = msg; }
+  }
+  each(boxes, function (b) {
+    b.addEventListener('change', function () {
+      var id = b.getAttribute('data-sec');
+      done = done.filter(function (x) { return x !== id; });
+      if (b.checked) { done.push(id); }
+      storeSet(PKEY, JSON.stringify(done)); renderProgress();
+    });
+  });
+  renderProgress();
+
+  /* ---------- Engineering formatting ---------- */
+  var PFX = [{ p: 'M', e: 6, w: 'mega' }, { p: 'k', e: 3, w: 'kilo' }, { p: '', e: 0, w: '' }, { p: 'm', e: -3, w: 'milli' }, { p: 'µ', e: -6, w: 'micro' }, { p: 'n', e: -9, w: 'nano' }, { p: 'p', e: -12, w: 'pico' }];
+  var UNAME = { 'Ω': 'ohms', 'F': 'farads', 'H': 'henries', 'V': 'volts', 'A': 'amperes', 'W': 'watts' };
+  function trim(n, sig) { return String(Number(n.toPrecision(sig || 4))); }
+  function eng(v, unit, sig) {
+    if (v === 0) { return { t: '0 ' + unit, s: '0 ' + UNAME[unit] }; }
+    var a = Math.abs(v), P = PFX[PFX.length - 1];
+    for (var i = 0; i < PFX.length; i++) { if (a >= Math.pow(10, PFX[i].e) * 0.99995) { P = PFX[i]; break; } }
+    var n = trim(v / Math.pow(10, P.e), sig);
+    var spoken = (n + ' ' + P.w + UNAME[unit]).replace('kiloohms', 'kilohms').replace('megaohms', 'megohms');
+    return { t: n + ' ' + P.p + unit, s: spoken };
+  }
+  function engHTML(v, unit, sig) { var e = eng(v, unit, sig); return sr(esc(e.t), esc(e.s)); }
+
+  /* ---------- Schematic symbols (viewBox 0 0 120 60) ---------- */
+  var SYM = {
+    res: '<path d="M2 30H30l5-10 10 20 10-20 10 20 10-20 10 20 5-10H118"/>',
+    resIEC: '<path d="M2 30H35M85 30H118"/><rect x="35" y="20" width="50" height="20"/>',
+    pot: '<path d="M2 30H30l5-10 10 20 10-20 10 20 10-20 10 20 5-10H118M60 58V46"/><path class="fillc" d="M60 39l-6 9h12z"/>',
+    potIEC: '<path d="M2 30H35M85 30H118M60 58V49"/><rect x="35" y="20" width="50" height="20"/><path class="fillc" d="M60 41l-6 9h12z"/>',
+    cap: '<path d="M2 30H54M66 30H118M54 12V48M66 12V48"/>',
+    ecap: '<path d="M2 30H54M54 12V48M72 12Q60 30 72 48M66 30H118"/><text x="36" y="19">+</text>',
+    ind: '<path d="M2 30H25a7 7 0 0 1 14 0a7 7 0 0 1 14 0a7 7 0 0 1 14 0a7 7 0 0 1 14 0a7 7 0 0 1 14 0H118"/>',
+    sw: '<path d="M2 30H37M83 30H118M42 29L77 13"/><circle cx="40" cy="30" r="3"/><circle cx="80" cy="30" r="3"/>',
+    pbno: '<path d="M2 30H37M83 30H118M32 19H88M60 19V6M50 6H70"/><circle cx="40" cy="30" r="3"/><circle cx="80" cy="30" r="3"/>',
+    pbnc: '<path d="M2 30H37M83 30H118M32 35H88M60 35V8M50 8H70"/><circle cx="40" cy="30" r="3"/><circle cx="80" cy="30" r="3"/>',
+    fuse: '<path d="M2 30H118"/><rect x="35" y="21" width="50" height="18"/>',
+    lamp: '<path d="M2 30H42M78 30H118M47.3 17.3L72.7 42.7M72.7 17.3L47.3 42.7"/><circle cx="60" cy="30" r="18"/>',
+    lampANSI: '<path d="M2 30H42M78 30H118M42 30H52V26a8 8 0 0 1 16 0V30H78"/><circle cx="60" cy="30" r="18"/>',
+    coil: '<path d="M2 30H40M80 30H118"/><rect x="40" y="17" width="40" height="26"/>',
+    coilNEMA: '<path d="M2 30H44M76 30H118"/><circle cx="60" cy="30" r="16"/><text x="60" y="36" text-anchor="middle" style="font-size:13px">CR</text>',
+    no: '<path d="M2 30H52M68 30H118M52 14V46M68 14V46"/>',
+    nc: '<path d="M2 30H52M68 30H118M52 14V46M68 14V46M44 50L76 10"/>',
+    diode: '<path d="M2 30H45M75 30H118M75 15V45"/><path class="fillc" d="M45 15V45L75 30Z"/>',
+    led: '<path d="M2 30H45M75 30H118M75 15V45M65 12L75 2M74 18L84 8"/><path class="fillc" d="M45 15V45L75 30Z M77 0l-7 1.5 5.5 5.5zM86 6l-7 1.5 5.5 5.5z"/>',
+    batt: '<path d="M2 30H50M50 12V48M70 12V48M80 30H118"/><path class="thick" d="M60 21V39M80 21V39"/><text x="35" y="17">+</text>'
+  };
+  function symSvg(key, extra) { return '<svg class="sym" viewBox="-4 -4 128 68" aria-hidden="true" focusable="false"' + (extra || '') + '>' + SYM[key] + '</svg>'; }
+
+  /* ---------- Physical drawings (viewBox 0 0 160 100) ----------
+     Each returns {svg, t1, t2}. t1 is the + / anode / lead 1 terminal. flip mirrors text back when the part is turned around. */
+  function T(x, y, s, size, fill, flip, extra) {
+    return '<text x="' + x + '" y="' + y + '" font-family="Arial,sans-serif" font-weight="700" font-size="' + size + '" fill="' + fill + '" text-anchor="middle"' + (flip ? ' transform="matrix(-1 0 0 1 ' + (2 * x) + ' 0)"' : '') + (extra || '') + '>' + s + '</text>';
+  }
+  var LEAD = 'stroke="#8a8f99" stroke-width="4" stroke-linecap="round" fill="none"';
+  var BANDC = { yellow: '#fdd835', violet: '#7b1fa2', brown: '#6d4c41', black: '#212121', red: '#d32f2f', gold: '#c9a227', orange: '#ef6c00' };
+  var PHYS = {
+    res: function (o) {
+      var b = (o.bands || ['yellow', 'violet', 'red', 'gold']), xs = [52, 66, 80, 102], h = '';
+      b.forEach(function (c, i) { h += '<rect x="' + xs[i] + '" y="36" width="8" height="28" fill="' + BANDC[c] + '"/>'; });
+      return { svg: '<path d="M8 50H40M120 50H152" ' + LEAD + '/><rect x="40" y="36" width="80" height="28" rx="12" fill="#e8d3a7" stroke="#6b5a3a" stroke-width="2"/>' + h, t1: [8, 50], t2: [152, 50] };
+    },
+    pot: function (o) {
+      return { svg: '<path d="M55 70V96M80 70V96M105 70V96" ' + LEAD + '/><rect x="42" y="38" width="76" height="34" rx="4" fill="#3d6fb6" stroke="#1d3f73" stroke-width="2"/><circle cx="80" cy="30" r="16" fill="#cfd5dc" stroke="#666" stroke-width="2"/><path d="M80 18V42" stroke="#555" stroke-width="4"/>' + T(80, 64, '10K', 13, '#fff', o.flip), t1: [55, 96], t2: [105, 96] };
+    },
+    cer: function (o) {
+      var dmg = o.dmg ? '<circle cx="80" cy="38" r="26" fill="#3a2a18" opacity=".6"/>' : '';
+      return { svg: '<path d="M70 60V96M90 60V96" ' + LEAD + '/><circle cx="80" cy="38" r="26" fill="#d98b2b" stroke="#8a5216" stroke-width="2"/>' + dmg + T(80, 44, '104', 17, '#3a2208', o.flip), t1: [70, 96], t2: [90, 96] };
+    },
+    elec: function (o) {
+      var top = o.dmg ? '<path d="M56 10Q80 -6 104 10" fill="#1f4fa0" stroke="#0f2b5c" stroke-width="2"/><path d="M68 6l24 0" stroke="#e53935" stroke-width="3"/>' : '';
+      return { svg: '<path d="M68 70V98M94 70V86" ' + LEAD + '/><rect x="56" y="8" width="48" height="62" rx="6" fill="#1f4fa0" stroke="#0f2b5c" stroke-width="2"/><rect x="88" y="8" width="14" height="62" fill="#c9d6ea"/>' + top +
+        T(95, 26, '−', 16, '#1f4fa0', o.flip) + T(95, 46, '−', 16, '#1f4fa0', o.flip) + T(95, 64, '−', 16, '#1f4fa0', o.flip) +
+        T(71, 34, '100µF', 10, '#fff', o.flip) + T(71, 50, '25V', 11, '#fff', o.flip), t1: [68, 98], t2: [94, 86] };
+    },
+    ind: function () {
+      var h = '';
+      for (var i = 0; i < 16; i++) { var a = i / 16 * Math.PI * 2, c = Math.cos(a), s = Math.sin(a); h += '<path d="M' + (80 + 17 * c).toFixed(1) + ' ' + (40 + 17 * s).toFixed(1) + 'L' + (80 + 35 * c).toFixed(1) + ' ' + (40 + 35 * s).toFixed(1) + '" stroke="#b87333" stroke-width="3"/>'; }
+      return { svg: '<path d="M60 66V96M100 66V96" ' + LEAD + '/><circle cx="80" cy="40" r="26" fill="none" stroke="#4a4f57" stroke-width="16"/>' + h, t1: [60, 96], t2: [100, 96] };
+    },
+    sw: function (o) {
+      var lever = o.on ? 'M80 30L98 6' : 'M80 30L62 6';
+      return { svg: '<path d="M62 76V96M98 76V96" ' + LEAD + '/><rect x="48" y="40" width="64" height="38" rx="4" fill="#33373d"/><rect x="70" y="28" width="20" height="12" fill="#9aa0a6"/><path d="' + lever + '" stroke="#c9ced4" stroke-width="7" stroke-linecap="round"/>' + T(80, 64, o.on ? 'ON' : 'OFF', 12, '#fff', o.flip), t1: [62, 96], t2: [98, 96] };
+    },
+    pb: function (o) {
+      return { svg: '<path d="M62 78V96M98 78V96" ' + LEAD + '/><rect x="50" y="56" width="60" height="24" rx="3" fill="#555b63"/><circle cx="80" cy="34" r="28" fill="#b8bec6" stroke="#6b7280" stroke-width="2"/><circle cx="80" cy="34" r="19" fill="' + (o.color || '#2e7d32') + '"/>', t1: [62, 96], t2: [98, 96] };
+    },
+    fuse: function (o) {
+      var wire = o.dmg ? '<path d="M46 50Q58 46 70 47M90 46Q102 47 114 50" stroke="#555" stroke-width="1.6" fill="none"/><ellipse cx="80" cy="48" rx="14" ry="8" fill="#555" opacity=".45"/>' : '<path d="M46 50Q80 40 114 50" stroke="#555" stroke-width="1.6" fill="none"/>';
+      return { svg: '<path d="M8 50H28M132 50H152" ' + LEAD + '/><rect x="40" y="34" width="80" height="32" rx="4" fill="#d7ebfa" fill-opacity=".8" stroke="#7a8a99" stroke-width="2"/>' + wire + '<rect x="28" y="30" width="18" height="40" rx="2" fill="#c0c4c8" stroke="#7a7f86"/><rect x="114" y="30" width="18" height="40" rx="2" fill="#c0c4c8" stroke="#7a7f86"/>' + T(80, 82, 'F500mA 250V', 11, '#1a2233', o.flip), t1: [8, 50], t2: [152, 50] };
+    },
+    lamp: function (o) {
+      var b = o.glow || 0, glow = b > 0.02 ? '<circle cx="80" cy="36" r="44" fill="#ffe066" opacity="' + Math.min(0.9, b * 0.8).toFixed(2) + '"/>' : '';
+      var fil = o.dmg ? '<path d="M70 44l3-10 3 10M84 34l3 10 3-10" stroke="#6b4f2a" stroke-width="2" fill="none"/>' : '<path d="M70 44l3-10 3 10 3-10 3 10 3-10 3 10" stroke="' + (b > 0.05 ? '#fff4c2' : '#6b4f2a') + '" stroke-width="2" fill="none"/>';
+      return { svg: glow + '<path d="M72 78V96M88 78V96" ' + LEAD + '/><ellipse cx="80" cy="36" rx="24" ry="27" fill="' + (o.dmg ? '#c8ccd0' : (b > 0.05 ? '#fff6c8' : '#eef4fa')) + '" stroke="#8899aa" stroke-width="2"/>' + fil + '<rect x="67" y="60" width="26" height="18" fill="#b8bcc0"/><path d="M67 65H93M67 71H93" stroke="#8a8f94" stroke-width="2"/>', t1: [72, 96], t2: [88, 96] };
+    },
+    relay: function (o) {
+      var pins = '<path d="M54 74V96M67 74V96M80 74V96M93 74V96M106 74V96" ' + LEAD + '/>';
+      return { svg: pins + '<rect x="40" y="12" width="80" height="62" rx="4" fill="#2a5db0" stroke="#173a73" stroke-width="2"/>' + T(80, 34, 'COIL 12VDC', 10, '#fff', o.flip) + T(80, 50, '10A 250VAC', 10, '#fff', o.flip) + (o.on ? '<circle cx="110" cy="20" r="4" fill="#7dff9e"/>' : ''), t1: [54, 96], t2: [106, 96], com: [80, 96], no: [67, 96], nc: [93, 96] };
+    },
+    led: function (o) {
+      var b = o.glow || 0, glow = b > 0.02 ? '<circle cx="80" cy="30" r="40" fill="#ff5252" opacity="' + Math.min(0.85, b * 0.85).toFixed(2) + '"/>' : '';
+      var dome = o.dmg ? '#5d2020' : (b > 0.05 ? '#ff6e6e' : '#d32f2f');
+      return { svg: glow + '<path d="M72 56V98M88 56V86" ' + LEAD + '/><path d="M64 50V26a16 16 0 0 1 32 0V50Z" fill="' + dome + '" stroke="#8e1b1b" stroke-width="1.5"/><path d="M60 50H96V56H60Z" fill="#b71c1c"/>' + (o.dmg ? '<circle cx="80" cy="24" r="5" fill="#2a1a10"/>' : ''), t1: [72, 98], t2: [88, 86] };
+    },
+    diode: function () {
+      return { svg: '<path d="M8 50H50M110 50H152" ' + LEAD + '/><rect x="50" y="40" width="60" height="20" rx="3" fill="#222"/><rect x="98" y="40" width="7" height="20" fill="#d9d9d9"/>', t1: [8, 50], t2: [152, 50] };
+    },
+    batt: function (o) {
+      return { svg: '<rect x="38" y="20" width="84" height="64" rx="6" fill="#2b2f36"/><rect x="38" y="20" width="84" height="18" fill="#f2a900"/>' + T(80, 66, '9V', 20, '#fff', o.flip) + '<circle cx="62" cy="14" r="7" fill="#b8bcc0" stroke="#666"/><path d="M92 8l8 0 4 6-4 6-8 0-4-6z" fill="#b8bcc0" stroke="#666"/>' + T(62, 34, '+', 14, '#2b2f36', o.flip), t1: [62, 12], t2: [96, 12] };
+    }
+  };
+  function physSvg(key, o, label) {
+    var d = PHYS[key](o || {});
+    return '<svg class="phys" viewBox="0 0 160 100" ' + (label ? 'role="img" aria-label="' + esc(label) + '"' : 'aria-hidden="true" focusable="false"') + '>' + d.svg + '</svg>';
+  }
+
+  /* ---------- Component data ---------- */
+  var COMP = [
+    { id: 'res', name: 'Fixed resistor', sym: 'res', alt: 'resIEC', altLbl: 'IEC style (rectangle)', phys: 'res', des: 'R', unit: 'ohm (Ω); also rated in watts', unitShort: 'ohm (Ω)', purpose: 'Limits current and divides voltage. It turns the energy it takes into heat.', marks: 'Color bands on through-hole parts (Lesson 1); a 3- or 4-digit code such as 472 on surface-mount parts.', polar: 'No. It works either way around.', job: 'Sets the current through a panel LED or scales a sensor signal.', symDesc: 'a zigzag line between two leads', phDesc: 'Tan cylinder with four colored bands and a lead at each end.', polarized: false },
+    { id: 'pot', name: 'Potentiometer', sym: 'pot', alt: 'potIEC', altLbl: 'IEC style', phys: 'pot', des: 'R or RV (VR on some prints)', unit: 'ohm (Ω), the end-to-end resistance', unitShort: 'ohm (Ω)', purpose: 'An adjustable resistor. The arrow is a wiper that slides along the resistance to set a voltage or a speed.', marks: 'Value printed or coded on the body, such as 10K or 103.', polar: 'No, but the wiper is always the middle terminal.', job: 'Speed-adjust knob on a small motor drive.', symDesc: 'a zigzag with an arrow pointing at it', phDesc: 'Blue square body with a round shaft and three pins.', polarized: false },
+    { id: 'cap', name: 'Ceramic capacitor', sym: 'cap', phys: 'cer', des: 'C', unit: 'farad (F); practical values in µF, nF, and pF', unitShort: 'farad (F)', purpose: 'Stores energy in an electric field between two plates. It blocks steady DC, passes changing signals, and filters noise.', marks: 'Three-digit code in picofarads, such as 104 = 0.1 µF, plus a tolerance letter and voltage rating.', polar: 'No.', job: 'Noise filter right next to a sensor or chip power pin.', symDesc: 'two straight parallel plates', phDesc: 'Orange disc printed 104 with two leads.', polarized: false },
+    { id: 'ecap', name: 'Electrolytic capacitor', sym: 'ecap', phys: 'elec', des: 'C', unit: 'farad (F), usually microfarads (µF), plus a voltage rating', unitShort: 'farad (F)', purpose: 'A large-value capacitor that smooths DC supply voltage and stores energy for short bursts.', marks: 'Value and maximum voltage printed on the sleeve, such as 100 µF 25 V. A stripe of minus signs marks the negative lead.', polar: 'Yes. The + plate is the straight one. The stripe and the shorter lead are negative. Reversed, it can overheat and vent.', job: 'Bulk filter on the output of a 24 V DC power supply.', symDesc: 'one straight plate and one curved plate with a plus sign', phDesc: 'Blue cylinder with a light stripe of minus signs; one leg shorter.', polarized: true },
+    { id: 'ind', name: 'Inductor (coil)', sym: 'ind', phys: 'ind', des: 'L', unit: 'henry (H); practical values in mH and µH', unitShort: 'henry (H)', purpose: 'Stores energy in a magnetic field and opposes changes in current. Used to filter and to smooth current.', marks: 'Value printed or coded in microhenries (101 = 100 µH), or color bands like a resistor.', polar: 'No.', job: 'Filter choke in a DC supply or a drive’s input filter.', symDesc: 'a row of loops or humps', phDesc: 'Gray ring wrapped with copper wire, two leads.', polarized: false },
+    { id: 'sw', name: 'Toggle switch (SPST)', sym: 'sw', phys: 'sw', des: 'S or SW', unit: 'No unit of its own; contacts rated in amperes and volts', unitShort: 'rated in A and V', purpose: 'Opens or closes a current path by hand. SPST means single pole, single throw: one path, on or off.', marks: 'Contact rating stamped on the body, such as 6A 125VAC.', polar: 'No, though DC ratings are lower than AC ratings.', job: 'Local power switch on a control box.', symDesc: 'a hinged line lifted away from a contact', phDesc: 'Dark body with a metal lever and two solder lugs.', polarized: false },
+    { id: 'pb', name: 'Pushbutton (NO and NC)', sym: 'pbno', alt: 'pbnc', altLbl: 'Normally closed (NC) version', phys: 'pb', des: 'S (PB on ladder diagrams)', unit: 'No unit of its own; contacts rated in amperes and volts', unitShort: 'rated in A and V', purpose: 'A momentary switch. Normally open (NO) closes only while pressed, like START. Normally closed (NC) opens while pressed, like STOP.', marks: 'Contact block labels: NO contacts often numbered 3–4, NC contacts 1–2.', polar: 'No.', job: 'Green START and red STOP buttons on a machine.', symDesc: 'a bar with a push stem above two contacts', phDesc: 'Round green button in a metal collar with two terminals.', polarized: false },
+    { id: 'fuse', name: 'Fuse', sym: 'fuse', phys: 'fuse', des: 'F', unit: 'Rated in amperes (A), with a maximum voltage and a speed', unitShort: 'rated in A', purpose: 'A thin link that melts and opens the circuit when current exceeds its rating, protecting wires and parts.', marks: 'Speed letter (F = fast-acting, T = time-delay), current, and voltage, such as F500mA 250V.', polar: 'No.', job: 'Branch protection in a control panel fuse block.', symDesc: 'a rectangle with a line running through it', phDesc: 'Glass tube with metal end caps and a thin wire inside.', polarized: false },
+    { id: 'lamp', name: 'Lamp (indicator)', sym: 'lamp', alt: 'lampANSI', altLbl: 'Incandescent style (filament loop)', phys: 'lamp', des: 'DS (also PL or LT on some prints)', unit: 'Rated in volts (V) and watts (W) or amperes (A)', unitShort: 'rated in V and W', purpose: 'Converts electrical energy to light to show a machine’s state.', marks: 'Voltage and current or wattage, such as 12V 0.1A or 28V 40mA.', polar: 'No for incandescent lamps. LED-type pilot lights are polarized on DC.', job: 'Green RUN and red FAULT pilot lights on a panel door.', symDesc: 'a circle with an X inside', phDesc: 'Small glass bulb with a filament and a metal base.', polarized: false },
+    { id: 'relay', name: 'Relay', sym: 'coil', alt: 'coilNEMA', altLbl: 'Ladder (NEMA) style coil', phys: 'relay', des: 'K (CR on ladder diagrams)', unit: 'Coil rated in volts, such as 12 VDC; contacts rated in amperes', unitShort: 'coil V, contacts A', purpose: 'An electrically operated switch. Current in the coil makes a magnetic field that moves the contacts, so a small signal can switch a larger load.', marks: 'Coil voltage and contact rating on the case, plus a pin diagram.', polar: 'Coil usually not, unless it has a built-in diode or LED.', job: 'Interposing relay between a PLC output and a motor starter.', symDesc: 'a rectangle for the coil; contacts drawn separately as two parallel lines', phDesc: 'Blue box marked COIL 12VDC with five pins.', polarized: false },
+    { id: 'diode', name: 'Diode', sym: 'diode', phys: 'diode', des: 'D (CR on older prints)', unit: 'Rated in forward current (A) and peak reverse voltage (V)', unitShort: 'rated in A and V', purpose: 'A one-way valve for current: it conducts from anode to cathode and blocks the other way.', marks: 'Part number such as 1N4001 and a band at the cathode end.', polar: 'Yes. The band marks the cathode, which matches the bar on the symbol.', job: 'Flyback diode across a relay coil to absorb the voltage spike at turn-off.', symDesc: 'a triangle pointing at a bar', phDesc: 'Black cylinder with a silver band at one end.', polarized: true },
+    { id: 'led', name: 'Light-emitting diode (LED)', sym: 'led', phys: 'led', des: 'D or LED', unit: 'Forward voltage (about 1.8 to 3.3 V) and forward current (often 20 mA)', unitShort: 'V and mA', purpose: 'A diode that gives off light when current flows from anode to cathode. It needs a resistor or current limit.', marks: 'Longer lead is the anode (+). Flat spot on the rim marks the cathode (−).', polar: 'Yes. Reversed, it does not light.', job: 'Power-on indicator on a DC power supply.', symDesc: 'a diode symbol with two arrows pointing away', phDesc: 'Red dome with two legs, one longer.', polarized: true },
+    { id: 'batt', name: 'Battery (DC source)', sym: 'batt', phys: 'batt', des: 'BT (B on some prints)', unit: 'volt (V); capacity in ampere-hours (Ah)', unitShort: 'volt (V)', purpose: 'Supplies DC voltage from a chemical reaction.', marks: 'Voltage and + and − marks at the terminals.', polar: 'Yes. The long plate on the symbol is positive.', job: 'Backup battery for a PLC’s memory.', symDesc: 'alternating long and short plates', phDesc: 'Rectangular 9-volt battery with two snap terminals on top.', polarized: true }
+  ];
+  var CMAP = {}; COMP.forEach(function (c) { CMAP[c.id] = c; });
+
+  /* ---------- Section 2: tabs ---------- */
+  (function () {
+    var tabs = document.querySelectorAll('[role="tab"]');
+    function select(t) {
+      each(tabs, function (x) {
+        var on = x === t;
+        x.setAttribute('aria-selected', on ? 'true' : 'false');
+        x.tabIndex = on ? 0 : -1;
+        $(x.getAttribute('aria-controls')).hidden = !on;
+      });
+    }
+    each(tabs, function (t, i) {
+      t.addEventListener('click', function () { select(t); });
+      t.addEventListener('keydown', function (e) {
+        var n = null;
+        if (e.key === 'ArrowRight') { n = tabs[(i + 1) % tabs.length]; }
+        if (e.key === 'ArrowLeft') { n = tabs[(i + tabs.length - 1) % tabs.length]; }
+        if (e.key === 'Home') { n = tabs[0]; }
+        if (e.key === 'End') { n = tabs[tabs.length - 1]; }
+        if (n) { e.preventDefault(); select(n); n.focus(); }
+      });
+    });
+  })();
+
+  /* ---------- Section 2: document picker ---------- */
+  (function () {
+    var DOCS = ['Schematic', 'Wiring diagram', 'Parts list'];
+    var P = [
+      { q: 'You need to order a replacement for a burned-out indicator lamp and must know its exact rating.', a: 2, x: 'The parts list ties DS1 to its exact rating and description, ready to order.' },
+      { q: 'You need to find which wire color and terminal number to check inside the panel.', a: 1, x: 'Wire colors, gauges, and terminal numbers live on the wiring diagram.' },
+      { q: 'You want to understand why the lamp goes out when the fuse opens.', a: 0, x: 'The schematic shows the electrical path: F1 is in series with the lamp, so an open fuse breaks the only path.' },
+      { q: 'You must explain how relay logic decides when a motor starts.', a: 0, x: 'How a circuit works is the schematic’s job. Physical layout doesn’t show the logic.' }
+    ];
+    var ol = $('doc-pick');
+    P.forEach(function (p, i) {
+      var li = document.createElement('li'); li.className = 'pick-item';
+      var h = '<p id="dp' + i + '">' + esc(p.q) + '</p><div class="btn-row" role="group" aria-labelledby="dp' + i + '">';
+      DOCS.forEach(function (d, j) { h += '<button type="button" class="btn btn-secondary" data-j="' + j + '">' + d + '</button>'; });
+      h += '</div><div class="feedback" role="status" aria-live="polite"></div>';
+      li.innerHTML = h; ol.appendChild(li);
+      each(li.querySelectorAll('button'), function (b) {
+        b.addEventListener('click', function () {
+          var j = Number(b.getAttribute('data-j')), ok = j === p.a;
+          fb(li.querySelector('.feedback'), ok, (ok ? '' : 'The best choice is the ' + DOCS[p.a].toLowerCase() + '. ') + esc(p.x));
+        });
+      });
+    });
+  })();
+
+  /* ---------- Section 3: explorer ---------- */
+  var cur = 'res', showAlt = false;
+  function renderDetail(focusHead) {
+    var c = CMAP[cur], key = showAlt && c.alt ? c.alt : c.sym;
+    var po = c.id === 'pb' ? { color: showAlt ? '#c62828' : '#2e7d32' } : (c.id === 'lamp' ? { glow: 0.6 } : (c.id === 'led' ? { glow: 0.5 } : {}));
+    var h = '<h3 id="cd-title" tabindex="-1">' + esc(c.name) + '</h3><div class="comp-figs">' +
+      '<figure class="fig-box fig-sym">' + symSvg(key) + '<figcaption>Schematic symbol' + (showAlt && c.alt ? ': ' + esc(c.altLbl) : '') + '</figcaption></figure>' +
+      '<figure class="fig-box fig-phys mat">' + physSvg(c.phys, po) + '<figcaption>Physical part</figcaption></figure></div>';
+    if (c.id === 'relay') {
+      h += '<div class="contacts-row"><figure class="fig-box fig-sym">' + symSvg('no') + '<figcaption>Its NO contact</figcaption></figure><figure class="fig-box fig-sym">' + symSvg('nc') + '<figcaption>Its NC contact</figcaption></figure></div><p class="hint">A relay’s coil and contacts are drawn in different places on a schematic. They share one designator, such as K1, with the contacts numbered K1-1, K1-2, and so on.</p>';
+    }
+    if (c.alt) { h += '<div class="tool-actions"><button type="button" class="btn btn-secondary" id="alt-btn" aria-pressed="' + showAlt + '">' + (showAlt ? 'Show the standard symbol' : 'Show alternate: ' + esc(c.altLbl)) + '</button></div>'; }
+    h += '<dl class="facts">' +
+      '<dt>Symbol looks like</dt><dd>' + esc(c.symDesc.charAt(0).toUpperCase() + c.symDesc.slice(1)) + '.</dd>' +
+      '<dt>Reference designator</dt><dd>' + esc(c.des) + '</dd>' +
+      '<dt>Unit or rating</dt><dd>' + esc(c.unit) + '</dd>' +
+      '<dt>Purpose</dt><dd>' + esc(c.purpose) + '</dd>' +
+      '<dt>Part markings</dt><dd>' + esc(c.marks) + '</dd>' +
+      '<dt>Polarity</dt><dd>' + esc(c.polar) + '</dd>' +
+      '<dt>On the job</dt><dd>' + esc(c.job) + '</dd></dl>';
+    $('comp-detail').innerHTML = h;
+    var ab = $('alt-btn');
+    if (ab) { ab.addEventListener('click', function () { showAlt = !showAlt; renderDetail(); $('alt-btn').focus(); }); }
+    if (focusHead) { $('cd-title').focus(); }
+  }
+  COMP.forEach(function (c) {
+    var li = document.createElement('li');
+    li.innerHTML = '<button type="button" class="comp-btn" aria-pressed="' + (c.id === cur) + '" data-id="' + c.id + '">' + symSvg(c.sym) + '<span>' + esc(c.name) + '</span></button>';
+    $('comp-list').appendChild(li);
+  });
+  each($('comp-list').querySelectorAll('.comp-btn'), function (b) {
+    b.addEventListener('click', function () {
+      cur = b.getAttribute('data-id'); showAlt = false;
+      each($('comp-list').querySelectorAll('.comp-btn'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      renderDetail(false);
+    });
+  });
+  renderDetail(false);
+
+  /* reference table */
+  COMP.forEach(function (c) {
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<th scope="row">' + esc(c.name) + '</th><td>' + symSvg(c.sym) + '<span class="sr-only">' + esc(c.symDesc) + '</span></td><td>' + esc(c.des) + '</td><td>' + esc(c.unitShort) + '</td><td>' + esc(c.purpose.split('. ')[0].replace(/\.$/, '')) + '.</td><td>' + (c.polarized ? 'Yes' : 'No') + '</td>';
+    $('ref-body').appendChild(tr);
+  });
+
+  /* ---------- Section 3: speed round ---------- */
+  (function () {
+    var POOL = COMP.map(function (c) { return { key: c.sym, name: c.name, desc: c.symDesc }; })
+      .concat([{ key: 'nc', name: 'Relay contact, normally closed', desc: 'two parallel lines with a slash' }, { key: 'no', name: 'Relay contact, normally open', desc: 'two parallel lines' }, { key: 'resIEC', name: 'Fixed resistor', desc: 'a plain rectangle in the line' }]);
+    var deck, n, score, answered;
+    function start() { deck = shuffle(POOL).slice(0, 10); n = 0; score = 0; show(); }
+    function show() {
+      answered = false;
+      var item = deck[n];
+      $('speed-sym').innerHTML = symSvg(item.key);
+      $('speed-sym').setAttribute('aria-label', 'Symbol: ' + item.desc);
+      $('speed-prompt').textContent = 'Symbol ' + (n + 1) + ' of 10: which component is this?';
+      var names = [item.name], others = shuffle(POOL.filter(function (p) { return p.name !== item.name; }).map(function (p) { return p.name; }));
+      others.forEach(function (o) { if (names.length < 4 && names.indexOf(o) < 0) { names.push(o); } });
+      names = shuffle(names);
+      $('speed-opts').innerHTML = names.map(function (nm) { return '<button type="button" class="btn btn-secondary answer-btn">' + esc(nm) + '</button>'; }).join('');
+      $('speed-fb').className = 'feedback'; $('speed-fb').innerHTML = '';
+      $('speed-next').hidden = true;
+      each($('speed-opts').children, function (b) {
+        b.addEventListener('click', function () {
+          if (answered) { return; }
+          answered = true;
+          var ok = b.textContent === item.name; if (ok) { score++; }
+          fb($('speed-fb'), ok, (ok ? 'That’s ' : 'It’s ') + esc(item.desc) + ': the symbol for a ' + esc(item.name.toLowerCase()) + '.');
+          $('speed-score').textContent = 'Score: ' + score + ' of ' + (n + 1);
+          each($('speed-opts').children, function (x) { x.disabled = true; });
+          if (n < 9) { $('speed-next').hidden = false; $('speed-next').focus(); }
+          else { $('speed-fb').innerHTML += '<p><strong>Round complete: ' + score + ' of 10.</strong> ' + (score >= 8 ? 'You read symbols like a technician.' : 'Review the explorer above and try another round.') + '</p>'; $('speed-restart').focus(); }
+        });
+      });
+    }
+    $('speed-next').addEventListener('click', function () { n++; show(); $('speed-opts').firstChild.focus(); });
+    $('speed-restart').addEventListener('click', function () { $('speed-score').textContent = 'Score: 0 of 0'; start(); });
+    start();
+  })();
+
+  /* ---------- Section 4: designators ---------- */
+  (function () {
+    var D = [['R7', 'Resistor'], ['C3', 'Capacitor'], ['L2', 'Inductor'], ['F1', 'Fuse'], ['K4', 'Relay'], ['DS2', 'Indicator lamp'], ['S5', 'Switch or pushbutton'], ['BT1', 'Battery'], ['D6', 'Diode or LED']];
+    var names = D.map(function (d) { return d[1]; }).sort();
+    var box = $('desig-rows');
+    D.forEach(function (d, i) {
+      var div = document.createElement('div'); div.className = 'desig-row';
+      div.innerHTML = '<span class="desig-code" id="dc' + i + '">' + d[0] + '</span><div><label class="sr-only" for="ds' + i + '">What is ' + d[0] + '?</label><select id="ds' + i + '"><option value="">Choose…</option>' + names.map(function (n) { return '<option>' + n + '</option>'; }).join('') + '</select></div><p class="row-mark" id="dm' + i + '"></p>';
+      box.appendChild(div);
+    });
+    $('desig-check').addEventListener('click', function () {
+      var s = 0;
+      D.forEach(function (d, i) {
+        var v = $('ds' + i).value, ok = v === d[1]; if (ok) { s++; }
+        $('ds' + i).setAttribute('aria-invalid', ok ? 'false' : 'true');
+        $('dm' + i).textContent = ok ? '✓ Correct' : '✗ ' + d[0] + ' is a ' + d[1].toLowerCase() + '.';
+        $('dm' + i).style.color = ok ? 'var(--accent)' : 'var(--d5)';
+      });
+      fb($('desig-fb'), s === D.length, 'You matched ' + s + ' of ' + D.length + '. ' + (s === D.length ? 'The letter tells you the part family; the number tells you which one.' : 'Check the marked rows. K is the standard letter for relays and contactors, and DS is for display or signal devices such as lamps.'));
+    });
+    $('desig-reset').addEventListener('click', function () {
+      D.forEach(function (d, i) { $('ds' + i).value = ''; $('ds' + i).removeAttribute('aria-invalid'); $('dm' + i).textContent = ''; });
+      $('desig-fb').className = 'feedback'; $('desig-fb').innerHTML = '';
+    });
+  })();
+
+  /* ---------- Section 5: code decoder ---------- */
+  (function () {
+    function decode() {
+      var raw = $('code-in').value.trim().toUpperCase().replace(/\s+/g, ''), type = $('code-type').value;
+      var err = $('code-err'), out = $('code-out'), m, base, steps = [], tol = '';
+      err.hidden = true; $('code-in').removeAttribute('aria-invalid');
+      var unit = type === 'cap' ? 'pF' : type === 'res' ? 'Ω' : 'µH';
+      var tm = raw.match(/^(.*?)([JKM])$/);
+      if (tm && type !== 'res') { raw = tm[1]; tol = { J: '5%', K: '10%', M: '20%' }[tm[2]]; }
+      if ((m = raw.match(/^(\d*)R(\d*)$/)) && (m[1] || m[2])) {
+        base = parseFloat((m[1] || '0') + '.' + (m[2] || '0'));
+        steps.push('R marks the decimal point: ' + raw + ' = ' + base + ' ' + unit + '.');
+      } else if ((m = raw.match(/^(\d{2,3})(\d)$/))) {
+        var sig = Number(m[1]), d = Number(m[2]), mult;
+        if (d <= 6) { mult = Math.pow(10, d); } else if (d === 8) { mult = 0.01; } else if (d === 9) { mult = 0.1; } else { mult = null; }
+        if (mult === null) { err.textContent = 'A multiplier digit of 7 is not used. Check the marking.'; err.hidden = false; $('code-in').setAttribute('aria-invalid', 'true'); out.innerHTML = ''; return; }
+        base = sig * mult;
+        steps.push('Significant digits: ' + m[1] + '.');
+        steps.push(d <= 6 ? 'Multiplier digit ' + d + ': add ' + d + ' zero' + (d === 1 ? '' : 's') + ' (times ' + mult.toLocaleString('en-US') + ').' : 'Multiplier digit ' + d + ' means times ' + mult + '.');
+        steps.push(m[1] + ' × ' + mult.toLocaleString('en-US') + ' = ' + Number(base.toPrecision(6)).toLocaleString('en-US') + ' ' + unit + '.');
+      } else {
+        err.textContent = 'Enter 3 digits (such as 104), 4 digits for 1% resistors (such as 1002), or a code with R for the decimal point (such as 4R7).';
+        err.hidden = false; $('code-in').setAttribute('aria-invalid', 'true'); out.innerHTML = ''; return;
+      }
+      var main;
+      if (type === 'cap') { var f = base * 1e-12; main = engHTML(f, 'F') + (base >= 1000 ? ' (' + sr(esc(Number(base.toPrecision(6)).toLocaleString('en-US')) + ' pF', esc(Number(base.toPrecision(6)).toLocaleString('en-US')) + ' picofarads') + (f >= 1e-8 ? ', or ' + sr(trim(f * 1e6) + ' µF', trim(f * 1e6) + ' microfarads') : '') + ')' : ''); }
+      else if (type === 'res') { main = engHTML(base, 'Ω'); }
+      else { main = engHTML(base * 1e-6, 'H'); }
+      out.innerHTML = '<p class="conv-main"><strong>' + esc($('code-in').value.trim().toUpperCase()) + ' = ' + main + (tol ? ', plus or minus ' + tol : '') + '</strong></p><ol class="steps-out">' + steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + (tol ? '<li>Tolerance letter: plus or minus ' + tol + '.</li>' : '') + '</ol>';
+    }
+    $('code-go').addEventListener('click', decode);
+    $('code-in').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); decode(); } });
+    $('code-type').addEventListener('change', decode);
+    decode();
+  })();
+
+  /* ---------- Section 5: label practice ---------- */
+  (function () {
+    var L = [
+      { tag: 'T2AL250V', part: 'Glass cartridge fuse', q: 'What does this marking mean?', o: ['Fast-acting, 2 A, 250 W', 'Time-delay, 2 A, low breaking capacity, 250 V maximum', 'Time-delay, 250 A, 2 V', 'Test fuse, 2 A, 250 V'], a: 1, x: 'T is time-delay (slow-blow), 2A is the current rating, L is low breaking capacity (typical of glass fuses), and 250V is the most circuit voltage it can safely interrupt.' },
+      { tag: '470µF 35V', part: 'Electrolytic capacitor with a − stripe', q: 'It will filter a 24 V DC bus. Is it suitable?', o: ['No: it must be rated exactly 24 V', 'Yes, and polarity does not matter', 'Yes: 35 V is above 24 V, and the stripe side goes to the more negative point', 'No: microfarads are too small for 24 V'], a: 2, x: 'The voltage rating is a maximum, so 35 V gives margin above 24 V. It is polarized, so the striped lead goes toward 0 V.' },
+      { tag: '473J', part: 'Ceramic capacitor', q: 'What is the value?', o: ['47 nF, plus or minus 5%', '473 pF, plus or minus 5%', '4.7 µF, plus or minus 10%', '47 pF, plus or minus 20%'], a: 0, x: '47 followed by 3 zeros is 47,000 pF, which is 47 nF. J means plus or minus 5%.' },
+      { tag: 'COIL 24VDC  10A 250VAC', part: 'Plug-in relay', q: 'What should you apply to the coil?', o: ['250 V AC', 'Any voltage up to 250 V', '10 V', '24 V DC'], a: 3, x: 'The coil rating is 24 V DC. The 10A 250VAC rating applies to the contacts, which switch the load.' },
+      { tag: '28V 40mA', part: 'Indicator lamp', q: 'How much power does it use at rated voltage?', o: ['1.12 W', '0.7 W', '28 W', '68 W'], a: 0, x: 'Power equals voltage times current: 28 V × 0.040 A = 1.12 W.' },
+      { tag: '102', part: 'Surface-mount resistor', q: 'What is the resistance?', o: ['102 Ω', '1 kΩ', '10 kΩ', '100 Ω'], a: 1, x: '10 followed by 2 zeros is 1,000 ohms, which is 1 kilohm.' }
+    ];
+    var grid = $('mark-grid');
+    L.forEach(function (l, i) {
+      var art = document.createElement('fieldset'); art.className = 'mark-card';
+      var h = '<legend><span class="sr-only">Label ' + (i + 1) + ': </span>' + esc(l.part) + '</legend><p><span class="label-tag">' + esc(l.tag) + '</span></p><p>' + esc(l.q) + '</p>';
+      l.o.forEach(function (o, j) { h += '<div class="choice"><input type="radio" name="mk' + i + '" id="mk' + i + 'o' + j + '" value="' + j + '"><label for="mk' + i + 'o' + j + '">' + esc(o) + '</label></div>'; });
+      h += '<div class="tool-actions"><button type="button" class="btn btn-secondary">Check</button></div><div class="feedback" role="status" aria-live="polite"></div>';
+      art.innerHTML = h; grid.appendChild(art);
+      art.querySelector('button').addEventListener('click', function () {
+        var sel = art.querySelector('input:checked'), el = art.querySelector('.feedback');
+        if (!sel) { el.className = 'feedback fb-wrong'; el.innerHTML = '<p><strong>Choose an answer first.</strong></p>'; return; }
+        var ok = Number(sel.value) === l.a;
+        fb(el, ok, (ok ? '' : 'The answer is “' + esc(l.o[l.a]) + '.” ') + esc(l.x));
+      });
+    });
+  })();
+
+  /* ---------- Section 6: polarity cards ---------- */
+  (function () {
+    var P = [
+      { name: 'Electrolytic capacitor', sym: 'ecap', phys: 'elec', txt: 'On the part: the stripe of minus signs marks the negative lead, and the negative lead is shorter. On the schematic: + is printed by the straight plate; the curved plate is negative.' },
+      { name: 'Rectifier diode', sym: 'diode', phys: 'diode', txt: 'On the part: the band marks the cathode. On the schematic: the bar marks the cathode. Band matches bar. Current flows anode to cathode, the way the triangle points.' },
+      { name: 'LED', sym: 'led', phys: 'led', txt: 'On the part: the longer lead is the anode (+); the flat spot on the rim is the cathode (−). On the schematic: same as a diode, plus arrows for light.' },
+      { name: 'Battery and test leads', sym: 'batt', phys: 'batt', txt: 'On the part: + and − are marked at the terminals. On the schematic: the long plate is positive. On your meter, red is positive and black (COM) is negative.' }
+    ];
+    var g = $('polar-grid');
+    P.forEach(function (p) {
+      var d = document.createElement('article'); d.className = 'mini-card';
+      d.innerHTML = '<h3>' + esc(p.name) + '</h3><div class="polar-figs"><div class="sym-wrap">' + symSvg(p.sym) + '</div><div class="mat">' + physSvg(p.phys, {}) + '</div></div><p>' + esc(p.txt) + '</p>';
+      g.appendChild(d);
+    });
+  })();
+
+  /* ---------- Section 6: orient the parts ---------- */
+  (function () {
+    var st = { c1rev: true, d1rev: true, powered: false };
+    function draw() {
+      var lit = st.powered && !st.d1rev, hot = st.powered && st.c1rev;
+      var h = '<g class="sym">' +
+        '<path d="M70 96V50H290M360 50H470V96M470 150V210H70V126"/>' +
+        '<path d="M50 96H90M50 116H90"/><path class="thick" d="M58 106H82M58 126H82"/>' +
+        '<path d="M290 50l5-10 10 20 10-20 10 20 10-20 10 20 10-20 5 10"/>' +
+        '<path d="M210 50V' + (st.c1rev ? 104 : 104) + 'M210 120V210"/>';
+      if (!st.c1rev) { h += '<path d="M192 104H228M192 120Q210 112 228 120"/>'; }
+      else { h += '<path d="M192 104Q210 112 228 104M192 120H228"/>'; }
+      if (!st.d1rev) { h += '<path d="M470 96V108M470 136V150M454 136H486"/><path class="fillc" d="M454 108H486L470 136Z"/>'; }
+      else { h += '<path d="M470 96V108M470 136V150M454 108H486"/><path class="fillc" d="M454 136H486L470 108Z"/>'; }
+      h += '<path d="M492 112l12-8M492 124l12-8"/></g>';
+      if (lit) { h = '<circle cx="470" cy="122" r="34" fill="#ff5252" opacity=".45"/>' + h; }
+      if (hot) { h += '<g><circle cx="248" cy="112" r="13" fill="#d32f2f"/><text x="248" y="118" text-anchor="middle" font-family="Arial" font-weight="700" font-size="17" fill="#fff">!</text></g>'; }
+      h += '<text class="ltext" x="34" y="100">+</text><text class="ltext" x="100" y="108">BT1</text><text class="lsmall" x="100" y="126">9 V</text>' +
+        '<text class="ltext" x="330" y="30" text-anchor="middle">R1</text><text class="lsmall" x="330" y="80" text-anchor="middle">1 kΩ</text>' +
+        '<text class="ltext" x="' + (st.c1rev ? 176 : 176) + '" y="' + (st.c1rev ? 132 : 102) + '" text-anchor="middle">+</text><text class="ltext" x="150" y="160" text-anchor="middle">C1</text><text class="lsmall" x="150" y="178" text-anchor="middle">220 µF</text>' +
+        '<text class="ltext" x="420" y="118" text-anchor="middle">D1</text><text class="lsmall" x="420" y="136" text-anchor="middle">LED</text>';
+      $('polar-g').innerHTML = h;
+      $('polar-state').textContent = 'C1 is installed with its + plate toward the ' + (st.c1rev ? 'bottom (negative) rail' : 'top (positive) rail') + '. D1 is installed with its triangle pointing ' + (st.d1rev ? 'up, toward the positive side' : 'down, toward the negative side') + '.';
+    }
+    function flip(k) { st[k] = !st[k]; st.powered = false; $('polar-fb').className = 'feedback'; $('polar-fb').innerHTML = ''; draw(); }
+    $('flip-c1').addEventListener('click', function () { flip('c1rev'); });
+    $('flip-d1').addEventListener('click', function () { flip('d1rev'); });
+    $('polar-power').addEventListener('click', function () {
+      st.powered = true; draw();
+      var msgs = [];
+      msgs.push(st.d1rev ? 'D1 stays dark: it is reverse-biased, so its cathode faces the positive side and it blocks current.' : 'D1 lights: current flows from + through R1 and enters D1’s anode, the way the triangle points.');
+      msgs.push(st.c1rev ? 'C1 is reversed. Its + plate sits on the negative rail, so a reversed electrolytic leaks current, heats up, and can vent. Power down and flip it.' : 'C1 is correct: its + plate is on the positive rail.');
+      fb($('polar-fb'), !st.d1rev && !st.c1rev, msgs.join(' '));
+    });
+    draw();
+  })();
+
+  /* ---------- Section 7: test bench ---------- */
+  var LAMPK = 0.1 / Math.pow(12, 0.55);
+  var PARTS = {
+    r470: { label: 'Resistor R1: 470 Ω, 5% (yellow, violet, brown, gold)', phys: 'res', bands: ['yellow', 'violet', 'brown', 'gold'], r: 481.2, rated: 0.25 },
+    r1k: { label: 'Resistor R2: 1 kΩ, 5% (brown, black, red, gold)', phys: 'res', bands: ['brown', 'black', 'red', 'gold'], r: 987.4, rated: 0.25 },
+    r4k7: { label: 'Resistor R3: 4.7 kΩ, 5% (yellow, violet, red, gold)', phys: 'res', bands: ['yellow', 'violet', 'red', 'gold'], r: 4732, rated: 0.25 },
+    cer: { label: 'Ceramic capacitor C1: marked 104, 50 V', phys: 'cer' },
+    elec: { label: 'Electrolytic capacitor C2: 100 µF, 25 V', phys: 'elec', polar: true },
+    ind: { label: 'Inductor L1: 10 mH', phys: 'ind' },
+    fuseA: { label: 'Fuse A: F500mA 250V', phys: 'fuse' },
+    fuseB: { label: 'Fuse B: F500mA 250V', phys: 'fuse' },
+    lamp: { label: 'Lamp DS1: 12 V, 0.1 A', phys: 'lamp' },
+    relay: { label: 'Relay K1: coil 12 VDC', phys: 'relay' },
+    sw: { label: 'Toggle switch S1: SPST', phys: 'sw' },
+    led: { label: 'LED D1: red', phys: 'led', polar: true },
+    diode: { label: 'Rectifier diode D2: 1N4001', phys: 'diode', polar: true },
+    batt: { label: 'Battery BT1: 9 V', phys: 'batt', polar: true }
+  };
+  var S;
+  function freshBench() {
+    return { part: 'r1k', rev: false, swOn: false, tp: 'coil', on: false, vset: 5, ilim: 0.1, fn: 'ohm', conn: 'across', swap: false, dmg: { fuseB: true }, charge: {}, relayOn: false, meterFuse: false, event: '' };
+  }
+  S = freshBench();
+  var sel = $('b-part');
+  Object.keys(PARTS).forEach(function (k) { var o = document.createElement('option'); o.value = k; o.textContent = PARTS[k].label; sel.appendChild(o); });
+  sel.value = S.part;
+
+  function partI(V) {
+    var id = S.part, p = PARTS[id];
+    if (p.r) { return V / p.r; }
+    switch (id) {
+      case 'ind': return V / 18.5;
+      case 'fuseA': case 'fuseB': return S.dmg[id] ? 0 : V / 0.12;
+      case 'lamp': return S.dmg.lamp ? 0 : Math.min(V / 12.5, LAMPK * Math.pow(V, 0.55));
+      case 'relay': return V / 402;
+      case 'sw': return S.swOn ? V / 0.03 : 0;
+      case 'led': return (S.rev || S.dmg.led) ? 0 : 4e-19 * (Math.exp(V / 0.052) - 1);
+      case 'diode': return S.rev ? 0 : 5e-9 * (Math.exp(V / 0.045) - 1);
+    }
+    return 0;
+  }
+  function onContacts() { return S.part === 'relay' && S.tp !== 'coil'; }
+  function solve() {
+    var r = { vout: 0, iout: 0, mode: 'off', vpart: 0, ipart: 0 };
+    if (!S.on) { return r; }
+    if (S.part === 'batt') { r.vout = S.vset; r.mode = 'CV'; r.open = true; return r; }
+    var meterOnSupply = !onContacts();
+    if (meterOnSupply && S.fn === 'adc' && S.conn === 'across') { r.mode = 'CC'; r.vout = 0; r.iout = S.ilim; r.short = true; return r; }
+    if (meterOnSupply && S.conn === 'series' && S.fn !== 'adc') { r.mode = 'CV'; r.vout = S.vset; r.iout = S.vset / 1e7; r.vpart = 0; r.ipart = r.iout; r.vmSeries = true; return r; }
+    var I = partI(S.vset);
+    if (I <= S.ilim) { r.mode = 'CV'; r.vout = S.vset; r.iout = I; }
+    else {
+      var lo = 0, hi = S.vset;
+      for (var k = 0; k < 70; k++) { var mid = (lo + hi) / 2; if (partI(mid) > S.ilim) { hi = mid; } else { lo = mid; } }
+      r.mode = 'CC'; r.vout = lo; r.iout = partI(lo);
+    }
+    r.vpart = r.vout; r.ipart = r.iout;
+    return r;
+  }
+  function stepPhysics() {
+    var r = solve(), id = S.part, ev = '';
+    if (id === 'fuseA' && !S.dmg.fuseA && r.ipart > 0.5) { S.dmg.fuseA = true; ev = 'Fuse A just blew. With nothing else in the circuit a fuse is nearly a dead short, so the current rose until it passed the fuse’s 0.5 A rating. A lower current limit would have saved it.'; r = solve(); }
+    if (id === 'led' && !S.dmg.led) {
+      if (!S.rev && r.ipart > 0.03) { S.dmg.led = true; ev = 'The LED burned out. Its current passed about 30 mA. An LED must have its current limited by a resistor or by the supply’s current limit, set to about 0.020 A.'; r = solve(); }
+      else if (S.rev && r.vpart > 5) { S.dmg.led = true; ev = 'The LED was damaged: more than 5 V in reverse exceeds a typical LED’s reverse-voltage rating.'; }
+    }
+    if (id === 'elec' && !S.dmg.elec && S.on && !r.vmSeries && !r.short) {
+      if (S.rev && r.vpart > 1.5) { S.dmg.elec = true; ev = 'C2 vented. It was connected backward, so it leaked current, heated, and its safety vent opened. In real life this can spray hot electrolyte. Always match the stripe to the negative side.'; }
+      else if (r.vpart > 25) { S.dmg.elec = true; ev = 'C2 failed: you exceeded its 25 V rating. The voltage on a capacitor’s label is a maximum.'; }
+    }
+    if (id === 'lamp' && !S.dmg.lamp && r.vpart > 18) { S.dmg.lamp = true; ev = 'The lamp burned out. Running a 12 V lamp at more than 18 V overheats the filament.'; r = solve(); }
+    if (id === 'relay') { if (r.vpart >= 9) { S.relayOn = true; } else if (r.vpart <= 2.4) { S.relayOn = false; } }
+    if ((id === 'cer' || id === 'elec') && S.on && !S.dmg[id] && !r.vmSeries && !r.short) { S.charge[id] = r.vpart * (S.rev ? -1 : 1); }
+    if (ev) { S.event = ev; }
+    return r;
+  }
+
+  function fmtMeter(v, kind) {
+    if (kind === 'V') {
+      var a = Math.abs(v), t = a < 10 ? v.toFixed(3) : v.toFixed(2);
+      return { main: t, unit: 'V', sp: t + ' volts' };
+    }
+    if (kind === 'mA') {
+      var m = v * 1000, b = Math.abs(m), t2 = b < 10 ? m.toFixed(3) : b < 100 ? m.toFixed(2) : m.toFixed(1);
+      return { main: t2, unit: 'mA', sp: t2 + ' milliamperes' };
+    }
+    if (kind === 'R') {
+      if (v < 10) { return { main: v.toFixed(2), unit: 'Ω', sp: v.toFixed(2) + ' ohms' }; }
+      if (v < 1000) { return { main: v.toFixed(1), unit: 'Ω', sp: v.toFixed(1) + ' ohms' }; }
+      return { main: (v / 1000).toFixed(3), unit: 'kΩ', sp: (v / 1000).toFixed(3) + ' kilohms' };
+    }
+    if (kind === 'C') {
+      if (v < 1e-6) { return { main: (v * 1e9).toFixed(1), unit: 'nF', sp: (v * 1e9).toFixed(1) + ' nanofarads' }; }
+      return { main: (v * 1e6).toFixed(1), unit: 'µF', sp: (v * 1e6).toFixed(1) + ' microfarads' };
+    }
+  }
+  var OL = { main: 'OL', unit: '', sp: 'O L, overload: no measurable connection' };
+  var ERR = { main: '-----', unit: '', sp: 'no valid reading' };
+
+  function partR() {
+    var id = S.part, p = PARTS[id];
+    if (p.r) { return p.r; }
+    switch (id) {
+      case 'ind': return 18.5;
+      case 'fuseA': case 'fuseB': return S.dmg[id] ? Infinity : 0.12;
+      case 'lamp': return S.dmg.lamp ? Infinity : 12.5;
+      case 'relay': if (S.tp === 'coil') { return 402; } return (S.tp === 'no') === S.relayOn ? 0.08 : Infinity;
+      case 'sw': return S.swOn ? 0.03 : Infinity;
+    }
+    return Infinity;
+  }
+
+  function meter(r, notes) {
+    var id = S.part, fn = S.fn, sgn = S.swap ? -1 : 1, oc = onContacts();
+    var powered = S.on && id !== 'batt' && !oc;
+    var ch = S.charge[id] || 0, out;
+    var res = { mode: { ohm: 'Ω', cont: 'Continuity', diode: 'Diode', cap: 'Capacitance', vdc: 'DC V', adc: 'DC mA' }[fn], beep: false, dimLed: false };
+    if (fn === 'vdc') {
+      var v;
+      if (id === 'batt') { v = 9.38 * (S.rev ? -1 : 1); }
+      else if (oc) { v = 0; notes.push('The relay contacts are not part of a powered circuit here, so there is no voltage across them.'); }
+      else if (S.conn === 'series') { v = S.on ? S.vset : 0; if (S.on) { notes.push('A voltmeter in series blocks the current: its input resistance is about 10 megohms. It just reads the supply voltage, and the part gets almost none. Connect a voltmeter across the part.'); } }
+      else if (S.on) { v = r.vpart; }
+      else { v = (id === 'cer' || id === 'elec') ? ch * (S.rev ? -1 : 1) : 0; if (Math.abs(v) > 0.05) { notes.push('The supply is off, but the capacitor still holds its charge. Discharge it before you handle it or measure resistance.'); } }
+      v *= sgn;
+      if (v < -0.0005) { notes.push('The minus sign means the red lead is on the more negative point. Nothing is wrong; the leads are just reversed relative to the polarity.'); }
+      out = fmtMeter(v, 'V');
+    } else if (fn === 'adc') {
+      if (S.meterFuse) { out = fmtMeter(0, 'mA'); notes.push('The meter’s 400 mA fuse is blown, so it reads zero. Reset the bench to replace it.'); }
+      else if (id === 'batt') {
+        if (S.conn === 'across') { S.meterFuse = true; S.event = 'You blew the meter’s fuse. An ammeter has almost no resistance, so putting it across a battery is a short circuit. A 9 V battery can push amperes through it.'; out = fmtMeter(0, 'mA'); }
+        else { out = fmtMeter(0, 'mA'); notes.push('There is no load in the loop, so there is no current to measure.'); }
+      } else if (oc) { out = fmtMeter(0, 'mA'); notes.push('No current flows in the contact circuit here.'); }
+      else if (S.conn === 'across') {
+        if (S.on) {
+          if (S.ilim > 0.4) { S.meterFuse = true; S.event = 'You blew the meter’s 400 mA fuse. An ammeter across a part shorts it out, so the supply pushed its full current limit through the meter. An ammeter always goes in series.'; out = fmtMeter(0, 'mA'); }
+          else { out = fmtMeter(S.ilim * sgn, 'mA'); notes.push('The ammeter is across the part, so it shorted it out. The supply is in current limit and the meter is reading that limit, not the part’s current. An ammeter goes in series.'); }
+        } else { out = fmtMeter(0, 'mA'); }
+      } else { out = fmtMeter(r.ipart * sgn, 'mA'); }
+    } else {
+      if (id === 'batt') { out = ERR; notes.push('Never measure resistance, continuity, or diode drop on a battery or any energized source. The meter’s own test current can be overwhelmed and the reading means nothing.'); }
+      else if (powered) { out = ERR; notes.push('The circuit is powered. Turn the supply output off before you use resistance, continuity, diode test, or capacitance. Those functions use the meter’s own small test current.'); }
+      else if (S.conn === 'series') { out = OL; notes.push('For this function, put the leads across the part, one on each lead.'); }
+      else if ((id === 'cer' || id === 'elec') && Math.abs(ch) > 0.05) { out = ERR; notes.push('The capacitor is still charged to about ' + Math.abs(ch).toFixed(1) + ' V. Discharge it first with the Discharge capacitor button.'); }
+      else if (fn === 'ohm') {
+        var R = partR();
+        if (id === 'cer' || id === 'elec') { out = OL; notes.push('A good capacitor reads low for a moment, then climbs to OL as the meter charges it. A steady low reading would mean a shorted capacitor.'); }
+        else if (id === 'led' || id === 'diode') { out = OL; notes.push('Use diode test for diodes and LEDs. The ohms function usually doesn’t supply enough voltage to turn them on.'); }
+        else { out = isFinite(R) ? fmtMeter(R, 'R') : OL; }
+      } else if (fn === 'cont') {
+        var Rc = (id === 'led' || id === 'diode' || id === 'cer' || id === 'elec') ? Infinity : partR();
+        if (Rc < 50) { res.beep = true; out = fmtMeter(Rc, 'R'); } else { out = OL; }
+      } else if (fn === 'diode') {
+        var fwd = !(S.rev !== S.swap);
+        if (id === 'led') { if (S.dmg.led) { out = OL; } else if (fwd) { out = fmtMeter(1.852, 'V'); res.dimLed = true; notes.push('The LED glows faintly: diode test pushes about 1 mA through it, anode to cathode.'); } else { out = OL; } }
+        else if (id === 'diode') { out = fwd ? fmtMeter(0.552, 'V') : OL; }
+        else if (id === 'cer' || id === 'elec') { out = OL; }
+        else { var Rd = partR(), vd = Rd * 0.001; out = vd > 2 ? OL : fmtMeter(vd, 'V'); }
+      } else if (fn === 'cap') {
+        if (id === 'cer') { out = fmtMeter(98.2e-9, 'C'); }
+        else if (id === 'elec') { out = S.dmg.elec ? fmtMeter(9.6e-6, 'C') : fmtMeter(103.6e-6, 'C'); if (S.dmg.elec) { notes.push('The vented capacitor has lost most of its capacitance.'); } }
+        else { out = OL; notes.push('Capacitance mode only gives a meaningful reading on a capacitor. Most handheld meters cannot measure inductance.'); }
+      }
+    }
+    res.main = out.main; res.unit = out.unit; res.sp = out.sp;
+    return res;
+  }
+
+  function partStatus(r) {
+    var id = S.part;
+    switch (id) {
+      case 'fuseA': case 'fuseB': return S.dmg[id] ? 'Blown (open)' : 'Intact';
+      case 'lamp': if (S.dmg.lamp) { return 'Burned out (open filament)'; } return r.ipart > 0.005 ? 'Lit, ' + Math.round(Math.min(150, r.vpart * r.ipart / 1.2 * 100)) + '% of rated power' : 'Dark';
+      case 'led': if (S.dmg.led) { return 'Damaged (open)'; } return r.ipart > 0.0005 ? 'Lit, ' + (r.ipart * 1000).toFixed(1) + ' mA' : (S.rev ? 'Dark: reverse-biased' : 'Dark');
+      case 'relay': return S.relayOn ? 'Energized: COM–NO closed, COM–NC open' : 'De-energized: COM–NC closed, COM–NO open';
+      case 'sw': return S.swOn ? 'Switch on (closed)' : 'Switch off (open)';
+      case 'elec': if (S.dmg.elec) { return 'Vented (failed)'; } return Math.abs(S.charge.elec || 0) > 0.05 ? 'Charged to ' + Math.abs(S.charge.elec).toFixed(2) + ' V' : 'Discharged';
+      case 'cer': return Math.abs(S.charge.cer || 0) > 0.05 ? 'Charged to ' + Math.abs(S.charge.cer).toFixed(2) + ' V' : 'Discharged';
+      case 'batt': return 'Not connected to the supply';
+      case 'diode': return r.ipart > 0.0005 ? 'Conducting, ' + (r.ipart * 1000).toFixed(1) + ' mA' : (S.rev ? 'Blocking: reverse-biased' : 'Not conducting');
+    }
+    var p = PARTS[id];
+    if (p.r && S.on && r.vpart > 0) { var P = r.vpart * r.vpart / p.r; return 'Dissipating ' + (P < 1 ? (P * 1000).toFixed(1) + ' mW' : P.toFixed(2) + ' W') + ' of its 250 mW rating'; }
+    return 'OK';
+  }
+
+  /* bench drawing */
+  function wire(a, b, color, w) {
+    var dy = Math.max(60, Math.abs(a[1] - b[1]) * 0.6);
+    return '<path d="M' + a[0] + ' ' + a[1] + 'C' + a[0] + ' ' + (a[1] + dy) + ' ' + b[0] + ' ' + (b[1] + dy) + ' ' + b[0] + ' ' + b[1] + '" fill="none" stroke="' + color + '" stroke-width="' + (w || 5) + '" stroke-linecap="round" opacity=".95"/>';
+  }
+  function drawBench(r, m) {
+    var id = S.part, p = PARTS[id], flip = S.rev;
+    var o = { bands: p.bands, flip: flip, dmg: S.dmg[id], on: id === 'sw' ? S.swOn : S.relayOn };
+    if (id === 'lamp') { o.glow = r.vpart * r.ipart / 1.2; }
+    if (id === 'led') { o.glow = m.dimLed ? 0.25 : r.ipart / 0.02; }
+    var d = PHYS[p.phys](o), ox = 370, oy = 165;
+    function abs(t) { return [flip ? ox + 160 - t[0] : ox + t[0], oy + t[1]]; }
+    var L = abs(d.t1), R = abs(d.t2);
+    if (L[0] > R[0]) { var tmp = L; L = R; R = tmp; }
+    var h = '';
+    // supply
+    h += '<rect x="20" y="20" width="250" height="350" rx="12" fill="#d9dde2" stroke="#5f6b7a" stroke-width="2"/>' +
+      '<text x="145" y="48" text-anchor="middle" font-family="Arial" font-weight="700" font-size="16" fill="#1a2233">DC power supply</text>' +
+      '<rect x="40" y="62" width="210" height="56" rx="4" fill="#0e2417"/><text x="214" y="104" text-anchor="end" font-family="Courier New,monospace" font-weight="700" font-size="36" fill="#7dff9e">' + r.vout.toFixed(2) + '</text><text x="238" y="104" text-anchor="middle" font-family="Arial" font-weight="700" font-size="16" fill="#7dff9e">V</text>' +
+      '<rect x="40" y="128" width="210" height="56" rx="4" fill="#241a0e"/><text x="214" y="170" text-anchor="end" font-family="Courier New,monospace" font-weight="700" font-size="36" fill="#ffcf66">' + r.iout.toFixed(3) + '</text><text x="238" y="170" text-anchor="middle" font-family="Arial" font-weight="700" font-size="16" fill="#ffcf66">A</text>' +
+      '<circle cx="60" cy="208" r="8" fill="' + (r.mode === 'CV' ? '#2ecc71' : '#5a6470') + '"/><text x="74" y="214" font-family="Arial" font-weight="700" font-size="15" fill="#1a2233">CV</text>' +
+      '<circle cx="130" cy="208" r="8" fill="' + (r.mode === 'CC' ? '#ff5a3c' : '#5a6470') + '"/><text x="144" y="214" font-family="Arial" font-weight="700" font-size="15" fill="#1a2233">CC</text>' +
+      '<circle cx="75" cy="262" r="24" fill="#33373d"/><path d="M75 262L' + (75 + 18 * Math.cos(Math.PI * (0.75 + 1.5 * S.vset / 30))).toFixed(1) + ' ' + (262 + 18 * Math.sin(Math.PI * (0.75 + 1.5 * S.vset / 30))).toFixed(1) + '" stroke="#fff" stroke-width="4" stroke-linecap="round"/><text x="75" y="304" text-anchor="middle" font-family="Arial" font-size="13" fill="#1a2233">Voltage</text>' +
+      '<circle cx="150" cy="262" r="24" fill="#33373d"/><path d="M150 262L' + (150 + 18 * Math.cos(Math.PI * (0.75 + 1.5 * S.ilim))).toFixed(1) + ' ' + (262 + 18 * Math.sin(Math.PI * (0.75 + 1.5 * S.ilim))).toFixed(1) + '" stroke="#fff" stroke-width="4" stroke-linecap="round"/><text x="150" y="304" text-anchor="middle" font-family="Arial" font-size="13" fill="#1a2233">Current</text>' +
+      '<rect x="196" y="244" width="56" height="34" rx="5" fill="' + (S.on ? '#2ecc71' : '#7a8490') + '"/><text x="224" y="266" text-anchor="middle" font-family="Arial" font-weight="700" font-size="13" fill="#10213f">Output</text>' +
+      '<circle cx="90" cy="340" r="13" fill="#c62828" stroke="#6b0f0f" stroke-width="2"/><text x="90" y="345" text-anchor="middle" font-family="Arial" font-weight="700" font-size="16" fill="#fff">+</text>' +
+      '<circle cx="190" cy="340" r="13" fill="#222" stroke="#000" stroke-width="2"/><text x="190" y="345" text-anchor="middle" font-family="Arial" font-weight="700" font-size="16" fill="#fff">−</text>';
+    // mat
+    h += '<rect x="320" y="120" width="260" height="190" rx="8" fill="#e9edf2" stroke="#8d98ae"/><text x="450" y="142" text-anchor="middle" font-family="Arial" font-weight="700" font-size="14" fill="#1a2233">Part under test</text>';
+    h += '<g transform="' + (flip ? 'translate(' + (ox + 160) + ' ' + oy + ') scale(-1 1)' : 'translate(' + ox + ' ' + oy + ')') + '">' + d.svg + '</g>';
+    // DMM
+    var fnAng = { vdc: -150, adc: -110, ohm: -70, cont: -30, diode: 10, cap: 50 }[S.fn] * Math.PI / 180;
+    h += '<rect x="630" y="16" width="252" height="368" rx="18" fill="#f2c230" stroke="#8a6d00" stroke-width="2"/><rect x="646" y="32" width="220" height="336" rx="10" fill="#3a3f45"/>' +
+      '<rect x="662" y="46" width="188" height="78" rx="4" fill="#c9d8b6"/><text x="670" y="64" font-family="Arial" font-weight="700" font-size="12" fill="#1d2b12">' + esc(m.mode) + '</text>' +
+      (m.beep ? '<text x="840" y="64" text-anchor="end" font-family="Arial" font-weight="700" font-size="12" fill="#1d2b12">BEEP</text>' : '') +
+      '<text x="800" y="106" text-anchor="end" font-family="Courier New,monospace" font-weight="700" font-size="34" fill="#1d2b12">' + esc(m.main) + '</text><text x="840" y="106" text-anchor="end" font-family="Arial" font-weight="700" font-size="16" fill="#1d2b12">' + esc(m.unit) + '</text>' +
+      '<circle cx="756" cy="215" r="54" fill="#1e2226" stroke="#666" stroke-width="2"/><path d="M756 215L' + (756 + 44 * Math.cos(fnAng)).toFixed(1) + ' ' + (215 + 44 * Math.sin(fnAng)).toFixed(1) + '" stroke="#f2c230" stroke-width="6" stroke-linecap="round"/>';
+    [['V⎓', -150], ['mA', -110], ['Ω', -70], ['•))', -30], ['▶|', 10], ['⊣⊢', 50]].forEach(function (l) {
+      var a = l[1] * Math.PI / 180; h += '<text x="' + (756 + 76 * Math.cos(a)).toFixed(1) + '" y="' + (220 + 72 * Math.sin(a)).toFixed(1) + '" text-anchor="middle" font-family="Arial" font-weight="700" font-size="13" fill="#fff">' + l[0] + '</text>';
+    });
+    h += '<circle cx="700" cy="330" r="11" fill="#222" stroke="#c62828" stroke-width="3"/><text x="700" y="358" text-anchor="middle" font-family="Arial" font-size="12" fill="#fff">mA</text>' +
+      '<circle cx="756" cy="330" r="11" fill="#222" stroke="#888" stroke-width="3"/><text x="756" y="358" text-anchor="middle" font-family="Arial" font-size="12" fill="#fff">COM</text>' +
+      '<circle cx="812" cy="330" r="11" fill="#222" stroke="#c62828" stroke-width="3"/><text x="812" y="358" text-anchor="middle" font-family="Arial" font-size="12" fill="#fff">VΩ</text>';
+    if (S.meterFuse) { h += '<text x="670" y="120" font-family="Arial" font-weight="700" font-size="11" fill="#8b0000">FUSE BLOWN</text>'; }
+    // wiring
+    var redJack = S.fn === 'adc' ? [700, 330] : [812, 330], com = [756, 330];
+    var sPlus = [90, 340], sMinus = [190, 340];
+    var series = S.conn === 'series' && id !== 'batt' && !onContacts();
+    var mL = L, mR = R;
+    if (onContacts()) { mL = abs(d.com); mR = abs(S.tp === 'no' ? d.no : d.nc); }
+    if (id !== 'batt') {
+      if (series) { h += wire(sPlus, redJack, '#d32f2f') + wire(com, L, '#222', 4) + wire(sMinus, R, '#222'); }
+      else { h += wire(sPlus, L, '#d32f2f') + wire(sMinus, R, '#222'); }
+    }
+    if (!series) {
+      var a = S.swap ? mR : mL, b = S.swap ? mL : mR;
+      if (id === 'batt') { a = S.swap ? R : L; b = S.swap ? L : R; }
+      h += wire(redJack, a, '#ff6b6b', 3) + wire(com, b, '#111', 3) + '<circle cx="' + a[0] + '" cy="' + a[1] + '" r="5" fill="#ff6b6b"/><circle cx="' + b[0] + '" cy="' + b[1] + '" r="5" fill="#111"/>';
+    }
+    $('bench-svg').innerHTML = h;
+  }
+
+  function benchUpdate() {
+    var notes = [];
+    var r = stepPhysics();
+    var m = meter(r, notes);
+    drawBench(r, m);
+    $('r-meter').innerHTML = sr(esc(m.main + (m.unit ? ' ' + m.unit : '')) + (m.beep ? ', beep' : ''), esc(m.sp) + (m.beep ? ', with a continuity beep' : '')) + '<span class="sr-only"> on the ' + esc(m.mode) + ' function</span>';
+    $('r-supply').innerHTML = S.on ? sr(r.vout.toFixed(2) + ' V, ' + r.iout.toFixed(3) + ' A', r.vout.toFixed(2) + ' volts, ' + r.iout.toFixed(3) + ' amperes') : 'Output off';
+    $('r-mode').textContent = !S.on ? 'Off' : (r.mode === 'CV' ? 'CV, constant voltage' : 'CC, current limit reached');
+    $('r-part').textContent = partStatus(r);
+    if (S.on && S.part === 'batt') { notes.push('The power supply is not connected to the battery. Never connect a power supply across a battery unless it is a charger designed for that battery.'); }
+    if (S.on && r.mode === 'CC' && !r.short && (S.part === 'sw' || S.part === 'fuseA' || S.part === 'ind' || S.part === 'lamp')) { notes.push('The supply hit its current limit (CC), so it lowered its output voltage to ' + r.vout.toFixed(2) + ' V. That is the limit protecting the part and the supply.'); }
+    if (S.part === 'relay' && S.on && r.vpart > 15.6) { notes.push('The coil is above 130% of its 12 V rating and will overheat if left there.'); }
+    var p = PARTS[S.part];
+    if (p.r && S.on && r.vpart * r.vpart / p.r > p.rated) { notes.push('This resistor is dissipating more than its 0.25 W rating. On a real bench it would get hot enough to discolor or burn.'); }
+    var html = '', warn = false;
+    if (S.event) { html += '<p><strong>' + esc(S.event) + '</strong></p>'; warn = true; S.event = ''; }
+    notes.forEach(function (n) { html += '<p>' + esc(n) + '</p>'; });
+    if (!html) { html = '<p>' + (S.on ? 'Readings are stable.' : 'Supply output is off. Choose a meter function and take a reading.') + '</p>'; }
+    if (/blew|blown|burned|vented|damaged|Never|failed/.test(html)) { warn = true; }
+    $('b-notes').innerHTML = html; $('b-notes').className = 'bench-notes' + (warn ? ' warn' : '');
+    $('b-relay-wrap').hidden = S.part !== 'relay';
+    $('b-sw').hidden = S.part !== 'sw';
+    $('b-sw').textContent = 'Toggle switch: ' + (S.swOn ? 'on' : 'off'); $('b-sw').setAttribute('aria-pressed', S.swOn ? 'true' : 'false');
+    $('b-dis').hidden = !((S.part === 'cer' || S.part === 'elec') && Math.abs(S.charge[S.part] || 0) > 0.05);
+    $('b-on').textContent = S.on ? 'Output on' : 'Output off'; $('b-on').setAttribute('aria-pressed', S.on ? 'true' : 'false');
+    $('b-rev').textContent = 'Turn part around' + (S.rev ? ' (now reversed)' : '');
+    $('b-swap').setAttribute('aria-pressed', S.swap ? 'true' : 'false');
+    $('b-v-out').textContent = S.vset.toFixed(1) + ' V'; $('b-i-out').textContent = S.ilim.toFixed(3) + ' A';
+  }
+  sel.addEventListener('change', function () { S.part = sel.value; S.rev = false; S.relayOn = false; benchUpdate(); });
+  $('b-tp').addEventListener('change', function () { S.tp = this.value; benchUpdate(); });
+  $('b-rev').addEventListener('click', function () { S.rev = !S.rev; if (S.charge[S.part]) { /* charge stays with the part */ } benchUpdate(); });
+  $('b-sw').addEventListener('click', function () { S.swOn = !S.swOn; benchUpdate(); });
+  $('b-dis').addEventListener('click', function () { S.charge[S.part] = 0; S.event = ''; benchUpdate(); $('b-notes').innerHTML = '<p>Capacitor discharged through a bleeder resistor. It is now safe to handle and test.</p>'; $('b-notes').className = 'bench-notes'; sel.focus(); });
+  $('b-v').addEventListener('input', function () { S.vset = Number(this.value); benchUpdate(); });
+  $('b-i').addEventListener('input', function () { S.ilim = Number(this.value); benchUpdate(); });
+  $('b-on').addEventListener('click', function () { S.on = !S.on; if (!S.on && S.part === 'relay') { S.relayOn = false; } benchUpdate(); });
+  each(document.querySelectorAll('input[name="b-fn"]'), function (x) { x.addEventListener('change', function () { S.fn = x.value; benchUpdate(); }); });
+  each(document.querySelectorAll('input[name="b-conn"]'), function (x) { x.addEventListener('change', function () { S.conn = x.value; benchUpdate(); }); });
+  $('b-swap').addEventListener('click', function () { S.swap = !S.swap; benchUpdate(); });
+  $('b-reset').addEventListener('click', function () {
+    S = freshBench(); sel.value = S.part; $('b-v').value = 5; $('b-i').value = 0.1; $('fn-ohm').checked = true; $('conn-across').checked = true; $('b-tp').value = 'coil';
+    benchUpdate();
+  });
+  benchUpdate();
+
+  /* ---------- Bench tasks ---------- */
+  (function () {
+    function num(s) { var v = parseFloat(String(s).replace(/,/g, '').replace(/[^0-9.\-]/g, '')); return isNaN(v) ? null : v; }
+    var TASKS = [
+      { t: 'Is R3 within tolerance?', p: 'Select resistor R3 (4.7 kΩ, 5%). With the supply off and the meter on resistance, put the leads across it. Enter the reading in kilohms.', unit: 'kΩ', check: function (v) { var ok = Math.abs(v - 4.732) < 0.01; return [ok, ok ? '4.732 kΩ is inside the 5% window of 4.465 to 4.935 kΩ, so R3 is good.' : 'Read the meter with the 4.7 kΩ part selected, power off, leads across the part. It should show about 4.7 kΩ.']; } },
+      { t: 'Find the blown fuse', p: 'Two fuses look alike. Use continuity on Fuse A and Fuse B. Enter A or B for the blown one.', unit: '', text: true, check: function (v, raw) { var a = String(raw).trim().toUpperCase().replace('FUSE', '').trim(); var ok = a === 'B'; return [ok, ok ? 'Fuse B reads OL with no beep: its link is open. A good fuse beeps and reads a fraction of an ohm.' + (S.dmg.fuseA ? ' (Fuse A also shows open now because you blew it on the bench. Reset the bench to replace it.)' : '') : 'Check each fuse with continuity. The good fuse beeps; the blown one reads OL.']; } },
+      { t: 'LED forward voltage', p: 'Select LED D1 and use diode test with the red lead on the long lead. Enter the reading in volts.', unit: 'V', check: function (v) { var ok = Math.abs(v - 1.85) < 0.05; return [ok, ok ? 'About 1.85 V is typical for a red LED. The long lead is the anode: red on the anode is forward bias. Reverse the leads and it reads OL.' : 'With diode test, red on the long lead (anode), a red LED reads about 1.8 to 1.9 V. If you see OL, the leads or the part are reversed.']; } },
+      { t: 'Relay pickup voltage', p: 'Select relay K1 (coil 12 VDC). Set the current limit to at least 0.1 A, turn the output on at 0 V, then raise the voltage slowly until the contacts change. Enter that voltage.', unit: 'V', check: function (v) { var ok = Math.abs(v - 9.0) <= 0.3; return [ok, ok ? 'This relay picks up at about 9 V, 75% of its 12 V rating. Relays drop out at a much lower voltage, so lowering the voltage won’t release it until about 2.4 V.' : 'Raise the voltage in 0.1 V steps from 0 and watch Part status. Pickup happens between 8.7 and 9.3 V.']; } },
+      { t: 'Lamp hot resistance', p: 'Select lamp DS1. Measure its cold resistance with the ohmmeter (about 12.5 Ω). Then set 12.0 V with a 0.2 A limit, put the meter in series on DC milliamps, and read the current. Calculate the hot resistance, R = V ÷ I, and enter it in ohms.', unit: 'Ω', check: function (v) { var ok = Math.abs(v - 120) <= 4; return [ok, ok ? '12 V ÷ 0.100 A = 120 Ω, about ten times the cold reading. A tungsten filament’s resistance rises sharply as it heats. That is why lamps draw a surge of current at turn-on.' : 'At 12.0 V the lamp draws about 100 mA (0.100 A). 12 ÷ 0.100 = 120 Ω.']; } },
+      { t: 'Electrolytic capacitance', p: 'Select C2 (100 µF, 20% tolerance). Make sure it is discharged, then use capacitance mode. Enter the reading in microfarads.', unit: 'µF', check: function (v) { var ok = Math.abs(v - 103.6) < 0.6 || (S.dmg.elec && Math.abs(v - 9.6) < 0.3); return [ok, ok ? (Math.abs(v - 9.6) < 0.3 ? 'That is the vented part: 9.6 µF is far outside 80 to 120 µF, so it is bad. Reset the bench for a new one.' : '103.6 µF is inside 80 to 120 µF, the plus or minus 20% window, so C2 is good.') : 'Discharge C2 first if the meter shows dashes, then read capacitance. It should be about 104 µF.']; } }
+    ];
+    var ol = $('tasks');
+    TASKS.forEach(function (t, i) {
+      var li = document.createElement('li'); li.className = 'task';
+      li.innerHTML = '<h4>Task ' + (i + 1) + ': ' + esc(t.t) + '</h4><p id="tp' + i + '">' + esc(t.p) + '</p><div class="inline-form"><div class="field"><label for="ti' + i + '">Your answer' + (t.unit ? ' in ' + t.unit : '') + '</label><div class="unit-input"><input type="text" id="ti' + i + '" inputmode="' + (t.text ? 'text' : 'decimal') + '" autocomplete="off" aria-describedby="tp' + i + '">' + (t.unit ? '<span aria-hidden="true">' + t.unit + '</span>' : '') + '</div></div><button type="button" class="btn btn-primary">Check</button></div><div class="feedback" id="tf' + i + '" role="status" aria-live="polite"></div>';
+      ol.appendChild(li);
+      function go() {
+        var raw = $('ti' + i).value, v = num(raw);
+        if (!t.text && v === null) { var el = $('tf' + i); el.className = 'feedback fb-wrong'; el.innerHTML = '<p><strong>Enter a number.</strong> Type the value only; the unit is already shown.</p>'; return; }
+        var res = t.check(v, raw); fb($('tf' + i), res[0], esc(res[1]));
+      }
+      li.querySelector('button').addEventListener('click', go);
+      $('ti' + i).addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+    });
+  })();
+
+  /* ---------- Section 8: schematic tracer ---------- */
+  var TS = { s1: false, s2: false, k1: false, fuseOpen: false, sel: 'K1' };
+  var TP = {
+    PS1: { n: 'PS1, 24 V DC power supply', box: [22, 210, 104, 60], d: 'The source. Its + terminal feeds the top bus; its − terminal is 0 V, the return for every rung.', state: function () { return 'Supplying 24 V DC.'; } },
+    F1: { n: 'F1, 1 A fuse', box: [78, 14, 54, 60], d: 'Protects the whole control circuit. If anything shorts, F1 opens before the wiring overheats.', state: function () { return TS.fuseOpen ? 'Open: nothing downstream has power.' : 'Intact.'; } },
+    L1: { n: 'L1, 1 mH filter choke (inductor)', box: [150, 14, 66, 56], d: 'Opposes sudden changes in current, keeping electrical noise from the supply out of the control circuit. To steady DC it is just a short piece of wire.', state: function () { return TS.fuseOpen ? 'No current.' : 'Passing DC current.'; } },
+    C1: { n: 'C1, 100 µF electrolytic capacitor', box: [196, 214, 56, 70], d: 'Filters the 24 V bus. Note the + by the straight plate: it must face the + bus. Once charged, it carries no steady DC current.', state: function () { return TS.fuseOpen ? 'Discharging (no supply).' : 'Charged to 24 V.'; } },
+    S1: { n: 'S1, STOP pushbutton, normally closed (NC)', box: [284, 60, 72, 62], d: 'Drawn with its bar bridging both contacts: current passes until you press it. Pressing STOP breaks the coil circuit.', state: function () { return TS.s1 ? 'Pressed: open.' : 'Released: closed.'; } },
+    S2: { n: 'S2, START pushbutton, normally open (NO)', box: [384, 54, 72, 66], d: 'Drawn with its bar above the contacts: it closes only while pressed. It is momentary: release it and it opens again.', state: function () { return TS.s2 ? 'Pressed: closed.' : 'Released: open.'; } },
+    K1: { n: 'K1, relay coil', box: [564, 76, 62, 54], d: 'When current flows through the coil, every contact labeled K1 changes state: NO contacts close and NC contacts open.', state: function () { return TS.k1 ? 'Energized.' : 'De-energized.'; } },
+    K11: { n: 'K1-1, seal-in contact (NO)', box: [396, 140, 34, 58], d: 'Wired in parallel with START. Once K1 energizes, this contact closes and keeps the coil powered after you release START. This is called a seal-in or latching circuit.', state: function () { return TS.k1 ? 'Closed (K1 energized).' : 'Open.'; } },
+    D2: { n: 'D2, flyback diode', box: [566, 150, 44, 58], d: 'Connected backward on purpose: its cathode band faces the + end of the coil, so it carries no current in normal operation. When the coil turns off, it absorbs the coil’s voltage spike.', state: function () { return 'Reverse-biased: no current.'; } },
+    K12: { n: 'K1-2, run contact (NO)', box: [322, 206, 32, 46], d: 'Normally open K1 contact feeding the RUN lamp. Drawn open, but closed whenever K1 is energized.', state: function () { return TS.k1 ? 'Closed.' : 'Open.'; } },
+    K13: { n: 'K1-3, stopped contact (NC)', box: [318, 276, 40, 46], d: 'Normally closed K1 contact, shown by the diagonal line. It feeds the STOPPED lamp and opens when K1 energizes.', state: function () { return TS.k1 ? 'Open.' : 'Closed.'; } },
+    DS1: { n: 'DS1, RUN indicator lamp (green)', box: [576, 206, 48, 48], d: 'Lights when K1-2 closes, telling the operator the machine is running.', state: function () { return lampOn(2) ? 'Lit.' : 'Dark.'; } },
+    DS2: { n: 'DS2, STOPPED indicator lamp (red)', box: [576, 276, 48, 48], d: 'Fed through the NC contact K1-3, so it lights whenever K1 is off.', state: function () { return lampOn(3) ? 'Lit.' : 'Dark.'; } },
+    R1: { n: 'R1, 2.2 kΩ resistor', box: [326, 338, 88, 66], d: 'Limits current through the power LED: (24 V − 2 V) ÷ 2,200 Ω is about 10 mA.', state: function () { return TS.fuseOpen ? 'No current.' : 'Carrying about 10 mA.'; } },
+    D1: { n: 'D1, POWER indicator LED', box: [564, 338, 46, 88], d: 'Its anode faces the + bus and its triangle points toward 0 V, so it is forward-biased and lights whenever the bus has power.', state: function () { return TS.fuseOpen ? 'Dark.' : 'Lit.'; } },
+    GND: { n: '0 V common (signal ground)', box: [362, 436, 36, 38], d: 'The return path for every rung. Any other triangle ground symbol on this print is the same point.', state: function () { return 'Reference: 0 V.'; } }
+  };
+  function power() { return !TS.fuseOpen; }
+  function lampOn(n) { return power() && (n === 2 ? TS.k1 : !TS.k1); }
+  function traceLogic() {
+    if (!power() || TS.s1) { TS.k1 = false; }
+    else if (TS.s2) { TS.k1 = true; }
+  }
+  function setHot(ids, on) { ids.forEach(function (id) { $(id).classList.toggle('hot', !!on); }); }
+  function traceDraw(announce) {
+    traceLogic();
+    var p = power(), r1 = p && TS.k1, r2 = p && TS.k1, r3 = p && !TS.k1, r4 = p;
+    var any = r1 || r2 || r3 || r4;
+    setHot(['w-t1', 'w-t2', 'w-t3', 'w-bot'], any);
+    setHot(['lr1'], any); setHot(['lr2'], r2 || r3 || r4); setHot(['lr3'], r3 || r4); setHot(['lr4'], r4);
+    setHot(['rr1'], r1); setHot(['rr2'], r1 || r2); setHot(['rr3'], r1 || r2 || r3); setHot(['rr4'], any);
+    setHot(['r1a', 'r1b', 'r1d', 'r1g'], r1); setHot(['s1', 's2'], r1);
+    setHot(['r2a', 'r2b', 'r2c'], r2); setHot(['r3a', 'r3b', 'r3c'], r3); setHot(['r4a', 'r4b', 'r4c'], r4);
+    $('glow-ds1').classList.toggle('on', r2); $('glow-ds2').classList.toggle('on', r3); $('glow-d1').classList.toggle('on', r4);
+    $('k1-coil').classList.toggle('coil-on', TS.k1);
+    $('fuse-x').classList.toggle('on', TS.fuseOpen);
+    $('s1-bar').setAttribute('transform', TS.s1 ? 'translate(0 12)' : '');
+    $('s2-bar').setAttribute('transform', TS.s2 ? 'translate(0 12)' : '');
+    var msg = !p ? 'F1 is open. The whole circuit is dead: K1, DS1, DS2, and D1 are all off.' :
+      (TS.k1 ? 'K1 is energized' + (TS.s2 ? ' through START' : ' and sealed in through K1-1') + '. DS1 RUN is lit, DS2 STOPPED is dark, and D1 POWER is lit.' :
+        'K1 is de-energized' + (TS.s1 ? ' (STOP is pressed)' : '') + '. DS2 STOPPED is lit, DS1 RUN is dark, and D1 POWER is lit.');
+    $('t-status').textContent = msg;
+    renderInfo();
+  }
+  function renderInfo() {
+    var p = TP[TS.sel];
+    $('t-info').innerHTML = '<h4>' + esc(p.n) + '</h4><p>' + esc(p.d) + '</p><p><strong>Right now:</strong> ' + esc(p.state()) + '</p>';
+    each(document.querySelectorAll('.part-btn'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-p') === TS.sel ? 'true' : 'false'); });
+    each(document.querySelectorAll('#hits .hit'), function (g) { g.classList.toggle('sel', g.getAttribute('data-p') === TS.sel); });
+  }
+  (function () {
+    var hits = '', btns = '';
+    Object.keys(TP).forEach(function (k) {
+      var b = TP[k].box;
+      hits += '<g class="hit" data-p="' + k + '"><rect class="hitbox" x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="' + b[3] + '" rx="6"/></g>';
+      btns += '<li><button type="button" class="part-btn" data-p="' + k + '" aria-pressed="false">' + esc(TP[k].n.split(',')[0]) + '</button></li>';
+    });
+    $('hits').innerHTML = hits; $('part-btns').innerHTML = btns;
+    each(document.querySelectorAll('#hits .hit'), function (g) { g.addEventListener('click', function () { TS.sel = g.getAttribute('data-p'); renderInfo(); }); });
+    each(document.querySelectorAll('.part-btn'), function (b) { b.addEventListener('click', function () { TS.sel = b.getAttribute('data-p'); renderInfo(); }); });
+    function momentary(key) {
+      TS[key] = true; traceDraw();
+      setTimeout(function () { TS[key] = false; traceDraw(); }, reduceMotion ? 1200 : 900);
+    }
+    $('t-start').addEventListener('click', function () { TS.sel = 'S2'; momentary('s2'); });
+    $('t-stop').addEventListener('click', function () { TS.sel = 'S1'; momentary('s1'); });
+    $('t-fuse').addEventListener('click', function () {
+      TS.fuseOpen = !TS.fuseOpen; TS.sel = 'F1';
+      this.setAttribute('aria-pressed', TS.fuseOpen ? 'true' : 'false');
+      this.textContent = TS.fuseOpen ? 'Replace fuse F1' : 'Open fuse F1';
+      traceDraw();
+    });
+    traceDraw();
+  })();
+
+  /* ---------- Generic multiple-choice renderer ---------- */
+  function renderMC(box, items, prefix) {
+    items.forEach(function (item, i) {
+      var fs = document.createElement('fieldset'); fs.className = 'quiz-q';
+      var h = '<legend><span class="qnum">Question ' + (i + 1) + '</span> ' + esc(item.q) + '</legend>';
+      item.o.forEach(function (o, j) { h += '<div class="choice"><input type="radio" name="' + prefix + i + '" id="' + prefix + i + 'o' + j + '" value="' + j + '"><label for="' + prefix + i + 'o' + j + '">' + esc(o) + '</label></div>'; });
+      h += '<div class="feedback" id="' + prefix + 'fb' + i + '"></div>';
+      fs.innerHTML = h; box.appendChild(fs);
+    });
+  }
+  function gradeMC(items, prefix) {
+    var score = 0, blank = 0;
+    items.forEach(function (item, i) {
+      var s = document.querySelector('input[name="' + prefix + i + '"]:checked'), el = $(prefix + 'fb' + i);
+      if (!s) { blank++; el.className = 'feedback fb-wrong'; el.innerHTML = '<p><strong>Not answered.</strong> Choose an answer, then check again.</p>'; return; }
+      var ok = Number(s.value) === item.a; if (ok) { score++; }
+      fb(el, ok, (ok ? '' : 'The answer is “' + esc(item.o[item.a]) + '.” ') + esc(item.x));
+    });
+    return { score: score, blank: blank };
+  }
+
+  /* predictions */
+  var PRED = [
+    { q: 'K1 is off. You press and release START. What happens to DS1 (RUN)?', o: ['It flashes once, then goes dark', 'It lights and stays lit', 'Nothing; DS1 is fed through START', 'It lights only while START is held'], a: 1, x: 'START energizes K1. K1-1 closes in parallel with START, sealing the coil in, so K1 stays on after you release the button. K1-2 then keeps DS1 lit.' },
+    { q: 'K1 is on. You press STOP. Which lamp lights?', o: ['DS1 (RUN)', 'Both lamps', 'DS2 (STOPPED)', 'Neither lamp'], a: 2, x: 'STOP opens the coil circuit, so K1 drops out. Its NC contact K1-3 returns to closed and lights DS2.' },
+    { q: 'F1 opens. What happens to D1 (POWER)?', o: ['D1 stays lit because C1 powers it forever', 'D1 goes dark', 'D1 gets brighter', 'Only DS2 goes dark'], a: 1, x: 'Every rung is fed through F1. With F1 open, nothing downstream has power. C1’s small stored charge drains in a moment.' },
+    { q: 'A new technician installs D2 with its band toward 0 V. What would happen?', o: ['Nothing changes', 'The coil gets a stronger magnetic field', 'D2 would conduct like a short across the coil whenever K1 is commanded on, likely blowing F1', 'The relay would latch faster'], a: 2, x: 'A flyback diode must be reverse-biased in normal operation. Flipped, it is forward-biased directly across 24 V and acts like a short circuit.' }
+  ];
+  renderMC($('pred-items'), PRED, 'pr');
+  $('pred-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var g = gradeMC(PRED, 'pr');
+    $('pred-result').innerHTML = '<p class="score-line">You predicted ' + g.score + ' of ' + PRED.length + ' correctly. ' + (g.score === PRED.length ? 'You are reading this print like a technician.' : 'Use the START, STOP, and fuse buttons to see each case.') + '</p>';
+  });
+
+  /* matching */
+  (function () {
+    var M = [
+      { sym: 'res', name: 'Resistor', phys: 'res', o: {}, d: 'Tan cylinder with colored bands and a lead at each end' },
+      { sym: 'ecap', name: 'Electrolytic capacitor', phys: 'elec', o: {}, d: 'Blue cylinder with a stripe of minus signs' },
+      { sym: 'ind', name: 'Inductor', phys: 'ind', o: {}, d: 'Gray ring wrapped in copper wire' },
+      { sym: 'fuse', name: 'Fuse', phys: 'fuse', o: {}, d: 'Glass tube with metal end caps' },
+      { sym: 'lamp', name: 'Indicator lamp', phys: 'lamp', o: { glow: 0.3 }, d: 'Glass bulb with a filament and metal base' },
+      { sym: 'coil', name: 'Relay', phys: 'relay', o: {}, d: 'Blue box with five pins' },
+      { sym: 'led', name: 'LED', phys: 'led', o: {}, d: 'Red dome with one long and one short leg' },
+      { sym: 'pbno', name: 'Pushbutton', phys: 'pb', o: {}, d: 'Round green button in a metal collar' }
+    ];
+    var letters = 'ABCDEFGH'.split(''), order = shuffle(M.map(function (m, i) { return i; })), letterOf = {};
+    order.forEach(function (mi, k) { letterOf[mi] = letters[k]; });
+    var gal = $('match-gallery');
+    order.forEach(function (mi, k) {
+      var m = M[mi], li = document.createElement('li');
+      li.innerHTML = '<figure class="mat">' + physSvg(m.phys, m.o, 'Part ' + letters[k] + ': ' + m.d) + '<figcaption aria-hidden="true">' + letters[k] + '</figcaption></figure>';
+      gal.appendChild(li);
+    });
+    var rows = $('match-rows');
+    M.forEach(function (m, i) {
+      var d = document.createElement('div'); d.className = 'match-row';
+      d.innerHTML = symSvg(m.sym) + '<div><label for="mt' + i + '">' + esc(m.name) + ' symbol</label><select id="mt' + i + '"><option value="">Choose a part…</option>' + letters.map(function (l) { return '<option value="' + l + '">Part ' + l + '</option>'; }).join('') + '</select><p class="row-mark" id="mm' + i + '"></p></div>';
+      rows.appendChild(d);
+    });
+    $('match-check').addEventListener('click', function () {
+      var s = 0;
+      M.forEach(function (m, i) {
+        var ok = $('mt' + i).value === letterOf[i]; if (ok) { s++; }
+        $('mt' + i).setAttribute('aria-invalid', ok ? 'false' : 'true');
+        $('mm' + i).textContent = ok ? '✓ Correct' : '✗ The ' + m.name.toLowerCase() + ' is part ' + letterOf[i] + '.';
+        $('mm' + i).style.color = ok ? 'var(--accent)' : 'var(--d5)';
+      });
+      fb($('match-fb'), s === M.length, 'You matched ' + s + ' of ' + M.length + '.' + (s === M.length ? ' Symbol to part, every time.' : ' Look at the marked rows, then compare with the component explorer in section 3.'));
+    });
+    $('match-reset').addEventListener('click', function () {
+      M.forEach(function (m, i) { $('mt' + i).value = ''; $('mt' + i).removeAttribute('aria-invalid'); $('mm' + i).textContent = ''; });
+      $('match-fb').className = 'feedback'; $('match-fb').innerHTML = '';
+    });
+  })();
+
+  /* ---------- Glossary flip cards ---------- */
+  var TERMS = [
+    ['Schematic symbol', 'A standard drawing that stands for a component on a schematic, such as a zigzag for a resistor. It shows what the part does electrically, not what it looks like.'],
+    ['Reference designator', 'The letter-and-number name printed by each symbol, such as R3, C1, or K1. The letter gives the part family and the number tells which one. It links the schematic, parts list, and hardware.'],
+    ['Ground symbol', 'A symbol marking the circuit’s reference point. Earth, chassis, and signal (common) grounds have different symbols; all grounds of one type on a print are connected.'],
+    ['Polarity marking', 'A mark showing which lead of a polarized part goes toward the more positive point: a + sign, a stripe, a band, a longer lead, or a flat spot.'],
+    ['Wiring diagram', 'A drawing that shows the physical layout of parts and how wires run between terminals, including wire colors, gauges, and terminal numbers.'],
+    ['Parts list', 'A table, also called a bill of materials (BOM), that ties each reference designator to an exact part, with its value, ratings, and quantity.'],
+    ['Schematic diagram', 'A drawing that shows how a circuit works electrically, using symbols and lines for connections, without regard to physical layout.'],
+    ['Capacitor', 'A component that stores energy in an electric field. Symbol C, unit farad (F). It blocks steady DC and passes changing signals.'],
+    ['Inductor', 'A coil that stores energy in a magnetic field and opposes changes in current. Symbol L, unit henry (H).'],
+    ['Fuse', 'A protective link that melts and opens the circuit when current exceeds its rating. Designator F, rated in amperes and volts.'],
+    ['Relay', 'An electrically operated switch. Current in its coil moves its contacts. Designator K, or CR on ladder diagrams.'],
+    ['Normally open (NO)', 'A contact that is open when the switch or relay is at rest, and closes when it is pressed or energized.'],
+    ['Normally closed (NC)', 'A contact that is closed at rest, and opens when it is pressed or energized.'],
+    ['Anode and cathode', 'The two leads of a diode or LED. Current flows from anode to cathode. The cathode is marked by a band, a flat spot, or the shorter lead.'],
+    ['Continuity', 'An unbroken path for current. A meter’s continuity function beeps when resistance is very low, such as through a good fuse or a closed switch.'],
+    ['Diode test', 'A meter function that pushes a small current through a part and displays the voltage across it. A good silicon diode reads about 0.5 to 0.7 V forward and OL in reverse.'],
+    ['Current limit (CC)', 'A power supply setting for the most current it will deliver. When a load tries to draw more, the supply switches to constant current (CC) and lowers its voltage.'],
+    ['OL (overload)', 'What a meter displays when the value is beyond its range, such as the resistance of an open circuit.']
+  ];
+  var grid = $('flip-grid');
+  TERMS.forEach(function (t, i) {
+    var li = document.createElement('li'); li.className = 'flip-card';
+    li.innerHTML = '<button type="button" class="flip" aria-expanded="false" aria-controls="def-' + i + '"><span class="flip-term">' + esc(t[0]) + '</span><span class="flip-hint">Show definition</span></button><p class="flip-def" id="def-' + i + '" hidden>' + esc(t[1]) + '</p>';
+    var b = li.querySelector('button');
+    b.addEventListener('click', function () { setFlip(li, b.getAttribute('aria-expanded') !== 'true'); });
+    grid.appendChild(li);
+  });
+  function setFlip(li, open) {
+    var b = li.querySelector('button');
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    li.querySelector('.flip-def').hidden = !open;
+    li.querySelector('.flip-hint').textContent = open ? 'Hide definition' : 'Show definition';
+    li.classList.toggle('open', open);
+  }
+  $('flip-all').addEventListener('click', function () {
+    var open = this.getAttribute('aria-pressed') !== 'true';
+    this.setAttribute('aria-pressed', open ? 'true' : 'false');
+    this.textContent = open ? 'Hide all definitions' : 'Show all definitions';
+    each(grid.children, function (li) { setFlip(li, open); });
+  });
+
+  /* ---------- Quiz ---------- */
+  var Q = [
+    { q: 'On a schematic, the reference designator K1 identifies:', o: ['A capacitor', 'A relay', 'A fuse', 'A lamp'], a: 1, x: 'K is the standard designator for relays and contactors. Ladder diagrams may use CR (control relay) instead.' },
+    { q: 'You need to find which terminal a red 18 AWG wire lands on. Which document do you use?', o: ['Schematic diagram', 'Parts list', 'Wiring diagram', 'Block diagram'], a: 2, x: 'The wiring diagram shows physical layout, wire colors, gauges, and terminal numbers.' },
+    { q: 'On an electrolytic capacitor, the stripe of minus signs marks:', o: ['The positive lead', 'The negative lead', 'The voltage rating', 'The capacitance tolerance'], a: 1, x: 'The stripe marks the negative lead, which is also the shorter lead on a new part.' },
+    { q: 'Which LED lead is the anode?', o: ['The shorter lead', 'The lead by the flat spot', 'The longer lead', 'Either; LEDs are not polarized'], a: 2, x: 'The longer lead is the anode (+). The flat spot and shorter lead mark the cathode (−).' },
+    { q: 'What is the unit of inductance?', o: ['Farad', 'Henry', 'Ohm', 'Coulomb'], a: 1, x: 'Inductance is measured in henries (H), usually millihenries or microhenries for small coils. Farads measure capacitance.' },
+    { q: 'A ceramic capacitor is marked 222. What is its value?', o: ['222 pF', '2.2 nF', '22 nF', '2.2 µF'], a: 1, x: '22 followed by 2 zeros is 2,200 pF, which is 2.2 nF.' },
+    { q: 'A fuse is marked F500mA 250V. What does it tell you?', o: ['Fast-acting, 500 mA, 250 V maximum', 'Time-delay, 500 mA, 250 W', 'Fast-acting, 500 A, 250 V', 'Field fuse, 250 mA'], a: 0, x: 'F means fast-acting, 500 mA is the current rating, and 250 V is the most voltage it can safely interrupt.' },
+    { q: 'How must a multimeter be connected to measure the current through a lamp?', o: ['Across the lamp', 'In series with the lamp', 'Across the power supply', 'With the supply off'], a: 1, x: 'An ammeter goes in series so all the lamp’s current passes through it. Across a part, its low resistance makes a short circuit.' },
+    { q: 'A schematic shows three separate signal-ground (triangle) symbols. How are those points related?', o: ['They are isolated from each other', 'They are connected, even though no wire is drawn', 'Only the lowest one is connected to 0 V', 'They are three different voltages'], a: 1, x: 'All ground symbols of the same type on one schematic are the same electrical point. The symbol saves drawing the return wires.' },
+    { q: 'In the start/stop circuit, what keeps K1 energized after START is released?', o: ['The flyback diode D2', 'The NC contact K1-3', 'Capacitor C1', 'The seal-in contact K1-1 in parallel with START'], a: 3, x: 'K1-1 is a normally open contact of K1 wired around START. Once K1 pulls in, K1-1 closes and keeps the coil powered.' }
+  ];
+  renderMC($('quiz-items'), Q, 'q');
+  $('quiz-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var g = gradeMC(Q, 'q');
+    $('quiz-result').innerHTML = '<p><strong>You answered ' + g.score + ' of ' + Q.length + ' correctly.</strong> ' +
+      (g.blank ? g.blank + ' question' + (g.blank === 1 ? ' was' : 's were') + ' left blank. ' : '') +
+      (g.score >= 8 ? 'You are ready for Activity 5 and Lab 5.' : 'Review the feedback under each question, revisit those sections, and try again.') + '</p>';
+  });
+  $('quiz-reset').addEventListener('click', function () {
+    $('quiz-form').reset();
+    Q.forEach(function (item, i) { $('qfb' + i).className = 'feedback'; $('qfb' + i).innerHTML = ''; });
+    $('quiz-result').innerHTML = '';
+    document.querySelector('input[name="q0"]').focus();
+  });
+})();
+
+</script>
+</body>
+</html>
