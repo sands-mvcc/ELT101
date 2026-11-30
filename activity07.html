@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Activity 7: Breadboard layout check | ELT101 Electricity and Electronics</title>
+<meta name="description" content="ELT101 Activity 7: explore how breadboard strips and rails connect, find wiring errors by comparing layouts with a schematic, use a continuity probe with the power off, and order a pre-power check routine.">
+<script>(function(){var t='light';try{var s=localStorage.getItem('elt101-theme');if(s==='dark'||s==='light'){t=s;}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#ffffff; --surface:#f3f6fb; --card:#ffffff; --header-bg:#ffffff;
+  --text:#1a2233; --heading:#10213f; --muted:#48536a;
+  --border:#d3dbe8; --border-strong:#8d98ae; --control-border:#6b7690; --input-bg:#ffffff;
+  --primary:#0047ab; --on-primary:#ffffff; --link:#0047ab;
+  --accent:#007a4d; --on-accent:#ffffff; --accent-brand:#00a86b; --accent-tint:#e7f6ee;
+  --focus:#c2410c; --dot:#c9d3e4; --footer-bg:#0d2b5c; --footer-text:#ffffff;
+  --d1:#0047ab; --d1-bg:#e7eefb; --d2:#006a43; --d2-bg:#e3f4ec; --d3:#8a4b00; --d3-bg:#fbefe0;
+  --d4:#6a3fb5; --d4-bg:#f0eafb; --d5:#b0233a; --d5-bg:#fbe8eb;
+  color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1623; --surface:#141d2d; --card:#182234; --header-bg:#111a29;
+  --text:#e8edf6; --heading:#f3f6fc; --muted:#aab5c9;
+  --border:#2e3b53; --border-strong:#7c89a3; --control-border:#8a96ad; --input-bg:#0f1623;
+  --primary:#8db8ff; --on-primary:#0f1623; --link:#9cc2ff;
+  --accent:#4fdba0; --on-accent:#0f1623; --accent-brand:#4fdba0; --accent-tint:#13302a;
+  --focus:#ffd166; --dot:#26324a; --footer-bg:#0a101b; --footer-text:#e8edf6;
+  --d1:#8db8ff; --d1-bg:#1a2a47; --d2:#5fd6a0; --d2-bg:#143328; --d3:#f2b766; --d3-bg:#34271a;
+  --d4:#c4a8ff; --d4-bg:#2a2245; --d5:#ff95a5; --d5-bg:#3a1d25;
+  color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f1623; --surface:#141d2d; --card:#182234; --header-bg:#111a29;
+  --text:#e8edf6; --heading:#f3f6fc; --muted:#aab5c9;
+  --border:#2e3b53; --border-strong:#7c89a3; --control-border:#8a96ad; --input-bg:#0f1623;
+  --primary:#8db8ff; --on-primary:#0f1623; --link:#9cc2ff;
+  --accent:#4fdba0; --on-accent:#0f1623; --accent-brand:#4fdba0; --accent-tint:#13302a;
+  --focus:#ffd166; --dot:#26324a; --footer-bg:#0a101b; --footer-text:#e8edf6;
+  --d1:#8db8ff; --d1-bg:#1a2a47; --d2:#5fd6a0; --d2-bg:#143328; --d3:#f2b766; --d3-bg:#34271a;
+  --d4:#c4a8ff; --d4-bg:#2a2245; --d5:#ff95a5; --d5-bg:#3a1d25;
+  color-scheme:dark;}
+html{scroll-padding-top:calc(5.5rem + env(safe-area-inset-top,0px));-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;font-size:1.0625rem;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--header-bg)}
+[hidden]{display:none!important}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;color:var(--heading);line-height:1.25;margin:0 0 .5em}
+h1{font-size:clamp(2rem,1.35rem + 2.6vw,3.1rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,1.25rem + 1vw,1.9rem)}
+h3{font-size:1.2rem}
+p{margin:0 0 .9em;max-width:70ch}
+a{color:var(--link);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.icon{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em}
+.wrap{max-width:76rem;margin:0 auto;padding:0 clamp(1rem,3vw,2rem)}
+.skip-link{position:absolute;left:1rem;top:-10rem;z-index:40;background:var(--primary);color:var(--on-primary);padding:.75rem 1rem;border-radius:.375rem;font-weight:700}
+.skip-link:focus{top:calc(.75rem + env(safe-area-inset-top,0px))}
+
+/* header */
+.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--header-bg);border-bottom:1px solid var(--border)}
+.header-inner{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;padding-top:.6rem;padding-bottom:.6rem}
+.code-badge{font-family:Georgia,serif;font-weight:700;font-size:1.05rem;background:var(--primary);color:var(--on-primary);padding:.3rem .65rem;border-radius:.35rem}
+.header-text{flex:1 1 16rem;min-width:0}
+.site-title{font-family:Georgia,serif;font-weight:700;font-size:1.15rem;color:var(--heading);margin:0;line-height:1.3}
+.site-meta{margin:0;font-size:.9rem;color:var(--muted)}
+.btn,.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:2.75rem;padding:.5rem 1rem;border-radius:.4rem;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none;line-height:1.2}
+.theme-toggle{background:var(--card);color:var(--text);border:2px solid var(--control-border)}
+.theme-toggle[aria-pressed="true"]{border-color:var(--primary)}
+@media (max-width:40rem),(max-height:32rem){.site-header{position:static}html{scroll-padding-top:1rem}}
+
+/* page nav */
+.page-nav{border-bottom:1px solid var(--border);background:var(--surface)}
+.page-nav ul{list-style:none;margin:0;padding:.35rem 0;display:flex;flex-wrap:wrap;gap:.15rem 1.1rem}
+.page-nav a{display:inline-block;padding:.45rem .1rem;font-weight:700;font-size:.95rem}
+
+/* hero */
+.hero{background-color:var(--surface);background-image:radial-gradient(var(--dot) 1.3px,transparent 1.6px);background-size:20px 20px;border-bottom:1px solid var(--border)}
+.hero-inner{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:2rem;align-items:center;padding-top:clamp(2rem,5vw,3.5rem);padding-bottom:clamp(2rem,5vw,3.5rem)}
+.hero-kicker{font-weight:700;color:var(--accent);margin-bottom:.35rem}
+.hero-summary{font-size:1.1rem}
+.hero-art{width:100%;height:auto;color:var(--primary)}
+.chips{list-style:none;margin:1.1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.chips li{background:var(--card);border:1px solid var(--border-strong);border-radius:999px;padding:.3rem .8rem;font-size:.92rem;font-weight:700}
+@media (max-width:52rem){.hero-inner{grid-template-columns:1fr}.hero-art{max-width:26rem}}
+
+/* sections */
+main section.block{padding:clamp(2rem,4vw,3rem) 0;border-bottom:1px solid var(--border)}
+.section-intro{color:var(--muted)}
+.section-toggle{display:inline-flex;align-items:center;gap:.6rem;background:none;border:0;padding:.2rem 0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:left;min-height:2.75rem}
+.section-toggle .chev{width:1.1em;height:1.1em}
+@media (prefers-reduced-motion:no-preference){.section-toggle .chev{transition:transform .2s ease}}
+.section-toggle[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+
+/* domain map */
+.domain-list{list-style:none;margin:0;padding:0;display:grid;gap:.85rem}
+.domain-row{display:grid;grid-template-columns:minmax(12rem,1fr) minmax(0,2fr);gap:.5rem 1.5rem;align-items:center;background:var(--card);border:1px solid var(--border);border-left:6px solid var(--dom);border-radius:.4rem;padding:.85rem 1rem}
+.domain-row h3{display:flex;align-items:center;gap:.5rem;margin:0;font-size:1.05rem;color:var(--dom)}
+.domain-range{margin:.15rem 0 0;font-size:.92rem;color:var(--muted)}
+.strip{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;margin-bottom:.45rem}
+.strip span{height:.7rem;border-radius:2px;background:var(--border)}
+.strip span.on{background:var(--dom)}
+.domain-links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.1rem 1rem;font-size:.95rem}
+.domain-links a{display:inline-block;padding:.2rem 0}
+@media (max-width:44rem){.domain-row{grid-template-columns:1fr}}
+.d1{--dom:var(--d1);--dom-bg:var(--d1-bg)}.d2{--dom:var(--d2);--dom-bg:var(--d2-bg)}.d3{--dom:var(--d3);--dom-bg:var(--d3-bg)}.d4{--dom:var(--d4);--dom-bg:var(--d4-bg)}.d5{--dom:var(--d5);--dom-bg:var(--d5-bg)}
+
+/* notice */
+.notice{background:var(--accent-tint);border:1px solid var(--accent);border-left:8px solid var(--accent);border-radius:.4rem;padding:1.25rem 1.4rem}
+.notice h2{display:flex;align-items:center;gap:.6rem;font-size:1.4rem}
+.notice ol{margin:0;padding-left:1.4rem}
+.notice li{margin:.35rem 0;max-width:70ch}
+
+/* finder */
+.finder{display:grid;gap:1rem;background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1.1rem 1.25rem}
+.field label,.field-label{display:block;font-weight:700;margin-bottom:.3rem}
+.hint{font-size:.92rem;color:var(--muted);margin:.3rem 0 0}
+input[type="search"],select,textarea{width:100%;font:inherit;color:var(--text);background:var(--input-bg);border:2px solid var(--control-border);border-radius:.4rem;padding:.55rem .7rem;min-height:2.75rem}
+.filter-group{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;border:0}
+.filter-btn{display:inline-flex;align-items:center;gap:.4rem;min-height:2.75rem;padding:.4rem .85rem;border-radius:999px;border:2px solid var(--control-border);background:var(--card);color:var(--text);font:inherit;font-size:.93rem;font-weight:700;cursor:pointer}
+.filter-btn[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.filter-btn[aria-pressed="true"]::before{content:"\2713";font-weight:700}
+.finder-foot{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center}
+.status{margin:0;font-weight:700}
+.btn-plain{background:none;border:2px solid var(--control-border);color:var(--text)}
+
+/* cards */
+.card-grid{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr))}
+.card{height:100%;display:flex;flex-direction:column;gap:.7rem;background:var(--card);border:1px solid var(--border);border-left:6px solid var(--dom);border-radius:.45rem;padding:1.1rem 1.15rem 1.2rem;scroll-margin-top:6rem}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.type-label{display:inline-flex;align-items:center;gap:.4rem;font-weight:700;font-size:.92rem;color:var(--muted)}
+.num-badge{display:inline-grid;place-items:center;min-width:2.4rem;height:2.4rem;padding:0 .4rem;border-radius:.4rem;background:var(--primary);color:var(--on-primary);font-family:Georgia,serif;font-weight:700;font-size:1.15rem}
+.card h3{margin:0;font-size:1.18rem}
+.card .subtitle{margin:-.35rem 0 0;font-style:italic;color:var(--muted)}
+.card p{margin:0}
+.domain-tag{display:inline-flex;align-items:center;gap:.35rem;align-self:flex-start;font-size:.86rem;font-weight:700;color:var(--dom);background:var(--dom-bg);border:1px solid var(--dom);border-radius:999px;padding:.12rem .6rem}
+.belongs{font-size:.93rem;color:var(--muted)}
+.mini-label{font-size:.86rem;font-weight:700;color:var(--muted);margin:0 0 .3rem!important}
+.terms,.outcome-badges{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem}
+.terms li{font-size:.86rem;background:var(--surface);border:1px solid var(--border);border-radius:.3rem;padding:.1rem .5rem}
+.ob{display:inline-block;font-size:.82rem;font-weight:700;border-radius:.3rem;padding:.08rem .45rem;border:1.5px solid var(--primary)}
+.ob-clo{color:var(--primary);background:var(--card)}
+.ob-plo{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.card-actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:.5rem;padding-top:.4rem}
+.btn-primary{background:var(--primary);color:var(--on-primary);border:2px solid var(--primary)}
+.btn-secondary{background:var(--card);color:var(--link);border:2px solid var(--control-border)}
+.btn-primary:hover,.btn-secondary:hover{text-decoration:underline}
+.empty{margin-top:1rem;font-weight:700}
+.platform{font-size:.86rem;color:var(--muted)}
+
+/* outcomes */
+.outcome-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:2rem}
+@media (max-width:56rem){.outcome-cols{grid-template-columns:1fr}}
+.outcome-list{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
+.outcome-list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.75rem;align-items:start;background:var(--card);border:1px solid var(--border);border-radius:.4rem;padding:.8rem .9rem}
+.o-badge{display:inline-grid;place-items:center;min-width:3.6rem;padding:.3rem .45rem;border-radius:.35rem;font-weight:700;font-size:.9rem;font-family:Georgia,serif}
+.o-badge.clo{border:2px solid var(--primary);color:var(--primary)}
+.o-badge.plo{background:var(--accent);color:var(--on-accent)}
+.o-text{margin:0 0 .25rem}
+.o-meta{margin:0;font-size:.92rem;color:var(--muted)}
+.o-meta a{display:inline-block;padding:.1rem 0}
+.not-targeted{opacity:1;background:var(--surface)!important}
+
+/* tables */
+.table-wrap{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;min-width:34rem;background:var(--card)}
+caption{text-align:left;font-weight:700;font-family:Georgia,serif;font-size:1.05rem;padding-bottom:.5rem;color:var(--heading)}
+th,td{border:1px solid var(--border-strong);padding:.6rem .7rem;text-align:left;vertical-align:top}
+thead th{background:var(--surface)}
+.placeholder{font-weight:700;color:var(--d5)}
+
+/* tools */
+.tool{background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1.25rem;display:grid;gap:1rem}
+.tool fieldset{border:1px solid var(--border-strong);border-radius:.4rem;padding:.6rem .9rem .8rem;margin:0}
+.tool legend{font-weight:700;padding:0 .3rem}
+.choice{display:flex;align-items:center;gap:.5rem;min-height:2.5rem}
+.choice input{width:1.25rem;height:1.25rem;accent-color:var(--primary);margin:0}
+.choice-row{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+.tool-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+textarea{min-height:16rem;line-height:1.5;font-size:.95rem;resize:vertical}
+
+/* accessibility */
+.a11y-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1.5rem}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:.45rem;padding:1.1rem 1.2rem}
+.panel ul,.panel ol{padding-left:1.25rem;margin:.3rem 0 .8rem}
+.panel li{margin:.25rem 0}
+.verify{font-weight:700;color:var(--d5)}
+
+/* footer */
+.site-footer{background:var(--footer-bg);color:var(--footer-text);padding:2rem 0}
+.site-footer a{color:var(--footer-text)}
+.site-footer p{margin:.25rem 0;max-width:none}
+.footer-grid{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;justify-content:space-between}
+.site-footer :focus-visible{outline-color:#ffd166}
+@media print{.site-header{position:static}.page-nav,.finder,.theme-toggle,.tool{display:none}}
+
+.table-wrap{position:relative}
+.nav-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.25rem 1.5rem}
+.crumbs,.nav-links{list-style:none;margin:0;padding:.35rem 0;display:flex;flex-wrap:wrap;gap:.15rem 1rem}
+.crumbs li+li::before{content:"/";margin-right:.6rem;color:var(--muted)}
+.crumbs a,.nav-links a{display:inline-block;padding:.45rem .1rem;font-weight:700;font-size:.95rem}
+.crumbs a[aria-current="page"]{color:var(--text);text-decoration:none}
+.lesson-hero .hero-inner{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.hero-badges{display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem;flex-wrap:wrap}
+.num-badge.big{min-width:3.2rem;height:3.2rem;font-size:1.6rem}
+.hero-sub{font-family:Georgia,serif;font-style:italic;font-size:1.2rem;color:var(--muted);margin-top:-.25rem}
+.hero-outcomes{margin-top:1rem}
+.callout{border:1px solid var(--border);border-left:8px solid var(--d5);background:var(--d5-bg);border-radius:.45rem;padding:1rem 1.25rem;margin:1.75rem 0}
+.callout h2,.callout h3{display:flex;align-items:center;gap:.5rem;font-size:1.25rem}
+.callout.tip{border-left-color:var(--primary);background:var(--d1-bg)}
+.lesson-layout{display:grid;grid-template-columns:17rem minmax(0,1fr);gap:2.5rem;align-items:start;padding-bottom:2rem}
+.roadmap{position:sticky;top:calc(5.75rem + env(safe-area-inset-top,0px));background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1rem;max-height:calc(100vh - 7rem);overflow:auto}
+.roadmap h2{font-size:1.15rem}
+.roadmap-list{margin:.5rem 0;padding-left:1.4rem}
+.roadmap-list li{margin:.15rem 0}
+.roadmap-list a{display:inline;padding:.15rem 0}
+.roadmap-list li{padding:.2rem 0}
+.rm-done{font-size:.85rem;font-weight:700;color:var(--accent)}
+progress{width:100%;height:.9rem;accent-color:var(--accent)}
+.progress-text{margin:.3rem 0 0;font-size:.9rem;font-weight:700}
+@media (max-width:64rem){.lesson-layout{grid-template-columns:minmax(0,1fr)}.roadmap{position:static;max-height:none}}
+.lesson-section{padding:2.25rem 0;border-bottom:1px solid var(--border);scroll-margin-top:6rem}
+.lesson-section h2{display:flex;align-items:center;gap:.75rem}
+.sec-num{display:inline-grid;place-items:center;flex:none;width:2.3rem;height:2.3rem;border-radius:50%;background:var(--primary);color:var(--on-primary);font-size:1.1rem}
+.lesson-section h3{margin-top:1.5rem}
+.scenario{background:var(--surface);border:1px solid var(--border);border-radius:.45rem;padding:1rem 1.2rem}
+.scenario h3{margin-top:0}
+.warmups{display:grid;gap:.6rem}
+.warmup{background:var(--card);border:1px solid var(--border-strong);border-radius:.4rem;padding:.2rem 1rem}
+.warmup summary{cursor:pointer;font-weight:700;padding:.6rem 0;min-height:2.75rem}
+.warmup p{margin:.25rem 0 .8rem}
+.objectives li{margin:.35rem 0;max-width:70ch}
+.done-row{display:flex;align-items:center;gap:.6rem;margin-top:1.5rem;padding:.6rem .9rem;background:var(--accent-tint);border:1px solid var(--accent);border-radius:.4rem;width:fit-content;max-width:100%}
+.done-row input{width:1.35rem;height:1.35rem;accent-color:var(--accent);margin:0}
+.done-row label{font-weight:700}
+.timeline{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:1.25rem;align-items:start}
+@media (max-width:48rem){.timeline{grid-template-columns:1fr}}
+.timeline-list{list-style:none;margin:0;padding:0 0 0 1rem;border-left:3px solid var(--border-strong);display:grid;gap:.35rem}
+.tl-btn{position:relative;display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;background:var(--card);color:var(--text);border:2px solid var(--border);border-radius:.4rem;padding:.4rem .7rem;font:inherit;cursor:pointer;min-height:2.75rem}
+.tl-btn::before{content:"";position:absolute;left:calc(-1rem - 9px);top:50%;width:13px;height:13px;margin-top:-6.5px;border-radius:50%;background:var(--card);border:3px solid var(--border-strong)}
+.tl-btn[aria-pressed="true"]{border-color:var(--primary);background:var(--d1-bg)}
+.tl-btn[aria-pressed="true"]::before{background:var(--primary);border-color:var(--primary)}
+.tl-btn-year{font-weight:700;font-size:.85rem;color:var(--muted)}
+.tl-btn-name{font-size:.95rem}
+.timeline-panel{position:sticky;top:7rem;background:var(--card);border:1px solid var(--border);border-top:6px solid var(--primary);border-radius:.45rem;padding:1.1rem 1.25rem}
+@media (max-width:48rem){.timeline-panel{position:static}}
+.tl-year{font-weight:700;color:var(--accent);margin-bottom:.2rem}
+.tl-unit{font-weight:700;background:var(--accent-tint);border-radius:.3rem;padding:.4rem .6rem}
+.tl-nav{display:flex;flex-wrap:wrap;gap:.5rem}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.explorer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:1.5rem;align-items:start;background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1.1rem}
+@media (max-width:48rem){.explorer{grid-template-columns:1fr}}
+.explorer fieldset,.sim fieldset,.tool-box fieldset{border:1px solid var(--border-strong);border-radius:.4rem;padding:.5rem .9rem .7rem;margin:0 0 .75rem}
+legend{font-weight:700;padding:0 .3rem}
+.choice{display:flex;align-items:center;gap:.5rem;min-height:2.5rem}
+.choice input{width:1.2rem;height:1.2rem;accent-color:var(--primary);margin:0;flex:none}
+.choice-row{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}
+.legend{list-style:none;margin:0;padding:0;font-size:.92rem}
+.legend li{display:flex;align-items:center;gap:.5rem}
+.legend svg{width:1.4rem;height:1.4rem}
+.atom-figure,.sim-figure,.res-figure,.graph-figure{margin:0}
+#atom-svg{width:100%;max-width:340px;display:block;margin:0 auto}
+.shell{fill:none;stroke:var(--border-strong);stroke-width:1.5}
+.valence-shell{stroke:var(--accent);stroke-dasharray:5 4}
+.e-inner{fill:var(--primary)}
+.e-valence{fill:var(--accent);stroke:var(--text);stroke-width:2}
+.nucleus{fill:var(--d3-bg);stroke:var(--d3);stroke-width:2}
+.nuc-sym{font:700 20px Georgia,serif;fill:var(--text)}
+.nuc-z{font:700 12px Arial,sans-serif;fill:var(--text)}
+figcaption{font-size:.95rem;margin-top:.5rem}
+.three-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem;margin:1.25rem 0}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.25rem;align-items:start;margin:1rem 0}
+.mini-card{background:var(--card);border:1px solid var(--border);border-radius:.45rem;padding:1rem 1.1rem}
+.mini-card h3{margin-top:0;font-size:1.08rem}
+.mini-card p:last-child,.mini-card ul:last-child,.mini-card ol:last-child{margin-bottom:0}
+.mini-card ul,.mini-card ol{padding-left:1.25rem}
+.mini-card li{margin:.25rem 0}
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:1.25rem;background:var(--card);border:1px solid var(--border);border-top:6px solid var(--d1);border-radius:.5rem;padding:1.1rem;margin:1rem 0 1.5rem}
+@media (max-width:52rem){.sim{grid-template-columns:1fr}}
+.sim .readouts{grid-column:1/-1}
+input[type="range"]{width:100%;min-height:2.75rem;accent-color:var(--primary)}
+output{font-weight:700;color:var(--primary)}
+#circuit-svg{width:100%;height:auto;display:block}
+.wire{fill:none;stroke:var(--text);stroke-width:3}
+.gap{fill:var(--card)}
+.part{fill:none;stroke:var(--text);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.part.hot{stroke:var(--d5);stroke-width:5}
+.meter{fill:var(--card);stroke:var(--text);stroke-width:3}
+.svg-label{font:700 18px Arial,sans-serif;fill:var(--text)}
+.svg-small{font:13px Arial,sans-serif;fill:var(--muted)}
+.electron{fill:var(--primary);stroke:var(--card);stroke-width:1.5}
+.flow-arrow{fill:var(--accent);stroke:var(--card);stroke-width:1}
+.readout-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.6rem;margin:0}
+.readout-list div{background:var(--surface);border:1px solid var(--border);border-radius:.4rem;padding:.5rem .7rem}
+.readout-list dt{font-size:.85rem;font-weight:700;color:var(--muted)}
+.readout-list dd{margin:0;font-family:Georgia,serif;font-size:1.35rem;font-weight:700}
+.rating{font-weight:700;margin:.75rem 0 .25rem;padding:.45rem .7rem;border-radius:.35rem}
+.rating.ok{background:var(--accent-tint);color:var(--text)}
+.rating.over{background:var(--d5-bg);color:var(--text);border-left:5px solid var(--d5)}
+.quantity-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem}
+.q-card{background:var(--card);border:1px solid var(--border);border-top:5px solid var(--primary);border-radius:.45rem;padding:1rem 1.1rem}
+.q-card h3{margin:0 0 .25rem}
+.q-meta{font-weight:700;font-size:.92rem;color:var(--accent);margin-bottom:.4rem}
+.q-card p{margin:0 0 .5rem}
+.axis{stroke:var(--border-strong);stroke-width:1.5}
+.dc-line{stroke:var(--primary);stroke-width:4}
+.ac-line{fill:none;stroke:var(--accent);stroke-width:4;stroke-dasharray:9 6}
+.worked{background:var(--surface);border-left:6px solid var(--primary);border-radius:.4rem;padding:1rem 1.2rem;margin:1.25rem 0}
+.worked h3{margin-top:0}
+.tool-box{background:var(--card);border:1px solid var(--border);border-top:6px solid var(--accent);border-radius:.5rem;padding:1.1rem 1.2rem;margin:1.25rem 0}
+.tool-box h3{margin-top:0}
+.conv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.9rem}
+input[type="text"]{width:100%;font:inherit;color:var(--text);background:var(--input-bg);border:2px solid var(--control-border);border-radius:.4rem;padding:.55rem .7rem;min-height:2.75rem}
+input[aria-invalid="true"]{border-color:var(--d5)}
+.error{color:var(--d5);font-weight:700;margin:.3rem 0 0}
+.conv-out,.res-out{margin-top:.9rem;background:var(--surface);border-radius:.4rem;padding:.75rem 1rem}
+.conv-out p,.res-out p{margin:.2rem 0}
+.conv-main{font-size:1.15rem}
+.inline-form{display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-end}
+.inline-form .field{flex:1 1 12rem}
+.practice-q{font-size:1.1rem}
+.feedback:empty{display:none}
+.feedback{margin-top:.75rem;border-radius:.4rem;padding:.6rem .9rem}
+.feedback p{margin:0}
+.fb-correct{background:var(--accent-tint);border-left:6px solid var(--accent)}
+.fb-wrong{background:var(--d5-bg);border-left:6px solid var(--d5)}
+.inline-fieldset{display:inline-block}
+.band-selects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.75rem;margin-bottom:.75rem}
+#res-svg,#rq-svg{width:100%;max-width:460px;display:block;margin:0 auto}
+.lead{stroke:#8a8f99;stroke-width:4;stroke-linecap:round}
+.res-body{fill:#e8d3a7;stroke:#6b5a3a;stroke-width:2}
+.band{stroke:#333;stroke-width:1}
+.answer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.5rem}
+.answer-btn{width:100%}
+.tool-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.75rem}
+.tool-actions .hint{margin:0}
+.cc-table{min-width:26rem}
+.swatch{display:inline-block;width:1.4rem;height:1.1rem;border:1px solid #333;border-radius:.2rem;margin-right:.5rem;vertical-align:-.2rem}
+.swatch.none{background:repeating-linear-gradient(45deg,transparent 0 3px,var(--border-strong) 3px 5px)}
+.scenarios{padding-left:1.4rem;display:grid;gap:.9rem}
+.scenario-item p{margin:0}
+.scenario-item .tool-actions{margin-top:.4rem}
+.esd{margin-top:1rem;border-left:6px solid var(--d4)}
+.verify{font-weight:700;color:var(--d5)}
+.flip-grid{list-style:none;margin:1rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,14rem),1fr));gap:.8rem}
+.flip-card{background:var(--card);border:2px solid var(--border-strong);border-radius:.5rem;overflow:hidden}
+.flip-card.open{border-color:var(--primary)}
+.flip{display:flex;flex-direction:column;gap:.25rem;width:100%;text-align:left;background:none;border:0;padding:.9rem 1rem;font:inherit;color:var(--text);cursor:pointer;min-height:4.5rem}
+.flip-term{font-family:Georgia,serif;font-weight:700;font-size:1.08rem}
+.flip-hint{font-size:.85rem;color:var(--link);font-weight:700;text-decoration:underline}
+.flip-def{margin:0;padding:.75rem 1rem 1rem;background:var(--d1-bg);border-top:1px solid var(--border)}
+@media (prefers-reduced-motion:no-preference){.flip-card.open .flip-def{animation:reveal .25s ease}@keyframes reveal{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+.quiz-q{border:1px solid var(--border);border-radius:.45rem;padding:.8rem 1rem 1rem;margin:0 0 1rem;background:var(--card)}
+.quiz-q legend{font-weight:700;padding:0 .3rem;max-width:100%}
+.qnum{display:inline-block;background:var(--primary);color:var(--on-primary);border-radius:.3rem;padding:0 .45rem;margin-right:.35rem;font-size:.85rem}
+.quiz-result p{font-size:1.1rem;margin-top:1rem}
+.next-steps{border-bottom:0}
+
+
+/* ===== Activity layer ===== */
+.hero-badges .domain-tag{align-self:center}
+.type-pill{display:inline-flex;align-items:center;gap:.4rem;font-weight:700;font-size:.92rem;color:var(--muted)}
+.flip-steps{list-style:none;margin:1rem 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.9rem;counter-reset:fs}
+.flip-steps li{counter-increment:fs;background:var(--card);border:1px solid var(--border);border-top:5px solid var(--dom,var(--primary));border-radius:.45rem;padding:.9rem 1rem}
+.flip-steps li::before{content:counter(fs);display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--dom,var(--primary));color:var(--on-primary);font-family:Georgia,serif;font-weight:700;margin-bottom:.4rem}
+.flip-steps h3{margin:.2rem 0 .3rem;font-size:1.05rem}
+.flip-steps p{margin:0;font-size:.97rem}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem;background:var(--surface);border:1px solid var(--border);border-radius:.45rem;padding:1rem 1.1rem}
+.role-note{font-size:.95rem;margin:.6rem 0 0}
+.station-head{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin:-.2rem 0 1rem}
+.driver-chip{display:inline-flex;align-items:center;gap:.4rem;font-size:.9rem;font-weight:700;background:var(--dom-bg,var(--d1-bg));color:var(--text);border:1px solid var(--dom,var(--primary));border-radius:999px;padding:.15rem .7rem}
+.st-score{margin:0;font-weight:700;font-size:.95rem;color:var(--muted)}
+.st-score strong{color:var(--text)}
+.goal{background:var(--surface);border-left:6px solid var(--dom,var(--primary));border-radius:.4rem;padding:.75rem 1rem;margin:0 0 1rem}
+.goal p{margin:0}
+.instrument{background:var(--card);border:1px solid var(--border);border-top:6px solid var(--dom,var(--primary));border-radius:.5rem;padding:1.1rem;margin:1rem 0 1.25rem}
+.instrument h3{margin-top:0}
+.inst-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1.25rem;align-items:start}
+@media (max-width:56rem){.inst-grid{grid-template-columns:1fr}}
+.viz{width:100%;height:auto;display:block}
+.viz-wrap{background:var(--surface);border:1px solid var(--border);border-radius:.45rem;padding:.5rem;overflow-x:auto}
+.task-card{background:var(--surface);border:1px solid var(--border-strong);border-radius:.45rem;padding:.8rem 1rem;margin-bottom:.9rem}
+.task-card .task-n{font-size:.88rem;font-weight:700;color:var(--muted);margin:0 0 .2rem}
+.task-card .task-q{font-size:1.1rem;font-weight:700;margin:0;max-width:none}
+/* decks */
+.deck-count{font-size:.9rem;font-weight:700;color:var(--muted);margin:0 0 .4rem}
+.deck-q{font-size:1.12rem;font-weight:700;max-width:none}
+.deck-q:focus{outline:none}
+.deck-visual:empty{display:none}
+.deck-visual{margin:.25rem 0 .9rem}
+.answer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.55rem}
+.opt{display:flex;align-items:center;gap:.5rem;width:100%;min-height:2.9rem;text-align:left;padding:.55rem .85rem;border-radius:.4rem;border:2px solid var(--control-border);background:var(--card);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--primary)}
+.opt:disabled{cursor:default}
+.opt.is-right{border-color:var(--accent);background:var(--accent-tint)}
+.opt.is-wrong{border-color:var(--d5);background:var(--d5-bg)}
+.opt .mark{margin-left:auto;font-size:1.1rem}
+.deck-done{background:var(--accent-tint);border:1px solid var(--accent);border-radius:.45rem;padding:1rem 1.2rem}
+.deck-done p{margin:.2rem 0}
+/* numeric fields */
+.num-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11.5rem),1fr));gap:.8rem;margin:.6rem 0}
+.num-field label{display:block;min-height:1.7em;font-weight:700;margin-bottom:.25rem;font-size:.95rem}
+.num-input{display:flex;align-items:stretch}
+.num-input input{flex:1;min-width:0;border-top-right-radius:0;border-bottom-right-radius:0}
+.num-input .unit{display:grid;place-items:center;min-width:2.6rem;padding:0 .5rem;background:var(--surface);border:2px solid var(--control-border);border-left:0;border-radius:0 .4rem .4rem 0;font-weight:700}
+.num-field .fmark{display:block;font-size:.88rem;font-weight:700;margin-top:.2rem;min-height:1.2em}
+.num-field .fmark.ok{color:var(--accent)}
+.num-field .fmark.no{color:var(--d5)}
+input[aria-invalid="false"].was-checked{border-color:var(--accent)}
+.solution{background:var(--surface);border-left:6px solid var(--d4);border-radius:.4rem;padding:.75rem 1rem;margin-top:.75rem}
+.solution p{margin:.2rem 0}
+.hint-text{font-size:.92rem;color:var(--muted);margin:.25rem 0 0}
+/* match */
+.match-board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.8rem 1.25rem}
+.match-col{display:grid;gap:.5rem;align-content:start}
+.match-col h4{margin:0 0 .2rem;font-family:Arial,sans-serif;font-size:.92rem;color:var(--muted)}
+.m-btn{display:flex;align-items:center;gap:.6rem;width:100%;min-height:3rem;text-align:left;padding:.5rem .8rem;border-radius:.4rem;border:2px solid var(--control-border);background:var(--card);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+.m-btn[aria-pressed="true"]{border-color:var(--primary);background:var(--d1-bg);box-shadow:0 0 0 2px var(--primary) inset}
+.m-btn.matched{border-color:var(--accent);background:var(--accent-tint);cursor:default}
+.m-btn .tag{margin-left:auto;display:inline-grid;place-items:center;min-width:1.7rem;height:1.7rem;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.85rem}
+.m-btn svg{width:3.4rem;height:2.2rem;flex:none}
+.m-btn.nope{border-color:var(--d5)}
+@media (prefers-reduced-motion:no-preference){.m-btn.nope{animation:shake .35s}@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}}
+@media (max-width:30rem){.match-board{grid-template-columns:1fr}}
+/* svg interaction */
+.hit{cursor:pointer}
+.hit:focus{outline:none}
+.hit:focus-visible .hit-ring,.hit:hover .hit-ring{stroke:var(--focus);stroke-width:3;stroke-dasharray:5 3}
+.hit-ring{fill:transparent;stroke:transparent;stroke-width:2}
+.hit.found .hit-ring{stroke:var(--accent);stroke-width:3.5;stroke-dasharray:none;fill:var(--accent-tint);fill-opacity:.45}
+.hit.miss .hit-ring{stroke:var(--d5);stroke-width:3.5;stroke-dasharray:none}
+.hit.flagged .hit-ring{stroke:var(--d5);stroke-width:3.5;stroke-dasharray:none;fill:var(--d5-bg);fill-opacity:.55}
+.hit[aria-pressed="true"] .hit-ring{stroke:var(--primary);stroke-width:3.5;stroke-dasharray:none;fill:var(--d1-bg);fill-opacity:.6}
+.sch{fill:none;stroke:var(--text);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.sch-fill{fill:var(--text);stroke:none}
+.sch-thin{fill:none;stroke:var(--text);stroke-width:1.6}
+.sch-txt{font:700 14px Arial,sans-serif;fill:var(--text)}
+.sch-val{font:13px Arial,sans-serif;fill:var(--muted)}
+.wire-live{stroke:var(--accent);stroke-width:5}
+@media (prefers-reduced-motion:no-preference){.wire-live{stroke-dasharray:10 7;animation:flow 0.8s linear infinite}@keyframes flow{to{stroke-dashoffset:-17}}}
+.grid-line{stroke:var(--border);stroke-width:1}
+.grid-major{stroke:var(--border-strong);stroke-width:1.2}
+.trace{fill:none;stroke:var(--accent);stroke-width:3}
+.trace2{fill:none;stroke:var(--primary);stroke-width:3;stroke-dasharray:7 5}
+.trace3{fill:none;stroke:var(--d3);stroke-width:3}
+.axis-txt{font:12px Arial,sans-serif;fill:var(--muted)}
+.cursor-h{stroke:var(--d4);stroke-width:2;stroke-dasharray:6 4}
+.cursor-v{stroke:var(--d3);stroke-width:2;stroke-dasharray:6 4}
+.scope-bg{fill:#0d1a14}
+.scope-grid{stroke:#2f5444;stroke-width:1}
+.scope-axis{stroke:#4f8a70;stroke-width:1.4}
+.scope-trace{fill:none;stroke:#f5e663;stroke-width:3}
+.scope-txt{font:700 13px Arial,sans-serif;fill:#cfe9dc}
+/* readouts */
+.lcd{font-family:"Courier New",Courier,monospace;font-weight:700;font-size:2rem;background:#c9d8b6;color:#17220f;border:3px solid #4a5a3c;border-radius:.35rem;padding:.25rem .7rem;text-align:right;min-width:9rem;display:inline-block}
+.stat-row{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:.4rem;padding:.4rem .75rem;min-width:7.5rem}
+.stat dt,.stat .k{font-size:.82rem;font-weight:700;color:var(--muted)}
+.stat dd,.stat .v{margin:0;font-family:Georgia,serif;font-size:1.25rem;font-weight:700}
+.seg{display:flex;flex-wrap:wrap;gap:.4rem}
+.seg-btn{min-height:2.75rem;padding:.35rem .8rem;border-radius:.4rem;border:2px solid var(--control-border);background:var(--card);color:var(--text);font:inherit;font-weight:700;font-size:.93rem;cursor:pointer}
+.seg-btn[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.ctl-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.9rem;margin:.8rem 0}
+.status-pill{display:inline-block;font-weight:700;border-radius:999px;padding:.2rem .75rem;font-size:.9rem}
+.status-pill.good{background:var(--accent-tint);border:1px solid var(--accent)}
+.status-pill.bad{background:var(--d5-bg);border:1px solid var(--d5)}
+.status-pill.mid{background:var(--d3-bg);border:1px solid var(--d3)}
+.log{margin:.5rem 0 0;padding-left:1.3rem}
+.log li{margin:.2rem 0}
+.order-list{list-style:none;margin:.5rem 0;padding:0;display:grid;gap:.45rem}
+.order-list li{display:flex;align-items:center;gap:.6rem;background:var(--card);border:2px solid var(--border-strong);border-radius:.4rem;padding:.35rem .5rem .35rem .8rem}
+.order-list li.ok{border-color:var(--accent);background:var(--accent-tint)}
+.order-list li.no{border-color:var(--d5)}
+.order-list .ol-n{font-family:Georgia,serif;font-weight:700;min-width:1.5rem}
+.order-list .ol-t{flex:1}
+.mini-btn{min-width:2.75rem;min-height:2.75rem;border-radius:.35rem;border:2px solid var(--control-border);background:var(--card);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+.mini-btn:disabled{opacity:.4;cursor:not-allowed}
+.sort-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15.5rem),1fr));gap:.9rem}
+.sort-card{background:var(--card);border:2px solid var(--border);border-radius:.45rem;padding:.6rem .7rem .8rem;display:flex;flex-direction:column;gap:.5rem}
+.sort-card.ok{border-color:var(--accent)}
+.sort-card.no{border-color:var(--d5)}
+.sort-card h4{margin:0;font-family:Arial,sans-serif;font-size:.95rem}
+.sort-card svg{width:100%;height:auto;background:var(--surface);border-radius:.3rem}
+.sort-card .seg-btn{flex:1 1 auto;min-width:0;padding:.3rem .5rem;font-size:.88rem}
+.sort-card .why{font-size:.9rem;margin:0}
+/* present */
+.present-card{background:var(--card);border:1px solid var(--border);border-left:6px solid var(--dom,var(--primary));border-radius:.45rem;padding:1rem 1.15rem;margin:0 0 1rem}
+.present-card h3{margin:0 0 .2rem}
+.present-card .who{margin:0 0 .6rem;font-weight:700;color:var(--muted);font-size:.93rem}
+.tp-list{list-style:none;margin:.3rem 0 .6rem;padding:0;display:grid;gap:.2rem}
+.tp-list label{display:flex;gap:.6rem;align-items:flex-start;min-height:2.5rem;padding:.2rem 0;cursor:pointer}
+.tp-list input{width:1.25rem;height:1.25rem;margin:.2rem 0 0;flex:none;accent-color:var(--accent)}
+.challenge{background:var(--d4-bg);border:1px solid var(--d4);border-left:8px solid var(--d4);border-radius:.45rem;padding:.9rem 1.1rem;margin:1rem 0}
+.challenge h3,.challenge h4{margin:0 0 .35rem;font-size:1.1rem;display:flex;align-items:center;gap:.5rem}
+.challenge p{margin:.2rem 0}
+.challenge .answer{background:var(--card);border-radius:.35rem;padding:.5rem .8rem;margin-top:.5rem}
+.present-only{display:none}
+.timing{width:100%;min-width:24rem}
+.present-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.75rem 0}
+.copy-out{min-height:9rem;font-family:"Courier New",monospace;font-size:.9rem}
+.results-table{min-width:0}
+.tp-list span{min-width:0;overflow-wrap:anywhere}
+.results-table td:last-child,.results-table th:last-child{text-align:right}
+body.present-mode{font-size:1.22rem}
+body.present-mode .roadmap,body.present-mode .prep-only,body.present-mode .site-header .site-meta,body.present-mode .safety-first{display:none}
+body.present-mode .lesson-layout{grid-template-columns:minmax(0,1fr)}
+body.present-mode .present-only{display:block}
+body.present-mode .wrap{max-width:92rem}
+.exit-present{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:35;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+@media print{
+  body.print-notes main > *:not(.wrap),body.print-notes .lesson-section:not(#present),body.print-notes .roadmap,body.print-notes .hero,body.print-notes .callout,body.print-notes .present-bar,body.print-notes .done-row{display:none!important}
+  body.print-notes .lesson-layout{display:block}
+  .exit-present{display:none}
+}
+
+
+.bb{min-width:520px}
+.bb-grid{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:1rem;align-items:start}
+@media (max-width:80rem){.bb-grid{grid-template-columns:1fr}.sch-fig svg{max-width:300px;margin:0 auto}}
+.bb:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sch-fig{margin:0;background:var(--surface);border:1px solid var(--border);border-radius:.45rem;padding:.5rem}
+.sch-fig figcaption{text-align:center;font-weight:700}
+.parts-list{margin:.8rem 0;padding-left:1.25rem;font-size:.95rem}
+.probe-row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin:.5rem 0 1rem}
+
+</style>
+</head>
+<body data-key="elt101-a07">
+<a class="skip-link" href="#main">Skip to main content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="i-lesson" viewBox="0 0 24 24"><path d="M3 5.5C3 4.7 3.7 4 4.5 4H10c1.1 0 2 .9 2 2v14c0-1.1-.9-2-2-2H3zM21 5.5c0-.8-.7-1.5-1.5-1.5H14c-1.1 0-2 .9-2 2v14c0-1.1.9-2 2-2h7z"/></symbol>
+<symbol id="i-activity" viewBox="0 0 24 24"><path d="M4 20l4.5-1L19 8.5 15.5 5 5 15.5zM13.5 7l3.5 3.5"/></symbol>
+<symbol id="i-lab" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6.5L4.6 18.4A1.8 1.8 0 0 0 6.2 21h11.6a1.8 1.8 0 0 0 1.6-2.6L14 9.5V3M7.2 15h9.6"/></symbol>
+<symbol id="i-d1" viewBox="0 0 24 24"><path d="M3 8h15v8H3zM18 11h2.5v2H18M6.5 10.5v3M5 12h3M12 12h3"/></symbol>
+<symbol id="i-d2" viewBox="0 0 24 24"><path d="M1.5 12h4l1.6-4 2.6 8 2.6-8 2.6 8 1.6-4h4"/></symbol>
+<symbol id="i-d3" viewBox="0 0 24 24"><path d="M2 12c1.7-6 3.3-6 5 0s3.3 6 5 0 3.3-6 5 0 3.3 6 5 0"/></symbol>
+<symbol id="i-d4" viewBox="0 0 24 24"><path d="M2 12h8M10 5.5v13M14 5.5v13M14 12h8"/></symbol>
+<symbol id="i-d5" viewBox="0 0 24 24"><path d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.3 15.3 21 21M8 10.5h5"/></symbol>
+<symbol id="i-theme" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-start" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19zM10 8l6 4-6 4z"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4.5M12 17.2v.3"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14.7c2 .7 3.2 2.5 3.5 5.3"/></symbol>
+<symbol id="i-present" viewBox="0 0 24 24"><path d="M3 4h18M4 4v11h16V4M12 15v3M8 21l4-3 4 3M8 11l3-3 2 2 3-3"/></symbol>
+<symbol id="i-q" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19zM9.3 9.2a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2 1-1.2 1.9v.6M12 17.2v.3"/></symbol>
+</svg>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <span class="code-badge" aria-hidden="true">ELT101</span>
+    <div class="header-text">
+      <p class="site-title"><span class="sr-only">ELT101 </span>Activity 7: Breadboard layout check</p>
+      <p class="site-meta">Electricity and Electronics, section 170, spring 2027</p>
+    </div>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-theme"/></svg>Dark theme</button>
+  </div>
+</header>
+<nav class="page-nav" aria-label="Course">
+  <div class="wrap nav-row">
+    <ol class="crumbs">
+      <li><a href="index.html">Course home</a></li>
+      <li><a href="index.html#activities">Activities</a></li>
+      <li><a href="activity07.html" aria-current="page">Activity 7</a></li>
+    </ol>
+    <ul class="nav-links"><li><a href="lesson07.html">Lesson 7<span class="sr-only">, Circuit Wiring and Breadboarding</span></a></li><li><a href="lab05.html">Lab 5<span class="sr-only">, Breadboarding from a schematic</span></a></li><li><a href="activity08.html">Next: Activity 8<span class="sr-only">, Read the waveform</span></a></li></ul>
+  </div>
+</nav>
+<main id="main" tabindex="-1">
+  <section class="hero lesson-hero" aria-labelledby="page-title">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="hero-badges">
+          <span class="num-badge big" aria-hidden="true">7</span>
+          <span class="type-pill"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"/></svg>Activity 7 for Lesson 7</span>
+          <p class="domain-tag d2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d2"/></svg><span class="sr-only">Content domain: </span>Circuit analysis and construction</p>
+        </div>
+        <h1 id="page-title"><span class="sr-only">Activity 7: </span>Breadboard layout check</h1>
+        <p class="hero-sub">Make the board match the schematic before the power goes on</p>
+        <p class="hero-summary">Most first circuits fail because of the breadboard, not the design. You light up the board’s hidden connections, hunt for wiring errors in five layouts, probe a faulty build with the power off, and put a pre-power routine in order.</p>
+        <h2 class="sr-only">Activity facts</h2>
+        <ul class="chips"><li>4 interactive stations</li><li>Pairs: driver and navigator</li><li>8 to 10-minute class presentation</li><li>About 40 minutes to complete</li></ul>
+        <div class="hero-outcomes">
+          <p class="mini-label" id="hero-out">Outcomes this activity supports</p>
+          <ul class="outcome-badges" aria-labelledby="hero-out"><li><span class="ob ob-clo"><span aria-hidden="true">CLO 2</span><span class="sr-only">Common Learning Outcome 2, Critical Thinking</span></span></li>
+<li><span class="ob ob-plo"><span aria-hidden="true">PLO 5</span><span class="sr-only">Program Learning Outcome 5</span></span></li>
+<li><span class="ob ob-plo"><span aria-hidden="true">PLO 9</span><span class="sr-only">Program Learning Outcome 9</span></span></li></ul>
+        </div>
+      </div>
+      <svg class="hero-art" viewBox="0 0 400 240" aria-hidden="true" focusable="false">
+<rect x="10" y="20" width="380" height="200" rx="12" fill="#eef0f3" stroke="#9aa3b1" stroke-width="3"/>
+<line x1="30" y1="40" x2="370" y2="40" stroke="#1565c0" stroke-width="3"/><line x1="30" y1="200" x2="370" y2="200" stroke="#d32f2f" stroke-width="3"/>
+<rect x="20" y="114" width="360" height="12" fill="#d7dbe2"/>
+<g fill="#5b6472">
+<rect x="34" y="57" width="6" height="6" rx="1"/><rect x="47" y="57" width="6" height="6" rx="1"/><rect x="60" y="57" width="6" height="6" rx="1"/><rect x="73" y="57" width="6" height="6" rx="1"/><rect x="86" y="57" width="6" height="6" rx="1"/><rect x="99" y="57" width="6" height="6" rx="1"/><rect x="112" y="57" width="6" height="6" rx="1"/><rect x="125" y="57" width="6" height="6" rx="1"/><rect x="138" y="57" width="6" height="6" rx="1"/><rect x="151" y="57" width="6" height="6" rx="1"/><rect x="164" y="57" width="6" height="6" rx="1"/><rect x="177" y="57" width="6" height="6" rx="1"/><rect x="190" y="57" width="6" height="6" rx="1"/><rect x="203" y="57" width="6" height="6" rx="1"/><rect x="216" y="57" width="6" height="6" rx="1"/><rect x="229" y="57" width="6" height="6" rx="1"/><rect x="242" y="57" width="6" height="6" rx="1"/><rect x="255" y="57" width="6" height="6" rx="1"/><rect x="268" y="57" width="6" height="6" rx="1"/><rect x="281" y="57" width="6" height="6" rx="1"/><rect x="294" y="57" width="6" height="6" rx="1"/><rect x="307" y="57" width="6" height="6" rx="1"/><rect x="320" y="57" width="6" height="6" rx="1"/><rect x="333" y="57" width="6" height="6" rx="1"/><rect x="346" y="57" width="6" height="6" rx="1"/><rect x="359" y="57" width="6" height="6" rx="1"/><rect x="34" y="69" width="6" height="6" rx="1"/><rect x="47" y="69" width="6" height="6" rx="1"/><rect x="60" y="69" width="6" height="6" rx="1"/><rect x="73" y="69" width="6" height="6" rx="1"/><rect x="86" y="69" width="6" height="6" rx="1"/><rect x="99" y="69" width="6" height="6" rx="1"/><rect x="112" y="69" width="6" height="6" rx="1"/><rect x="125" y="69" width="6" height="6" rx="1"/><rect x="138" y="69" width="6" height="6" rx="1"/><rect x="151" y="69" width="6" height="6" rx="1"/><rect x="164" y="69" width="6" height="6" rx="1"/><rect x="177" y="69" width="6" height="6" rx="1"/><rect x="190" y="69" width="6" height="6" rx="1"/><rect x="203" y="69" width="6" height="6" rx="1"/><rect x="216" y="69" width="6" height="6" rx="1"/><rect x="229" y="69" width="6" height="6" rx="1"/><rect x="242" y="69" width="6" height="6" rx="1"/><rect x="255" y="69" width="6" height="6" rx="1"/><rect x="268" y="69" width="6" height="6" rx="1"/><rect x="281" y="69" width="6" height="6" rx="1"/><rect x="294" y="69" width="6" height="6" rx="1"/><rect x="307" y="69" width="6" height="6" rx="1"/><rect x="320" y="69" width="6" height="6" rx="1"/><rect x="333" y="69" width="6" height="6" rx="1"/><rect x="346" y="69" width="6" height="6" rx="1"/><rect x="359" y="69" width="6" height="6" rx="1"/><rect x="34" y="81" width="6" height="6" rx="1"/><rect x="47" y="81" width="6" height="6" rx="1"/><rect x="60" y="81" width="6" height="6" rx="1"/><rect x="73" y="81" width="6" height="6" rx="1"/><rect x="86" y="81" width="6" height="6" rx="1"/><rect x="99" y="81" width="6" height="6" rx="1"/><rect x="112" y="81" width="6" height="6" rx="1"/><rect x="125" y="81" width="6" height="6" rx="1"/><rect x="138" y="81" width="6" height="6" rx="1"/><rect x="151" y="81" width="6" height="6" rx="1"/><rect x="164" y="81" width="6" height="6" rx="1"/><rect x="177" y="81" width="6" height="6" rx="1"/><rect x="190" y="81" width="6" height="6" rx="1"/><rect x="203" y="81" width="6" height="6" rx="1"/><rect x="216" y="81" width="6" height="6" rx="1"/><rect x="229" y="81" width="6" height="6" rx="1"/><rect x="242" y="81" width="6" height="6" rx="1"/><rect x="255" y="81" width="6" height="6" rx="1"/><rect x="268" y="81" width="6" height="6" rx="1"/><rect x="281" y="81" width="6" height="6" rx="1"/><rect x="294" y="81" width="6" height="6" rx="1"/><rect x="307" y="81" width="6" height="6" rx="1"/><rect x="320" y="81" width="6" height="6" rx="1"/><rect x="333" y="81" width="6" height="6" rx="1"/><rect x="346" y="81" width="6" height="6" rx="1"/><rect x="359" y="81" width="6" height="6" rx="1"/><rect x="34" y="93" width="6" height="6" rx="1"/><rect x="47" y="93" width="6" height="6" rx="1"/><rect x="60" y="93" width="6" height="6" rx="1"/><rect x="73" y="93" width="6" height="6" rx="1"/><rect x="86" y="93" width="6" height="6" rx="1"/><rect x="99" y="93" width="6" height="6" rx="1"/><rect x="112" y="93" width="6" height="6" rx="1"/><rect x="125" y="93" width="6" height="6" rx="1"/><rect x="138" y="93" width="6" height="6" rx="1"/><rect x="151" y="93" width="6" height="6" rx="1"/><rect x="164" y="93" width="6" height="6" rx="1"/><rect x="177" y="93" width="6" height="6" rx="1"/><rect x="190" y="93" width="6" height="6" rx="1"/><rect x="203" y="93" width="6" height="6" rx="1"/><rect x="216" y="93" width="6" height="6" rx="1"/><rect x="229" y="93" width="6" height="6" rx="1"/><rect x="242" y="93" width="6" height="6" rx="1"/><rect x="255" y="93" width="6" height="6" rx="1"/><rect x="268" y="93" width="6" height="6" rx="1"/><rect x="281" y="93" width="6" height="6" rx="1"/><rect x="294" y="93" width="6" height="6" rx="1"/><rect x="307" y="93" width="6" height="6" rx="1"/><rect x="320" y="93" width="6" height="6" rx="1"/><rect x="333" y="93" width="6" height="6" rx="1"/><rect x="346" y="93" width="6" height="6" rx="1"/><rect x="359" y="93" width="6" height="6" rx="1"/><rect x="34" y="105" width="6" height="6" rx="1"/><rect x="47" y="105" width="6" height="6" rx="1"/><rect x="60" y="105" width="6" height="6" rx="1"/><rect x="73" y="105" width="6" height="6" rx="1"/><rect x="86" y="105" width="6" height="6" rx="1"/><rect x="99" y="105" width="6" height="6" rx="1"/><rect x="112" y="105" width="6" height="6" rx="1"/><rect x="125" y="105" width="6" height="6" rx="1"/><rect x="138" y="105" width="6" height="6" rx="1"/><rect x="151" y="105" width="6" height="6" rx="1"/><rect x="164" y="105" width="6" height="6" rx="1"/><rect x="177" y="105" width="6" height="6" rx="1"/><rect x="190" y="105" width="6" height="6" rx="1"/><rect x="203" y="105" width="6" height="6" rx="1"/><rect x="216" y="105" width="6" height="6" rx="1"/><rect x="229" y="105" width="6" height="6" rx="1"/><rect x="242" y="105" width="6" height="6" rx="1"/><rect x="255" y="105" width="6" height="6" rx="1"/><rect x="268" y="105" width="6" height="6" rx="1"/><rect x="281" y="105" width="6" height="6" rx="1"/><rect x="294" y="105" width="6" height="6" rx="1"/><rect x="307" y="105" width="6" height="6" rx="1"/><rect x="320" y="105" width="6" height="6" rx="1"/><rect x="333" y="105" width="6" height="6" rx="1"/><rect x="346" y="105" width="6" height="6" rx="1"/><rect x="359" y="105" width="6" height="6" rx="1"/><rect x="34" y="129" width="6" height="6" rx="1"/><rect x="47" y="129" width="6" height="6" rx="1"/><rect x="60" y="129" width="6" height="6" rx="1"/><rect x="73" y="129" width="6" height="6" rx="1"/><rect x="86" y="129" width="6" height="6" rx="1"/><rect x="99" y="129" width="6" height="6" rx="1"/><rect x="112" y="129" width="6" height="6" rx="1"/><rect x="125" y="129" width="6" height="6" rx="1"/><rect x="138" y="129" width="6" height="6" rx="1"/><rect x="151" y="129" width="6" height="6" rx="1"/><rect x="164" y="129" width="6" height="6" rx="1"/><rect x="177" y="129" width="6" height="6" rx="1"/><rect x="190" y="129" width="6" height="6" rx="1"/><rect x="203" y="129" width="6" height="6" rx="1"/><rect x="216" y="129" width="6" height="6" rx="1"/><rect x="229" y="129" width="6" height="6" rx="1"/><rect x="242" y="129" width="6" height="6" rx="1"/><rect x="255" y="129" width="6" height="6" rx="1"/><rect x="268" y="129" width="6" height="6" rx="1"/><rect x="281" y="129" width="6" height="6" rx="1"/><rect x="294" y="129" width="6" height="6" rx="1"/><rect x="307" y="129" width="6" height="6" rx="1"/><rect x="320" y="129" width="6" height="6" rx="1"/><rect x="333" y="129" width="6" height="6" rx="1"/><rect x="346" y="129" width="6" height="6" rx="1"/><rect x="359" y="129" width="6" height="6" rx="1"/><rect x="34" y="141" width="6" height="6" rx="1"/><rect x="47" y="141" width="6" height="6" rx="1"/><rect x="60" y="141" width="6" height="6" rx="1"/><rect x="73" y="141" width="6" height="6" rx="1"/><rect x="86" y="141" width="6" height="6" rx="1"/><rect x="99" y="141" width="6" height="6" rx="1"/><rect x="112" y="141" width="6" height="6" rx="1"/><rect x="125" y="141" width="6" height="6" rx="1"/><rect x="138" y="141" width="6" height="6" rx="1"/><rect x="151" y="141" width="6" height="6" rx="1"/><rect x="164" y="141" width="6" height="6" rx="1"/><rect x="177" y="141" width="6" height="6" rx="1"/><rect x="190" y="141" width="6" height="6" rx="1"/><rect x="203" y="141" width="6" height="6" rx="1"/><rect x="216" y="141" width="6" height="6" rx="1"/><rect x="229" y="141" width="6" height="6" rx="1"/><rect x="242" y="141" width="6" height="6" rx="1"/><rect x="255" y="141" width="6" height="6" rx="1"/><rect x="268" y="141" width="6" height="6" rx="1"/><rect x="281" y="141" width="6" height="6" rx="1"/><rect x="294" y="141" width="6" height="6" rx="1"/><rect x="307" y="141" width="6" height="6" rx="1"/><rect x="320" y="141" width="6" height="6" rx="1"/><rect x="333" y="141" width="6" height="6" rx="1"/><rect x="346" y="141" width="6" height="6" rx="1"/><rect x="359" y="141" width="6" height="6" rx="1"/><rect x="34" y="153" width="6" height="6" rx="1"/><rect x="47" y="153" width="6" height="6" rx="1"/><rect x="60" y="153" width="6" height="6" rx="1"/><rect x="73" y="153" width="6" height="6" rx="1"/><rect x="86" y="153" width="6" height="6" rx="1"/><rect x="99" y="153" width="6" height="6" rx="1"/><rect x="112" y="153" width="6" height="6" rx="1"/><rect x="125" y="153" width="6" height="6" rx="1"/><rect x="138" y="153" width="6" height="6" rx="1"/><rect x="151" y="153" width="6" height="6" rx="1"/><rect x="164" y="153" width="6" height="6" rx="1"/><rect x="177" y="153" width="6" height="6" rx="1"/><rect x="190" y="153" width="6" height="6" rx="1"/><rect x="203" y="153" width="6" height="6" rx="1"/><rect x="216" y="153" width="6" height="6" rx="1"/><rect x="229" y="153" width="6" height="6" rx="1"/><rect x="242" y="153" width="6" height="6" rx="1"/><rect x="255" y="153" width="6" height="6" rx="1"/><rect x="268" y="153" width="6" height="6" rx="1"/><rect x="281" y="153" width="6" height="6" rx="1"/><rect x="294" y="153" width="6" height="6" rx="1"/><rect x="307" y="153" width="6" height="6" rx="1"/><rect x="320" y="153" width="6" height="6" rx="1"/><rect x="333" y="153" width="6" height="6" rx="1"/><rect x="346" y="153" width="6" height="6" rx="1"/><rect x="359" y="153" width="6" height="6" rx="1"/><rect x="34" y="165" width="6" height="6" rx="1"/><rect x="47" y="165" width="6" height="6" rx="1"/><rect x="60" y="165" width="6" height="6" rx="1"/><rect x="73" y="165" width="6" height="6" rx="1"/><rect x="86" y="165" width="6" height="6" rx="1"/><rect x="99" y="165" width="6" height="6" rx="1"/><rect x="112" y="165" width="6" height="6" rx="1"/><rect x="125" y="165" width="6" height="6" rx="1"/><rect x="138" y="165" width="6" height="6" rx="1"/><rect x="151" y="165" width="6" height="6" rx="1"/><rect x="164" y="165" width="6" height="6" rx="1"/><rect x="177" y="165" width="6" height="6" rx="1"/><rect x="190" y="165" width="6" height="6" rx="1"/><rect x="203" y="165" width="6" height="6" rx="1"/><rect x="216" y="165" width="6" height="6" rx="1"/><rect x="229" y="165" width="6" height="6" rx="1"/><rect x="242" y="165" width="6" height="6" rx="1"/><rect x="255" y="165" width="6" height="6" rx="1"/><rect x="268" y="165" width="6" height="6" rx="1"/><rect x="281" y="165" width="6" height="6" rx="1"/><rect x="294" y="165" width="6" height="6" rx="1"/><rect x="307" y="165" width="6" height="6" rx="1"/><rect x="320" y="165" width="6" height="6" rx="1"/><rect x="333" y="165" width="6" height="6" rx="1"/><rect x="346" y="165" width="6" height="6" rx="1"/><rect x="359" y="165" width="6" height="6" rx="1"/><rect x="34" y="177" width="6" height="6" rx="1"/><rect x="47" y="177" width="6" height="6" rx="1"/><rect x="60" y="177" width="6" height="6" rx="1"/><rect x="73" y="177" width="6" height="6" rx="1"/><rect x="86" y="177" width="6" height="6" rx="1"/><rect x="99" y="177" width="6" height="6" rx="1"/><rect x="112" y="177" width="6" height="6" rx="1"/><rect x="125" y="177" width="6" height="6" rx="1"/><rect x="138" y="177" width="6" height="6" rx="1"/><rect x="151" y="177" width="6" height="6" rx="1"/><rect x="164" y="177" width="6" height="6" rx="1"/><rect x="177" y="177" width="6" height="6" rx="1"/><rect x="190" y="177" width="6" height="6" rx="1"/><rect x="203" y="177" width="6" height="6" rx="1"/><rect x="216" y="177" width="6" height="6" rx="1"/><rect x="229" y="177" width="6" height="6" rx="1"/><rect x="242" y="177" width="6" height="6" rx="1"/><rect x="255" y="177" width="6" height="6" rx="1"/><rect x="268" y="177" width="6" height="6" rx="1"/><rect x="281" y="177" width="6" height="6" rx="1"/><rect x="294" y="177" width="6" height="6" rx="1"/><rect x="307" y="177" width="6" height="6" rx="1"/><rect x="320" y="177" width="6" height="6" rx="1"/><rect x="333" y="177" width="6" height="6" rx="1"/><rect x="346" y="177" width="6" height="6" rx="1"/><rect x="359" y="177" width="6" height="6" rx="1"/>
+</g>
+<g id="holes"></g>
+<path d="M90 70 C90 30 170 30 170 70" fill="none" stroke="#2e7d32" stroke-width="6" stroke-linecap="round"/>
+<line x1="170" y1="86" x2="250" y2="86" stroke="#8a8f99" stroke-width="4"/><rect x="186" y="76" width="48" height="20" rx="8" fill="#e8d3a7" stroke="#6b5a3a" stroke-width="2"/>
+<rect x="196" y="76" width="6" height="20" fill="#fdd835"/><rect x="208" y="76" width="6" height="20" fill="#7b1fa2"/><rect x="220" y="76" width="6" height="20" fill="#d32f2f"/>
+<line x1="250" y1="86" x2="250" y2="150" stroke="#8a8f99" stroke-width="4"/><line x1="282" y1="150" x2="282" y2="200" stroke="#8a8f99" stroke-width="4"/>
+<path d="M250 150 V140 A16 16 0 0 1 282 140 V150 Z" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+<circle cx="250" cy="70" r="16" fill="none" stroke="var(--accent-brand)" stroke-width="4"/>
+</svg>
+    </div>
+  </section>
+  <div class="wrap">
+    <aside class="callout safety-first" aria-labelledby="sf-title">
+      <h2 id="sf-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-users"/></svg>Before you start</h2>
+      <p>Finish Lesson 7 and Activity 6 first. In station 2, the navigator reads the schematic one connection at a time while the driver checks the board. Complete this before Lab 5.</p>
+    </aside>
+    <div class="lesson-layout">
+      <nav class="roadmap" aria-labelledby="roadmap-title">
+        <h2 id="roadmap-title">Activity roadmap</h2>
+        <div class="progress-wrap">
+          <label for="act-progress" class="mini-label">Your progress</label>
+          <progress id="act-progress" max="7" value="0"></progress>
+          <p class="progress-text" id="progress-text" role="status" aria-live="polite">0 of 7 sections marked done.</p>
+          <p class="progress-text" id="rm-score">Score so far: 0 points</p>
+        </div>
+        <ol class="roadmap-list"><li><a href="#mission">Your mission</a> <span class="rm-done" id="rm-mission" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#s1">How the board connects</a> <span class="rm-done" id="rm-s1" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#s2">Find the wiring errors</a> <span class="rm-done" id="rm-s2" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#s3">Probe it before power</a> <span class="rm-done" id="rm-s3" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#s4">Pre-power check</a> <span class="rm-done" id="rm-s4" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#present">Prepare your presentation</a> <span class="rm-done" id="rm-present" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#results">Results and submission</a> <span class="rm-done" id="rm-results" hidden><span aria-hidden="true">✓</span> done</span></li></ol>
+        <button type="button" class="btn btn-secondary present-toggle" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-present"/></svg>Presentation mode</button>
+        <p class="hint">Progress, names, and checklists are saved in this browser only.</p>
+      </nav>
+      <div class="lesson-content">
+<section class="lesson-section d2" id="mission" aria-labelledby="mission-title">
+<h2 id="mission-title"><span class="sec-num" aria-hidden="true">1</span>Your mission</h2>
+<div class="scenario"><h3>On the job</h3><p>A student’s LED circuit doesn’t light. He swaps the LED, then the resistor, then the battery. Nothing. His partner probes from the LED cathode to the ground jumper with the power off: OL. The cathode is one column over. A thirty-second continuity check beat thirty minutes of swapping parts.</p></div>
+<h3>How this flipped activity works</h3>
+<p>You and a partner work through 4 stations together, then teach them to the class. The class learns this topic from you, so aim to understand each idea well enough to explain it, not just to get the points.</p>
+<ol class="flip-steps">
+<li><h3>Complete it together</h3><p>Work through every station. One partner drives the controls while the other navigates: reads the task, predicts, and checks the reasoning. Swap at each station.</p></li>
+<li><h3>Prepare your talk</h3><p>Use the presenter cards in <a href="#present">Prepare your presentation</a>. Split the stations, check off your talking points, and rehearse once.</p></li>
+<li><h3>Present and demonstrate</h3><p>Turn on presentation mode, demonstrate each station live in about 8 to 10 minutes, then pose each class challenge question.</p></li>
+</ol>
+<h3 id="team-title">Your team</h3>
+<div class="team-grid" role="group" aria-labelledby="team-title">
+<div class="field"><label for="name-a">Partner A first name</label><input type="text" id="name-a" autocomplete="off" maxlength="40"></div>
+<div class="field"><label for="name-b">Partner B first name</label><input type="text" id="name-b" autocomplete="off" maxlength="40"></div>
+</div>
+<p class="role-note">Names stay in this browser only. They fill in the driver and navigator labels at each station and on your presenter cards.</p>
+<h3>What you will be able to show the class</h3>
+<ol class="objectives"><li>Describe which breadboard holes are connected internally, including the terminal strips, center gap, and power rails.</li>
+<li>Compare a breadboard layout with its schematic and identify shorted parts, open connections, reversed polarity, and rail errors.</li>
+<li>Use a continuity check with the power off to verify connections and locate an open.</li>
+<li>Follow a pre-power check routine before applying power to a new circuit.</li></ol>
+<div class="done-row prep-only"><input type="checkbox" class="done-box" id="done-mission" data-sec="mission"><label for="done-mission">Mark this section done</label></div>
+</section>
+<section class="lesson-section station d2" id="s1" aria-labelledby="s1-title">
+<h2 id="s1-title"><span class="sec-num" aria-hidden="true">2</span>How the board connects</h2>
+<div class="station-head"><span class="driver-chip">Driver: <span data-name="a"></span></span><span class="driver-chip">Navigator: <span data-name="b"></span></span><p class="st-score" id="score-s1" role="status"></p></div>
+<div class="goal"><p><strong>Big idea:</strong> Inside a solderless breadboard, each group of five holes in a numbered column (a–e or f–j) is one metal strip, so those five holes are connected. The center gap separates the two halves. The long rails along the edges carry + and − power the length of the board.</p></div>
+<div class="instrument">
+<div class="task-card"><p class="task-n" id="e-n"></p><p class="task-q" id="e-q"></p></div>
+<div class="viz-wrap"><svg class="viz bb" id="e-svg" viewBox="0 0 560 310" tabindex="0" role="application" aria-roledescription="breadboard" aria-describedby="e-help" aria-label="Breadboard. Use arrow keys to move between holes and Enter to select a hole."></svg></div>
+<p class="hint" id="e-help">Click a hole, or focus the board and use the arrow keys, then press Enter. Every hole connected to the one you select lights up.</p>
+<p class="status-pill" id="e-where" aria-live="polite">No hole selected</p>
+<div class="feedback" id="e-fb" role="status"></div>
+<div class="tool-actions"><button type="button" class="btn btn-secondary" id="e-next" hidden>Next question</button></div></div>
+<aside class="challenge present-only" aria-labelledby="s1-ch-title"><h3 id="s1-ch-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-q"/></svg>Class challenge</h3><p>You put a resistor with one lead in a10 and the other in d10. What does the circuit see?</p>
+<button type="button" class="btn btn-secondary reveal-btn" aria-expanded="false" aria-controls="s1-ch-ans">Reveal the answer</button><div class="answer" id="s1-ch-ans" hidden><p>Nothing. Both leads are in the same strip, so the resistor is shorted out. Its two ends are the same node.</p></div></aside>
+<div class="done-row prep-only"><input type="checkbox" class="done-box" id="done-s1" data-sec="s1"><label for="done-s1">Mark this section done</label></div>
+</section><section class="lesson-section station d2" id="s2" aria-labelledby="s2-title">
+<h2 id="s2-title"><span class="sec-num" aria-hidden="true">3</span>Find the wiring errors</h2>
+<div class="station-head"><span class="driver-chip">Driver: <span data-name="b"></span></span><span class="driver-chip">Navigator: <span data-name="a"></span></span><p class="st-score" id="score-s2" role="status"></p></div>
+<div class="goal"><p><strong>Big idea:</strong> A breadboard circuit must match its schematic connection for connection. The usual mistakes are both leads of a part in one strip (shorted out), a lead one column off (open), a polarized part in backward, and a jumper on the wrong rail.</p></div>
+<div class="instrument">
+<div class="task-card"><p class="task-n" id="f-n"></p><p class="task-q">Compare the layout with the schematic. Select every part or wire that is installed wrong, then check. If the layout is correct, check with nothing selected.</p></div>
+<div class="bb-grid"><div class="viz-wrap"><svg class="viz bb" id="f-svg" viewBox="0 0 560 310" role="group" aria-label="Breadboard layout with selectable parts"></svg></div>
+<figure class="sch-fig"><svg class="viz" id="f-sch" viewBox="0 0 260 200" role="img" aria-label="Schematic: 9 volt battery, R1 470 ohms, LED D1 with anode toward R1, cathode to ground"></svg><figcaption>Target schematic</figcaption></figure></div>
+<ul class="parts-list" id="f-parts" aria-label="Parts on this board"></ul>
+<div class="tool-actions"><button type="button" class="btn btn-primary" id="f-check">Check my flags</button><button type="button" class="btn btn-secondary" id="f-next" hidden>Next layout</button></div>
+<div class="feedback" id="f-fb" role="status"></div></div>
+<aside class="challenge present-only" aria-labelledby="s2-ch-title"><h3 id="s2-ch-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-q"/></svg>Class challenge</h3><p>An LED circuit is built correctly except the LED is reversed. What happens when you power it?</p>
+<button type="button" class="btn btn-secondary reveal-btn" aria-expanded="false" aria-controls="s2-ch-ans">Reveal the answer</button><div class="answer" id="s2-ch-ans" hidden><p>It stays dark. A reversed LED is reverse-biased and blocks current, so the circuit acts open. Usually nothing is damaged at low voltage; flip the LED.</p></div></aside>
+<div class="done-row prep-only"><input type="checkbox" class="done-box" id="done-s2" data-sec="s2"><label for="done-s2">Mark this section done</label></div>
+</section><section class="lesson-section station d2" id="s3" aria-labelledby="s3-title">
+<h2 id="s3-title"><span class="sec-num" aria-hidden="true">4</span>Probe it before power</h2>
+<div class="station-head"><span class="driver-chip">Driver: <span data-name="a"></span></span><span class="driver-chip">Navigator: <span data-name="b"></span></span><p class="st-score" id="score-s3" role="status"></p></div>
+<div class="goal"><p><strong>Big idea:</strong> With the power off, a continuity check proves whether two points are connected. A beep means they are on the same strip or joined by a wire. A resistance reading means a part sits between them. OL means no connection.</p></div>
+<div class="instrument">
+<p>This is layout 3 from station 2, with the power off. Use the probe: select one hole for the red lead, then a second hole for the black lead. Then answer each question.</p>
+<div class="viz-wrap"><svg class="viz bb" id="g-svg" viewBox="0 0 560 310" tabindex="0" role="application" aria-roledescription="breadboard" aria-describedby="g-help" aria-label="Breadboard for continuity probing. Arrow keys move, Enter places a probe."></svg></div>
+<p class="hint" id="g-help">Click two holes, or use the arrow keys and Enter twice. The third selection starts a new measurement.</p>
+<div class="probe-row"><output class="lcd" id="g-lcd" aria-live="polite">----</output><p class="status-pill" id="g-pts">Red lead: none. Black lead: none.</p></div>
+<div class="task-card"><p class="task-n" id="g-n"></p><p class="task-q" id="g-q"></p></div>
+<div class="tool-actions"><button type="button" class="btn btn-primary" id="g-yes">Yes, connected</button><button type="button" class="btn btn-primary" id="g-no">No, not connected</button><button type="button" class="btn btn-secondary" id="g-next" hidden>Next question</button></div>
+<div class="feedback" id="g-fb" role="status"></div></div>
+<aside class="challenge present-only" aria-labelledby="s3-ch-title"><h3 id="s3-ch-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-q"/></svg>Class challenge</h3><p>You probe from the + rail to the − rail on a finished board and the meter beeps. What does that mean?</p>
+<button type="button" class="btn btn-secondary reveal-btn" aria-expanded="false" aria-controls="s3-ch-ans">Reveal the answer</button><div class="answer" id="s3-ch-ans" hidden><p>There is a short between the supply rails, often a misplaced jumper or a part with both leads on the rails. Do not apply power until you find it.</p></div></aside>
+<div class="done-row prep-only"><input type="checkbox" class="done-box" id="done-s3" data-sec="s3"><label for="done-s3">Mark this section done</label></div>
+</section><section class="lesson-section station d2" id="s4" aria-labelledby="s4-title">
+<h2 id="s4-title"><span class="sec-num" aria-hidden="true">5</span>Pre-power check</h2>
+<div class="station-head"><span class="driver-chip">Driver: <span data-name="b"></span></span><span class="driver-chip">Navigator: <span data-name="a"></span></span><p class="st-score" id="score-s4" role="status"></p></div>
+<div class="goal"><p><strong>Big idea:</strong> Applying power is the last step, not the first. A consistent pre-power routine catches wiring errors while they are still free to fix, before they destroy a part.</p></div>
+<div class="instrument"><h3>Put the routine in order</h3>
+<p>Use the move buttons to put the steps in the order you should do them, then check.</p>
+<ol class="order-list" id="o-list"></ol>
+<div class="tool-actions"><button type="button" class="btn btn-primary" id="o-check">Check the order</button><button type="button" class="btn btn-secondary" id="o-shuf">Shuffle again</button></div>
+<div class="feedback" id="o-fb" role="status"></div></div>
+<div class="instrument" id="s4-deck"></div>
+<aside class="challenge present-only" aria-labelledby="s4-ch-title"><h3 id="s4-ch-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-q"/></svg>Class challenge</h3><p>Why should you set the current limit before you connect a new circuit to the supply?</p>
+<button type="button" class="btn btn-secondary reveal-btn" aria-expanded="false" aria-controls="s4-ch-ans">Reveal the answer</button><div class="answer" id="s4-ch-ans" hidden><p>If you missed a wiring error, the supply switches to constant current at your limit instead of pushing full current into the fault.</p></div></aside>
+<div class="done-row prep-only"><input type="checkbox" class="done-box" id="done-s4" data-sec="s4"><label for="done-s4">Mark this section done</label></div>
+</section>
+<section class="lesson-section d2" id="present" aria-labelledby="present-title">
+<h2 id="present-title"><span class="sec-num" aria-hidden="true">6</span>Prepare your presentation</h2>
+<p>Your presentation should take about 8 to 10 minutes. Open with one sentence on why this topic matters on the job, demonstrate each station live, and close by posing the class challenges. The presenter split alternates, so each partner presents the stations they navigated, which are the ones they talked through most.</p>
+<div class="present-bar prep-only">
+<button type="button" class="btn btn-primary present-toggle" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-present"/></svg>Start presentation mode</button>
+<button type="button" class="btn btn-secondary" id="print-notes">Print presenter notes</button>
+<p class="hint">Presentation mode enlarges the text, hides the roadmap and checklists, and shows a class challenge box at the end of each station. Press Escape to leave it.</p>
+</div>
+<aside class="callout tip prep-only" aria-labelledby="open-title"><h3 id="open-title">Suggested opening line</h3><p>A breadboard hides its wiring under the plastic. We’ll show you how it connects, the four mistakes almost everyone makes, and the checks that catch them before you apply power.</p></aside>
+<article class="present-card"><h3>Station 1: How the board connects</h3>
+<p class="who">Suggested presenter: <span data-name="a"></span>, about 2 minutes</p>
+<p><strong>Demonstrate live:</strong> Select hole c12 and show the class which holes light up, then select a rail hole and show the whole rail light up.</p>
+<p class="mini-label" id="tp-s1">Talking points (check each one off when you can say it without reading)</p>
+<ul class="tp-list" aria-labelledby="tp-s1"><li><label><input type="checkbox" class="tp-box" data-id="s1-0"><span>Each numbered column has two 5-hole strips: a–e and f–j.</span></label></li>
+<li><label><input type="checkbox" class="tp-box" data-id="s1-1"><span>The center gap breaks the connection between e and f.</span></label></li>
+<li><label><input type="checkbox" class="tp-box" data-id="s1-2"><span>The rails run the length of the board for + and − power.</span></label></li>
+<li><label><input type="checkbox" class="tp-box" data-id="s1-3"><span>On some boards the rails are split in the middle; check with a meter.</span></label></li></ul>
+<div class="challenge"><h4><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-q"/></svg>Class challenge to pose</h4><p>You put a resistor with one lead in a10 and the other in d10. What does the circuit see?</p><p><strong>Answer:</strong> Nothing. Both leads are in the same strip, so the resistor is shorted out. Its two ends are the same node.</p></div>
+</article><article class="present-card"><h3>Station 2: Find the wiring errors</h3>
+<p class="who">Suggested presenter: <span data-name="b"></span>, about 3 minutes</p>
+<p><strong>Demonstrate live:</strong> Walk through layout 3 and point out both errors, comparing each connection to the schematic.</p>
+<p class="mini-label" id="tp-s2">Talking points (check each one off when you can say it without reading)</p>
+<ul class="tp-list" aria-labelledby="tp-s2"><li><label><input type="checkbox" class="tp-box" data-id="s2-0"><span>Check one connection at a time against the schematic.</span></label></li>
+<li><label><input type="checkbox" class="tp-box" data-id="s2-1"><span>Both leads in one strip shorts the part out.</span></label></li>
+<li><label><input type="checkbox" class="tp-box" data-id="s2-2"><span>One column off leaves the part disconnected.</span></label></li>
+<li><label><input type="checkbox" class="tp-box" data-id="s2-3"><span>LED: the longer lead (anode) goes toward the positive side.</span></label></li></ul>
+<div class="challenge"><h4><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-q"/></svg>Class challenge to pose</h4><p>An LED circuit is built correctly except the LED is reversed. What happens when you power it?</p><p><strong>Answer:</strong> It stays dark. A reversed LED is reverse-biased and blocks current, so the circuit acts open. Usually nothing is damaged at low voltage; flip the LED.</p></div>
+</article><article class="present-card"><h3>Station 3: Probe it before power</h3>
+<p class="who">Suggested presenter: <span data-name="a"></span>, about 2 minutes</p>
+<p><strong>Demonstrate live:</strong> Probe from R1’s right lead to the LED anode (beep), then from the LED cathode to the ground jumper (OL), and explain what each reading proves.</p>
+<p class="mini-label" id="tp-s3">Talking points (check each one off when you can say it without reading)</p>
+<ul class="tp-list" aria-labelledby="tp-s3"><li><label><input type="checkbox" class="tp-box" data-id="s3-0"><span>Power off before any continuity or resistance check.</span></label></li>
+<li><label><input type="checkbox" class="tp-box" data-id="s3-1"><span>Beep or near 0 Ω: same node.</span></label></li>
+<li><label><input type="checkbox" class="tp-box" data-id="s3-2"><span>A resistor value: a part sits between the two points.</span></label></li>
+<li><label><input type="checkbox" class="tp-box" data-id="s3-3"><span>OL: no connection, which is the clue to an open.</span></label></li></ul>
+<div class="challenge"><h4><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-q"/></svg>Class challenge to pose</h4><p>You probe from the + rail to the − rail on a finished board and the meter beeps. What does that mean?</p><p><strong>Answer:</strong> There is a short between the supply rails, often a misplaced jumper or a part with both leads on the rails. Do not apply power until you find it.</p></div>
+</article><article class="present-card"><h3>Station 4: Pre-power check</h3>
+<p class="who">Suggested presenter: <span data-name="b"></span>, about 2 minutes</p>
+<p><strong>Demonstrate live:</strong> Put the routine in order on screen and say why each step comes before the next.</p>
+<p class="mini-label" id="tp-s4">Talking points (check each one off when you can say it without reading)</p>
+<ul class="tp-list" aria-labelledby="tp-s4"><li><label><input type="checkbox" class="tp-box" data-id="s4-0"><span>Check the build against the schematic first.</span></label></li>
+<li><label><input type="checkbox" class="tp-box" data-id="s4-1"><span>Check polarity, then continuity, with the power off.</span></label></li>
+<li><label><input type="checkbox" class="tp-box" data-id="s4-2"><span>Measure for a rail-to-rail short before connecting the supply.</span></label></li>
+<li><label><input type="checkbox" class="tp-box" data-id="s4-3"><span>Set voltage and current limit before turning on the output.</span></label></li></ul>
+<div class="challenge"><h4><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-q"/></svg>Class challenge to pose</h4><p>Why should you set the current limit before you connect a new circuit to the supply?</p><p><strong>Answer:</strong> If you missed a wiring error, the supply switches to constant current at your limit instead of pushing full current into the fault.</p></div>
+</article>
+<div class="done-row prep-only"><input type="checkbox" class="done-box" id="done-present" data-sec="present"><label for="done-present">Mark this section done</label></div>
+</section>
+<section class="lesson-section d2" id="results" aria-labelledby="results-title">
+<h2 id="results-title"><span class="sec-num" aria-hidden="true">7</span>Results and submission</h2>
+<p>Scores count first-try answers and update as you work. They reset if you reload the page, so copy your results before you close it. Your presentation grade comes from your instructor, not from these points.</p>
+<div class="table-wrap"><table class="results-table"><caption>Station scores this session</caption><thead><tr><th scope="col">Station</th><th scope="col">Points</th></tr></thead>
+<tbody><tr><th scope="row">Station 1: How the board connects</th><td id="res-s1">0 / 0</td></tr>
+<tr><th scope="row">Station 2: Find the wiring errors</th><td id="res-s2">0 / 0</td></tr>
+<tr><th scope="row">Station 3: Probe it before power</th><td id="res-s3">0 / 0</td></tr>
+<tr><th scope="row">Station 4: Pre-power check</th><td id="res-s4">0 / 0</td></tr><tr><th scope="row">Total</th><td id="res-total"><strong>0 / 0</strong></td></tr></tbody></table></div>
+<div class="tool-actions"><button type="button" class="btn btn-primary" id="copy-results">Copy results for submission</button><p class="hint" id="copy-status" role="status"></p></div>
+<label for="results-text" class="sr-only">Results text</label><textarea id="results-text" class="copy-out" readonly hidden></textarea>
+<div class="done-row prep-only"><input type="checkbox" class="done-box" id="done-results" data-sec="results"><label for="done-results">Mark this section done</label></div>
+</section>
+        <section class="lesson-section next-steps" id="next" aria-labelledby="next-title">
+          <h2 id="next-title">Next steps</h2>
+          <ul class="card-grid"><li><article class="card d2"><div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lesson"/></svg>Lesson 7</span></div><h3>Circuit Wiring and Breadboarding</h3><p>Go back to the lesson to review any idea that tripped you up.</p><div class="card-actions"><a class="btn btn-secondary" href="lesson07.html">Review lesson<span class="sr-only"> 7: Circuit Wiring and Breadboarding</span></a></div></article></li><li><article class="card d2"><div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 5</span></div><h3>Breadboarding from a schematic</h3><p>Build a multi-component circuit on a breadboard and verify every connection before you apply power.</p><div class="card-actions"><a class="btn btn-primary" href="lab05.html">Open lab<span class="sr-only"> 5: Breadboarding from a schematic</span></a></div></article></li><li><article class="card d3"><div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"/></svg>Activity 8</span></div><h3>Read the waveform</h3><p>The next flipped activity in the course.</p><div class="card-actions"><a class="btn btn-secondary" href="activity08.html">Open activity<span class="sr-only"> 8: Read the waveform</span></a><a class="btn btn-secondary" href="index.html">Course home</a></div></article></li></ul>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+<button type="button" class="btn btn-primary exit-present" id="exit-present" hidden>Exit presentation mode</button>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p><strong>ELT101: Electricity and Electronics</strong>, Activity 7 of 10</p>
+      <p>Moraine Valley Community College, Palos Hills, Illinois</p>
+      <p>Computer Integrated Technologies, Industrial Maintenance Technician Certificate</p>
+    </div>
+    <div>
+      <p>Hybrid. 16 lessons over eight weeks, March 22 to May 12, 2027</p>
+      <p><a href="index.html">Course home</a></p>
+      <p><a href="index.html#accessibility">Accessibility and accommodations contact</a></p>
+    </div>
+  </div>
+</footer>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  var body = document.body;
+  var KEY = body.getAttribute('data-key');
+  var ACT = window.ACT = {};
+  ACT.$ = $;
+  ACT.reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function sget(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function sset(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* storage unavailable */ } }
+  ACT.sget = sget; ACT.sset = sset;
+  var esc = ACT.esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+  /* ---------- Theme (shared with the course) ---------- */
+  var themeBtn = $('theme-toggle');
+  function applyTheme(t) { root.setAttribute('data-theme', t); themeBtn.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false'); }
+  applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+  themeBtn.addEventListener('click', function () {
+    var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(t); sset('elt101-theme', t);
+  });
+
+  /* ---------- Section progress ---------- */
+  var PKEY = KEY + '-progress';
+  var boxes = document.querySelectorAll('.done-box');
+  var done = [];
+  try { done = JSON.parse(sget(PKEY) || '[]') || []; } catch (e) { done = []; }
+  function renderProgress() {
+    var n = 0;
+    Array.prototype.forEach.call(boxes, function (b) {
+      var id = b.getAttribute('data-sec'), on = done.indexOf(id) > -1;
+      b.checked = on; var rm = $('rm-' + id); if (rm) { rm.hidden = !on; } if (on) { n++; }
+    });
+    $('act-progress').value = n;
+    $('progress-text').textContent = n + ' of ' + boxes.length + ' sections marked done.' + (n === boxes.length ? ' Activity complete. Get ready to present.' : '');
+  }
+  Array.prototype.forEach.call(boxes, function (b) {
+    b.addEventListener('change', function () {
+      var id = b.getAttribute('data-sec');
+      done = done.filter(function (x) { return x !== id; });
+      if (b.checked) { done.push(id); }
+      sset(PKEY, JSON.stringify(done)); renderProgress();
+    });
+  });
+  renderProgress();
+
+  /* ---------- Team names and driver roles ---------- */
+  var names = { a: '', b: '' };
+  try { names = JSON.parse(sget('elt101-team') || '{}') || {}; } catch (e) { names = {}; }
+  function nm(k) { return (names[k] || '').trim() || (k === 'a' ? 'Partner A' : 'Partner B'); }
+  ACT.name = nm;
+  function renderNames() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-name]'), function (el) { el.textContent = nm(el.getAttribute('data-name')); });
+  }
+  ['a', 'b'].forEach(function (k) {
+    var inp = $('name-' + k); if (!inp) { return; }
+    inp.value = names[k] || '';
+    inp.addEventListener('input', function () { names[k] = inp.value; sset('elt101-team', JSON.stringify(names)); renderNames(); });
+  });
+  renderNames();
+
+  /* ---------- Talking-point checklists ---------- */
+  var TKEY = KEY + '-talk';
+  var talk = [];
+  try { talk = JSON.parse(sget(TKEY) || '[]') || []; } catch (e) { talk = []; }
+  Array.prototype.forEach.call(document.querySelectorAll('.tp-box'), function (b) {
+    var id = b.getAttribute('data-id');
+    b.checked = talk.indexOf(id) > -1;
+    b.addEventListener('change', function () {
+      talk = talk.filter(function (x) { return x !== id; });
+      if (b.checked) { talk.push(id); }
+      sset(TKEY, JSON.stringify(talk));
+    });
+  });
+
+  /* ---------- Reveal buttons ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.reveal-btn'), function (btn) {
+    btn.addEventListener('click', function () {
+      var t = $(btn.getAttribute('aria-controls'));
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      t.hidden = open;
+      btn.textContent = open ? 'Reveal the answer' : 'Hide the answer';
+    });
+  });
+
+  /* ---------- Presentation mode ---------- */
+  var exitBtn = $('exit-present');
+  function setPresent(on) {
+    body.classList.toggle('present-mode', on);
+    Array.prototype.forEach.call(document.querySelectorAll('.present-toggle'), function (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    exitBtn.hidden = !on;
+    if (on) { var first = document.querySelector('.station'); if (first) { first.scrollIntoView(); var h = first.querySelector('h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } } }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.present-toggle'), function (b) {
+    b.addEventListener('click', function () { setPresent(!body.classList.contains('present-mode')); });
+  });
+  exitBtn.addEventListener('click', function () { setPresent(false); var p = $('present'); if (p) { p.scrollIntoView(); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && body.classList.contains('present-mode')) { setPresent(false); } });
+  var printBtn = $('print-notes');
+  if (printBtn) {
+    printBtn.addEventListener('click', function () { body.classList.add('print-notes'); window.print(); });
+    window.addEventListener('afterprint', function () { body.classList.remove('print-notes'); });
+  }
+
+  /* ---------- Scores ---------- */
+  var scores = {};
+  ACT.score = function (st, part, got, max) {
+    scores[st] = scores[st] || {};
+    scores[st][part] = { got: got, max: max };
+    renderScores();
+  };
+  function tally(st) {
+    var g = 0, m = 0, s = scores[st] || {};
+    Object.keys(s).forEach(function (k) { g += s[k].got; m += s[k].max; });
+    return { got: g, max: m };
+  }
+  function renderScores() {
+    var tg = 0, tm = 0;
+    Array.prototype.forEach.call(document.querySelectorAll('.station'), function (sec) {
+      var id = sec.id, t = tally(id);
+      tg += t.got; tm += t.max;
+      var el = $('score-' + id); if (el) { el.innerHTML = 'Station score: <strong>' + t.got + ' of ' + t.max + '</strong>'; }
+      var rc = $('res-' + id); if (rc) { rc.textContent = t.got + ' / ' + t.max; }
+    });
+    var tot = $('res-total'); if (tot) { tot.textContent = tg + ' / ' + tm; }
+    var rs = $('rm-score'); if (rs) { rs.textContent = 'Score so far: ' + tg + ' of ' + tm + ' points'; }
+  }
+  ACT.results = function () {
+    var lines = ['ELT101 ' + document.querySelector('.site-title').textContent.replace(/^ELT101\s*/, ''), 'Team: ' + nm('a') + ' and ' + nm('b'), 'Date: ' + new Date().toLocaleString()];
+    var tg = 0, tm = 0;
+    Array.prototype.forEach.call(document.querySelectorAll('.station'), function (sec) {
+      var t = tally(sec.id); tg += t.got; tm += t.max;
+      lines.push(sec.querySelector('h2').textContent.replace(/^\d+/, '').trim() + ': ' + t.got + ' of ' + t.max);
+    });
+    lines.push('Total: ' + tg + ' of ' + tm + ' points');
+    lines.push('Sections marked done: ' + done.length + ' of ' + boxes.length);
+    return lines.join('\n');
+  };
+  var copyBtn = $('copy-results');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var ta = $('results-text'); ta.value = ACT.results(); ta.hidden = false;
+      var ok = function () { $('copy-status').textContent = 'Results copied. Paste them into the course submission box.'; };
+      var fail = function () { ta.focus(); ta.select(); $('copy-status').textContent = 'Copy did not work in this browser. The text is selected; press Ctrl+C or Command+C.'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(ta.value).then(ok, fail); } else { fail(); }
+    });
+  }
+
+  /* ---------- Numbers ---------- */
+  var PFX = { G: 1e9, M: 1e6, k: 1e3, K: 1e3, m: 1e-3, u: 1e-6, '\u00b5': 1e-6, '\u03bc': 1e-6, n: 1e-9, p: 1e-12 };
+  ACT.parse = function (s) {
+    if (s === null || s === undefined) { return NaN; }
+    s = String(s).trim().replace(/,/g, '').replace(/\u2212/g, '-');
+    var m = s.match(/^([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)\s*([GMkKmu\u00b5\u03bcnp])?(.*)$/);
+    if (!m) { return NaN; }
+    var v = parseFloat(m[1]);
+    var rest = (m[3] || '').trim();
+    if (m[2]) {
+      // "m" followed by nothing could still be a prefix; treat "M" alone as mega
+      if (/^(in|ins|s)?$/.test(rest) || /^[A-Za-z\u03a9%]/.test(rest) || rest === '') { v *= PFX[m[2]]; }
+    }
+    return v;
+  };
+  ACT.close = function (x, t, tol) { tol = tol === undefined ? 0.02 : tol; if (!isFinite(x)) { return false; } if (t === 0) { return Math.abs(x) < 1e-9; } return Math.abs(x - t) <= Math.abs(t) * tol; };
+  var PL = [[1e9, 'G'], [1e6, 'M'], [1e3, 'k'], [1, ''], [1e-3, 'm'], [1e-6, '\u00b5'], [1e-9, 'n'], [1e-12, 'p']];
+  ACT.eng = function (x, unit, sig) {
+    sig = sig || 3; unit = unit || '';
+    if (x === 0) { return '0 ' + unit; }
+    var a = Math.abs(x), i, p = PL[3];
+    for (i = 0; i < PL.length; i++) { if (a >= PL[i][0] * 0.9995) { p = PL[i]; break; } if (i === PL.length - 1) { p = PL[i]; } }
+    var v = Number((x / p[0]).toPrecision(sig));
+    if (Math.abs(v) >= 1000 && p[1] !== 'G') { return ACT.eng(x * 1.0005, unit, sig); }
+    return String(v) + '\u00a0' + p[1] + unit;
+  };
+  ACT.fix = function (x, d) { return String(Number(x.toFixed(d))); };
+  ACT.shuffle = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  ACT.svg = function (tag, attrs, parent) {
+    var el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    if (attrs) { Object.keys(attrs).forEach(function (k) { if (k === 'text') { el.textContent = attrs[k]; } else { el.setAttribute(k, attrs[k]); } }); }
+    if (parent) { parent.appendChild(el); }
+    return el;
+  };
+  ACT.fb = function (el, ok, msg, lead) {
+    el.className = 'feedback ' + (ok ? 'fb-correct' : 'fb-wrong');
+    el.innerHTML = '<p><strong>' + (lead || (ok ? 'Correct.' : 'Not yet.')) + '</strong> ' + msg + '</p>';
+  };
+  ACT.clearFb = function (el) { el.className = 'feedback'; el.innerHTML = ''; };
+  // make an SVG group act like a button
+  ACT.hit = function (g, label, fn, toggle) {
+    g.setAttribute('class', (g.getAttribute('class') || '') + ' hit');
+    g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.setAttribute('aria-label', label);
+    if (toggle) { g.setAttribute('aria-pressed', 'false'); }
+    g.addEventListener('click', function (e) { fn(g, e); });
+    g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(g, e); } });
+    return g;
+  };
+  ACT.uid = (function () { var n = 0; return function (p) { n++; return (p || 'u') + n; }; })();
+
+  /* ---------- Multiple-choice deck ---------- */
+  // items: [{q, opts:[...], a: index, why, visual: html|function(el)}]
+  ACT.deck = function (host, st, part, items, opts) {
+    opts = opts || {};
+    var order, i, got;
+    var id = ACT.uid('dk');
+    host.innerHTML = '<div class="deck"><p class="deck-count" id="' + id + '-c"></p><div class="deck-visual" id="' + id + '-v"></div>' +
+      '<p class="deck-q" id="' + id + '-q" tabindex="-1"></p><div class="answer-grid" id="' + id + '-o" role="group" aria-labelledby="' + id + '-q"></div>' +
+      '<div class="feedback" id="' + id + '-f" role="status"></div><div class="tool-actions"><button type="button" class="btn btn-primary" id="' + id + '-n" hidden>Next question</button></div></div>';
+    var cEl = $(id + '-c'), vEl = $(id + '-v'), qEl = $(id + '-q'), oEl = $(id + '-o'), fEl = $(id + '-f'), nBtn = $(id + '-n');
+    function start() { order = opts.keepOrder ? items.slice() : ACT.shuffle(items); i = 0; got = 0; ACT.score(st, part, 0, items.length); show(false); }
+    function show(focus) {
+      var it = order[i];
+      cEl.textContent = (opts.label || 'Question') + ' ' + (i + 1) + ' of ' + order.length;
+      vEl.innerHTML = '';
+      if (typeof it.visual === 'function') { it.visual(vEl); } else if (it.visual) { vEl.innerHTML = it.visual; }
+      qEl.innerHTML = it.q; ACT.clearFb(fEl); nBtn.hidden = true;
+      oEl.innerHTML = '';
+      var idx = it.opts.map(function (o, k) { return k; });
+      if (!it.fixed) { idx = ACT.shuffle(idx); }
+      idx.forEach(function (k) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.innerHTML = '<span>' + it.opts[k] + '</span>';
+        b.addEventListener('click', function () { answer(k, b); });
+        oEl.appendChild(b);
+      });
+      if (focus) { qEl.focus(); }
+    }
+    function answer(k, btn) {
+      var it = order[i], ok = k === it.a;
+      Array.prototype.forEach.call(oEl.children, function (b) { b.disabled = true; });
+      btn.classList.add(ok ? 'is-right' : 'is-wrong');
+      btn.insertAdjacentHTML('beforeend', '<span class="mark" aria-hidden="true">' + (ok ? '\u2713' : '\u2717') + '</span><span class="sr-only">' + (ok ? ' (your answer, correct)' : ' (your answer, incorrect)') + '</span>');
+      if (!ok) {
+        Array.prototype.forEach.call(oEl.children, function (b) { if (b.firstChild.innerHTML === it.opts[it.a]) { b.classList.add('is-right'); b.insertAdjacentHTML('beforeend', '<span class="mark" aria-hidden="true">\u2713</span><span class="sr-only"> (correct answer)</span>'); } });
+      }
+      if (ok) { got++; }
+      ACT.score(st, part, got, items.length);
+      ACT.fb(fEl, ok, it.why);
+      if (it.after) { it.after(vEl, ok); }
+      nBtn.hidden = false;
+      nBtn.textContent = i < order.length - 1 ? 'Next question' : 'See your result';
+      nBtn.focus();
+    }
+    nBtn.addEventListener('click', function () {
+      i++;
+      if (i < order.length) { show(true); return; }
+      vEl.innerHTML = ''; oEl.innerHTML = ''; ACT.clearFb(fEl); nBtn.hidden = true; cEl.textContent = 'Finished';
+      qEl.innerHTML = '';
+      var d = document.createElement('div'); d.className = 'deck-done';
+      d.innerHTML = '<p><strong>You answered ' + got + ' of ' + items.length + ' correctly on the first try.</strong></p><p>' + (got === items.length ? 'Perfect run. You are ready to explain these to the class.' : 'Review the ones you missed, then try the set again. Your score updates to your latest run.') + '</p>';
+      var again = document.createElement('button'); again.type = 'button'; again.className = 'btn btn-secondary'; again.textContent = 'Try the set again';
+      again.addEventListener('click', function () { d.remove(); start(); qEl.focus(); });
+      d.appendChild(again); oEl.appendChild(d);
+      qEl.textContent = 'Set complete.'; qEl.focus();
+    });
+    start();
+  };
+
+  /* ---------- Numeric deck ---------- */
+  // items: [{q, render(el), fields:[{label, unit, ans, tol, hint}], solution: html, after(el)}]
+  ACT.numDeck = function (host, st, part, items, opts) {
+    opts = opts || {};
+    var id = ACT.uid('nd');
+    var max = 0; items.forEach(function (it) { max += it.fields.length; });
+    var i = 0, pts = {}, tries, solved;
+    host.innerHTML = '<div class="nd"><p class="deck-count" id="' + id + '-c"></p><div class="deck-visual" id="' + id + '-v"></div>' +
+      '<p class="deck-q" id="' + id + '-q" tabindex="-1"></p><div class="num-grid" id="' + id + '-g"></div>' +
+      '<div class="tool-actions"><button type="button" class="btn btn-primary" id="' + id + '-k">Check my answers</button>' +
+      '<button type="button" class="btn btn-secondary" id="' + id + '-s" hidden>Show the worked solution</button>' +
+      '<button type="button" class="btn btn-primary" id="' + id + '-n" hidden>Next problem</button>' +
+      '<p class="hint">Type a number. Prefixes work too, for example 4.7k or 22m.</p></div>' +
+      '<div class="feedback" id="' + id + '-f" role="status"></div><div class="solution" id="' + id + '-sol" hidden></div></div>';
+    var cEl = $(id + '-c'), vEl = $(id + '-v'), qEl = $(id + '-q'), gEl = $(id + '-g'), kBtn = $(id + '-k'), sBtn = $(id + '-s'), nBtn = $(id + '-n'), fEl = $(id + '-f'), solEl = $(id + '-sol');
+    function total() { var g = 0; Object.keys(pts).forEach(function (k) { g += pts[k]; }); return g; }
+    function show(focus) {
+      var it = items[i]; tries = 0; solved = false;
+      cEl.textContent = (opts.label || 'Problem') + ' ' + (i + 1) + ' of ' + items.length;
+      vEl.innerHTML = ''; if (it.render) { it.render(vEl); }
+      qEl.innerHTML = it.q; gEl.innerHTML = ''; ACT.clearFb(fEl); solEl.hidden = true; sBtn.hidden = true; nBtn.hidden = true; kBtn.hidden = false; kBtn.disabled = false;
+      it.fields.forEach(function (f, k) {
+        var fid = id + '-' + i + '-' + k;
+        var d = document.createElement('div'); d.className = 'num-field';
+        d.innerHTML = '<label for="' + fid + '">' + f.label + '</label><div class="num-input"><input type="text" inputmode="decimal" autocomplete="off" id="' + fid + '" aria-describedby="' + fid + '-m">' +
+          (f.unit ? '<span class="unit" aria-hidden="true">' + f.unit + '</span>' : '') + '</div><span class="fmark" id="' + fid + '-m" aria-live="off"></span>';
+        gEl.appendChild(d);
+        d.querySelector('input').addEventListener('keydown', function (e) { if (e.key === 'Enter') { check(); } });
+      });
+      if (focus) { qEl.focus(); }
+    }
+    function check() {
+      var it = items[i], all = true, nRight = 0;
+      tries++;
+      it.fields.forEach(function (f, k) {
+        var fid = id + '-' + i + '-' + k, inp = $(fid), mk = $(fid + '-m');
+        var v = ACT.parse(inp.value), ok = ACT.close(v, f.ans, f.tol === undefined ? 0.02 : f.tol);
+        inp.setAttribute('aria-invalid', ok ? 'false' : 'true'); inp.classList.add('was-checked');
+        mk.className = 'fmark ' + (ok ? 'ok' : 'no');
+        mk.textContent = inp.value.trim() === '' ? 'Enter a value.' : (ok ? '\u2713 Correct' : '\u2717 Check this one' + (f.hint && tries > 1 ? ': ' + f.hint : ''));
+        var key = i + '-' + k;
+        if (ok) { nRight++; if (pts[key] === undefined && tries <= 2) { pts[key] = 1; } } else { all = false; }
+      });
+      ACT.score(st, part, total(), max);
+      if (all) {
+        solved = true;
+        ACT.fb(fEl, true, it.done || 'Every value checks out.' + (tries === 1 ? ' First try.' : ''));
+        if (it.after) { it.after(vEl); }
+        finish();
+      } else {
+        ACT.fb(fEl, false, nRight + ' of ' + it.fields.length + ' values are correct. ' + (tries >= 2 ? 'Fix the marked values, or open the worked solution.' : 'Fix the marked values and check again.'));
+        if (tries >= 2 && it.solution) { sBtn.hidden = false; }
+      }
+    }
+    function finish() { kBtn.hidden = true; sBtn.hidden = !!solved || !items[i].solution; nBtn.hidden = false; nBtn.textContent = i < items.length - 1 ? 'Next problem' : 'Start the set again'; }
+    kBtn.addEventListener('click', check);
+    sBtn.addEventListener('click', function () {
+      var it = items[i];
+      solEl.innerHTML = '<p><strong>Worked solution</strong></p>' + it.solution; solEl.hidden = false; sBtn.hidden = true;
+      if (it.after) { it.after(vEl); }
+      kBtn.hidden = true; nBtn.hidden = false; nBtn.textContent = i < items.length - 1 ? 'Next problem' : 'Start the set again';
+      solEl.setAttribute('tabindex', '-1'); solEl.focus();
+    });
+    nBtn.addEventListener('click', function () {
+      if (i < items.length - 1) { i++; } else { i = 0; pts = {}; ACT.score(st, part, 0, max); }
+      show(true);
+    });
+    ACT.score(st, part, 0, max);
+    show(false);
+  };
+
+  /* ---------- Match game ---------- */
+  // pairs: [{l: html, r: html, lLabel, rLabel}]
+  ACT.match = function (host, st, part, pairs, opts) {
+    opts = opts || {};
+    var id = ACT.uid('mt');
+    var sel = null, matched = 0, misses = 0;
+    host.innerHTML = '<p class="hint">' + (opts.howto || 'Select an item on the left, then select its match on the right.') + '</p><div class="match-board"><div class="match-col" role="group" aria-labelledby="' + id + '-lh"><h4 id="' + id + '-lh">' + (opts.left || 'Item') + '</h4></div>' +
+      '<div class="match-col" role="group" aria-labelledby="' + id + '-rh"><h4 id="' + id + '-rh">' + (opts.right || 'Match') + '</h4></div></div><div class="feedback" id="' + id + '-f" role="status"></div><div class="tool-actions"><button type="button" class="btn btn-secondary" id="' + id + '-r">Shuffle and restart</button></div>';
+    var cols = host.querySelectorAll('.match-col'), fEl = $(id + '-f');
+    function build() {
+      sel = null; matched = 0; misses = 0; ACT.clearFb(fEl);
+      Array.prototype.forEach.call(cols, function (c) { while (c.children.length > 1) { c.removeChild(c.lastChild); } });
+      ACT.shuffle(pairs.map(function (p, k) { return k; })).forEach(function (k) { cols[0].appendChild(mk('l', k)); });
+      ACT.shuffle(pairs.map(function (p, k) { return k; })).forEach(function (k) { cols[1].appendChild(mk('r', k)); });
+      ACT.score(st, part, 0, pairs.length);
+    }
+    function mk(side, k) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'm-btn'; b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = pairs[k][side]; b.dataset.k = k; b.dataset.side = side;
+      var lab = pairs[k][side + 'Label']; if (lab) { b.setAttribute('aria-label', lab); }
+      b.addEventListener('click', function () { pick(b); });
+      return b;
+    }
+    function label(b) { return b.getAttribute('aria-label') || b.textContent.trim(); }
+    function pick(b) {
+      if (b.classList.contains('matched')) { return; }
+      if (!sel || sel.dataset.side === b.dataset.side) {
+        if (sel) { sel.setAttribute('aria-pressed', 'false'); }
+        sel = b; b.setAttribute('aria-pressed', 'true'); return;
+      }
+      var a = sel; sel = null; a.setAttribute('aria-pressed', 'false');
+      if (a.dataset.k === b.dataset.k) {
+        matched++;
+        [a, b].forEach(function (x) { x.classList.add('matched'); x.setAttribute('aria-disabled', 'true'); x.insertAdjacentHTML('beforeend', '<span class="tag" aria-hidden="true">' + matched + '</span>'); });
+        var p = pairs[+a.dataset.k];
+        ACT.fb(fEl, true, (p.why || (label(a.dataset.side === 'l' ? a : b) + ' matches ' + label(a.dataset.side === 'l' ? b : a) + '.')) + (matched === pairs.length ? ' All ' + pairs.length + ' matched with ' + misses + ' miss' + (misses === 1 ? '' : 'es') + '.' : ''), 'Match.');
+      } else {
+        misses++;
+        [a, b].forEach(function (x) { x.classList.remove('nope'); void x.offsetWidth; x.classList.add('nope'); });
+        ACT.fb(fEl, false, label(a) + ' does not go with ' + label(b) + '. Try a different pair.');
+      }
+      ACT.score(st, part, Math.max(0, matched - misses), pairs.length);
+    }
+    $(id + '-r').addEventListener('click', build);
+    build();
+  };
+})();
+
+</script>
+<script>
+
+(function () {
+  var $ = ACT.$, S = ACT.svg;
+  var ROWS = ['tm', 'tp', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'bp', 'bm'];
+  var RY = { tm: 22, tp: 38, a: 72, b: 88, c: 104, d: 120, e: 136, f: 172, g: 188, h: 204, i: 220, j: 236, bp: 270, bm: 286 };
+  var NC = 30;
+  function X(c) { return 56 + (c - 1) * 16; }
+  function node(r, c) { if (r.length === 2) { return r; } return ('abcde'.indexOf(r) > -1 ? 'T' : 'B') + c; }
+  function rname(r) { return { tm: 'top negative rail', tp: 'top positive rail', bp: 'bottom positive rail', bm: 'bottom negative rail' }[r] || ('row ' + r); }
+  function hname(r, c) { return r.length === 2 ? rname(r) + ', column ' + c : r + c; }
+  function groupName(n) { if (n.length === 2) { return 'the whole ' + rname(n); } var c = n.slice(1); return n[0] === 'T' ? 'a' + c + ' to e' + c : 'f' + c + ' to j' + c; }
+  function board(svg, onSelect) {
+    S('rect', { x: 4, y: 4, width: 552, height: 302, rx: 10, fill: '#eef0f3', stroke: '#9aa3b1', 'stroke-width': 2 }, svg);
+    S('rect', { x: 20, y: 150, width: 520, height: 10, fill: '#d7dbe2' }, svg);
+    [['tm', '#1565c0', '\u2212'], ['tp', '#d32f2f', '+'], ['bp', '#d32f2f', '+'], ['bm', '#1565c0', '\u2212']].forEach(function (r) {
+      var y = RY[r[0]] + (r[0][1] === 'm' ? (r[0][0] === 't' ? -9 : 9) : (r[0][0] === 't' ? 9 : -9));
+      S('line', { x1: 40, y1: y, x2: 530, y2: y, stroke: r[1], 'stroke-width': 2 }, svg);
+      S('text', { x: 22, y: RY[r[0]] + 5, 'font-family': 'Arial', 'font-weight': 700, 'font-size': 14, fill: r[1], text: r[2] }, svg);
+    });
+    'abcdefghij'.split('').forEach(function (r) { S('text', { x: 30, y: RY[r] + 4, 'font-family': 'Arial', 'font-size': 11, fill: '#5b6472', text: r }, svg); });
+    for (var c = 1; c <= NC; c += (c === 1 ? 4 : 5)) { S('text', { x: X(c), y: 158, 'text-anchor': 'middle', 'font-family': 'Arial', 'font-size': 10, fill: '#5b6472', text: c }, svg); }
+    var holes = {}, hg = S('g', {}, svg);
+    ROWS.forEach(function (r) { for (var c = 1; c <= NC; c++) { var h = S('rect', { x: X(c) - 4, y: RY[r] - 4, width: 8, height: 8, rx: 1.5, fill: '#5b6472' }, hg); h.dataset.r = r; h.dataset.c = c; holes[r + c] = h; } });
+    var layer = S('g', {}, svg);
+    var cur = S('rect', { x: 0, y: 0, width: 14, height: 14, rx: 3, fill: 'none', stroke: 'var(--focus)', 'stroke-width': 3, visibility: 'hidden' }, svg);
+    var pos = { ri: 4, c: 12 };
+    function sel(r, c) { onSelect && onSelect(r, c); }
+    if (onSelect) {
+      hg.style.cursor = 'pointer';
+      hg.addEventListener('click', function (e) { var t = e.target; if (t.dataset && t.dataset.r) { pos = { ri: ROWS.indexOf(t.dataset.r), c: +t.dataset.c }; sel(t.dataset.r, +t.dataset.c); } });
+      svg.addEventListener('focus', function () { show(); });
+      svg.addEventListener('blur', function () { cur.setAttribute('visibility', 'hidden'); });
+      svg.addEventListener('keydown', function (e) {
+        var k = e.key, m = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[k];
+        if (m) { e.preventDefault(); pos.ri = Math.max(0, Math.min(ROWS.length - 1, pos.ri + m[0])); pos.c = Math.max(1, Math.min(NC, pos.c + m[1])); show(); svg.setAttribute('aria-label', 'Breadboard, at hole ' + hname(ROWS[pos.ri], pos.c) + '. Press Enter to select.'); }
+        if (k === 'Enter' || k === ' ') { e.preventDefault(); sel(ROWS[pos.ri], pos.c); }
+      });
+    }
+    function show() { cur.setAttribute('x', X(pos.c) - 7); cur.setAttribute('y', RY[ROWS[pos.ri]] - 7); cur.setAttribute('visibility', 'visible'); }
+    return {
+      holes: holes, layer: layer,
+      light: function (nodes, col) { Object.keys(holes).forEach(function (k) { var h = holes[k]; var n = node(h.dataset.r, +h.dataset.c); h.setAttribute('fill', nodes.indexOf(n) > -1 ? (col || '#00a86b') : '#5b6472'); }); },
+      mark: function (r, c, col) { holes[r + c].setAttribute('fill', col); }
+    };
+  }
+  function hp(spec) { var m = spec.match(/^(tm|tp|bp|bm|[a-j])(\d+)$/); return { r: m[1], c: +m[2], x: X(+m[2]), y: RY[m[1]] }; }
+  function drawPart(layer, p, hitFn) {
+    var g = S('g', {}, layer), a = hp(p.a), b = hp(p.b);
+    var minx = Math.min(a.x, b.x) - 12, miny = Math.min(a.y, b.y) - 16;
+    S('rect', { x: minx, y: miny, width: Math.abs(a.x - b.x) + 24, height: Math.abs(a.y - b.y) + 32, rx: 8, class: 'hit-ring' }, g);
+    if (p.t === 'R') {
+      S('line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: '#8a8f99', 'stroke-width': 3 }, g);
+      var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, ang = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+      var bd = S('g', { transform: 'translate(' + mx + ' ' + my + ') rotate(' + ang + ')' }, g);
+      S('rect', { x: -22, y: -7, width: 44, height: 14, rx: 6, fill: '#e8d3a7', stroke: '#6b5a3a', 'stroke-width': 1.5 }, bd);
+      [['#fdd835', -14], ['#7b1fa2', -7], ['#7b4a1e', 0], ['#c9a227', 12]].forEach(function (q) { S('rect', { x: q[1], y: -7, width: 4, height: 14, fill: q[0] }, bd); });
+    } else if (p.t === 'LED') {
+      S('line', { x1: a.x, y1: a.y, x2: a.x, y2: a.y - 6, stroke: '#8a8f99', 'stroke-width': 3 }, g);
+      S('path', { d: 'M' + a.x + ' ' + (a.y - 6) + ' Q' + a.x + ' ' + (a.y - 22) + ' ' + ((a.x + b.x) / 2 - 6) + ' ' + (Math.min(a.y, b.y) - 22), fill: 'none', stroke: '#8a8f99', 'stroke-width': 3 }, g);
+      S('path', { d: 'M' + b.x + ' ' + b.y + ' Q' + b.x + ' ' + (b.y - 16) + ' ' + ((a.x + b.x) / 2 + 6) + ' ' + (Math.min(a.y, b.y) - 22), fill: 'none', stroke: '#8a8f99', 'stroke-width': 3 }, g);
+      var cx = (a.x + b.x) / 2, cy = Math.min(a.y, b.y) - 26;
+      S('circle', { cx: cx, cy: cy, r: 10, fill: '#ef4444', stroke: '#991b1b', 'stroke-width': 2 }, g);
+      S('line', { x1: cx + (b.x > a.x ? 9 : -9), y1: cy - 7, x2: cx + (b.x > a.x ? 9 : -9), y2: cy + 7, stroke: '#fff', 'stroke-width': 2.5 }, g);
+      S('text', { x: a.x, y: a.y + 18, 'text-anchor': 'middle', 'font-family': 'Arial', 'font-weight': 700, 'font-size': 13, fill: '#b0233a', text: '+' }, g);
+      g.querySelector('.hit-ring').setAttribute('y', cy - 14); g.querySelector('.hit-ring').setAttribute('height', Math.max(a.y, b.y) - cy + 26);
+    } else if (p.t === 'J') {
+      var dy = Math.abs(a.y - b.y), lift = dy > 30 ? 0 : 18;
+      S('path', { d: 'M' + a.x + ' ' + a.y + ' C' + a.x + ' ' + (Math.min(a.y, b.y) - 14 - lift) + ' ' + b.x + ' ' + (Math.min(a.y, b.y) - 14 - lift) + ' ' + b.x + ' ' + b.y, fill: 'none', stroke: p.col || '#2e7d32', 'stroke-width': 4, 'stroke-linecap': 'round' }, g);
+    }
+    [a, b].forEach(function (h) { S('circle', { cx: h.x, cy: h.y, r: 3, fill: '#222' }, g); });
+    if (hitFn) { ACT.hit(g, p.label, function () { hitFn(p, g); }, true); }
+    return g;
+  }
+  function drawBattery(layer) {
+    S('path', { d: 'M' + X(1) + ' ' + RY.tp + ' C20 ' + RY.tp + ' 14 60 14 100', fill: 'none', stroke: '#d32f2f', 'stroke-width': 3 }, layer);
+    S('path', { d: 'M' + X(2) + ' ' + RY.tm + ' C24 ' + (RY.tm - 6) + ' 6 40 8 100', fill: 'none', stroke: '#111', 'stroke-width': 3 }, layer);
+    S('circle', { cx: X(1), cy: RY.tp, r: 3, fill: '#222' }, layer); S('circle', { cx: X(2), cy: RY.tm, r: 3, fill: '#222' }, layer);
+  }
+
+  /* ===== Station 1 ===== */
+  var ET = [
+    { q: 'Select any hole that is connected to hole c12 (not c12 itself).', test: function (r, c) { return node(r, c) === 'T12' && !(r === 'c' && c === 12); }, why: 'Holes a12 through e12 share one metal strip.' },
+    { q: 'Select any hole connected to g5.', test: function (r, c) { return node(r, c) === 'B5' && !(r === 'g' && c === 5); }, why: 'g5 is in the f5 to j5 strip, on the bottom half.' },
+    { q: 'Select a hole in the top positive (+) rail.', test: function (r) { return r === 'tp'; }, why: 'The rail marked with a red + line carries positive supply along the whole board.' },
+    { q: 'Select a hole in the same row letter as a7 that is NOT connected to a7.', test: function (r, c) { return r === 'a' && c !== 7; }, why: 'Rows run across the board, but they are not connected. Only the numbered column strips are.' },
+    { q: 'Select the hole directly across the center gap from e20.', test: function (r, c) { return r === 'f' && c === 20; }, why: 'f20 is right across the gap, but it is not connected to e20. The gap separates the two halves, which is why ICs straddle it.' },
+    { q: 'Select any hole connected to j30.', test: function (r, c) { return node(r, c) === 'B30' && !(r === 'j' && c === 30); }, why: 'f30 through i30 share j30\u2019s strip.' }
+  ];
+  var ei = 0, egot = 0, etried = {};
+  var EB = board($('e-svg'), function (r, c) {
+    var n = node(r, c); EB.light([n]); EB.mark(r, c, '#0047ab');
+    $('e-where').textContent = 'Selected ' + hname(r, c) + '. Connected group: ' + groupName(n) + '.';
+    if (ei >= ET.length || !$('e-next').hidden) { return; }
+    var ok = ET[ei].test(r, c);
+    if (etried[ei] === undefined) { etried[ei] = ok; if (ok) { egot++; } ACT.score('s1', 'ex', egot, ET.length); }
+    ACT.fb($('e-fb'), ok, (ok ? '' : 'You selected ' + hname(r, c) + ', which belongs to ' + groupName(n) + '. ') + ET[ei].why);
+    if (ok) { $('e-next').hidden = false; $('e-next').textContent = ei < ET.length - 1 ? 'Next question' : 'Start again'; }
+  });
+  function eload() { $('e-n').textContent = 'Question ' + (ei + 1) + ' of ' + ET.length; $('e-q').textContent = ET[ei].q; ACT.clearFb($('e-fb')); $('e-next').hidden = true; EB.light([]); }
+  $('e-next').addEventListener('click', function () { if (ei < ET.length - 1) { ei++; } else { ei = 0; egot = 0; etried = {}; ACT.score('s1', 'ex', 0, ET.length); } eload(); $('e-svg').focus(); });
+  ACT.score('s1', 'ex', 0, ET.length); eload();
+
+  /* ===== Station 2 ===== */
+  var BASE = { pw: { t: 'J', a: 'tp5', b: 'a5', col: '#d32f2f', label: 'Red power jumper' }, r1: { t: 'R', a: 'b5', b: 'b12', label: 'Resistor R1, 470 ohms' }, d1: { t: 'LED', a: 'c12', b: 'c15', label: 'LED D1' }, gnd: { t: 'J', a: 'd15', b: 'tm15', col: '#111', label: 'Black ground jumper' } };
+  function mk(over) { var o = {}; Object.keys(BASE).forEach(function (k) { o[k] = Object.assign({}, BASE[k], over[k] || {}); }); return o; }
+  var LAY = [
+    { parts: mk({ r1: { a: 'b5', b: 'e5' } }), bad: { r1: 'R1 has both leads in column 5\u2019s strip, so it is shorted out and nothing connects to column 12. Move one lead to column 12.' } },
+    { parts: mk({ d1: { a: 'c15', b: 'c12' } }), bad: { d1: 'The LED is backward: its anode (+, long lead) is on the ground side. The anode must face R1 in column 12.' } },
+    { parts: mk({ d1: { a: 'c12', b: 'c16' }, gnd: { b: 'tp15', col: '#111' } }), bad: { d1: 'The LED cathode is in column 16, one column away from the ground jumper in column 15, so the path is open.', gnd: 'The ground jumper goes to the + rail instead of the \u2212 rail.' } },
+    { parts: mk({}), bad: {} },
+    { parts: mk({ pw: { a: 'tm5' } }), bad: { pw: 'The power jumper comes from the \u2212 rail, so R1 is fed from ground and the circuit gets no supply. It must come from the + rail.' } }
+  ];
+  var fi = 0, fgot = 0, fflags = {}, fdone = false, FB;
+  (function () { var s = $('f-sch'); function P(d) { S('path', { d: d, class: 'sch' }, s); }
+    P('M40 40 V80 M24 80 H56 M32 92 H48 M40 92 V170 H220 V140 M40 40 H90 M150 40 H220 V70');
+    var d = 'M90 40'; for (var k = 0; k < 6; k++) { d += ' L' + (98 + k * 9) + ' ' + (k % 2 ? 48 : 32); } d += ' L150 40'; P(d);
+    P('M204 70 H236 L220 100 Z M204 100 H236 M220 100 V140 M238 78 l12 -10 m-6 0 h6 v6');
+    S('text', { x: 8, y: 130, class: 'sch-txt', text: '9 V' }, s); S('text', { x: 96, y: 26, class: 'sch-txt', text: 'R1 470 \u03a9' }, s); S('text', { x: 170, y: 92, class: 'sch-txt', text: 'D1' }, s); S('text', { x: 56, y: 76, class: 'sch-txt', text: '+' }, s); })();
+  function fload() {
+    var svg = $('f-svg'); svg.innerHTML = ''; FB = board(svg, null); drawBattery(FB.layer);
+    fflags = {}; fdone = false; var L = LAY[fi], pl = $('f-parts'); pl.innerHTML = '';
+    Object.keys(L.parts).forEach(function (k) { var p = L.parts[k]; p.key = k; p.g = drawPart(FB.layer, p, function (pp, g) { if (fdone) { return; } fflags[k] = !fflags[k]; g.setAttribute('aria-pressed', fflags[k] ? 'true' : 'false'); });
+      var li = document.createElement('li'); li.textContent = p.label + ': ' + p.a + ' to ' + p.b + (p.t === 'LED' ? ' (anode first)' : ''); pl.appendChild(li); });
+    $('f-n').textContent = 'Layout ' + (fi + 1) + ' of ' + LAY.length; ACT.clearFb($('f-fb')); $('f-check').hidden = false; $('f-next').hidden = true;
+  }
+  $('f-check').addEventListener('click', function () {
+    var L = LAY[fi], bad = Object.keys(L.bad), flagged = Object.keys(fflags).filter(function (k) { return fflags[k]; });
+    var ok = bad.length === flagged.length && bad.every(function (k) { return fflags[k]; });
+    fdone = true; fgot += ok ? 1 : 0; ACT.score('s2', 'lay', fgot, LAY.length);
+    Object.keys(L.parts).forEach(function (k) { var g = L.parts[k].g; g.setAttribute('aria-pressed', 'false'); if (L.bad[k]) { g.classList.add('flagged'); } else if (fflags[k]) { g.classList.add('miss'); } });
+    var msg = bad.length ? bad.map(function (k) { return L.bad[k]; }).join(' ') : 'This layout matches the schematic: power jumper from +, R1 from column 5 to 12, LED anode in 12 and cathode in 15, ground jumper from 15 to \u2212.';
+    var extra = flagged.filter(function (k) { return !L.bad[k]; });
+    if (extra.length) { msg += ' ' + extra.map(function (k) { return L.parts[k].label; }).join(' and ') + (extra.length > 1 ? ' were' : ' was') + ' installed correctly.'; }
+    ACT.fb($('f-fb'), ok, msg, ok ? (bad.length ? 'You found every error.' : 'Correct: no errors.') : 'Not quite.');
+    $('f-check').hidden = true; $('f-next').hidden = false; $('f-next').textContent = fi < LAY.length - 1 ? 'Next layout' : 'Start again'; $('f-next').focus();
+  });
+  $('f-next').addEventListener('click', function () { if (fi < LAY.length - 1) { fi++; } else { fi = 0; fgot = 0; ACT.score('s2', 'lay', 0, LAY.length); } fload(); });
+  ACT.score('s2', 'lay', 0, LAY.length); fload();
+
+  /* ===== Station 3: probe ===== */
+  var L3 = LAY[2].parts, par = {};
+  function find(x) { while (par[x] && par[x] !== x) { x = par[x]; } return x; }
+  function uni(a, b) { a = find(a); b = find(b); if (a !== b) { par[a] = b; } }
+  Object.keys(L3).forEach(function (k) { var p = L3[k]; if (p.t === 'J') { var a = hp(p.a), b = hp(p.b); uni(node(a.r, a.c), node(b.r, b.c)); } });
+  var R1n = [node(hp(L3.r1.a).r, hp(L3.r1.a).c), node(hp(L3.r1.b).r, hp(L3.r1.b).c)];
+  var probe = [], GB = board($('g-svg'), function (r, c) {
+    if (probe.length >= 2) { probe = []; }
+    probe.push({ r: r, c: c }); GB.light([]);
+    probe.forEach(function (p, i) { GB.mark(p.r, p.c, i ? '#111' : '#d32f2f'); });
+    $('g-pts').textContent = 'Red lead: ' + hname(probe[0].r, probe[0].c) + '. Black lead: ' + (probe[1] ? hname(probe[1].r, probe[1].c) : 'none') + '.';
+    if (probe.length === 2) {
+      var a = find(node(probe[0].r, probe[0].c)), b = find(node(probe[1].r, probe[1].c));
+      var lcd = $('g-lcd');
+      if (a === b) { lcd.textContent = '0.2 \u03a9 BEEP'; }
+      else if ((a === find(R1n[0]) && b === find(R1n[1])) || (a === find(R1n[1]) && b === find(R1n[0]))) { lcd.textContent = '468 \u03a9'; }
+      else { lcd.textContent = 'OL'; }
+    } else { $('g-lcd').textContent = '----'; }
+  });
+  drawBattery(GB.layer); Object.keys(L3).forEach(function (k) { drawPart(GB.layer, L3[k], null); });
+  var GQ = [
+    { q: 'Is R1\u2019s right lead (column 12) connected to the LED\u2019s anode?', a: true, why: 'R1\u2019s lead in b12 and the LED anode in c12 share the column 12 strip, so the meter beeps.' },
+    { q: 'Is the LED\u2019s cathode connected to the black ground jumper?', a: false, why: 'The cathode is in column 16 and the jumper is in column 15. Different strips: OL. That is the open.' },
+    { q: 'Is the black ground jumper connected to the \u2212 rail?', a: false, why: 'Probe from d15 to any \u2212 rail hole: OL. The jumper lands on the + rail instead.' },
+    { q: 'Is the power jumper connected to R1\u2019s left lead?', a: true, why: 'The jumper lands in a5 and R1\u2019s lead is in b5: same strip, so it beeps.' },
+    { q: 'Is there a direct short between the + rail and the \u2212 rail?', a: false, why: 'Probe one rail to the other: OL. No short, which is good news even with the other errors.' }
+  ];
+  var gi = 0, ggot = 0;
+  function gload() { $('g-n').textContent = 'Question ' + (gi + 1) + ' of ' + GQ.length; $('g-q').textContent = GQ[gi].q; ACT.clearFb($('g-fb')); $('g-yes').hidden = false; $('g-no').hidden = false; $('g-next').hidden = true; }
+  function gans(v) { var ok = v === GQ[gi].a; if (ok) { ggot++; } ACT.score('s3', 'probe', ggot, GQ.length); ACT.fb($('g-fb'), ok, GQ[gi].why); $('g-yes').hidden = true; $('g-no').hidden = true; $('g-next').hidden = false; $('g-next').textContent = gi < GQ.length - 1 ? 'Next question' : 'Start again'; $('g-next').focus(); }
+  $('g-yes').addEventListener('click', function () { gans(true); }); $('g-no').addEventListener('click', function () { gans(false); });
+  $('g-next').addEventListener('click', function () { if (gi < GQ.length - 1) { gi++; } else { gi = 0; ggot = 0; ACT.score('s3', 'probe', 0, GQ.length); } gload(); $('g-q').setAttribute('tabindex', '-1'); $('g-q').focus(); });
+  ACT.score('s3', 'probe', 0, GQ.length); gload();
+
+  /* ===== Station 4 ===== */
+  var STEPS = ['Compare every part and connection with the schematic.', 'Check the orientation of polarized parts: LEDs, diodes, and electrolytic capacitors.', 'With the power off, continuity-check each connection.', 'Measure resistance between the + and \u2212 rails to rule out a short.', 'Set the supply voltage and current limit with the output off.', 'Connect the supply, turn on the output, and measure key voltages.'];
+  var ord = [], ochecked = false;
+  function orender(marks) {
+    var ol = $('o-list'); ol.innerHTML = '';
+    ord.forEach(function (si, i) {
+      var li = document.createElement('li'); if (marks) { li.className = si === i ? 'ok' : 'no'; }
+      li.innerHTML = '<span class="ol-n" aria-hidden="true">' + (i + 1) + '</span><span class="ol-t">' + STEPS[si] + (marks ? (si === i ? ' <span class="sr-only">(correct position)</span>' : ' <span class="sr-only">(wrong position)</span>') : '') + '</span>';
+      var up = document.createElement('button'); up.type = 'button'; up.className = 'mini-btn'; up.innerHTML = '<span aria-hidden="true">\u2191</span>'; up.setAttribute('aria-label', 'Move up: ' + STEPS[si]); up.disabled = i === 0;
+      var dn = document.createElement('button'); dn.type = 'button'; dn.className = 'mini-btn'; dn.innerHTML = '<span aria-hidden="true">\u2193</span>'; dn.setAttribute('aria-label', 'Move down: ' + STEPS[si]); dn.disabled = i === ord.length - 1;
+      up.addEventListener('click', function () { var t = ord[i - 1]; ord[i - 1] = ord[i]; ord[i] = t; orender(); ol.children[i - 1].querySelectorAll('button')[i - 1 === 0 ? 1 : 0].focus(); });
+      dn.addEventListener('click', function () { var t = ord[i + 1]; ord[i + 1] = ord[i]; ord[i] = t; orender(); ol.children[i + 1].querySelectorAll('button')[i + 1 === ord.length - 1 ? 0 : 1].focus(); });
+      li.appendChild(up); li.appendChild(dn); ol.appendChild(li);
+    });
+  }
+  function oshuf() { do { ord = ACT.shuffle(STEPS.map(function (s, i) { return i; })); } while (ord.every(function (v, i) { return v === i; })); ochecked = false; ACT.clearFb($('o-fb')); orender(); }
+  $('o-shuf').addEventListener('click', oshuf);
+  $('o-check').addEventListener('click', function () {
+    var n = ord.filter(function (v, i) { return v === i; }).length;
+    if (!ochecked) { ochecked = true; ACT.score('s4', 'order', n, STEPS.length); }
+    orender(true);
+    ACT.fb($('o-fb'), n === STEPS.length, n + ' of ' + STEPS.length + ' steps are in the right place. ' + (n === STEPS.length ? 'Check the build, then polarity, then continuity and rail shorts, all with power off, then set the supply before you connect it.' : 'Think about which checks need the power off, and why the supply settings come before the supply is connected.'));
+  });
+  ACT.score('s4', 'order', 0, STEPS.length); oshuf();
+  ACT.deck($('s4-deck'), 's4', 'bb', [
+    { q: 'What wire is best for breadboard jumpers?', opts: ['22 AWG solid-core wire', '22 AWG stranded wire', '14 AWG solid house wire', '30 AWG magnet wire'], a: 0, why: 'Solid 22 AWG fits the holes snugly. Stranded wire frays, and heavier wire spreads the spring clips so they no longer grip.' },
+    { q: 'Why do dual in-line ICs straddle the center gap?', opts: ['So each pin lands in its own strip', 'So the IC stays cooler', 'So power reaches every pin', 'Because the gap is grounded'], a: 0, why: 'If an IC sat on one side, opposite pins would share a strip and short together. Straddling the gap gives every pin its own strip.' },
+    { q: 'Your circuit works on the left half of the board but not the right half, even though both use the same rails. What should you check first?', opts: ['Whether the rails are split in the middle', 'Whether the resistors are reversed', 'The wire gauge', 'The color of the jumpers'], a: 0, why: 'Many full-size boards have rails split at the center. A continuity check across the split, or a short bridging jumper, fixes it.' },
+    { q: 'How many holes are connected in one terminal strip on a typical breadboard?', opts: ['5', '2', '10', '30'], a: 0, why: 'Each terminal strip connects five holes, a through e or f through j, in one numbered column.' }
+  ]);
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Activity 5: Simplify the network | ELT101 Electricity and Electronics</title>
+<meta name="description" content="ELT101 Activity 5: reduce combination resistor networks one step at a time, work back out to branch currents and voltages, load a voltage divider, and balance a Wheatstone bridge.">
+<script>(function(){var t='light';try{var s=localStorage.getItem('elt101-theme');if(s==='dark'||s==='light'){t=s;}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#ffffff; --surface:#f3f6fb; --card:#ffffff; --header-bg:#ffffff;
+  --text:#1a2233; --heading:#10213f; --muted:#48536a;
+  --border:#d3dbe8; --border-strong:#8d98ae; --control-border:#6b7690; --input-bg:#ffffff;
+  --primary:#0047ab; --on-primary:#ffffff; --link:#0047ab;
+  --accent:#007a4d; --on-accent:#ffffff; --accent-brand:#00a86b; --accent-tint:#e7f6ee;
+  --focus:#c2410c; --dot:#c9d3e4; --footer-bg:#0d2b5c; --footer-text:#ffffff;
+  --d1:#0047ab; --d1-bg:#e7eefb; --d2:#006a43; --d2-bg:#e3f4ec; --d3:#8a4b00; --d3-bg:#fbefe0;
+  --d4:#6a3fb5; --d4-bg:#f0eafb; --d5:#b0233a; --d5-bg:#fbe8eb;
+  color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1623; --surface:#141d2d; --card:#182234; --header-bg:#111a29;
+  --text:#e8edf6; --heading:#f3f6fc; --muted:#aab5c9;
+  --border:#2e3b53; --border-strong:#7c89a3; --control-border:#8a96ad; --input-bg:#0f1623;
+  --primary:#8db8ff; --on-primary:#0f1623; --link:#9cc2ff;
+  --accent:#4fdba0; --on-accent:#0f1623; --accent-brand:#4fdba0; --accent-tint:#13302a;
+  --focus:#ffd166; --dot:#26324a; --footer-bg:#0a101b; --footer-text:#e8edf6;
+  --d1:#8db8ff; --d1-bg:#1a2a47; --d2:#5fd6a0; --d2-bg:#143328; --d3:#f2b766; --d3-bg:#34271a;
+  --d4:#c4a8ff; --d4-bg:#2a2245; --d5:#ff95a5; --d5-bg:#3a1d25;
+  color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f1623; --surface:#141d2d; --card:#182234; --header-bg:#111a29;
+  --text:#e8edf6; --heading:#f3f6fc; --muted:#aab5c9;
+  --border:#2e3b53; --border-strong:#7c89a3; --control-border:#8a96ad; --input-bg:#0f1623;
+  --primary:#8db8ff; --on-primary:#0f1623; --link:#9cc2ff;
+  --accent:#4fdba0; --on-accent:#0f1623; --accent-brand:#4fdba0; --accent-tint:#13302a;
+  --focus:#ffd166; --dot:#26324a; --footer-bg:#0a101b; --footer-text:#e8edf6;
+  --d1:#8db8ff; --d1-bg:#1a2a47; --d2:#5fd6a0; --d2-bg:#143328; --d3:#f2b766; --d3-bg:#34271a;
+  --d4:#c4a8ff; --d4-bg:#2a2245; --d5:#ff95a5; --d5-bg:#3a1d25;
+  color-scheme:dark;}
+html{scroll-padding-top:calc(5.5rem + env(safe-area-inset-top,0px));-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;font-size:1.0625rem;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--header-bg)}
+[hidden]{display:none!important}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;color:var(--heading);line-height:1.25;margin:0 0 .5em}
+h1{font-size:clamp(2rem,1.35rem + 2.6vw,3.1rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,1.25rem + 1vw,1.9rem)}
+h3{font-size:1.2rem}
+p{margin:0 0 .9em;max-width:70ch}
+a{color:var(--link);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.icon{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em}
+.wrap{max-width:76rem;margin:0 auto;padding:0 clamp(1rem,3vw,2rem)}
+.skip-link{position:absolute;left:1rem;top:-10rem;z-index:40;background:var(--primary);color:var(--on-primary);padding:.75rem 1rem;border-radius:.375rem;font-weight:700}
+.skip-link:focus{top:calc(.75rem + env(safe-area-inset-top,0px))}
+
+/* header */
+.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--header-bg);border-bottom:1px solid var(--border)}
+.header-inner{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;padding-top:.6rem;padding-bottom:.6rem}
+.code-badge{font-family:Georgia,serif;font-weight:700;font-size:1.05rem;background:var(--primary);color:var(--on-primary);padding:.3rem .65rem;border-radius:.35rem}
+.header-text{flex:1 1 16rem;min-width:0}
+.site-title{font-family:Georgia,serif;font-weight:700;font-size:1.15rem;color:var(--heading);margin:0;line-height:1.3}
+.site-meta{margin:0;font-size:.9rem;color:var(--muted)}
+.btn,.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:2.75rem;padding:.5rem 1rem;border-radius:.4rem;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none;line-height:1.2}
+.theme-toggle{background:var(--card);color:var(--text);border:2px solid var(--control-border)}
+.theme-toggle[aria-pressed="true"]{border-color:var(--primary)}
+@media (max-width:40rem),(max-height:32rem){.site-header{position:static}html{scroll-padding-top:1rem}}
+
+/* page nav */
+.page-nav{border-bottom:1px solid var(--border);background:var(--surface)}
+.page-nav ul{list-style:none;margin:0;padding:.35rem 0;display:flex;flex-wrap:wrap;gap:.15rem 1.1rem}
+.page-nav a{display:inline-block;padding:.45rem .1rem;font-weight:700;font-size:.95rem}
+
+/* hero */
+.hero{background-color:var(--surface);background-image:radial-gradient(var(--dot) 1.3px,transparent 1.6px);background-size:20px 20px;border-bottom:1px solid var(--border)}
+.hero-inner{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:2rem;align-items:center;padding-top:clamp(2rem,5vw,3.5rem);padding-bottom:clamp(2rem,5vw,3.5rem)}
+.hero-kicker{font-weight:700;color:var(--accent);margin-bottom:.35rem}
+.hero-summary{font-size:1.1rem}
+.hero-art{width:100%;height:auto;color:var(--primary)}
+.chips{list-style:none;margin:1.1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.chips li{background:var(--card);border:1px solid var(--border-strong);border-radius:999px;padding:.3rem .8rem;font-size:.92rem;font-weight:700}
+@media (max-width:52rem){.hero-inner{grid-template-columns:1fr}.hero-art{max-width:26rem}}
+
+/* sections */
+main section.block{padding:clamp(2rem,4vw,3rem) 0;border-bottom:1px solid var(--border)}
+.section-intro{color:var(--muted)}
+.section-toggle{display:inline-flex;align-items:center;gap:.6rem;background:none;border:0;padding:.2rem 0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:left;min-height:2.75rem}
+.section-toggle .chev{width:1.1em;height:1.1em}
+@media (prefers-reduced-motion:no-preference){.section-toggle .chev{transition:transform .2s ease}}
+.section-toggle[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+
+/* domain map */
+.domain-list{list-style:none;margin:0;padding:0;display:grid;gap:.85rem}
+.domain-row{display:grid;grid-template-columns:minmax(12rem,1fr) minmax(0,2fr);gap:.5rem 1.5rem;align-items:center;background:var(--card);border:1px solid var(--border);border-left:6px solid var(--dom);border-radius:.4rem;padding:.85rem 1rem}
+.domain-row h3{display:flex;align-items:center;gap:.5rem;margin:0;font-size:1.05rem;color:var(--dom)}
+.domain-range{margin:.15rem 0 0;font-size:.92rem;color:var(--muted)}
+.strip{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;margin-bottom:.45rem}
+.strip span{height:.7rem;border-radius:2px;background:var(--border)}
+.strip span.on{background:var(--dom)}
+.domain-links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.1rem 1rem;font-size:.95rem}
+.domain-links a{display:inline-block;padding:.2rem 0}
+@media (max-width:44rem){.domain-row{grid-template-columns:1fr}}
+.d1{--dom:var(--d1);--dom-bg:var(--d1-bg)}.d2{--dom:var(--d2);--dom-bg:var(--d2-bg)}.d3{--dom:var(--d3);--dom-bg:var(--d3-bg)}.d4{--dom:var(--d4);--dom-bg:var(--d4-bg)}.d5{--dom:var(--d5);--dom-bg:var(--d5-bg)}
+
+/* notice */
+.notice{background:var(--accent-tint);border:1px solid var(--accent);border-left:8px solid var(--accent);border-radius:.4rem;padding:1.25rem 1.4rem}
+.notice h2{display:flex;align-items:center;gap:.6rem;font-size:1.4rem}
+.notice ol{margin:0;padding-left:1.4rem}
+.notice li{margin:.35rem 0;max-width:70ch}
+
+/* finder */
+.finder{display:grid;gap:1rem;background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1.1rem 1.25rem}
+.field label,.field-label{display:block;font-weight:700;margin-bottom:.3rem}
+.hint{font-size:.92rem;color:var(--muted);margin:.3rem 0 0}
+input[type="search"],select,textarea{width:100%;font:inherit;color:var(--text);background:var(--input-bg);border:2px solid var(--control-border);border-radius:.4rem;padding:.55rem .7rem;min-height:2.75rem}
+.filter-group{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;border:0}
+.filter-btn{display:inline-flex;align-items:center;gap:.4rem;min-height:2.75rem;padding:.4rem .85rem;border-radius:999px;border:2px solid var(--control-border);background:var(--card);color:var(--text);font:inherit;font-size:.93rem;font-weight:700;cursor:pointer}
+.filter-btn[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.filter-btn[aria-pressed="true"]::before{content:"\2713";font-weight:700}
+.finder-foot{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center}
+.status{margin:0;font-weight:700}
+.btn-plain{background:none;border:2px solid var(--control-border);color:var(--text)}
+
+/* cards */
+.card-grid{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr))}
+.card{height:100%;display:flex;flex-direction:column;gap:.7rem;background:var(--card);border:1px solid var(--border);border-left:6px solid var(--dom);border-radius:.45rem;padding:1.1rem 1.15rem 1.2rem;scroll-margin-top:6rem}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.type-label{display:inline-flex;align-items:center;gap:.4rem;font-weight:700;font-size:.92rem;color:var(--muted)}
+.num-badge{display:inline-grid;place-items:center;min-width:2.4rem;height:2.4rem;padding:0 .4rem;border-radius:.4rem;background:var(--primary);color:var(--on-primary);font-family:Georgia,serif;font-weight:700;font-size:1.15rem}
+.card h3{margin:0;font-size:1.18rem}
+.card .subtitle{margin:-.35rem 0 0;font-style:italic;color:var(--muted)}
+.card p{margin:0}
+.domain-tag{display:inline-flex;align-items:center;gap:.35rem;align-self:flex-start;font-size:.86rem;font-weight:700;color:var(--dom);background:var(--dom-bg);border:1px solid var(--dom);border-radius:999px;padding:.12rem .6rem}
+.belongs{font-size:.93rem;color:var(--muted)}
+.mini-label{font-size:.86rem;font-weight:700;color:var(--muted);margin:0 0 .3rem!important}
+.terms,.outcome-badges{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem}
+.terms li{font-size:.86rem;background:var(--surface);border:1px solid var(--border);border-radius:.3rem;padding:.1rem .5rem}
+.ob{display:inline-block;font-size:.82rem;font-weight:700;border-radius:.3rem;padding:.08rem .45rem;border:1.5px solid var(--primary)}
+.ob-clo{color:var(--primary);background:var(--card)}
+.ob-plo{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.card-actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:.5rem;padding-top:.4rem}
+.btn-primary{background:var(--primary);color:var(--on-primary);border:2px solid var(--primary)}
+.btn-secondary{background:var(--card);color:var(--link);border:2px solid var(--control-border)}
+.btn-primary:hover,.btn-secondary:hover{text-decoration:underline}
+.empty{margin-top:1rem;font-weight:700}
+.platform{font-size:.86rem;color:var(--muted)}
+
+/* outcomes */
+.outcome-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:2rem}
+@media (max-width:56rem){.outcome-cols{grid-template-columns:1fr}}
+.outcome-list{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
+.outcome-list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.75rem;align-items:start;background:var(--card);border:1px solid var(--border);border-radius:.4rem;padding:.8rem .9rem}
+.o-badge{display:inline-grid;place-items:center;min-width:3.6rem;padding:.3rem .45rem;border-radius:.35rem;font-weight:700;font-size:.9rem;font-family:Georgia,serif}
+.o-badge.clo{border:2px solid var(--primary);color:var(--primary)}
+.o-badge.plo{background:var(--accent);color:var(--on-accent)}
+.o-text{margin:0 0 .25rem}
+.o-meta{margin:0;font-size:.92rem;color:var(--muted)}
+.o-meta a{display:inline-block;padding:.1rem 0}
+.not-targeted{opacity:1;background:var(--surface)!important}
+
+/* tables */
+.table-wrap{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;min-width:34rem;background:var(--card)}
+caption{text-align:left;font-weight:700;font-family:Georgia,serif;font-size:1.05rem;padding-bottom:.5rem;color:var(--heading)}
+th,td{border:1px solid var(--border-strong);padding:.6rem .7rem;text-align:left;vertical-align:top}
+thead th{background:var(--surface)}
+.placeholder{font-weight:700;color:var(--d5)}
+
+/* tools */
+.tool{background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1.25rem;display:grid;gap:1rem}
+.tool fieldset{border:1px solid var(--border-strong);border-radius:.4rem;padding:.6rem .9rem .8rem;margin:0}
+.tool legend{font-weight:700;padding:0 .3rem}
+.choice{display:flex;align-items:center;gap:.5rem;min-height:2.5rem}
+.choice input{width:1.25rem;height:1.25rem;accent-color:var(--primary);margin:0}
+.choice-row{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+.tool-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+textarea{min-height:16rem;line-height:1.5;font-size:.95rem;resize:vertical}
+
+/* accessibility */
+.a11y-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1.5rem}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:.45rem;padding:1.1rem 1.2rem}
+.panel ul,.panel ol{padding-left:1.25rem;margin:.3rem 0 .8rem}
+.panel li{margin:.25rem 0}
+.verify{font-weight:700;color:var(--d5)}
+
+/* footer */
+.site-footer{background:var(--footer-bg);color:var(--footer-text);padding:2rem 0}
+.site-footer a{color:var(--footer-text)}
+.site-footer p{margin:.25rem 0;max-width:none}
+.footer-grid{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;justify-content:space-between}
+.site-footer :focus-visible{outline-color:#ffd166}
+@media print{.site-header{position:static}.page-nav,.finder,.theme-toggle,.tool{display:none}}
+
+.table-wrap{position:relative}
+.nav-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.25rem 1.5rem}
+.crumbs,.nav-links{list-style:none;margin:0;padding:.35rem 0;display:flex;flex-wrap:wrap;gap:.15rem 1rem}
+.crumbs li+li::before{content:"/";margin-right:.6rem;color:var(--muted)}
+.crumbs a,.nav-links a{display:inline-block;padding:.45rem .1rem;font-weight:700;font-size:.95rem}
+.crumbs a[aria-current="page"]{color:var(--text);text-decoration:none}
+.lesson-hero .hero-inner{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.hero-badges{display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem;flex-wrap:wrap}
+.num-badge.big{min-width:3.2rem;height:3.2rem;font-size:1.6rem}
+.hero-sub{font-family:Georgia,serif;font-style:italic;font-size:1.2rem;color:var(--muted);margin-top:-.25rem}
+.hero-outcomes{margin-top:1rem}
+.callout{border:1px solid var(--border);border-left:8px solid var(--d5);background:var(--d5-bg);border-radius:.45rem;padding:1rem 1.25rem;margin:1.75rem 0}
+.callout h2,.callout h3{display:flex;align-items:center;gap:.5rem;font-size:1.25rem}
+.callout.tip{border-left-color:var(--primary);background:var(--d1-bg)}
+.lesson-layout{display:grid;grid-template-columns:17rem minmax(0,1fr);gap:2.5rem;align-items:start;padding-bottom:2rem}
+.roadmap{position:sticky;top:calc(5.75rem + env(safe-area-inset-top,0px));background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1rem;max-height:calc(100vh - 7rem);overflow:auto}
+.roadmap h2{font-size:1.15rem}
+.roadmap-list{margin:.5rem 0;padding-left:1.4rem}
+.roadmap-list li{margin:.15rem 0}
+.roadmap-list a{display:inline;padding:.15rem 0}
+.roadmap-list li{padding:.2rem 0}
+.rm-done{font-size:.85rem;font-weight:700;color:var(--accent)}
+progress{width:100%;height:.9rem;accent-color:var(--accent)}
+.progress-text{margin:.3rem 0 0;font-size:.9rem;font-weight:700}
+@media (max-width:64rem){.lesson-layout{grid-template-columns:minmax(0,1fr)}.roadmap{position:static;max-height:none}}
+.lesson-section{padding:2.25rem 0;border-bottom:1px solid var(--border);scroll-margin-top:6rem}
+.lesson-section h2{display:flex;align-items:center;gap:.75rem}
+.sec-num{display:inline-grid;place-items:center;flex:none;width:2.3rem;height:2.3rem;border-radius:50%;background:var(--primary);color:var(--on-primary);font-size:1.1rem}
+.lesson-section h3{margin-top:1.5rem}
+.scenario{background:var(--surface);border:1px solid var(--border);border-radius:.45rem;padding:1rem 1.2rem}
+.scenario h3{margin-top:0}
+.warmups{display:grid;gap:.6rem}
+.warmup{background:var(--card);border:1px solid var(--border-strong);border-radius:.4rem;padding:.2rem 1rem}
+.warmup summary{cursor:pointer;font-weight:700;padding:.6rem 0;min-height:2.75rem}
+.warmup p{margin:.25rem 0 .8rem}
+.objectives li{margin:.35rem 0;max-width:70ch}
+.done-row{display:flex;align-items:center;gap:.6rem;margin-top:1.5rem;padding:.6rem .9rem;background:var(--accent-tint);border:1px solid var(--accent);border-radius:.4rem;width:fit-content;max-width:100%}
+.done-row input{width:1.35rem;height:1.35rem;accent-color:var(--accent);margin:0}
+.done-row label{font-weight:700}
+.timeline{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:1.25rem;align-items:start}
+@media (max-width:48rem){.timeline{grid-template-columns:1fr}}
+.timeline-list{list-style:none;margin:0;padding:0 0 0 1rem;border-left:3px solid var(--border-strong);display:grid;gap:.35rem}
+.tl-btn{position:relative;display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;background:var(--card);color:var(--text);border:2px solid var(--border);border-radius:.4rem;padding:.4rem .7rem;font:inherit;cursor:pointer;min-height:2.75rem}
+.tl-btn::before{content:"";position:absolute;left:calc(-1rem - 9px);top:50%;width:13px;height:13px;margin-top:-6.5px;border-radius:50%;background:var(--card);border:3px solid var(--border-strong)}
+.tl-btn[aria-pressed="true"]{border-color:var(--primary);background:var(--d1-bg)}
+.tl-btn[aria-pressed="true"]::before{background:var(--primary);border-color:var(--primary)}
+.tl-btn-year{font-weight:700;font-size:.85rem;color:var(--muted)}
+.tl-btn-name{font-size:.95rem}
+.timeline-panel{position:sticky;top:7rem;background:var(--card);border:1px solid var(--border);border-top:6px solid var(--primary);border-radius:.45rem;padding:1.1rem 1.25rem}
+@media (max-width:48rem){.timeline-panel{position:static}}
+.tl-year{font-weight:700;color:var(--accent);margin-bottom:.2rem}
+.tl-unit{font-weight:700;background:var(--accent-tint);border-radius:.3rem;padding:.4rem .6rem}
+.tl-nav{display:flex;flex-wrap:wrap;gap:.5rem}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.explorer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:1.5rem;align-items:start;background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1.1rem}
+@media (max-width:48rem){.explorer{grid-template-columns:1fr}}
+.explorer fieldset,.sim fieldset,.tool-box fieldset{border:1px solid var(--border-strong);border-radius:.4rem;padding:.5rem .9rem .7rem;margin:0 0 .75rem}
+legend{font-weight:700;padding:0 .3rem}
+.choice{display:flex;align-items:center;gap:.5rem;min-height:2.5rem}
+.choice input{width:1.2rem;height:1.2rem;accent-color:var(--primary);margin:0;flex:none}
+.choice-row{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}
+.legend{list-style:none;margin:0;padding:0;font-size:.92rem}
+.legend li{display:flex;align-items:center;gap:.5rem}
+.legend svg{width:1.4rem;height:1.4rem}
+.atom-figure,.sim-figure,.res-figure,.graph-figure{margin:0}
+#atom-svg{width:100%;max-width:340px;display:block;margin:0 auto}
+.shell{fill:none;stroke:var(--border-strong);stroke-width:1.5}
+.valence-shell{stroke:var(--accent);stroke-dasharray:5 4}
+.e-inner{fill:var(--primary)}
+.e-valence{fill:var(--accent);stroke:var(--text);stroke-width:2}
+.nucleus{fill:var(--d3-bg);stroke:var(--d3);stroke-width:2}
+.nuc-sym{font:700 20px Georgia,serif;fill:var(--text)}
+.nuc-z{font:700 12px Arial,sans-serif;fill:var(--text)}
+figcaption{font-size:.95rem;margin-top:.5rem}
+.three-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem;margin:1.25rem 0}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.25rem;align-items:start;margin:1rem 0}
+.mini-card{background:var(--card);border:1px solid var(--border);border-radius:.45rem;padding:1rem 1.1rem}
+.mini-card h3{margin-top:0;font-size:1.08rem}
+.mini-card p:last-child,.mini-card ul:last-child,.mini-card ol:last-child{margin-bottom:0}
+.mini-card ul,.mini-card ol{padding-left:1.25rem}
+.mini-card li{margin:.25rem 0}
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:1.25rem;background:var(--card);border:1px solid var(--border);border-top:6px solid var(--d1);border-radius:.5rem;padding:1.1rem;margin:1rem 0 1.5rem}
+@media (max-width:52rem){.sim{grid-template-columns:1fr}}
+.sim .readouts{grid-column:1/-1}
+input[type="range"]{width:100%;min-height:2.75rem;accent-color:var(--primary)}
+output{font-weight:700;color:var(--primary)}
+#circuit-svg{width:100%;height:auto;display:block}
+.wire{fill:none;stroke:var(--text);stroke-width:3}
+.gap{fill:var(--card)}
+.part{fill:none;stroke:var(--text);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.part.hot{stroke:var(--d5);stroke-width:5}
+.meter{fill:var(--card);stroke:var(--text);stroke-width:3}
+.svg-label{font:700 18px Arial,sans-serif;fill:var(--text)}
+.svg-small{font:13px Arial,sans-serif;fill:var(--muted)}
+.electron{fill:var(--primary);stroke:var(--card);stroke-width:1.5}
+.flow-arrow{fill:var(--accent);stroke:var(--card);stroke-width:1}
+.readout-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.6rem;margin:0}
+.readout-list div{background:var(--surface);border:1px solid var(--border);border-radius:.4rem;padding:.5rem .7rem}
+.readout-list dt{font-size:.85rem;font-weight:700;color:var(--muted)}
+.readout-list dd{margin:0;font-family:Georgia,serif;font-size:1.35rem;font-weight:700}
+.rating{font-weight:700;margin:.75rem 0 .25rem;padding:.45rem .7rem;border-radius:.35rem}
+.rating.ok{background:var(--accent-tint);color:var(--text)}
+.rating.over{background:var(--d5-bg);color:var(--text);border-left:5px solid var(--d5)}
+.quantity-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem}
+.q-card{background:var(--card);border:1px solid var(--border);border-top:5px solid var(--primary);border-radius:.45rem;padding:1rem 1.1rem}
+.q-card h3{margin:0 0 .25rem}
+.q-meta{font-weight:700;font-size:.92rem;color:var(--accent);margin-bottom:.4rem}
+.q-card p{margin:0 0 .5rem}
+.axis{stroke:var(--border-strong);stroke-width:1.5}
+.dc-line{stroke:var(--primary);stroke-width:4}
+.ac-line{fill:none;stroke:var(--accent);stroke-width:4;stroke-dasharray:9 6}
+.worked{background:var(--surface);border-left:6px solid var(--primary);border-radius:.4rem;padding:1rem 1.2rem;margin:1.25rem 0}
+.worked h3{margin-top:0}
+.tool-box{background:var(--card);border:1px solid var(--border);border-top:6px solid var(--accent);border-radius:.5rem;padding:1.1rem 1.2rem;margin:1.25rem 0}
+.tool-box h3{margin-top:0}
+.conv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.9rem}
+input[type="text"]{width:100%;font:inherit;color:var(--text);background:var(--input-bg);border:2px solid var(--control-border);border-radius:.4rem;padding:.55rem .7rem;min-height:2.75rem}
+input[aria-invalid="true"]{border-color:var(--d5)}
+.error{color:var(--d5);font-weight:700;margin:.3rem 0 0}
+.conv-out,.res-out{margin-top:.9rem;background:var(--surface);border-radius:.4rem;padding:.75rem 1rem}
+.conv-out p,.res-out p{margin:.2rem 0}
+.conv-main{font-size:1.15rem}
+.inline-form{display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-end}
+.inline-form .field{flex:1 1 12rem}
+.practice-q{font-size:1.1rem}
+.feedback:empty{display:none}
+.feedback{margin-top:.75rem;border-radius:.4rem;padding:.6rem .9rem}
+.feedback p{margin:0}
+.fb-correct{background:var(--accent-tint);border-left:6px solid var(--accent)}
+.fb-wrong{background:var(--d5-bg);border-left:6px solid var(--d5)}
+.inline-fieldset{display:inline-block}
+.band-selects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.75rem;margin-bottom:.75rem}
+#res-svg,#rq-svg{width:100%;max-width:460px;display:block;margin:0 auto}
+.lead{stroke:#8a8f99;stroke-width:4;stroke-linecap:round}
+.res-body{fill:#e8d3a7;stroke:#6b5a3a;stroke-width:2}
+.band{stroke:#333;stroke-width:1}
+.answer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.5rem}
+.answer-btn{width:100%}
+.tool-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.75rem}
+.tool-actions .hint{margin:0}
+.cc-table{min-width:26rem}
+.swatch{display:inline-block;width:1.4rem;height:1.1rem;border:1px solid #333;border-radius:.2rem;margin-right:.5rem;vertical-align:-.2rem}
+.swatch.none{background:repeating-linear-gradient(45deg,transparent 0 3px,var(--border-strong) 3px 5px)}
+.scenarios{padding-left:1.4rem;display:grid;gap:.9rem}
+.scenario-item p{margin:0}
+.scenario-item .tool-actions{margin-top:.4rem}
+.esd{margin-top:1rem;border-left:6px solid var(--d4)}
+.verify{font-weight:700;color:var(--d5)}
+.flip-grid{list-style:none;margin:1rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,14rem),1fr));gap:.8rem}
+.flip-card{background:var(--card);border:2px solid var(--border-strong);border-radius:.5rem;overflow:hidden}
+.flip-card.open{border-color:var(--primary)}
+.flip{display:flex;flex-direction:column;gap:.25rem;width:100%;text-align:left;background:none;border:0;padding:.9rem 1rem;font:inherit;color:var(--text);cursor:pointer;min-height:4.5rem}
+.flip-term{font-family:Georgia,serif;font-weight:700;font-size:1.08rem}
+.flip-hint{font-size:.85rem;color:var(--link);font-weight:700;text-decoration:underline}
+.flip-def{margin:0;padding:.75rem 1rem 1rem;background:var(--d1-bg);border-top:1px solid var(--border)}
+@media (prefers-reduced-motion:no-preference){.flip-card.open .flip-def{animation:reveal .25s ease}@keyframes reveal{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+.quiz-q{border:1px solid var(--border);border-radius:.45rem;padding:.8rem 1rem 1rem;margin:0 0 1rem;background:var(--card)}
+.quiz-q legend{font-weight:700;padding:0 .3rem;max-width:100%}
+.qnum{display:inline-block;background:var(--primary);color:var(--on-primary);border-radius:.3rem;padding:0 .45rem;margin-right:.35rem;font-size:.85rem}
+.quiz-result p{font-size:1.1rem;margin-top:1rem}
+.next-steps{border-bottom:0}
+
+
+/* ===== Activity layer ===== */
+.hero-badges .domain-tag{align-self:center}
+.type-pill{display:inline-flex;align-items:center;gap:.4rem;font-weight:700;font-size:.92rem;color:var(--muted)}
+.flip-steps{list-style:none;margin:1rem 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.9rem;counter-reset:fs}
+.flip-steps li{counter-increment:fs;background:var(--card);border:1px solid var(--border);border-top:5px solid var(--dom,var(--primary));border-radius:.45rem;padding:.9rem 1rem}
+.flip-steps li::before{content:counter(fs);display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--dom,var(--primary));color:var(--on-primary);font-family:Georgia,serif;font-weight:700;margin-bottom:.4rem}
+.flip-steps h3{margin:.2rem 0 .3rem;font-size:1.05rem}
+.flip-steps p{margin:0;font-size:.97rem}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem;background:var(--surface);border:1px solid var(--border);border-radius:.45rem;padding:1rem 1.1rem}
+.role-note{font-size:.95rem;margin:.6rem 0 0}
+.station-head{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin:-.2rem 0 1rem}
+.driver-chip{display:inline-flex;align-items:center;gap:.4rem;font-size:.9rem;font-weight:700;background:var(--dom-bg,var(--d1-bg));color:var(--text);border:1px solid var(--dom,var(--primary));border-radius:999px;padding:.15rem .7rem}
+.st-score{margin:0;font-weight:700;font-size:.95rem;color:var(--muted)}
+.st-score strong{color:var(--text)}
+.goal{background:var(--surface);border-left:6px solid var(--dom,var(--primary));border-radius:.4rem;padding:.75rem 1rem;margin:0 0 1rem}
+.goal p{margin:0}
+.instrument{background:var(--card);border:1px solid var(--border);border-top:6px solid var(--dom,var(--primary));border-radius:.5rem;padding:1.1rem;margin:1rem 0 1.25rem}
+.instrument h3{margin-top:0}
+.inst-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1.25rem;align-items:start}
+@media (max-width:56rem){.inst-grid{grid-template-columns:1fr}}
+.viz{width:100%;height:auto;display:block}
+.viz-wrap{background:var(--surface);border:1px solid var(--border);border-radius:.45rem;padding:.5rem;overflow-x:auto}
+.task-card{background:var(--surface);border:1px solid var(--border-strong);border-radius:.45rem;padding:.8rem 1rem;margin-bottom:.9rem}
+.task-card .task-n{font-size:.88rem;font-weight:700;color:var(--muted);margin:0 0 .2rem}
+.task-card .task-q{font-size:1.1rem;font-weight:700;margin:0;max-width:none}
+/* decks */
+.deck-count{font-size:.9rem;font-weight:700;color:var(--muted);margin:0 0 .4rem}
+.deck-q{font-size:1.12rem;font-weight:700;max-width:none}
+.deck-q:focus{outline:none}
+.deck-visual:empty{display:none}
+.deck-visual{margin:.25rem 0 .9rem}
+.answer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.55rem}
+.opt{display:flex;align-items:center;gap:.5rem;width:100%;min-height:2.9rem;text-align:left;padding:.55rem .85rem;border-radius:.4rem;border:2px solid var(--control-border);background:var(--card);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--primary)}
+.opt:disabled{cursor:default}
+.opt.is-right{border-color:var(--accent);background:var(--accent-tint)}
+.opt.is-wrong{border-color:var(--d5);background:var(--d5-bg)}
+.opt .mark{margin-left:auto;font-size:1.1rem}
+.deck-done{background:var(--accent-tint);border:1px solid var(--accent);border-radius:.45rem;padding:1rem 1.2rem}
+.deck-done p{margin:.2rem 0}
+/* numeric fields */
+.num-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11.5rem),1fr));gap:.8rem;margin:.6rem 0}
+.num-field label{display:block;min-height:1.7em;font-weight:700;margin-bottom:.25rem;font-size:.95rem}
+.num-input{display:flex;align-items:stretch}
+.num-input input{flex:1;min-width:0;border-top-right-radius:0;border-bottom-right-radius:0}
+.num-input .unit{display:grid;place-items:center;min-width:2.6rem;padding:0 .5rem;background:var(--surface);border:2px solid var(--control-border);border-left:0;border-radius:0 .4rem .4rem 0;font-weight:700}
+.num-field .fmark{display:block;font-size:.88rem;font-weight:700;margin-top:.2rem;min-height:1.2em}
+.num-field .fmark.ok{color:var(--accent)}
+.num-field .fmark.no{color:var(--d5)}
+input[aria-invalid="false"].was-checked{border-color:var(--accent)}
+.solution{background:var(--surface);border-left:6px solid var(--d4);border-radius:.4rem;padding:.75rem 1rem;margin-top:.75rem}
+.solution p{margin:.2rem 0}
+.hint-text{font-size:.92rem;color:var(--muted);margin:.25rem 0 0}
+/* match */
+.match-board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.8rem 1.25rem}
+.match-col{display:grid;gap:.5rem;align-content:start}
+.match-col h4{margin:0 0 .2rem;font-family:Arial,sans-serif;font-size:.92rem;color:var(--muted)}
+.m-btn{display:flex;align-items:center;gap:.6rem;width:100%;min-height:3rem;text-align:left;padding:.5rem .8rem;border-radius:.4rem;border:2px solid var(--control-border);background:var(--card);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+.m-btn[aria-pressed="true"]{border-color:var(--primary);background:var(--d1-bg);box-shadow:0 0 0 2px var(--primary) inset}
+.m-btn.matched{border-color:var(--accent);background:var(--accent-tint);cursor:default}
+.m-btn .tag{margin-left:auto;display:inline-grid;place-items:center;min-width:1.7rem;height:1.7rem;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.85rem}
+.m-btn svg{width:3.4rem;height:2.2rem;flex:none}
+.m-btn.nope{border-color:var(--d5)}
+@media (prefers-reduced-motion:no-preference){.m-btn.nope{animation:shake .35s}@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}}
+@media (max-width:30rem){.match-board{grid-template-columns:1fr}}
+/* svg interaction */
+.hit{cursor:pointer}
+.hit:focus{outline:none}
+.hit:focus-visible .hit-ring,.hit:hover .hit-ring{stroke:var(--focus);stroke-width:3;stroke-dasharray:5 3}
+.hit-ring{fill:transparent;stroke:transparent;stroke-width:2}
+.hit.found .hit-ring{stroke:var(--accent);stroke-width:3.5;stroke-dasharray:none;fill:var(--accent-tint);fill-opacity:.45}
+.hit.miss .hit-ring{stroke:var(--d5);stroke-width:3.5;stroke-dasharray:none}
+.hit.flagged .hit-ring{stroke:var(--d5);stroke-width:3.5;stroke-dasharray:none;fill:var(--d5-bg);fill-opacity:.55}
+.hit[aria-pressed="true"] .hit-ring{stroke:var(--primary);stroke-width:3.5;stroke-dasharray:none;fill:var(--d1-bg);fill-opacity:.6}
+.sch{fill:none;stroke:var(--text);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.sch-fill{fill:var(--text);stroke:none}
+.sch-thin{fill:none;stroke:var(--text);stroke-width:1.6}
+.sch-txt{font:700 14px Arial,sans-serif;fill:var(--text)}
+.sch-val{font:13px Arial,sans-serif;fill:var(--muted)}
+.wire-live{stroke:var(--accent);stroke-width:5}
+@media (prefers-reduced-motion:no-preference){.wire-live{stroke-dasharray:10 7;animation:flow 0.8s linear infinite}@keyframes flow{to{stroke-dashoffset:-17}}}
+.grid-line{stroke:var(--border);stroke-width:1}
+.grid-major{stroke:var(--border-strong);stroke-width:1.2}
+.trace{fill:none;stroke:var(--accent);stroke-width:3}
+.trace2{fill:none;stroke:var(--primary);stroke-width:3;stroke-dasharray:7 5}
+.trace3{fill:none;stroke:var(--d3);stroke-width:3}
+.axis-txt{font:12px Arial,sans-serif;fill:var(--muted)}
+.cursor-h{stroke:var(--d4);stroke-width:2;stroke-dasharray:6 4}
+.cursor-v{stroke:var(--d3);stroke-width:2;stroke-dasharray:6 4}
+.scope-bg{fill:#0d1a14}
+.scope-grid{stroke:#2f5444;stroke-width:1}
+.scope-axis{stroke:#4f8a70;stroke-width:1.4}
+.scope-trace{fill:none;stroke:#f5e663;stroke-width:3}
+.scope-txt{font:700 13px Arial,sans-serif;fill:#cfe9dc}
+/* readouts */
+.lcd{font-family:"Courier New",Courier,monospace;font-weight:700;font-size:2rem;background:#c9d8b6;color:#17220f;border:3px solid #4a5a3c;border-radius:.35rem;padding:.25rem .7rem;text-align:right;min-width:9rem;display:inline-block}
+.stat-row{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:.4rem;padding:.4rem .75rem;min-width:7.5rem}
+.stat dt,.stat .k{font-size:.82rem;font-weight:700;color:var(--muted)}
+.stat dd,.stat .v{margin:0;font-family:Georgia,serif;font-size:1.25rem;font-weight:700}
+.seg{display:flex;flex-wrap:wrap;gap:.4rem}
+.seg-btn{min-height:2.75rem;padding:.35rem .8rem;border-radius:.4rem;border:2px solid var(--control-border);background:var(--card);color:var(--text);font:inherit;font-weight:700;font-size:.93rem;cursor:pointer}
+.seg-btn[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.ctl-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.9rem;margin:.8rem 0}
+.status-pill{display:inline-block;font-weight:700;border-radius:999px;padding:.2rem .75rem;font-size:.9rem}
+.status-pill.good{background:var(--accent-tint);border:1px solid var(--accent)}
+.status-pill.bad{background:var(--d5-bg);border:1px solid var(--d5)}
+.status-pill.mid{background:var(--d3-bg);border:1px solid var(--d3)}
+.log{margin:.5rem 0 0;padding-left:1.3rem}
+.log li{margin:.2rem 0}
+.order-list{list-style:none;margin:.5rem 0;padding:0;display:grid;gap:.45rem}
+.order-list li{display:flex;align-items:center;gap:.6rem;background:var(--card);border:2px solid var(--border-strong);border-radius:.4rem;padding:.35rem .5rem .35rem .8rem}
+.order-list li.ok{border-color:var(--accent);background:var(--accent-tint)}
+.order-list li.no{border-color:var(--d5)}
+.order-list .ol-n{font-family:Georgia,serif;font-weight:700;min-width:1.5rem}
+.order-list .ol-t{flex:1}
+.mini-btn{min-width:2.75rem;min-height:2.75rem;border-radius:.35rem;border:2px solid var(--control-border);background:var(--card);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+.mini-btn:disabled{opacity:.4;cursor:not-allowed}
+.sort-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15.5rem),1fr));gap:.9rem}
+.sort-card{background:var(--card);border:2px solid var(--border);border-radius:.45rem;padding:.6rem .7rem .8rem;display:flex;flex-direction:column;gap:.5rem}
+.sort-card.ok{border-color:var(--accent)}
+.sort-card.no{border-color:var(--d5)}
+.sort-card h4{margin:0;font-family:Arial,sans-serif;font-size:.95rem}
+.sort-card svg{width:100%;height:auto;background:var(--surface);border-radius:.3rem}
+.sort-card .seg-btn{flex:1 1 auto;min-width:0;padding:.3rem .5rem;font-size:.88rem}
+.sort-card .why{font-size:.9rem;margin:0}
+/* present */
+.present-card{background:var(--card);border:1px solid var(--border);border-left:6px solid var(--dom,var(--primary));border-radius:.45rem;padding:1rem 1.15rem;margin:0 0 1rem}
+.present-card h3{margin:0 0 .2rem}
+.present-card .who{margin:0 0 .6rem;font-weight:700;color:var(--muted);font-size:.93rem}
+.tp-list{list-style:none;margin:.3rem 0 .6rem;padding:0;display:grid;gap:.2rem}
+.tp-list label{display:flex;gap:.6rem;align-items:flex-start;min-height:2.5rem;padding:.2rem 0;cursor:pointer}
+.tp-list input{width:1.25rem;height:1.25rem;margin:.2rem 0 0;flex:none;accent-color:var(--accent)}
+.challenge{background:var(--d4-bg);border:1px solid var(--d4);border-left:8px solid var(--d4);border-radius:.45rem;padding:.9rem 1.1rem;margin:1rem 0}
+.challenge h3,.challenge h4{margin:0 0 .35rem;font-size:1.1rem;display:flex;align-items:center;gap:.5rem}
+.challenge p{margin:.2rem 0}
+.challenge .answer{background:var(--card);border-radius:.35rem;padding:.5rem .8rem;margin-top:.5rem}
+.present-only{display:none}
+.timing{width:100%;min-width:24rem}
+.present-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.75rem 0}
+.copy-out{min-height:9rem;font-family:"Courier New",monospace;font-size:.9rem}
+.results-table{min-width:0}
+.tp-list span{min-width:0;overflow-wrap:anywhere}
+.results-table td:last-child,.results-table th:last-child{text-align:right}
+body.present-mode{font-size:1.22rem}
+body.present-mode .roadmap,body.present-mode .prep-only,body.present-mode .site-header .site-meta,body.present-mode .safety-first{display:none}
+body.present-mode .lesson-layout{grid-template-columns:minmax(0,1fr)}
+body.present-mode .present-only{display:block}
+body.present-mode .wrap{max-width:92rem}
+.exit-present{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:35;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+@media print{
+  body.print-notes main > *:not(.wrap),body.print-notes .lesson-section:not(#present),body.print-notes .roadmap,body.print-notes .hero,body.print-notes .callout,body.print-notes .present-bar,body.print-notes .done-row{display:none!important}
+  body.print-notes .lesson-layout{display:block}
+  .exit-present{display:none}
+}
+
+
+.log-h{font-family:Arial,sans-serif;font-size:.95rem;margin:1rem 0 .2rem}
+#n-svg{margin:0 auto}
+#d-svg,#b-svg{max-width:420px;margin:0 auto}
+
+</style>
+</head>
+<body data-key="elt101-a05">
+<a class="skip-link" href="#main">Skip to main content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="i-lesson" viewBox="0 0 24 24"><path d="M3 5.5C3 4.7 3.7 4 4.5 4H10c1.1 0 2 .9 2 2v14c0-1.1-.9-2-2-2H3zM21 5.5c0-.8-.7-1.5-1.5-1.5H14c-1.1 0-2 .9-2 2v14c0-1.1.9-2 2-2h7z"/></symbol>
+<symbol id="i-activity" viewBox="0 0 24 24"><path d="M4 20l4.5-1L19 8.5 15.5 5 5 15.5zM13.5 7l3.5 3.5"/></symbol>
+<symbol id="i-lab" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6.5L4.6 18.4A1.8 1.8 0 0 0 6.2 21h11.6a1.8 1.8 0 0 0 1.6-2.6L14 9.5V3M7.2 15h9.6"/></symbol>
+<symbol id="i-d1" viewBox="0 0 24 24"><path d="M3 8h15v8H3zM18 11h2.5v2H18M6.5 10.5v3M5 12h3M12 12h3"/></symbol>
+<symbol id="i-d2" viewBox="0 0 24 24"><path d="M1.5 12h4l1.6-4 2.6 8 2.6-8 2.6 8 1.6-4h4"/></symbol>
+<symbol id="i-d3" viewBox="0 0 24 24"><path d="M2 12c1.7-6 3.3-6 5 0s3.3 6 5 0 3.3-6 5 0 3.3 6 5 0"/></symbol>
+<symbol id="i-d4" viewBox="0 0 24 24"><path d="M2 12h8M10 5.5v13M14 5.5v13M14 12h8"/></symbol>
+<symbol id="i-d5" viewBox="0 0 24 24"><path d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.3 15.3 21 21M8 10.5h5"/></symbol>
+<symbol id="i-theme" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-start" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19zM10 8l6 4-6 4z"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4.5M12 17.2v.3"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14.7c2 .7 3.2 2.5 3.5 5.3"/></symbol>
+<symbol id="i-present" viewBox="0 0 24 24"><path d="M3 4h18M4 4v11h16V4M12 15v3M8 21l4-3 4 3M8 11l3-3 2 2 3-3"/></symbol>
+<symbol id="i-q" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19zM9.3 9.2a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2 1-1.2 1.9v.6M12 17.2v.3"/></symbol>
+</svg>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <span class="code-badge" aria-hidden="true">ELT101</span>
+    <div class="header-text">
+      <p class="site-title"><span class="sr-only">ELT101 </span>Activity 5: Simplify the network</p>
+      <p class="site-meta">Electricity and Electronics, section 170, spring 2027</p>
+    </div>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-theme"/></svg>Dark theme</button>
+  </div>
+</header>
+<nav class="page-nav" aria-label="Course">
+  <div class="wrap nav-row">
+    <ol class="crumbs">
+      <li><a href="index.html">Course home</a></li>
+      <li><a href="index.html#activities">Activities</a></li>
+      <li><a href="activity05.html" aria-current="page">Activity 5</a></li>
+    </ol>
+    <ul class="nav-links"><li><a href="lesson05.html">Lesson 5<span class="sr-only">, Series-Parallel Circuits</span></a></li><li><a href="lab04.html">Lab 4<span class="sr-only">, Loaded voltage divider and bridge circuit</span></a></li><li><a href="activity06.html">Next: Activity 6<span class="sr-only">, Schematic symbol scavenger hunt</span></a></li></ul>
+  </div>
+</nav>
+<main id="main" tabindex="-1">
+  <section class="hero lesson-hero" aria-labelledby="page-title">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="hero-badges">
+          <span class="num-badge big" aria-hidden="true">5</span>
+          <span class="type-pill"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"/></svg>Activity 5 for Lesson 5</span>
+          <p class="domain-tag d2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d2"/></svg><span class="sr-only">Content domain: </span>Circuit analysis and construction</p>
+        </div>
+        <h1 id="page-title"><span class="sr-only">Activity 5: </span>Simplify the network</h1>
+        <p class="hero-sub">Collapse it to one resistor, then work your way back out</p>
+        <p class="hero-summary">Combination circuits look scary until you take them one bite at a time. You select resistors, name the connection, calculate the equivalent, and watch the network collapse on screen. Then you load a voltage divider and balance a bridge until the meter reads zero.</p>
+        <h2 class="sr-only">Activity facts</h2>
+        <ul class="chips"><li>3 interactive stations</li><li>Pairs: driver and navigator</li><li>9 to 11-minute class presentation</li><li>About 45 minutes to complete</li></ul>
+        <div class="hero-outcomes">
+          <p class="mini-label" id="hero-out">Outcomes this activity supports</p>
+          <ul class="outcome-badges" aria-labelledby="hero-out"><li><span class="ob ob-clo"><span aria-hidden="true">CLO 2</span><span class="sr-only">Common Learning Outcome 2, Critical Thinking</span></span></li>
+<li><span class="ob ob-clo"><span aria-hidden="true">CLO 5</span><span class="sr-only">Common Learning Outcome 5, Quantitative Literacy</span></span></li>
+<li><span class="ob ob-plo"><span aria-hidden="true">PLO 2</span><span class="sr-only">Program Learning Outcome 2</span></span></li>
+<li><span class="ob ob-plo"><span aria-hidden="true">PLO 3</span><span class="sr-only">Program Learning Outcome 3</span></span></li></ul>
+        </div>
+      </div>
+      <svg class="hero-art" viewBox="0 0 400 240" aria-hidden="true" focusable="false">
+<g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M10 70 H30 l5-10 10 20 10-20 10 20 10-20 5 10 H110 V40 H130 l5-10 10 20 10-20 10 20 10-20 5 10 H190 V100 M110 70 V100 H130 l5-10 10 20 10-20 10 20 10-20 5 10 H190 M190 70 H200"/>
+</g>
+<path d="M215 70 H250" stroke="var(--accent-brand)" stroke-width="5" stroke-linecap="round"/><path d="M240 60 L252 70 L240 80" fill="none" stroke="var(--accent-brand)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M265 70 H285 l5-10 10 20 10-20 10 20 10-20 5 10 H390"/></g>
+<text x="300" y="112" font-family="Georgia,serif" font-weight="700" font-size="20" fill="currentColor">R<tspan font-size="13" dy="5">eq</tspan></text>
+<g fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5" opacity=".6"><rect x="100" y="20" width="98" height="96" rx="8"/></g>
+<text x="40" y="190" font-family="Georgia,serif" font-weight="700" font-size="24" fill="currentColor">one step at a time</text>
+</svg>
+    </div>
+  </section>
+  <div class="wrap">
+    <aside class="callout safety-first" aria-labelledby="sf-title">
+      <h2 id="sf-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-users"/></svg>Before you start</h2>
+      <p>Finish Lesson 5 and Activity 4 first. In the reducer, the navigator must say why the selected resistors are in series or in parallel before the driver clicks a combine button. Complete this before Lab 4.</p>
+    </aside>
+    <div class="lesson-layout">
+      <nav class="roadmap" aria-labelledby="roadmap-title">
+        <h2 id="roadmap-title">Activity roadmap</h2>
+        <div class="progress-wrap">
+          <label for="act-progress" class="mini-label">Your progress</label>
+          <progress id="act-progress" max="6" value="0"></progress>
+          <p class="progress-text" id="progress-text" role="status" aria-live="polite">0 of 6 sections marked done.</p>
+          <p class="progress-text" id="rm-score">Score so far: 0 points</p>
+        </div>
+        <ol class="roadmap-list"><li><a href="#mission">Your mission</a> <span class="rm-done" id="rm-mission" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#s1">Reduce the network</a> <span class="rm-done" id="rm-s1" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#s2">Load the voltage divider</a> <span class="rm-done" id="rm-s2" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#s3">Balance the bridge</a> <span class="rm-done" id="rm-s3" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#present">Prepare your presentation</a> <span class="rm-done" id="rm-present" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#results">Results and submission</a> <span class="rm-done" id="rm-results" hidden><span aria-hidden="true">✓</span> done</span></li></ol>
+        <button type="button" class="btn btn-secondary present-toggle" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-present"/></svg>Presentation mode</button>
+        <p class="hint">Progress, names, and checklists are saved in this browser only.</p>
+      </nav>
+      <div class="lesson-content">
+<section class="lesson-section d2" id="mission" aria-labelledby="mission-title">
+<h2 id="mission-title"><span class="sec-num" aria-hidden="true">1</span>Your mission</h2>
+<div class="scenario"><h3>On the job</h3><p>A 0 to 10 V sensor signal reads low on the PLC after someone adds a second display in parallel with the input. The signal comes from a voltage divider, and the new display loads it down. A technician who can reduce the network on paper knows the low reading is the circuit doing exactly what physics says, not a bad sensor.</p></div>
+<h3>How this flipped activity works</h3>
+<p>You and a partner work through 3 stations together, then teach them to the class. The class learns this topic from you, so aim to understand each idea well enough to explain it, not just to get the points.</p>
+<ol class="flip-steps">
+<li><h3>Complete it together</h3><p>Work through every station. One partner drives the controls while the other navigates: reads the task, predicts, and checks the reasoning. Swap at each station.</p></li>
+<li><h3>Prepare your talk</h3><p>Use the presenter cards in <a href="#present">Prepare your presentation</a>. Split the stations, check off your talking points, and rehearse once.</p></li>
+<li><h3>Present and demonstrate</h3><p>Turn on presentation mode, demonstrate each station live in about 9 to 11 minutes, then pose each class challenge question.</p></li>
+</ol>
+<h3 id="team-title">Your team</h3>
+<div class="team-grid" role="group" aria-labelledby="team-title">
+<div class="field"><label for="name-a">Partner A first name</label><input type="text" id="name-a" autocomplete="off" maxlength="40"></div>
+<div class="field"><label for="name-b">Partner B first name</label><input type="text" id="name-b" autocomplete="off" maxlength="40"></div>
+</div>
+<p class="role-note">Names stay in this browser only. They fill in the driver and navigator labels at each station and on your presenter cards.</p>
+<h3>What you will be able to show the class</h3>
+<ol class="objectives"><li>Identify which resistors in a combination circuit are in series and which are in parallel.</li>
+<li>Reduce a combination network step by step to its total resistance.</li>
+<li>Work back out from total current to find voltage drops, branch currents, and total power.</li>
+<li>Explain and calculate how a load changes a voltage divider’s output.</li>
+<li>Balance a Wheatstone bridge and calculate the unknown resistance.</li></ol>
+<div class="done-row prep-only"><input type="checkbox" class="done-box" id="done-mission" data-sec="mission"><label for="done-mission">Mark this section done</label></div>
+</section>
+<section class="lesson-section station d2" id="s1" aria-labelledby="s1-title">
+<h2 id="s1-title"><span class="sec-num" aria-hidden="true">2</span>Reduce the network</h2>
+<div class="station-head"><span class="driver-chip">Driver: <span data-name="a"></span></span><span class="driver-chip">Navigator: <span data-name="b"></span></span><p class="st-score" id="score-s1" role="status"></p></div>
+<div class="goal"><p><strong>Big idea:</strong> A combination circuit simplifies one group at a time. Find two or more resistors that are purely in series (one path, nothing branching between them) or purely in parallel (sharing both end nodes), replace them with one equivalent resistor, and repeat until one resistor is left.</p></div>
+<div class="instrument">
+<div class="task-card"><p class="task-n" id="n-n"></p><p class="task-q" id="n-q"></p></div>
+<div class="viz-wrap"><svg class="viz" id="n-svg" role="img" aria-labelledby="n-svg-t"><title id="n-svg-t">Resistor network to reduce</title></svg></div>
+<div id="n-phase1">
+<p class="hint">Click resistors to select them (selected parts are highlighted), then choose how they are connected.</p>
+<div class="tool-actions"><button type="button" class="btn btn-primary" id="n-ser">Combine selected in series</button><button type="button" class="btn btn-primary" id="n-par">Combine selected in parallel</button><button type="button" class="btn btn-secondary" id="n-clear">Clear selection</button></div>
+<div id="n-ask" hidden><div class="inline-form"><div class="field num-field"><label for="n-val" id="n-val-l"></label><div class="num-input"><input type="text" id="n-val" inputmode="decimal" autocomplete="off"><span class="unit" aria-hidden="true">Ω</span></div></div><button type="button" class="btn btn-primary" id="n-ok">Check and replace</button></div></div>
+</div>
+<div class="feedback" id="n-fb" role="status"></div>
+<div id="n-phase2" hidden></div>
+<h4 class="log-h">Your reduction steps</h4><ol class="log" id="n-log"></ol>
+<div class="tool-actions"><button type="button" class="btn btn-secondary" id="n-restart">Restart this network</button><button type="button" class="btn btn-secondary" id="n-next" hidden>Next network</button></div>
+</div>
+<aside class="challenge present-only" aria-labelledby="s1-ch-title"><h3 id="s1-ch-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-q"/></svg>Class challenge</h3><p>A 100 Ω resistor is in series with two 200 Ω resistors that are in parallel. What is R<sub>T</sub>?</p>
+<button type="button" class="btn btn-secondary reveal-btn" aria-expanded="false" aria-controls="s1-ch-ans">Reveal the answer</button><div class="answer" id="s1-ch-ans" hidden><p>200 ‖ 200 = 100 Ω, plus 100 Ω in series = 200 Ω.</p></div></aside>
+<div class="done-row prep-only"><input type="checkbox" class="done-box" id="done-s1" data-sec="s1"><label for="done-s1">Mark this section done</label></div>
+</section><section class="lesson-section station d2" id="s2" aria-labelledby="s2-title">
+<h2 id="s2-title"><span class="sec-num" aria-hidden="true">3</span>Load the voltage divider</h2>
+<div class="station-head"><span class="driver-chip">Driver: <span data-name="b"></span></span><span class="driver-chip">Navigator: <span data-name="a"></span></span><p class="st-score" id="score-s2" role="status"></p></div>
+<div class="goal"><p><strong>Big idea:</strong> A voltage divider’s output drops when you connect a load, because the load is in parallel with the bottom resistor and lowers its resistance. The lighter the load (the larger R<sub>L</sub>), the closer you stay to the unloaded voltage.</p></div>
+<div class="instrument"><div class="inst-grid"><div>
+<svg class="viz" id="d-svg" viewBox="0 0 360 260" role="img" aria-labelledby="d-svg-t"><title id="d-svg-t">Voltage divider: 12 volts across R1 and R2, both 10 kilohms, with load RL across R2</title></svg></div>
+<div><div class="field"><label for="d-rl">Load resistance R<sub>L</sub>: <output id="d-rlo" for="d-rl"></output></label><input type="range" id="d-rl" min="0" max="300" value="100"></div>
+<div class="stat-row" aria-live="polite"><div class="stat"><span class="k">Unloaded V<sub>out</sub></span><p class="v">6.00 V</p></div><div class="stat"><span class="k">Loaded V<sub>out</sub></span><p class="v" id="d-v"></p></div><div class="stat"><span class="k">Drop</span><p class="v" id="d-pct"></p></div></div>
+<p class="status-pill" id="d-stat"></p></div></div></div>
+<div class="instrument" id="s2-deck"></div>
+<aside class="challenge present-only" aria-labelledby="s2-ch-title"><h3 id="s2-ch-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-q"/></svg>Class challenge</h3><p>A divider made from two 10 kΩ resistors on 12 V feeds a 10 kΩ load. What is the output?</p>
+<button type="button" class="btn btn-secondary reveal-btn" aria-expanded="false" aria-controls="s2-ch-ans">Reveal the answer</button><div class="answer" id="s2-ch-ans" hidden><p>10 k ‖ 10 k = 5 kΩ, so V<sub>out</sub> = 12 × 5/15 = 4 V, not 6 V.</p></div></aside>
+<div class="done-row prep-only"><input type="checkbox" class="done-box" id="done-s2" data-sec="s2"><label for="done-s2">Mark this section done</label></div>
+</section><section class="lesson-section station d2" id="s3" aria-labelledby="s3-title">
+<h2 id="s3-title"><span class="sec-num" aria-hidden="true">4</span>Balance the bridge</h2>
+<div class="station-head"><span class="driver-chip">Driver: <span data-name="a"></span></span><span class="driver-chip">Navigator: <span data-name="b"></span></span><p class="st-score" id="score-s3" role="status"></p></div>
+<div class="goal"><p><strong>Big idea:</strong> A Wheatstone bridge is two voltage dividers side by side. When their output voltages match, the meter between them reads zero and the bridge is balanced. At balance, R<sub>x</sub> = R<sub>v</sub> × R<sub>2</sub> ÷ R<sub>1</sub>.</p></div>
+<div class="instrument">
+<div class="task-card"><p class="task-n" id="b-n"></p><p class="task-q" id="b-q"></p></div>
+<div class="inst-grid"><div><svg class="viz" id="b-svg" viewBox="0 0 380 300" role="img" aria-labelledby="b-svg-t"><title id="b-svg-t">Wheatstone bridge with a center-zero meter</title></svg></div>
+<div><div class="field"><label for="b-rv">Decade box R<sub>v</sub>: <output id="b-rvo" for="b-rv"></output></label><input type="range" id="b-rv" min="0" max="5000" step="10" value="2500"></div>
+<div class="tool-actions"><button type="button" class="mini-btn" id="b-m100" aria-label="Decrease by 100 ohms">−100</button><button type="button" class="mini-btn" id="b-m10" aria-label="Decrease by 10 ohms">−10</button><button type="button" class="mini-btn" id="b-p10" aria-label="Increase by 10 ohms">+10</button><button type="button" class="mini-btn" id="b-p100" aria-label="Increase by 100 ohms">+100</button></div>
+<div class="stat-row"><div class="stat"><span class="k">Meter reading</span><p class="v" id="b-vg" aria-live="polite"></p></div></div>
+<div class="tool-actions"><button type="button" class="btn btn-primary" id="b-lock">Lock in balance</button></div>
+<div id="b-ask" hidden><div class="num-field"><label for="b-rx">Calculate R<sub>x</sub></label><div class="num-input"><input type="text" id="b-rx" inputmode="decimal" autocomplete="off"><span class="unit" aria-hidden="true">Ω</span></div></div><div class="tool-actions"><button type="button" class="btn btn-primary" id="b-chk">Check R<sub>x</sub></button></div></div>
+<div class="tool-actions"><button type="button" class="btn btn-secondary" id="b-next" hidden>Next unknown</button></div>
+</div></div><div class="feedback" id="b-fb" role="status"></div></div>
+<aside class="challenge present-only" aria-labelledby="s3-ch-title"><h3 id="s3-ch-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-q"/></svg>Class challenge</h3><p>With R1 = 1 kΩ and R2 = 2 kΩ, the bridge balances at R<sub>v</sub> = 750 Ω. What is R<sub>x</sub>?</p>
+<button type="button" class="btn btn-secondary reveal-btn" aria-expanded="false" aria-controls="s3-ch-ans">Reveal the answer</button><div class="answer" id="s3-ch-ans" hidden><p>R<sub>x</sub> = 750 × 2,000 ÷ 1,000 = 1,500 Ω.</p></div></aside>
+<div class="done-row prep-only"><input type="checkbox" class="done-box" id="done-s3" data-sec="s3"><label for="done-s3">Mark this section done</label></div>
+</section>
+<section class="lesson-section d2" id="present" aria-labelledby="present-title">
+<h2 id="present-title"><span class="sec-num" aria-hidden="true">5</span>Prepare your presentation</h2>
+<p>Your presentation should take about 9 to 11 minutes. Open with one sentence on why this topic matters on the job, demonstrate each station live, and close by posing the class challenges. The presenter split alternates, so each partner presents the stations they navigated, which are the ones they talked through most.</p>
+<div class="present-bar prep-only">
+<button type="button" class="btn btn-primary present-toggle" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-present"/></svg>Start presentation mode</button>
+<button type="button" class="btn btn-secondary" id="print-notes">Print presenter notes</button>
+<p class="hint">Presentation mode enlarges the text, hides the roadmap and checklists, and shows a class challenge box at the end of each station. Press Escape to leave it.</p>
+</div>
+<aside class="callout tip prep-only" aria-labelledby="open-title"><h3 id="open-title">Suggested opening line</h3><p>Even the most tangled resistor network is just series and parallel groups nested inside each other. We’ll show you how to collapse one to a single resistor, and how to use that to find every voltage and current.</p></aside>
+<article class="present-card"><h3>Station 1: Reduce the network</h3>
+<p class="who">Suggested presenter: <span data-name="a"></span>, about 3 minutes</p>
+<p><strong>Demonstrate live:</strong> Reduce network 3 live: say why each group you select is in series or in parallel before you click, then work back out for one voltage and one current.</p>
+<p class="mini-label" id="tp-s1">Talking points (check each one off when you can say it without reading)</p>
+<ul class="tp-list" aria-labelledby="tp-s1"><li><label><input type="checkbox" class="tp-box" data-id="s1-0"><span>Start at the part farthest from the source and work inward.</span></label></li>
+<li><label><input type="checkbox" class="tp-box" data-id="s1-1"><span>Series: one path with nothing branching between the parts. Add them.</span></label></li>
+<li><label><input type="checkbox" class="tp-box" data-id="s1-2"><span>Parallel: both ends share the same two nodes. Use the reciprocal formula, or product over sum for two.</span></label></li>
+<li><label><input type="checkbox" class="tp-box" data-id="s1-3"><span>After you find R<sub>T</sub>, work back out: I<sub>T</sub> = V ÷ R<sub>T</sub>, then voltage across each group, then each current.</span></label></li></ul>
+<div class="challenge"><h4><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-q"/></svg>Class challenge to pose</h4><p>A 100 Ω resistor is in series with two 200 Ω resistors that are in parallel. What is R<sub>T</sub>?</p><p><strong>Answer:</strong> 200 ‖ 200 = 100 Ω, plus 100 Ω in series = 200 Ω.</p></div>
+</article><article class="present-card"><h3>Station 2: Load the voltage divider</h3>
+<p class="who">Suggested presenter: <span data-name="b"></span>, about 2 minutes</p>
+<p><strong>Demonstrate live:</strong> Drag the load slider from 1 MΩ down to 1 kΩ and narrate what happens to V<sub>out</sub>.</p>
+<p class="mini-label" id="tp-s2">Talking points (check each one off when you can say it without reading)</p>
+<ul class="tp-list" aria-labelledby="tp-s2"><li><label><input type="checkbox" class="tp-box" data-id="s2-0"><span>Unloaded, two equal resistors split 12 V into 6 V.</span></label></li>
+<li><label><input type="checkbox" class="tp-box" data-id="s2-1"><span>The load is in parallel with R2, which lowers the bottom resistance.</span></label></li>
+<li><label><input type="checkbox" class="tp-box" data-id="s2-2"><span>Rule of thumb: keep R<sub>L</sub> at least 10 times R2 to hold the output within about 5%.</span></label></li></ul>
+<div class="challenge"><h4><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-q"/></svg>Class challenge to pose</h4><p>A divider made from two 10 kΩ resistors on 12 V feeds a 10 kΩ load. What is the output?</p><p><strong>Answer:</strong> 10 k ‖ 10 k = 5 kΩ, so V<sub>out</sub> = 12 × 5/15 = 4 V, not 6 V.</p></div>
+</article><article class="present-card"><h3>Station 3: Balance the bridge</h3>
+<p class="who">Suggested presenter: <span data-name="a"></span>, about 2 minutes</p>
+<p><strong>Demonstrate live:</strong> Balance one bridge using the slider, then the ±10 buttons, and calculate R<sub>x</sub>.</p>
+<p class="mini-label" id="tp-s3">Talking points (check each one off when you can say it without reading)</p>
+<ul class="tp-list" aria-labelledby="tp-s3"><li><label><input type="checkbox" class="tp-box" data-id="s3-0"><span>The bridge is two voltage dividers; the meter compares their outputs.</span></label></li>
+<li><label><input type="checkbox" class="tp-box" data-id="s3-1"><span>At balance the meter reads zero, so no current flows through it.</span></label></li>
+<li><label><input type="checkbox" class="tp-box" data-id="s3-2"><span>At balance the ratios match: R<sub>x</sub> = R<sub>v</sub> × R<sub>2</sub> ÷ R<sub>1</sub>.</span></label></li>
+<li><label><input type="checkbox" class="tp-box" data-id="s3-3"><span>Bridges are used in sensors such as strain gauges and RTD temperature probes.</span></label></li></ul>
+<div class="challenge"><h4><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-q"/></svg>Class challenge to pose</h4><p>With R1 = 1 kΩ and R2 = 2 kΩ, the bridge balances at R<sub>v</sub> = 750 Ω. What is R<sub>x</sub>?</p><p><strong>Answer:</strong> R<sub>x</sub> = 750 × 2,000 ÷ 1,000 = 1,500 Ω.</p></div>
+</article>
+<div class="done-row prep-only"><input type="checkbox" class="done-box" id="done-present" data-sec="present"><label for="done-present">Mark this section done</label></div>
+</section>
+<section class="lesson-section d2" id="results" aria-labelledby="results-title">
+<h2 id="results-title"><span class="sec-num" aria-hidden="true">6</span>Results and submission</h2>
+<p>Scores count first-try answers and update as you work. They reset if you reload the page, so copy your results before you close it. Your presentation grade comes from your instructor, not from these points.</p>
+<div class="table-wrap"><table class="results-table"><caption>Station scores this session</caption><thead><tr><th scope="col">Station</th><th scope="col">Points</th></tr></thead>
+<tbody><tr><th scope="row">Station 1: Reduce the network</th><td id="res-s1">0 / 0</td></tr>
+<tr><th scope="row">Station 2: Load the voltage divider</th><td id="res-s2">0 / 0</td></tr>
+<tr><th scope="row">Station 3: Balance the bridge</th><td id="res-s3">0 / 0</td></tr><tr><th scope="row">Total</th><td id="res-total"><strong>0 / 0</strong></td></tr></tbody></table></div>
+<div class="tool-actions"><button type="button" class="btn btn-primary" id="copy-results">Copy results for submission</button><p class="hint" id="copy-status" role="status"></p></div>
+<label for="results-text" class="sr-only">Results text</label><textarea id="results-text" class="copy-out" readonly hidden></textarea>
+<div class="done-row prep-only"><input type="checkbox" class="done-box" id="done-results" data-sec="results"><label for="done-results">Mark this section done</label></div>
+</section>
+        <section class="lesson-section next-steps" id="next" aria-labelledby="next-title">
+          <h2 id="next-title">Next steps</h2>
+          <ul class="card-grid"><li><article class="card d2"><div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lesson"/></svg>Lesson 5</span></div><h3>Series-Parallel Circuits</h3><p>Go back to the lesson to review any idea that tripped you up.</p><div class="card-actions"><a class="btn btn-secondary" href="lesson05.html">Review lesson<span class="sr-only"> 5: Series-Parallel Circuits</span></a></div></article></li><li><article class="card d2"><div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 4</span></div><h3>Loaded voltage divider and bridge circuit</h3><p>Measure how a load changes a divider’s output voltage, then balance a bridge circuit.</p><div class="card-actions"><a class="btn btn-primary" href="lab04.html">Open lab<span class="sr-only"> 4: Loaded voltage divider and bridge circuit</span></a></div></article></li><li><article class="card d2"><div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"/></svg>Activity 6</span></div><h3>Schematic symbol scavenger hunt</h3><p>The next flipped activity in the course.</p><div class="card-actions"><a class="btn btn-secondary" href="activity06.html">Open activity<span class="sr-only"> 6: Schematic symbol scavenger hunt</span></a><a class="btn btn-secondary" href="index.html">Course home</a></div></article></li></ul>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+<button type="button" class="btn btn-primary exit-present" id="exit-present" hidden>Exit presentation mode</button>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p><strong>ELT101: Electricity and Electronics</strong>, Activity 5 of 10</p>
+      <p>Moraine Valley Community College, Palos Hills, Illinois</p>
+      <p>Computer Integrated Technologies, Industrial Maintenance Technician Certificate</p>
+    </div>
+    <div>
+      <p>Hybrid. 16 lessons over eight weeks, March 22 to May 12, 2027</p>
+      <p><a href="index.html">Course home</a></p>
+      <p><a href="index.html#accessibility">Accessibility and accommodations contact</a></p>
+    </div>
+  </div>
+</footer>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  var body = document.body;
+  var KEY = body.getAttribute('data-key');
+  var ACT = window.ACT = {};
+  ACT.$ = $;
+  ACT.reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function sget(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function sset(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* storage unavailable */ } }
+  ACT.sget = sget; ACT.sset = sset;
+  var esc = ACT.esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+  /* ---------- Theme (shared with the course) ---------- */
+  var themeBtn = $('theme-toggle');
+  function applyTheme(t) { root.setAttribute('data-theme', t); themeBtn.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false'); }
+  applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+  themeBtn.addEventListener('click', function () {
+    var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(t); sset('elt101-theme', t);
+  });
+
+  /* ---------- Section progress ---------- */
+  var PKEY = KEY + '-progress';
+  var boxes = document.querySelectorAll('.done-box');
+  var done = [];
+  try { done = JSON.parse(sget(PKEY) || '[]') || []; } catch (e) { done = []; }
+  function renderProgress() {
+    var n = 0;
+    Array.prototype.forEach.call(boxes, function (b) {
+      var id = b.getAttribute('data-sec'), on = done.indexOf(id) > -1;
+      b.checked = on; var rm = $('rm-' + id); if (rm) { rm.hidden = !on; } if (on) { n++; }
+    });
+    $('act-progress').value = n;
+    $('progress-text').textContent = n + ' of ' + boxes.length + ' sections marked done.' + (n === boxes.length ? ' Activity complete. Get ready to present.' : '');
+  }
+  Array.prototype.forEach.call(boxes, function (b) {
+    b.addEventListener('change', function () {
+      var id = b.getAttribute('data-sec');
+      done = done.filter(function (x) { return x !== id; });
+      if (b.checked) { done.push(id); }
+      sset(PKEY, JSON.stringify(done)); renderProgress();
+    });
+  });
+  renderProgress();
+
+  /* ---------- Team names and driver roles ---------- */
+  var names = { a: '', b: '' };
+  try { names = JSON.parse(sget('elt101-team') || '{}') || {}; } catch (e) { names = {}; }
+  function nm(k) { return (names[k] || '').trim() || (k === 'a' ? 'Partner A' : 'Partner B'); }
+  ACT.name = nm;
+  function renderNames() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-name]'), function (el) { el.textContent = nm(el.getAttribute('data-name')); });
+  }
+  ['a', 'b'].forEach(function (k) {
+    var inp = $('name-' + k); if (!inp) { return; }
+    inp.value = names[k] || '';
+    inp.addEventListener('input', function () { names[k] = inp.value; sset('elt101-team', JSON.stringify(names)); renderNames(); });
+  });
+  renderNames();
+
+  /* ---------- Talking-point checklists ---------- */
+  var TKEY = KEY + '-talk';
+  var talk = [];
+  try { talk = JSON.parse(sget(TKEY) || '[]') || []; } catch (e) { talk = []; }
+  Array.prototype.forEach.call(document.querySelectorAll('.tp-box'), function (b) {
+    var id = b.getAttribute('data-id');
+    b.checked = talk.indexOf(id) > -1;
+    b.addEventListener('change', function () {
+      talk = talk.filter(function (x) { return x !== id; });
+      if (b.checked) { talk.push(id); }
+      sset(TKEY, JSON.stringify(talk));
+    });
+  });
+
+  /* ---------- Reveal buttons ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.reveal-btn'), function (btn) {
+    btn.addEventListener('click', function () {
+      var t = $(btn.getAttribute('aria-controls'));
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      t.hidden = open;
+      btn.textContent = open ? 'Reveal the answer' : 'Hide the answer';
+    });
+  });
+
+  /* ---------- Presentation mode ---------- */
+  var exitBtn = $('exit-present');
+  function setPresent(on) {
+    body.classList.toggle('present-mode', on);
+    Array.prototype.forEach.call(document.querySelectorAll('.present-toggle'), function (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    exitBtn.hidden = !on;
+    if (on) { var first = document.querySelector('.station'); if (first) { first.scrollIntoView(); var h = first.querySelector('h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } } }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.present-toggle'), function (b) {
+    b.addEventListener('click', function () { setPresent(!body.classList.contains('present-mode')); });
+  });
+  exitBtn.addEventListener('click', function () { setPresent(false); var p = $('present'); if (p) { p.scrollIntoView(); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && body.classList.contains('present-mode')) { setPresent(false); } });
+  var printBtn = $('print-notes');
+  if (printBtn) {
+    printBtn.addEventListener('click', function () { body.classList.add('print-notes'); window.print(); });
+    window.addEventListener('afterprint', function () { body.classList.remove('print-notes'); });
+  }
+
+  /* ---------- Scores ---------- */
+  var scores = {};
+  ACT.score = function (st, part, got, max) {
+    scores[st] = scores[st] || {};
+    scores[st][part] = { got: got, max: max };
+    renderScores();
+  };
+  function tally(st) {
+    var g = 0, m = 0, s = scores[st] || {};
+    Object.keys(s).forEach(function (k) { g += s[k].got; m += s[k].max; });
+    return { got: g, max: m };
+  }
+  function renderScores() {
+    var tg = 0, tm = 0;
+    Array.prototype.forEach.call(document.querySelectorAll('.station'), function (sec) {
+      var id = sec.id, t = tally(id);
+      tg += t.got; tm += t.max;
+      var el = $('score-' + id); if (el) { el.innerHTML = 'Station score: <strong>' + t.got + ' of ' + t.max + '</strong>'; }
+      var rc = $('res-' + id); if (rc) { rc.textContent = t.got + ' / ' + t.max; }
+    });
+    var tot = $('res-total'); if (tot) { tot.textContent = tg + ' / ' + tm; }
+    var rs = $('rm-score'); if (rs) { rs.textContent = 'Score so far: ' + tg + ' of ' + tm + ' points'; }
+  }
+  ACT.results = function () {
+    var lines = ['ELT101 ' + document.querySelector('.site-title').textContent.replace(/^ELT101\s*/, ''), 'Team: ' + nm('a') + ' and ' + nm('b'), 'Date: ' + new Date().toLocaleString()];
+    var tg = 0, tm = 0;
+    Array.prototype.forEach.call(document.querySelectorAll('.station'), function (sec) {
+      var t = tally(sec.id); tg += t.got; tm += t.max;
+      lines.push(sec.querySelector('h2').textContent.replace(/^\d+/, '').trim() + ': ' + t.got + ' of ' + t.max);
+    });
+    lines.push('Total: ' + tg + ' of ' + tm + ' points');
+    lines.push('Sections marked done: ' + done.length + ' of ' + boxes.length);
+    return lines.join('\n');
+  };
+  var copyBtn = $('copy-results');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var ta = $('results-text'); ta.value = ACT.results(); ta.hidden = false;
+      var ok = function () { $('copy-status').textContent = 'Results copied. Paste them into the course submission box.'; };
+      var fail = function () { ta.focus(); ta.select(); $('copy-status').textContent = 'Copy did not work in this browser. The text is selected; press Ctrl+C or Command+C.'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(ta.value).then(ok, fail); } else { fail(); }
+    });
+  }
+
+  /* ---------- Numbers ---------- */
+  var PFX = { G: 1e9, M: 1e6, k: 1e3, K: 1e3, m: 1e-3, u: 1e-6, '\u00b5': 1e-6, '\u03bc': 1e-6, n: 1e-9, p: 1e-12 };
+  ACT.parse = function (s) {
+    if (s === null || s === undefined) { return NaN; }
+    s = String(s).trim().replace(/,/g, '').replace(/\u2212/g, '-');
+    var m = s.match(/^([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)\s*([GMkKmu\u00b5\u03bcnp])?(.*)$/);
+    if (!m) { return NaN; }
+    var v = parseFloat(m[1]);
+    var rest = (m[3] || '').trim();
+    if (m[2]) {
+      // "m" followed by nothing could still be a prefix; treat "M" alone as mega
+      if (/^(in|ins|s)?$/.test(rest) || /^[A-Za-z\u03a9%]/.test(rest) || rest === '') { v *= PFX[m[2]]; }
+    }
+    return v;
+  };
+  ACT.close = function (x, t, tol) { tol = tol === undefined ? 0.02 : tol; if (!isFinite(x)) { return false; } if (t === 0) { return Math.abs(x) < 1e-9; } return Math.abs(x - t) <= Math.abs(t) * tol; };
+  var PL = [[1e9, 'G'], [1e6, 'M'], [1e3, 'k'], [1, ''], [1e-3, 'm'], [1e-6, '\u00b5'], [1e-9, 'n'], [1e-12, 'p']];
+  ACT.eng = function (x, unit, sig) {
+    sig = sig || 3; unit = unit || '';
+    if (x === 0) { return '0 ' + unit; }
+    var a = Math.abs(x), i, p = PL[3];
+    for (i = 0; i < PL.length; i++) { if (a >= PL[i][0] * 0.9995) { p = PL[i]; break; } if (i === PL.length - 1) { p = PL[i]; } }
+    var v = Number((x / p[0]).toPrecision(sig));
+    if (Math.abs(v) >= 1000 && p[1] !== 'G') { return ACT.eng(x * 1.0005, unit, sig); }
+    return String(v) + '\u00a0' + p[1] + unit;
+  };
+  ACT.fix = function (x, d) { return String(Number(x.toFixed(d))); };
+  ACT.shuffle = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  ACT.svg = function (tag, attrs, parent) {
+    var el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    if (attrs) { Object.keys(attrs).forEach(function (k) { if (k === 'text') { el.textContent = attrs[k]; } else { el.setAttribute(k, attrs[k]); } }); }
+    if (parent) { parent.appendChild(el); }
+    return el;
+  };
+  ACT.fb = function (el, ok, msg, lead) {
+    el.className = 'feedback ' + (ok ? 'fb-correct' : 'fb-wrong');
+    el.innerHTML = '<p><strong>' + (lead || (ok ? 'Correct.' : 'Not yet.')) + '</strong> ' + msg + '</p>';
+  };
+  ACT.clearFb = function (el) { el.className = 'feedback'; el.innerHTML = ''; };
+  // make an SVG group act like a button
+  ACT.hit = function (g, label, fn, toggle) {
+    g.setAttribute('class', (g.getAttribute('class') || '') + ' hit');
+    g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.setAttribute('aria-label', label);
+    if (toggle) { g.setAttribute('aria-pressed', 'false'); }
+    g.addEventListener('click', function (e) { fn(g, e); });
+    g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(g, e); } });
+    return g;
+  };
+  ACT.uid = (function () { var n = 0; return function (p) { n++; return (p || 'u') + n; }; })();
+
+  /* ---------- Multiple-choice deck ---------- */
+  // items: [{q, opts:[...], a: index, why, visual: html|function(el)}]
+  ACT.deck = function (host, st, part, items, opts) {
+    opts = opts || {};
+    var order, i, got;
+    var id = ACT.uid('dk');
+    host.innerHTML = '<div class="deck"><p class="deck-count" id="' + id + '-c"></p><div class="deck-visual" id="' + id + '-v"></div>' +
+      '<p class="deck-q" id="' + id + '-q" tabindex="-1"></p><div class="answer-grid" id="' + id + '-o" role="group" aria-labelledby="' + id + '-q"></div>' +
+      '<div class="feedback" id="' + id + '-f" role="status"></div><div class="tool-actions"><button type="button" class="btn btn-primary" id="' + id + '-n" hidden>Next question</button></div></div>';
+    var cEl = $(id + '-c'), vEl = $(id + '-v'), qEl = $(id + '-q'), oEl = $(id + '-o'), fEl = $(id + '-f'), nBtn = $(id + '-n');
+    function start() { order = opts.keepOrder ? items.slice() : ACT.shuffle(items); i = 0; got = 0; ACT.score(st, part, 0, items.length); show(false); }
+    function show(focus) {
+      var it = order[i];
+      cEl.textContent = (opts.label || 'Question') + ' ' + (i + 1) + ' of ' + order.length;
+      vEl.innerHTML = '';
+      if (typeof it.visual === 'function') { it.visual(vEl); } else if (it.visual) { vEl.innerHTML = it.visual; }
+      qEl.innerHTML = it.q; ACT.clearFb(fEl); nBtn.hidden = true;
+      oEl.innerHTML = '';
+      var idx = it.opts.map(function (o, k) { return k; });
+      if (!it.fixed) { idx = ACT.shuffle(idx); }
+      idx.forEach(function (k) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.innerHTML = '<span>' + it.opts[k] + '</span>';
+        b.addEventListener('click', function () { answer(k, b); });
+        oEl.appendChild(b);
+      });
+      if (focus) { qEl.focus(); }
+    }
+    function answer(k, btn) {
+      var it = order[i], ok = k === it.a;
+      Array.prototype.forEach.call(oEl.children, function (b) { b.disabled = true; });
+      btn.classList.add(ok ? 'is-right' : 'is-wrong');
+      btn.insertAdjacentHTML('beforeend', '<span class="mark" aria-hidden="true">' + (ok ? '\u2713' : '\u2717') + '</span><span class="sr-only">' + (ok ? ' (your answer, correct)' : ' (your answer, incorrect)') + '</span>');
+      if (!ok) {
+        Array.prototype.forEach.call(oEl.children, function (b) { if (b.firstChild.innerHTML === it.opts[it.a]) { b.classList.add('is-right'); b.insertAdjacentHTML('beforeend', '<span class="mark" aria-hidden="true">\u2713</span><span class="sr-only"> (correct answer)</span>'); } });
+      }
+      if (ok) { got++; }
+      ACT.score(st, part, got, items.length);
+      ACT.fb(fEl, ok, it.why);
+      if (it.after) { it.after(vEl, ok); }
+      nBtn.hidden = false;
+      nBtn.textContent = i < order.length - 1 ? 'Next question' : 'See your result';
+      nBtn.focus();
+    }
+    nBtn.addEventListener('click', function () {
+      i++;
+      if (i < order.length) { show(true); return; }
+      vEl.innerHTML = ''; oEl.innerHTML = ''; ACT.clearFb(fEl); nBtn.hidden = true; cEl.textContent = 'Finished';
+      qEl.innerHTML = '';
+      var d = document.createElement('div'); d.className = 'deck-done';
+      d.innerHTML = '<p><strong>You answered ' + got + ' of ' + items.length + ' correctly on the first try.</strong></p><p>' + (got === items.length ? 'Perfect run. You are ready to explain these to the class.' : 'Review the ones you missed, then try the set again. Your score updates to your latest run.') + '</p>';
+      var again = document.createElement('button'); again.type = 'button'; again.className = 'btn btn-secondary'; again.textContent = 'Try the set again';
+      again.addEventListener('click', function () { d.remove(); start(); qEl.focus(); });
+      d.appendChild(again); oEl.appendChild(d);
+      qEl.textContent = 'Set complete.'; qEl.focus();
+    });
+    start();
+  };
+
+  /* ---------- Numeric deck ---------- */
+  // items: [{q, render(el), fields:[{label, unit, ans, tol, hint}], solution: html, after(el)}]
+  ACT.numDeck = function (host, st, part, items, opts) {
+    opts = opts || {};
+    var id = ACT.uid('nd');
+    var max = 0; items.forEach(function (it) { max += it.fields.length; });
+    var i = 0, pts = {}, tries, solved;
+    host.innerHTML = '<div class="nd"><p class="deck-count" id="' + id + '-c"></p><div class="deck-visual" id="' + id + '-v"></div>' +
+      '<p class="deck-q" id="' + id + '-q" tabindex="-1"></p><div class="num-grid" id="' + id + '-g"></div>' +
+      '<div class="tool-actions"><button type="button" class="btn btn-primary" id="' + id + '-k">Check my answers</button>' +
+      '<button type="button" class="btn btn-secondary" id="' + id + '-s" hidden>Show the worked solution</button>' +
+      '<button type="button" class="btn btn-primary" id="' + id + '-n" hidden>Next problem</button>' +
+      '<p class="hint">Type a number. Prefixes work too, for example 4.7k or 22m.</p></div>' +
+      '<div class="feedback" id="' + id + '-f" role="status"></div><div class="solution" id="' + id + '-sol" hidden></div></div>';
+    var cEl = $(id + '-c'), vEl = $(id + '-v'), qEl = $(id + '-q'), gEl = $(id + '-g'), kBtn = $(id + '-k'), sBtn = $(id + '-s'), nBtn = $(id + '-n'), fEl = $(id + '-f'), solEl = $(id + '-sol');
+    function total() { var g = 0; Object.keys(pts).forEach(function (k) { g += pts[k]; }); return g; }
+    function show(focus) {
+      var it = items[i]; tries = 0; solved = false;
+      cEl.textContent = (opts.label || 'Problem') + ' ' + (i + 1) + ' of ' + items.length;
+      vEl.innerHTML = ''; if (it.render) { it.render(vEl); }
+      qEl.innerHTML = it.q; gEl.innerHTML = ''; ACT.clearFb(fEl); solEl.hidden = true; sBtn.hidden = true; nBtn.hidden = true; kBtn.hidden = false; kBtn.disabled = false;
+      it.fields.forEach(function (f, k) {
+        var fid = id + '-' + i + '-' + k;
+        var d = document.createElement('div'); d.className = 'num-field';
+        d.innerHTML = '<label for="' + fid + '">' + f.label + '</label><div class="num-input"><input type="text" inputmode="decimal" autocomplete="off" id="' + fid + '" aria-describedby="' + fid + '-m">' +
+          (f.unit ? '<span class="unit" aria-hidden="true">' + f.unit + '</span>' : '') + '</div><span class="fmark" id="' + fid + '-m" aria-live="off"></span>';
+        gEl.appendChild(d);
+        d.querySelector('input').addEventListener('keydown', function (e) { if (e.key === 'Enter') { check(); } });
+      });
+      if (focus) { qEl.focus(); }
+    }
+    function check() {
+      var it = items[i], all = true, nRight = 0;
+      tries++;
+      it.fields.forEach(function (f, k) {
+        var fid = id + '-' + i + '-' + k, inp = $(fid), mk = $(fid + '-m');
+        var v = ACT.parse(inp.value), ok = ACT.close(v, f.ans, f.tol === undefined ? 0.02 : f.tol);
+        inp.setAttribute('aria-invalid', ok ? 'false' : 'true'); inp.classList.add('was-checked');
+        mk.className = 'fmark ' + (ok ? 'ok' : 'no');
+        mk.textContent = inp.value.trim() === '' ? 'Enter a value.' : (ok ? '\u2713 Correct' : '\u2717 Check this one' + (f.hint && tries > 1 ? ': ' + f.hint : ''));
+        var key = i + '-' + k;
+        if (ok) { nRight++; if (pts[key] === undefined && tries <= 2) { pts[key] = 1; } } else { all = false; }
+      });
+      ACT.score(st, part, total(), max);
+      if (all) {
+        solved = true;
+        ACT.fb(fEl, true, it.done || 'Every value checks out.' + (tries === 1 ? ' First try.' : ''));
+        if (it.after) { it.after(vEl); }
+        finish();
+      } else {
+        ACT.fb(fEl, false, nRight + ' of ' + it.fields.length + ' values are correct. ' + (tries >= 2 ? 'Fix the marked values, or open the worked solution.' : 'Fix the marked values and check again.'));
+        if (tries >= 2 && it.solution) { sBtn.hidden = false; }
+      }
+    }
+    function finish() { kBtn.hidden = true; sBtn.hidden = !!solved || !items[i].solution; nBtn.hidden = false; nBtn.textContent = i < items.length - 1 ? 'Next problem' : 'Start the set again'; }
+    kBtn.addEventListener('click', check);
+    sBtn.addEventListener('click', function () {
+      var it = items[i];
+      solEl.innerHTML = '<p><strong>Worked solution</strong></p>' + it.solution; solEl.hidden = false; sBtn.hidden = true;
+      if (it.after) { it.after(vEl); }
+      kBtn.hidden = true; nBtn.hidden = false; nBtn.textContent = i < items.length - 1 ? 'Next problem' : 'Start the set again';
+      solEl.setAttribute('tabindex', '-1'); solEl.focus();
+    });
+    nBtn.addEventListener('click', function () {
+      if (i < items.length - 1) { i++; } else { i = 0; pts = {}; ACT.score(st, part, 0, max); }
+      show(true);
+    });
+    ACT.score(st, part, 0, max);
+    show(false);
+  };
+
+  /* ---------- Match game ---------- */
+  // pairs: [{l: html, r: html, lLabel, rLabel}]
+  ACT.match = function (host, st, part, pairs, opts) {
+    opts = opts || {};
+    var id = ACT.uid('mt');
+    var sel = null, matched = 0, misses = 0;
+    host.innerHTML = '<p class="hint">' + (opts.howto || 'Select an item on the left, then select its match on the right.') + '</p><div class="match-board"><div class="match-col" role="group" aria-labelledby="' + id + '-lh"><h4 id="' + id + '-lh">' + (opts.left || 'Item') + '</h4></div>' +
+      '<div class="match-col" role="group" aria-labelledby="' + id + '-rh"><h4 id="' + id + '-rh">' + (opts.right || 'Match') + '</h4></div></div><div class="feedback" id="' + id + '-f" role="status"></div><div class="tool-actions"><button type="button" class="btn btn-secondary" id="' + id + '-r">Shuffle and restart</button></div>';
+    var cols = host.querySelectorAll('.match-col'), fEl = $(id + '-f');
+    function build() {
+      sel = null; matched = 0; misses = 0; ACT.clearFb(fEl);
+      Array.prototype.forEach.call(cols, function (c) { while (c.children.length > 1) { c.removeChild(c.lastChild); } });
+      ACT.shuffle(pairs.map(function (p, k) { return k; })).forEach(function (k) { cols[0].appendChild(mk('l', k)); });
+      ACT.shuffle(pairs.map(function (p, k) { return k; })).forEach(function (k) { cols[1].appendChild(mk('r', k)); });
+      ACT.score(st, part, 0, pairs.length);
+    }
+    function mk(side, k) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'm-btn'; b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = pairs[k][side]; b.dataset.k = k; b.dataset.side = side;
+      var lab = pairs[k][side + 'Label']; if (lab) { b.setAttribute('aria-label', lab); }
+      b.addEventListener('click', function () { pick(b); });
+      return b;
+    }
+    function label(b) { return b.getAttribute('aria-label') || b.textContent.trim(); }
+    function pick(b) {
+      if (b.classList.contains('matched')) { return; }
+      if (!sel || sel.dataset.side === b.dataset.side) {
+        if (sel) { sel.setAttribute('aria-pressed', 'false'); }
+        sel = b; b.setAttribute('aria-pressed', 'true'); return;
+      }
+      var a = sel; sel = null; a.setAttribute('aria-pressed', 'false');
+      if (a.dataset.k === b.dataset.k) {
+        matched++;
+        [a, b].forEach(function (x) { x.classList.add('matched'); x.setAttribute('aria-disabled', 'true'); x.insertAdjacentHTML('beforeend', '<span class="tag" aria-hidden="true">' + matched + '</span>'); });
+        var p = pairs[+a.dataset.k];
+        ACT.fb(fEl, true, (p.why || (label(a.dataset.side === 'l' ? a : b) + ' matches ' + label(a.dataset.side === 'l' ? b : a) + '.')) + (matched === pairs.length ? ' All ' + pairs.length + ' matched with ' + misses + ' miss' + (misses === 1 ? '' : 'es') + '.' : ''), 'Match.');
+      } else {
+        misses++;
+        [a, b].forEach(function (x) { x.classList.remove('nope'); void x.offsetWidth; x.classList.add('nope'); });
+        ACT.fb(fEl, false, label(a) + ' does not go with ' + label(b) + '. Try a different pair.');
+      }
+      ACT.score(st, part, Math.max(0, matched - misses), pairs.length);
+    }
+    $(id + '-r').addEventListener('click', build);
+    build();
+  };
+})();
+
+</script>
+<script>
+
+(function () {
+  var $ = ACT.$, S = ACT.svg;
+  function zig(s, x1, y, x2) { var L = x2 - x1, lead = (L - 56) / 2, d = 'M' + x1 + ' ' + y + ' H' + (x1 + lead); for (var k = 0; k < 7; k++) { d += ' L' + (x1 + lead + 4 + k * 8) + ' ' + (y + (k % 2 ? 8 : -8)); } d += ' L' + (x2 - lead) + ' ' + y + ' H' + x2; S('path', { d: d, class: 'sch' }, s); }
+  function L(name, R) { return { name: name, R: R, leaf: true, orig: true }; }
+  var NETS = [
+    { V: 12, tree: { t: 'S', c: [L('R1', 100), { t: 'P', c: [L('R2', 200), L('R3', 200)] }] }, ask: [['V', 'R1'], ['I', 'R2']] },
+    { V: 10, tree: { t: 'P', c: [{ t: 'S', c: [L('R1', 470), L('R2', 330)] }, L('R3', 1000)] }, ask: [['I', 'R1'], ['V', 'R2']] },
+    { V: 24, tree: { t: 'S', c: [L('R1', 1000), { t: 'P', c: [L('R2', 2200), { t: 'S', c: [L('R3', 1000), L('R4', 1200)] }] }, L('R5', 470)] }, ask: [['V', 'R2'], ['I', 'R3']] },
+    { V: 12, tree: { t: 'S', c: [L('R1', 10000), { t: 'P', c: [L('R2', 10000), L('RL', 10000)] }] }, ask: [['V', 'RL'], ['I', 'RL']], note: 'This is a loaded voltage divider: R1 and R2 divide 12 V, and RL is the load. Unloaded, the output would be 6 V.' }
+  ];
+  function clone(n) { return n.leaf ? { name: n.name, R: n.R, leaf: true, orig: n.orig } : { t: n.t, c: n.c.map(clone) }; }
+  function req(n) { if (n.leaf) { return n.R; } if (n.t === 'S') { return n.c.reduce(function (a, k) { return a + req(k); }, 0); } return 1 / n.c.reduce(function (a, k) { return a + 1 / req(k); }, 0); }
+  function solve(n, I, out) { if (n.leaf) { out[n.name] = { I: I, V: I * n.R }; return; } if (n.t === 'S') { n.c.forEach(function (k) { solve(k, I, out); }); } else { var V = I * req(n); n.c.forEach(function (k) { solve(k, V / req(k), out); }); } }
+  function size(n) {
+    if (n.leaf) { return { w: 110, h: 70 }; }
+    var cs = n.c.map(size);
+    if (n.t === 'S') { return { w: cs.reduce(function (a, c) { return a + c.w; }, 0), h: Math.max.apply(null, cs.map(function (c) { return c.h; })) }; }
+    return { w: Math.max.apply(null, cs.map(function (c) { return c.w; })) + 40, h: cs.reduce(function (a, c) { return a + c.h; }, 0) };
+  }
+  var ni = 0, tree, sel = [], pending = null, eqN = 0, ngot = 0, nmax = 0, nscored = {};
+  NETS.forEach(function (N) { var cnt = 0; (function c(n) { if (!n.leaf) { cnt += n.c.length - 1; n.c.forEach(c); } })(N.tree); N.steps = cnt; nmax += cnt + 3; });
+  function draw(s, n, x, y) {
+    var z = size(n);
+    if (n.leaf) {
+      var g = S('g', {}, s);
+      S('rect', { x: x + 6, y: y - 34, width: z.w - 12, height: 62, rx: 8, class: 'hit-ring' }, g);
+      zig(g, x, y, x + z.w);
+      S('text', { x: x + z.w / 2, y: y - 16, 'text-anchor': 'middle', class: 'sch-txt', text: n.name }, g);
+      S('text', { x: x + z.w / 2, y: y + 24, 'text-anchor': 'middle', class: 'sch-val', text: ACT.eng(n.R, '\u03a9') }, g);
+      ACT.hit(g, n.name + ', ' + ACT.eng(n.R, 'ohms'), function () { toggle(n, g); }, true);
+      n.g = g; if (sel.indexOf(n) > -1) { g.setAttribute('aria-pressed', 'true'); }
+      return;
+    }
+    if (n.t === 'S') { var cx = x; n.c.forEach(function (k) { draw(s, k, cx, y); cx += size(k).w; }); return; }
+    var cz = n.c.map(size), top = y - z.h / 2, W = z.w - 40, ys = [];
+    var cy = top; n.c.forEach(function (k, i) { var yc = cy + cz[i].h / 2; ys.push(yc); draw(s, k, x + 20, yc); if (cz[i].w < W) { S('path', { d: 'M' + (x + 20 + cz[i].w) + ' ' + yc + ' H' + (x + 20 + W), class: 'sch' }, s); } cy += cz[i].h; });
+    S('path', { d: 'M' + x + ' ' + y + ' H' + (x + 20) + ' M' + (x + 20) + ' ' + ys[0] + ' V' + ys[ys.length - 1] + ' M' + (x + 20 + W) + ' ' + ys[0] + ' V' + ys[ys.length - 1] + ' M' + (x + 20 + W) + ' ' + y + ' H' + (x + z.w), class: 'sch' }, s);
+    [x + 20, x + 20 + W].forEach(function (xx) { S('circle', { cx: xx, cy: ys[0], r: 4, class: 'sch-fill' }, s); S('circle', { cx: xx, cy: ys[ys.length - 1], r: 4, class: 'sch-fill' }, s); });
+  }
+  function render() {
+    var s = $('n-svg'); s.innerHTML = '<title id="n-svg-t">Resistor network to reduce</title>';
+    var z = size(tree), Ny = z.h / 2 + 30, by = Ny + z.h / 2 + 30, W = 90 + z.w + 40;
+    s.setAttribute('viewBox', '0 0 ' + W + ' ' + (by + 30)); s.style.maxWidth = Math.min(W * 1.25, 900) + 'px';
+    var V = NETS[ni].V;
+    S('path', { d: 'M40 ' + Ny + ' H90 M' + (90 + z.w) + ' ' + Ny + ' H' + (110 + z.w) + ' V' + by + ' H40 V' + (Ny + (by - Ny) / 2 + 8) + ' M40 ' + (Ny + (by - Ny) / 2 - 8) + ' V' + Ny, class: 'sch' }, s);
+    var m = Ny + (by - Ny) / 2;
+    S('line', { x1: 24, y1: m - 8, x2: 56, y2: m - 8, class: 'sch' }, s); S('line', { x1: 32, y1: m + 8, x2: 48, y2: m + 8, class: 'sch', 'stroke-width': 6 }, s);
+    S('text', { x: 6, y: m + 34, class: 'sch-txt', text: V + ' V' }, s);
+    draw(s, tree, 90, Ny);
+  }
+  function toggle(n, g) {
+    if (pending || tree.leaf) { return; }
+    var i = sel.indexOf(n);
+    if (i > -1) { sel.splice(i, 1); g.setAttribute('aria-pressed', 'false'); } else { sel.push(n); g.setAttribute('aria-pressed', 'true'); }
+  }
+  function parentOf(n, p) { if (p.leaf) { return null; } if (p.c.indexOf(n) > -1) { return p; } for (var k = 0; k < p.c.length; k++) { var r = parentOf(n, p.c[k]); if (r) { return r; } } return null; }
+  function combine(op) {
+    if (pending) { return; }
+    if (sel.length < 2) { ACT.fb($('n-fb'), false, 'Select at least two resistors first.'); return; }
+    var par = sel.map(function (n) { return parentOf(n, tree); });
+    var names = sel.map(function (n) { return n.name; }).join(' and ');
+    if (par.some(function (p) { return p !== par[0]; })) { ACT.fb($('n-fb'), false, names + ' are not directly in series or in parallel with each other yet. Something branches off between them. Reduce the inner group first.'); return; }
+    var P = par[0];
+    if (P.t !== op) {
+      ACT.fb($('n-fb'), false, P.t === 'S' ? names + ' are in series: the same current flows through one and then the other, and nothing branches off between them. They do not share both end nodes.' : names + ' connect between the same two nodes, so they are in parallel, not series.');
+      return;
+    }
+    var val = op === 'S' ? sel.reduce(function (a, n) { return a + n.R; }, 0) : 1 / sel.reduce(function (a, n) { return a + 1 / n.R; }, 0);
+    pending = { op: op, P: P, val: val, names: names };
+    $('n-val-l').textContent = 'Equivalent resistance of ' + names + ' in ' + (op === 'S' ? 'series' : 'parallel');
+    $('n-ask').hidden = false; $('n-val').value = ''; $('n-val').removeAttribute('aria-invalid');
+    ACT.fb($('n-fb'), true, 'Yes, ' + names + ' are in ' + (op === 'S' ? 'series' : 'parallel') + '. Now calculate their equivalent resistance.', 'Right connection.');
+    $('n-val').focus();
+  }
+  $('n-ser').addEventListener('click', function () { combine('S'); });
+  $('n-par').addEventListener('click', function () { combine('P'); });
+  $('n-clear').addEventListener('click', function () { if (pending) { return; } sel = []; render(); ACT.clearFb($('n-fb')); });
+  var tries = 0;
+  $('n-ok').addEventListener('click', function () {
+    var v = ACT.parse($('n-val').value), ok = ACT.close(v, pending.val, 0.02);
+    tries++;
+    if (!ok) {
+      $('n-val').setAttribute('aria-invalid', 'true');
+      var f = pending.op === 'S' ? 'Series resistances add: ' + sel.map(function (n) { return ACT.eng(n.R, '\u03a9'); }).join(' + ') + '.' : 'Parallel: 1 \u00f7 (' + sel.map(function (n) { return '1/' + ACT.eng(n.R, '\u03a9'); }).join(' + ') + '). For two resistors you can use product over sum.';
+      ACT.fb($('n-fb'), false, tries >= 2 ? f + ' The answer is ' + ACT.eng(pending.val, '\u03a9', 4) + '. Type it in to continue.' : 'Check your math. ' + f);
+      return;
+    }
+    var key = ni + '-' + eqN;
+    if (!nscored[key]) { nscored[key] = 1; if (tries === 1) { ngot++; } ACT.score('s1', 'net', ngot, nmax); }
+    eqN++;
+    var nn = { name: 'Req' + eqN, R: pending.val, leaf: true };
+    var P = pending.P, idx = P.c.indexOf(sel[0]);
+    P.c.splice(idx, 0, nn); sel.forEach(function (n) { P.c.splice(P.c.indexOf(n), 1); });
+    var li = document.createElement('li'); li.textContent = 'Req' + eqN + ' = ' + pending.names + ' in ' + (pending.op === 'S' ? 'series' : 'parallel') + ' = ' + ACT.eng(pending.val, '\u03a9', 4); $('n-log').appendChild(li);
+    if (P.c.length === 1) { var gp = parentOf(P, tree); if (gp) { gp.c[gp.c.indexOf(P)] = P.c[0]; } else { tree = P.c[0]; } }
+    // flatten same-type nesting
+    (function flat(n) { if (n.leaf) { return; } for (var k = 0; k < n.c.length; k++) { var ch = n.c[k]; if (!ch.leaf && ch.t === n.t) { n.c.splice.apply(n.c, [k, 1].concat(ch.c)); k--; } else { flat(ch); } } })(tree);
+    sel = []; pending = null; tries = 0; $('n-ask').hidden = true;
+    render();
+    if (tree.leaf) { phase2(); } else { ACT.fb($('n-fb'), true, 'Replaced with ' + nn.name + ' = ' + ACT.eng(nn.R, '\u03a9', 4) + '. Find the next group.'); }
+  });
+  $('n-val').addEventListener('keydown', function (e) { if (e.key === 'Enter') { $('n-ok').click(); } });
+  function phase2() {
+    var N = NETS[ni], RT = req(N.tree), IT = N.V / RT, out = {}; solve(N.tree, IT, out);
+    $('n-phase1').hidden = true;
+    ACT.fb($('n-fb'), true, 'The whole network reduces to R<sub>T</sub> = ' + ACT.eng(RT, '\u03a9', 4) + '. Now work back out to the original resistors.', 'Network reduced.');
+    var h = $('n-phase2'); h.hidden = false;
+    var fields = [['Total current I<sub>T</sub>', 'A', IT], ['Total power P<sub>T</sub>', 'W', N.V * IT]];
+    N.ask.forEach(function (a) { fields.push([(a[0] === 'V' ? 'Voltage across ' : 'Current through ') + a[1], a[0] === 'V' ? 'V' : 'A', out[a[1]][a[0]]]); });
+    ACT.numDeck(h, 's1', 'back' + ni, [{ q: 'Work back out. Use R<sub>T</sub>, then the voltage across each group, then the currents in its branches.', fields: fields.map(function (f) { return { label: f[0], unit: f[1], ans: f[2] }; }),
+      solution: '<p>I<sub>T</sub> = ' + N.V + ' V \u00f7 ' + ACT.eng(RT, '\u03a9', 4) + ' = ' + ACT.eng(IT, 'A', 4) + '; P<sub>T</sub> = V \u00d7 I<sub>T</sub> = ' + ACT.eng(N.V * IT, 'W', 4) + '.</p><p>' + N.ask.map(function (a) { return (a[0] === 'V' ? 'V across ' : 'I through ') + a[1] + ' = ' + ACT.eng(out[a[1]][a[0]], a[0] === 'V' ? 'V' : 'A', 4); }).join('; ') + '.</p>',
+      done: 'Every value checks out. ' + (N.note ? 'Notice the loaded output: ' + ACT.eng(out.RL.V, 'V', 3) + ' instead of 6 V.' : '') }], { label: 'Back-out' });
+    $('n-next').hidden = false; $('n-next').textContent = ni < NETS.length - 1 ? 'Next network' : 'Start with network 1 again';
+  }
+  function load() {
+    var N = NETS[ni]; tree = clone(N.tree); sel = []; pending = null; eqN = 0; tries = 0;
+    $('n-n').textContent = 'Network ' + (ni + 1) + ' of ' + NETS.length;
+    $('n-q').textContent = 'Reduce this network to a single equivalent resistance, then work back out.' + (N.note ? ' ' + N.note : '');
+    $('n-phase1').hidden = false; $('n-phase2').hidden = true; $('n-phase2').innerHTML = ''; $('n-ask').hidden = true; $('n-log').innerHTML = ''; $('n-next').hidden = true; ACT.clearFb($('n-fb'));
+    render();
+  }
+  $('n-restart').addEventListener('click', load);
+  $('n-next').addEventListener('click', function () { ni = (ni + 1) % NETS.length; load(); $('n-q').setAttribute('tabindex', '-1'); $('n-q').focus(); });
+  ACT.score('s1', 'net', 0, nmax - NETS.length * 3 + 0);
+  // count the back-out fields within nmax: register zero scores for each network's back-out
+  NETS.forEach(function (N, k) { ACT.score('s1', 'back' + k, 0, 2 + N.ask.length); });
+  nmax = nmax - NETS.length * 3; ACT.score('s1', 'net', 0, nmax);
+  load();
+
+  /* ===== Station 2: loaded divider ===== */
+  var ds = $('d-svg');
+  (function () {
+    S('path', { d: 'M50 30 H200 V50 M200 130 V150 M200 210 V230 H50 V146 M50 114 V30 M200 140 H300 V150 M300 210 V230 H200', class: 'sch' }, ds);
+    zigV(ds, 200, 50, 130); zigV(ds, 200, 150, 210); zigV(ds, 300, 150, 210);
+    S('line', { x1: 34, y1: 114, x2: 66, y2: 114, class: 'sch' }, ds); S('line', { x1: 42, y1: 130, x2: 58, y2: 130, class: 'sch', 'stroke-width': 6 }, ds); S('path', { d: 'M50 130 V146', class: 'sch' }, ds);
+    S('text', { x: 6, y: 172, class: 'sch-txt', text: '12 V' }, ds);
+    S('text', { x: 214, y: 94, class: 'sch-txt', text: 'R1 10 k\u03a9' }, ds); S('text', { x: 214, y: 186, class: 'sch-txt', text: 'R2' }, ds); S('text', { x: 314, y: 186, class: 'sch-txt', text: 'RL' }, ds);
+    S('circle', { cx: 200, cy: 140, r: 5, class: 'sch-fill' }, ds); S('circle', { cx: 200, cy: 230, r: 5, class: 'sch-fill' }, ds);
+    S('text', { x: 130, y: 136, class: 'sch-val', text: 'V out' }, ds);
+    ds.rlt = S('text', { x: 314, y: 206, class: 'sch-val', text: '' }, ds);
+  })();
+  function zigV(s, x, y1, y2) { var Lh = y2 - y1, lead = (Lh - 48) / 2, d = 'M' + x + ' ' + y1 + ' V' + (y1 + lead); for (var k = 0; k < 6; k++) { d += ' L' + (x + (k % 2 ? -8 : 8)) + ' ' + (y1 + lead + 4 + k * 8); } d += ' L' + x + ' ' + (y2 - lead) + ' V' + y2; S('path', { d: d, class: 'sch' }, s); }
+  function dupd() {
+    var RL = Math.pow(10, 3 + (+$('d-rl').value) / 100), Rp = 1 / (1 / 10000 + 1 / RL), V = 12 * Rp / (10000 + Rp), pct = (6 - V) / 6 * 100;
+    $('d-rlo').textContent = ACT.eng(RL, '\u03a9'); ds.rlt.textContent = ACT.eng(RL, '\u03a9');
+    $('d-v').textContent = V.toFixed(2) + ' V'; $('d-pct').textContent = pct.toFixed(1) + '%';
+    var st = $('d-stat'); st.className = 'status-pill ' + (pct <= 5 ? 'good' : (pct <= 20 ? 'mid' : 'bad'));
+    st.textContent = pct <= 5 ? 'Light load: R\u2097 is at least 10 \u00d7 R2' .replace('R\u2097', 'RL') : (pct <= 20 ? 'Noticeable loading' : 'Heavy load: the output collapses');
+  }
+  $('d-rl').addEventListener('input', dupd); dupd();
+  function dv(RL) { var Rp = 1 / (1 / 10000 + 1 / RL); return 12 * Rp / (10000 + Rp); }
+  ACT.numDeck($('s2-deck'), 's2', 'div', [[10000], [100000], [1000]].map(function (c) {
+    var RL = c[0], Rp = 1 / (1 / 10000 + 1 / RL);
+    return { q: 'R1 = R2 = 10 k\u03a9 on 12 V. Calculate V<sub>out</sub> with a ' + ACT.eng(RL, '\u03a9') + ' load.', fields: [{ label: 'R2 \u2016 R<sub>L</sub>', unit: '\u03a9', ans: Rp }, { label: 'Loaded V<sub>out</sub>', unit: 'V', ans: dv(RL) }],
+      solution: '<p>R2 \u2016 R<sub>L</sub> = (10 k \u00d7 ' + ACT.eng(RL, '') + ') \u00f7 (10 k + ' + ACT.eng(RL, '') + ') = ' + ACT.eng(Rp, '\u03a9', 4) + '.</p><p>V<sub>out</sub> = 12 \u00d7 ' + ACT.eng(Rp, '\u03a9', 4) + ' \u00f7 (10 k\u03a9 + ' + ACT.eng(Rp, '\u03a9', 4) + ') = ' + dv(RL).toFixed(3) + ' V.</p>',
+      done: 'V<sub>out</sub> = ' + dv(RL).toFixed(2) + ' V, which is ' + ((6 - dv(RL)) / 6 * 100).toFixed(1) + '% below the unloaded 6 V.' };
+  }), { label: 'Load' });
+
+  /* ===== Station 3: bridge ===== */
+  var R1 = 1000, R2 = 2000, VS = 10, BR = [3300, 940, 6800], bi = 0, bgot = 0, bdone = {};
+  var bs = $('b-svg'), needle, rvt;
+  (function () {
+    S('path', { d: 'M40 40 H190 M110 40 V60 M270 40 V60 M190 40 H270 M110 140 V160 M270 140 V160 M110 240 V260 H270 V240 M40 40 V130 M40 160 V260 H110 M110 150 H150 M230 150 H270', class: 'sch' }, bs);
+    zigV(bs, 110, 60, 140); zigV(bs, 270, 60, 140); zigV(bs, 110, 160, 240); zigV(bs, 270, 160, 240);
+    S('path', { d: 'M100 230 L124 168 M118 170 L124 168 L126 175', class: 'sch-thin' }, bs);
+    S('line', { x1: 24, y1: 130, x2: 56, y2: 130, class: 'sch' }, bs); S('line', { x1: 32, y1: 146, x2: 48, y2: 146, class: 'sch', 'stroke-width': 6 }, bs); S('path', { d: 'M40 146 V160', class: 'sch' }, bs);
+    S('text', { x: 4, y: 196, class: 'sch-txt', text: '10 V' }, bs);
+    S('text', { x: 124, y: 104, class: 'sch-txt', text: 'R1 1 k\u03a9' }, bs); S('text', { x: 284, y: 104, class: 'sch-txt', text: 'R2 2 k\u03a9' }, bs);
+    rvt = S('text', { x: 124, y: 204, class: 'sch-txt', text: 'Rv' }, bs); S('text', { x: 284, y: 204, class: 'sch-txt', text: 'Rx ?' }, bs);
+    S('circle', { cx: 190, cy: 150, r: 40, fill: 'var(--card)', stroke: 'var(--text)', 'stroke-width': 3 }, bs);
+    S('path', { d: 'M162 150 A28 28 0 0 1 218 150', fill: 'none', stroke: 'var(--border-strong)', 'stroke-width': 2 }, bs);
+    S('line', { x1: 190, y1: 118, x2: 190, y2: 125, stroke: 'var(--accent)', 'stroke-width': 3 }, bs);
+    needle = S('line', { x1: 190, y1: 166, x2: 190, y2: 124, stroke: 'var(--d5)', 'stroke-width': 3, 'stroke-linecap': 'round' }, bs);
+    S('circle', { cx: 190, cy: 166, r: 4, class: 'sch-fill' }, bs);
+    S('text', { x: 190, y: 182, 'text-anchor': 'middle', class: 'sch-val', 'font-size': 11, text: 'center zero' }, bs);
+    S('circle', { cx: 110, cy: 150, r: 4, class: 'sch-fill' }, bs); S('circle', { cx: 270, cy: 150, r: 4, class: 'sch-fill' }, bs);
+  })();
+  function vg() { var Rv = +$('b-rv').value, Rx = BR[bi]; return VS * Rv / (R1 + Rv) - VS * Rx / (R2 + Rx); }
+  function bupd() {
+    var Rv = +$('b-rv').value, v = vg(), ang = Math.max(-60, Math.min(60, v * 120)) * Math.PI / 180;
+    $('b-rvo').textContent = Rv + ' \u03a9'; rvt.textContent = 'Rv ' + Rv + ' \u03a9';
+    needle.setAttribute('x2', 190 + 42 * Math.sin(ang)); needle.setAttribute('y2', 166 - 42 * Math.cos(ang));
+    $('b-vg').textContent = (v * 1000).toFixed(1) + ' mV' + (Math.abs(v) < 0.005 ? ' (balanced)' : '');
+  }
+  $('b-rv').addEventListener('input', bupd);
+  [['b-m100', -100], ['b-m10', -10], ['b-p10', 10], ['b-p100', 100]].forEach(function (b) { $(b[0]).addEventListener('click', function () { $('b-rv').value = Math.max(0, Math.min(5000, +$('b-rv').value + b[1])); bupd(); }); });
+  function bload() {
+    $('b-n').textContent = 'Unknown ' + (bi + 1) + ' of ' + BR.length; $('b-q').textContent = 'Adjust the decade box until the meter reads zero, then calculate the unknown resistor R\u2093.'.replace('R\u2093', 'Rx');
+    $('b-rv').value = 2500; $('b-ask').hidden = true; $('b-lock').hidden = false; $('b-next').hidden = true; $('b-rx').value = ''; ACT.clearFb($('b-fb')); $('b-rv').disabled = false; bupd();
+  }
+  $('b-lock').addEventListener('click', function () {
+    var v = vg();
+    if (Math.abs(v) >= 0.005) { ACT.fb($('b-fb'), false, 'The meter still reads ' + (v * 1000).toFixed(1) + ' mV. ' + (v > 0 ? 'The left side is higher: lower R\u1d65.' : 'The left side is lower: raise R\u1d65.').replace('R\u1d65', 'Rv')); return; }
+    if (!bdone[bi + 'b']) { bdone[bi + 'b'] = 1; bgot++; ACT.score('s3', 'bridge', bgot, BR.length * 2); }
+    $('b-rv').disabled = true; $('b-lock').hidden = true; $('b-ask').hidden = false;
+    ACT.fb($('b-fb'), true, 'The meter reads zero at R<sub>v</sub> = ' + $('b-rv').value + ' \u03a9. Now use the balance equation to find R<sub>x</sub>.', 'Balanced.'); $('b-rx').focus();
+  });
+  var btries = 0;
+  $('b-chk').addEventListener('click', function () {
+    var Rv = +$('b-rv').value, want = Rv * R2 / R1, v = ACT.parse($('b-rx').value), ok = ACT.close(v, want, 0.02);
+    btries++;
+    if (ok && !bdone[bi + 'c']) { bdone[bi + 'c'] = 1; if (btries <= 2) { bgot++; } ACT.score('s3', 'bridge', bgot, BR.length * 2); }
+    ACT.fb($('b-fb'), ok, ok ? 'R<sub>x</sub> = ' + Rv + ' \u00d7 2,000 \u00f7 1,000 = ' + ACT.eng(want, '\u03a9', 4) + '. The true value is ' + ACT.eng(BR[bi], '\u03a9') + '; the decade box steps limit your precision.' : 'Use R<sub>x</sub> = R<sub>v</sub> \u00d7 R2 \u00f7 R1 = ' + Rv + ' \u00d7 2,000 \u00f7 1,000.');
+    if (ok) { btries = 0; $('b-ask').hidden = true; $('b-next').hidden = false; $('b-next').textContent = bi < BR.length - 1 ? 'Next unknown' : 'Start again'; $('b-next').focus(); }
+  });
+  $('b-next').addEventListener('click', function () { if (bi < BR.length - 1) { bi++; } else { bi = 0; bgot = 0; bdone = {}; ACT.score('s3', 'bridge', 0, BR.length * 2); } bload(); });
+  ACT.score('s3', 'bridge', 0, BR.length * 2); bload();
+})();
+
+</script>
+</body>
+</html>
