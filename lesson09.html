@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson 9: Switches, Latches, and Circuit Protection | ELT101 Electricity and Electronics</title>
+<meta name="description" content="ELT101 Lesson 9: switch poles and throws, normally open and normally closed contacts, relays, the start/stop latching (seal-in) circuit, overloads and short circuits, and how fuses and circuit breakers protect wiring and equipment.">
+<script>(function(){var t='light';try{var s=localStorage.getItem('elt101-theme');if(s==='dark'||s==='light'){t=s;}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<style>
+
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#ffffff; --surface:#f3f6fb; --card:#ffffff; --header-bg:#ffffff;
+  --text:#1a2233; --heading:#10213f; --muted:#48536a;
+  --border:#d3dbe8; --border-strong:#8d98ae; --control-border:#6b7690; --input-bg:#ffffff;
+  --primary:#0047ab; --on-primary:#ffffff; --link:#0047ab;
+  --accent:#007a4d; --on-accent:#ffffff; --accent-brand:#00a86b; --accent-tint:#e7f6ee;
+  --focus:#c2410c; --dot:#c9d3e4; --footer-bg:#0d2b5c; --footer-text:#ffffff;
+  --d1:#0047ab; --d1-bg:#e7eefb; --d2:#006a43; --d2-bg:#e3f4ec; --d3:#8a4b00; --d3-bg:#fbefe0;
+  --d4:#6a3fb5; --d4-bg:#f0eafb; --d5:#b0233a; --d5-bg:#fbe8eb;
+  color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1623; --surface:#141d2d; --card:#182234; --header-bg:#111a29;
+  --text:#e8edf6; --heading:#f3f6fc; --muted:#aab5c9;
+  --border:#2e3b53; --border-strong:#7c89a3; --control-border:#8a96ad; --input-bg:#0f1623;
+  --primary:#8db8ff; --on-primary:#0f1623; --link:#9cc2ff;
+  --accent:#4fdba0; --on-accent:#0f1623; --accent-brand:#4fdba0; --accent-tint:#13302a;
+  --focus:#ffd166; --dot:#26324a; --footer-bg:#0a101b; --footer-text:#e8edf6;
+  --d1:#8db8ff; --d1-bg:#1a2a47; --d2:#5fd6a0; --d2-bg:#143328; --d3:#f2b766; --d3-bg:#34271a;
+  --d4:#c4a8ff; --d4-bg:#2a2245; --d5:#ff95a5; --d5-bg:#3a1d25;
+  color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f1623; --surface:#141d2d; --card:#182234; --header-bg:#111a29;
+  --text:#e8edf6; --heading:#f3f6fc; --muted:#aab5c9;
+  --border:#2e3b53; --border-strong:#7c89a3; --control-border:#8a96ad; --input-bg:#0f1623;
+  --primary:#8db8ff; --on-primary:#0f1623; --link:#9cc2ff;
+  --accent:#4fdba0; --on-accent:#0f1623; --accent-brand:#4fdba0; --accent-tint:#13302a;
+  --focus:#ffd166; --dot:#26324a; --footer-bg:#0a101b; --footer-text:#e8edf6;
+  --d1:#8db8ff; --d1-bg:#1a2a47; --d2:#5fd6a0; --d2-bg:#143328; --d3:#f2b766; --d3-bg:#34271a;
+  --d4:#c4a8ff; --d4-bg:#2a2245; --d5:#ff95a5; --d5-bg:#3a1d25;
+  color-scheme:dark;}
+html{scroll-padding-top:calc(5.5rem + env(safe-area-inset-top,0px));-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;font-size:1.0625rem;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--header-bg)}
+[hidden]{display:none!important}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;color:var(--heading);line-height:1.25;margin:0 0 .5em}
+h1{font-size:clamp(2rem,1.35rem + 2.6vw,3.1rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,1.25rem + 1vw,1.9rem)}
+h3{font-size:1.2rem}
+p{margin:0 0 .9em;max-width:70ch}
+a{color:var(--link);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.icon{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em}
+.wrap{max-width:76rem;margin:0 auto;padding:0 clamp(1rem,3vw,2rem)}
+.skip-link{position:absolute;left:1rem;top:-10rem;z-index:40;background:var(--primary);color:var(--on-primary);padding:.75rem 1rem;border-radius:.375rem;font-weight:700}
+.skip-link:focus{top:calc(.75rem + env(safe-area-inset-top,0px))}
+
+/* header */
+.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--header-bg);border-bottom:1px solid var(--border)}
+.header-inner{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;padding-top:.6rem;padding-bottom:.6rem}
+.code-badge{font-family:Georgia,serif;font-weight:700;font-size:1.05rem;background:var(--primary);color:var(--on-primary);padding:.3rem .65rem;border-radius:.35rem}
+.header-text{flex:1 1 16rem;min-width:0}
+.site-title{font-family:Georgia,serif;font-weight:700;font-size:1.15rem;color:var(--heading);margin:0;line-height:1.3}
+.site-meta{margin:0;font-size:.9rem;color:var(--muted)}
+.btn,.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:2.75rem;padding:.5rem 1rem;border-radius:.4rem;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none;line-height:1.2}
+.theme-toggle{background:var(--card);color:var(--text);border:2px solid var(--control-border)}
+.theme-toggle[aria-pressed="true"]{border-color:var(--primary)}
+@media (max-width:40rem),(max-height:32rem){.site-header{position:static}html{scroll-padding-top:1rem}}
+
+/* page nav */
+.page-nav{border-bottom:1px solid var(--border);background:var(--surface)}
+.page-nav ul{list-style:none;margin:0;padding:.35rem 0;display:flex;flex-wrap:wrap;gap:.15rem 1.1rem}
+.page-nav a{display:inline-block;padding:.45rem .1rem;font-weight:700;font-size:.95rem}
+
+/* hero */
+.hero{background-color:var(--surface);background-image:radial-gradient(var(--dot) 1.3px,transparent 1.6px);background-size:20px 20px;border-bottom:1px solid var(--border)}
+.hero-inner{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:2rem;align-items:center;padding-top:clamp(2rem,5vw,3.5rem);padding-bottom:clamp(2rem,5vw,3.5rem)}
+.hero-kicker{font-weight:700;color:var(--accent);margin-bottom:.35rem}
+.hero-summary{font-size:1.1rem}
+.hero-art{width:100%;height:auto;color:var(--primary)}
+.chips{list-style:none;margin:1.1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.chips li{background:var(--card);border:1px solid var(--border-strong);border-radius:999px;padding:.3rem .8rem;font-size:.92rem;font-weight:700}
+@media (max-width:52rem){.hero-inner{grid-template-columns:1fr}.hero-art{max-width:26rem}}
+
+/* sections */
+main section.block{padding:clamp(2rem,4vw,3rem) 0;border-bottom:1px solid var(--border)}
+.section-intro{color:var(--muted)}
+.section-toggle{display:inline-flex;align-items:center;gap:.6rem;background:none;border:0;padding:.2rem 0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:left;min-height:2.75rem}
+.section-toggle .chev{width:1.1em;height:1.1em}
+@media (prefers-reduced-motion:no-preference){.section-toggle .chev{transition:transform .2s ease}}
+.section-toggle[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+
+/* domain map */
+.domain-list{list-style:none;margin:0;padding:0;display:grid;gap:.85rem}
+.domain-row{display:grid;grid-template-columns:minmax(12rem,1fr) minmax(0,2fr);gap:.5rem 1.5rem;align-items:center;background:var(--card);border:1px solid var(--border);border-left:6px solid var(--dom);border-radius:.4rem;padding:.85rem 1rem}
+.domain-row h3{display:flex;align-items:center;gap:.5rem;margin:0;font-size:1.05rem;color:var(--dom)}
+.domain-range{margin:.15rem 0 0;font-size:.92rem;color:var(--muted)}
+.strip{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;margin-bottom:.45rem}
+.strip span{height:.7rem;border-radius:2px;background:var(--border)}
+.strip span.on{background:var(--dom)}
+.domain-links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.1rem 1rem;font-size:.95rem}
+.domain-links a{display:inline-block;padding:.2rem 0}
+@media (max-width:44rem){.domain-row{grid-template-columns:1fr}}
+.d1{--dom:var(--d1);--dom-bg:var(--d1-bg)}.d2{--dom:var(--d2);--dom-bg:var(--d2-bg)}.d3{--dom:var(--d3);--dom-bg:var(--d3-bg)}.d4{--dom:var(--d4);--dom-bg:var(--d4-bg)}.d5{--dom:var(--d5);--dom-bg:var(--d5-bg)}
+
+/* notice */
+.notice{background:var(--accent-tint);border:1px solid var(--accent);border-left:8px solid var(--accent);border-radius:.4rem;padding:1.25rem 1.4rem}
+.notice h2{display:flex;align-items:center;gap:.6rem;font-size:1.4rem}
+.notice ol{margin:0;padding-left:1.4rem}
+.notice li{margin:.35rem 0;max-width:70ch}
+
+/* finder */
+.finder{display:grid;gap:1rem;background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1.1rem 1.25rem}
+.field label,.field-label{display:block;font-weight:700;margin-bottom:.3rem}
+.hint{font-size:.92rem;color:var(--muted);margin:.3rem 0 0}
+input[type="search"],select,textarea{width:100%;font:inherit;color:var(--text);background:var(--input-bg);border:2px solid var(--control-border);border-radius:.4rem;padding:.55rem .7rem;min-height:2.75rem}
+.filter-group{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;border:0}
+.filter-btn{display:inline-flex;align-items:center;gap:.4rem;min-height:2.75rem;padding:.4rem .85rem;border-radius:999px;border:2px solid var(--control-border);background:var(--card);color:var(--text);font:inherit;font-size:.93rem;font-weight:700;cursor:pointer}
+.filter-btn[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.filter-btn[aria-pressed="true"]::before{content:"\2713";font-weight:700}
+.finder-foot{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center}
+.status{margin:0;font-weight:700}
+.btn-plain{background:none;border:2px solid var(--control-border);color:var(--text)}
+
+/* cards */
+.card-grid{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr))}
+.card{height:100%;display:flex;flex-direction:column;gap:.7rem;background:var(--card);border:1px solid var(--border);border-left:6px solid var(--dom);border-radius:.45rem;padding:1.1rem 1.15rem 1.2rem;scroll-margin-top:6rem}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.type-label{display:inline-flex;align-items:center;gap:.4rem;font-weight:700;font-size:.92rem;color:var(--muted)}
+.num-badge{display:inline-grid;place-items:center;min-width:2.4rem;height:2.4rem;padding:0 .4rem;border-radius:.4rem;background:var(--primary);color:var(--on-primary);font-family:Georgia,serif;font-weight:700;font-size:1.15rem}
+.card h3{margin:0;font-size:1.18rem}
+.card .subtitle{margin:-.35rem 0 0;font-style:italic;color:var(--muted)}
+.card p{margin:0}
+.domain-tag{display:inline-flex;align-items:center;gap:.35rem;align-self:flex-start;font-size:.86rem;font-weight:700;color:var(--dom);background:var(--dom-bg);border:1px solid var(--dom);border-radius:999px;padding:.12rem .6rem}
+.belongs{font-size:.93rem;color:var(--muted)}
+.mini-label{font-size:.86rem;font-weight:700;color:var(--muted);margin:0 0 .3rem!important}
+.terms,.outcome-badges{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem}
+.terms li{font-size:.86rem;background:var(--surface);border:1px solid var(--border);border-radius:.3rem;padding:.1rem .5rem}
+.ob{display:inline-block;font-size:.82rem;font-weight:700;border-radius:.3rem;padding:.08rem .45rem;border:1.5px solid var(--primary)}
+.ob-clo{color:var(--primary);background:var(--card)}
+.ob-plo{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.card-actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:.5rem;padding-top:.4rem}
+.btn-primary{background:var(--primary);color:var(--on-primary);border:2px solid var(--primary)}
+.btn-secondary{background:var(--card);color:var(--link);border:2px solid var(--control-border)}
+.btn-primary:hover,.btn-secondary:hover{text-decoration:underline}
+.empty{margin-top:1rem;font-weight:700}
+.platform{font-size:.86rem;color:var(--muted)}
+
+/* outcomes */
+.outcome-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:2rem}
+@media (max-width:56rem){.outcome-cols{grid-template-columns:1fr}}
+.outcome-list{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
+.outcome-list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.75rem;align-items:start;background:var(--card);border:1px solid var(--border);border-radius:.4rem;padding:.8rem .9rem}
+.o-badge{display:inline-grid;place-items:center;min-width:3.6rem;padding:.3rem .45rem;border-radius:.35rem;font-weight:700;font-size:.9rem;font-family:Georgia,serif}
+.o-badge.clo{border:2px solid var(--primary);color:var(--primary)}
+.o-badge.plo{background:var(--accent);color:var(--on-accent)}
+.o-text{margin:0 0 .25rem}
+.o-meta{margin:0;font-size:.92rem;color:var(--muted)}
+.o-meta a{display:inline-block;padding:.1rem 0}
+.not-targeted{opacity:1;background:var(--surface)!important}
+
+/* tables */
+.table-wrap{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;min-width:34rem;background:var(--card)}
+caption{text-align:left;font-weight:700;font-family:Georgia,serif;font-size:1.05rem;padding-bottom:.5rem;color:var(--heading)}
+th,td{border:1px solid var(--border-strong);padding:.6rem .7rem;text-align:left;vertical-align:top}
+thead th{background:var(--surface)}
+.placeholder{font-weight:700;color:var(--d5)}
+
+/* tools */
+.tool{background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1.25rem;display:grid;gap:1rem}
+.tool fieldset{border:1px solid var(--border-strong);border-radius:.4rem;padding:.6rem .9rem .8rem;margin:0}
+.tool legend{font-weight:700;padding:0 .3rem}
+.choice{display:flex;align-items:center;gap:.5rem;min-height:2.5rem}
+.choice input{width:1.25rem;height:1.25rem;accent-color:var(--primary);margin:0}
+.choice-row{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+.tool-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+textarea{min-height:16rem;line-height:1.5;font-size:.95rem;resize:vertical}
+
+/* accessibility */
+.a11y-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1.5rem}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:.45rem;padding:1.1rem 1.2rem}
+.panel ul,.panel ol{padding-left:1.25rem;margin:.3rem 0 .8rem}
+.panel li{margin:.25rem 0}
+.verify{font-weight:700;color:var(--d5)}
+
+/* footer */
+.site-footer{background:var(--footer-bg);color:var(--footer-text);padding:2rem 0}
+.site-footer a{color:var(--footer-text)}
+.site-footer p{margin:.25rem 0;max-width:none}
+.footer-grid{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;justify-content:space-between}
+.site-footer :focus-visible{outline-color:#ffd166}
+@media print{.site-header{position:static}.page-nav,.finder,.theme-toggle,.tool{display:none}}
+
+.table-wrap{position:relative}
+.nav-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.25rem 1.5rem}
+.crumbs,.nav-links{list-style:none;margin:0;padding:.35rem 0;display:flex;flex-wrap:wrap;gap:.15rem 1rem}
+.crumbs li+li::before{content:"/";margin-right:.6rem;color:var(--muted)}
+.crumbs a,.nav-links a{display:inline-block;padding:.45rem .1rem;font-weight:700;font-size:.95rem}
+.crumbs a[aria-current="page"]{color:var(--text);text-decoration:none}
+.lesson-hero .hero-inner{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.hero-badges{display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem;flex-wrap:wrap}
+.hero-badges .domain-tag{--dom:var(--d1);--dom-bg:var(--d1-bg)}
+.num-badge.big{min-width:3.2rem;height:3.2rem;font-size:1.6rem}
+.hero-sub{font-family:Georgia,serif;font-style:italic;font-size:1.2rem;color:var(--muted);margin-top:-.25rem}
+.hero-outcomes{margin-top:1rem}
+.callout{border:1px solid var(--border);border-left:8px solid var(--d5);background:var(--d5-bg);border-radius:.45rem;padding:1rem 1.25rem;margin:1.75rem 0}
+.callout h2,.callout h3{display:flex;align-items:center;gap:.5rem;font-size:1.25rem}
+.callout.tip{border-left-color:var(--primary);background:var(--d1-bg)}
+.lesson-layout{display:grid;grid-template-columns:17rem minmax(0,1fr);gap:2.5rem;align-items:start;padding-bottom:2rem}
+.roadmap{position:sticky;top:calc(5.75rem + env(safe-area-inset-top,0px));background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1rem;max-height:calc(100vh - 7rem);overflow:auto}
+.roadmap h2{font-size:1.15rem}
+.roadmap-list{margin:.5rem 0;padding-left:1.4rem}
+.roadmap-list li{margin:.15rem 0}
+.roadmap-list a{display:inline;padding:.15rem 0}
+.roadmap-list li{padding:.2rem 0}
+.rm-done{font-size:.85rem;font-weight:700;color:var(--accent)}
+progress{width:100%;height:.9rem;accent-color:var(--accent)}
+.progress-text{margin:.3rem 0 0;font-size:.9rem;font-weight:700}
+@media (max-width:64rem){.lesson-layout{grid-template-columns:minmax(0,1fr)}.roadmap{position:static;max-height:none}}
+.lesson-section{padding:2.25rem 0;border-bottom:1px solid var(--border);scroll-margin-top:6rem}
+.lesson-section h2{display:flex;align-items:center;gap:.75rem}
+.sec-num{display:inline-grid;place-items:center;flex:none;width:2.3rem;height:2.3rem;border-radius:50%;background:var(--primary);color:var(--on-primary);font-size:1.1rem}
+.lesson-section h3{margin-top:1.5rem}
+.scenario{background:var(--surface);border:1px solid var(--border);border-radius:.45rem;padding:1rem 1.2rem}
+.scenario h3{margin-top:0}
+.warmups{display:grid;gap:.6rem}
+.warmup{background:var(--card);border:1px solid var(--border-strong);border-radius:.4rem;padding:.2rem 1rem}
+.warmup summary{cursor:pointer;font-weight:700;padding:.6rem 0;min-height:2.75rem}
+.warmup p{margin:.25rem 0 .8rem}
+.objectives li{margin:.35rem 0;max-width:70ch}
+.done-row{display:flex;align-items:center;gap:.6rem;margin-top:1.5rem;padding:.6rem .9rem;background:var(--accent-tint);border:1px solid var(--accent);border-radius:.4rem;width:fit-content;max-width:100%}
+.done-row input{width:1.35rem;height:1.35rem;accent-color:var(--accent);margin:0}
+.done-row label{font-weight:700}
+.timeline{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:1.25rem;align-items:start}
+@media (max-width:48rem){.timeline{grid-template-columns:1fr}}
+.timeline-list{list-style:none;margin:0;padding:0 0 0 1rem;border-left:3px solid var(--border-strong);display:grid;gap:.35rem}
+.tl-btn{position:relative;display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;background:var(--card);color:var(--text);border:2px solid var(--border);border-radius:.4rem;padding:.4rem .7rem;font:inherit;cursor:pointer;min-height:2.75rem}
+.tl-btn::before{content:"";position:absolute;left:calc(-1rem - 9px);top:50%;width:13px;height:13px;margin-top:-6.5px;border-radius:50%;background:var(--card);border:3px solid var(--border-strong)}
+.tl-btn[aria-pressed="true"]{border-color:var(--primary);background:var(--d1-bg)}
+.tl-btn[aria-pressed="true"]::before{background:var(--primary);border-color:var(--primary)}
+.tl-btn-year{font-weight:700;font-size:.85rem;color:var(--muted)}
+.tl-btn-name{font-size:.95rem}
+.timeline-panel{position:sticky;top:7rem;background:var(--card);border:1px solid var(--border);border-top:6px solid var(--primary);border-radius:.45rem;padding:1.1rem 1.25rem}
+@media (max-width:48rem){.timeline-panel{position:static}}
+.tl-year{font-weight:700;color:var(--accent);margin-bottom:.2rem}
+.tl-unit{font-weight:700;background:var(--accent-tint);border-radius:.3rem;padding:.4rem .6rem}
+.tl-nav{display:flex;flex-wrap:wrap;gap:.5rem}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.explorer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:1.5rem;align-items:start;background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1.1rem}
+@media (max-width:48rem){.explorer{grid-template-columns:1fr}}
+.explorer fieldset,.sim fieldset,.tool-box fieldset{border:1px solid var(--border-strong);border-radius:.4rem;padding:.5rem .9rem .7rem;margin:0 0 .75rem}
+legend{font-weight:700;padding:0 .3rem}
+.choice{display:flex;align-items:center;gap:.5rem;min-height:2.5rem}
+.choice input{width:1.2rem;height:1.2rem;accent-color:var(--primary);margin:0;flex:none}
+.choice-row{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}
+.legend{list-style:none;margin:0;padding:0;font-size:.92rem}
+.legend li{display:flex;align-items:center;gap:.5rem}
+.legend svg{width:1.4rem;height:1.4rem}
+.atom-figure,.sim-figure,.res-figure,.graph-figure{margin:0}
+#atom-svg{width:100%;max-width:340px;display:block;margin:0 auto}
+.shell{fill:none;stroke:var(--border-strong);stroke-width:1.5}
+.valence-shell{stroke:var(--accent);stroke-dasharray:5 4}
+.e-inner{fill:var(--primary)}
+.e-valence{fill:var(--accent);stroke:var(--text);stroke-width:2}
+.nucleus{fill:var(--d3-bg);stroke:var(--d3);stroke-width:2}
+.nuc-sym{font:700 20px Georgia,serif;fill:var(--text)}
+.nuc-z{font:700 12px Arial,sans-serif;fill:var(--text)}
+figcaption{font-size:.95rem;margin-top:.5rem}
+.three-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem;margin:1.25rem 0}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.25rem;align-items:start;margin:1rem 0}
+.mini-card{background:var(--card);border:1px solid var(--border);border-radius:.45rem;padding:1rem 1.1rem}
+.mini-card h3{margin-top:0;font-size:1.08rem}
+.mini-card p:last-child,.mini-card ul:last-child,.mini-card ol:last-child{margin-bottom:0}
+.mini-card ul,.mini-card ol{padding-left:1.25rem}
+.mini-card li{margin:.25rem 0}
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:1.25rem;background:var(--card);border:1px solid var(--border);border-top:6px solid var(--d1);border-radius:.5rem;padding:1.1rem;margin:1rem 0 1.5rem}
+@media (max-width:52rem){.sim{grid-template-columns:1fr}}
+.sim .readouts{grid-column:1/-1}
+input[type="range"]{width:100%;min-height:2.75rem;accent-color:var(--primary)}
+output{font-weight:700;color:var(--primary)}
+#circuit-svg{width:100%;height:auto;display:block}
+.wire{fill:none;stroke:var(--text);stroke-width:3}
+.gap{fill:var(--card)}
+.part{fill:none;stroke:var(--text);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.part.hot{stroke:var(--d5);stroke-width:5}
+.meter{fill:var(--card);stroke:var(--text);stroke-width:3}
+.svg-label{font:700 18px Arial,sans-serif;fill:var(--text)}
+.svg-small{font:13px Arial,sans-serif;fill:var(--muted)}
+.electron{fill:var(--primary);stroke:var(--card);stroke-width:1.5}
+.flow-arrow{fill:var(--accent);stroke:var(--card);stroke-width:1}
+.readout-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.6rem;margin:0}
+.readout-list div{background:var(--surface);border:1px solid var(--border);border-radius:.4rem;padding:.5rem .7rem}
+.readout-list dt{font-size:.85rem;font-weight:700;color:var(--muted)}
+.readout-list dd{margin:0;font-family:Georgia,serif;font-size:1.35rem;font-weight:700}
+.rating{font-weight:700;margin:.75rem 0 .25rem;padding:.45rem .7rem;border-radius:.35rem}
+.rating.ok{background:var(--accent-tint);color:var(--text)}
+.rating.over{background:var(--d5-bg);color:var(--text);border-left:5px solid var(--d5)}
+.quantity-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem}
+.q-card{background:var(--card);border:1px solid var(--border);border-top:5px solid var(--primary);border-radius:.45rem;padding:1rem 1.1rem}
+.q-card h3{margin:0 0 .25rem}
+.q-meta{font-weight:700;font-size:.92rem;color:var(--accent);margin-bottom:.4rem}
+.q-card p{margin:0 0 .5rem}
+.axis{stroke:var(--border-strong);stroke-width:1.5}
+.dc-line{stroke:var(--primary);stroke-width:4}
+.ac-line{fill:none;stroke:var(--accent);stroke-width:4;stroke-dasharray:9 6}
+.worked{background:var(--surface);border-left:6px solid var(--primary);border-radius:.4rem;padding:1rem 1.2rem;margin:1.25rem 0}
+.worked h3{margin-top:0}
+.tool-box{background:var(--card);border:1px solid var(--border);border-top:6px solid var(--accent);border-radius:.5rem;padding:1.1rem 1.2rem;margin:1.25rem 0}
+.tool-box h3{margin-top:0}
+.conv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.9rem}
+input[type="text"]{width:100%;font:inherit;color:var(--text);background:var(--input-bg);border:2px solid var(--control-border);border-radius:.4rem;padding:.55rem .7rem;min-height:2.75rem}
+input[aria-invalid="true"]{border-color:var(--d5)}
+.error{color:var(--d5);font-weight:700;margin:.3rem 0 0}
+.conv-out,.res-out{margin-top:.9rem;background:var(--surface);border-radius:.4rem;padding:.75rem 1rem}
+.conv-out p,.res-out p{margin:.2rem 0}
+.conv-main{font-size:1.15rem}
+.inline-form{display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-end}
+.inline-form .field{flex:1 1 12rem}
+.practice-q{font-size:1.1rem}
+.feedback:empty{display:none}
+.feedback{margin-top:.75rem;border-radius:.4rem;padding:.6rem .9rem}
+.feedback p{margin:0}
+.fb-correct{background:var(--accent-tint);border-left:6px solid var(--accent)}
+.fb-wrong{background:var(--d5-bg);border-left:6px solid var(--d5)}
+.inline-fieldset{display:inline-block}
+.band-selects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.75rem;margin-bottom:.75rem}
+#res-svg,#rq-svg{width:100%;max-width:460px;display:block;margin:0 auto}
+.lead{stroke:#8a8f99;stroke-width:4;stroke-linecap:round}
+.res-body{fill:#e8d3a7;stroke:#6b5a3a;stroke-width:2}
+.band{stroke:#333;stroke-width:1}
+.answer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.5rem}
+.answer-btn{width:100%}
+.tool-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.75rem}
+.tool-actions .hint{margin:0}
+.cc-table{min-width:26rem}
+.swatch{display:inline-block;width:1.4rem;height:1.1rem;border:1px solid #333;border-radius:.2rem;margin-right:.5rem;vertical-align:-.2rem}
+.swatch.none{background:repeating-linear-gradient(45deg,transparent 0 3px,var(--border-strong) 3px 5px)}
+.scenarios{padding-left:1.4rem;display:grid;gap:.9rem}
+.scenario-item p{margin:0}
+.scenario-item .tool-actions{margin-top:.4rem}
+.esd{margin-top:1rem;border-left:6px solid var(--d4)}
+.verify{font-weight:700;color:var(--d5)}
+.flip-grid{list-style:none;margin:1rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,14rem),1fr));gap:.8rem}
+.flip-card{background:var(--card);border:2px solid var(--border-strong);border-radius:.5rem;overflow:hidden}
+.flip-card.open{border-color:var(--primary)}
+.flip{display:flex;flex-direction:column;gap:.25rem;width:100%;text-align:left;background:none;border:0;padding:.9rem 1rem;font:inherit;color:var(--text);cursor:pointer;min-height:4.5rem}
+.flip-term{font-family:Georgia,serif;font-weight:700;font-size:1.08rem}
+.flip-hint{font-size:.85rem;color:var(--link);font-weight:700;text-decoration:underline}
+.flip-def{margin:0;padding:.75rem 1rem 1rem;background:var(--d1-bg);border-top:1px solid var(--border)}
+@media (prefers-reduced-motion:no-preference){.flip-card.open .flip-def{animation:reveal .25s ease}@keyframes reveal{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+.quiz-q{border:1px solid var(--border);border-radius:.45rem;padding:.8rem 1rem 1rem;margin:0 0 1rem;background:var(--card)}
+.quiz-q legend{font-weight:700;padding:0 .3rem;max-width:100%}
+.qnum{display:inline-block;background:var(--primary);color:var(--on-primary);border-radius:.3rem;padding:0 .45rem;margin-right:.35rem;font-size:.85rem}
+.quiz-result p{font-size:1.1rem;margin-top:1rem}
+.next-steps{border-bottom:0}
+
+/* ---------- Lesson 5 additions ---------- */
+.hero-badges .domain-tag{--dom:var(--d2);--dom-bg:var(--d2-bg)}
+.sym{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.sym .fillc{fill:currentColor;stroke:none}
+.sym .thick{stroke-width:7;stroke-linecap:butt}
+.sym text{fill:currentColor;stroke:none;font:700 17px Arial,sans-serif}
+.phys{display:block;width:100%;height:auto}
+.mat{background:#e9edf2;border:1px solid #8d98ae;color:#1a2233}
+
+/* tabs */
+.tablist{display:flex;flex-wrap:wrap;gap:.4rem;border-bottom:2px solid var(--border-strong)}
+.tab{min-height:2.75rem;padding:.5rem 1rem;border:2px solid var(--control-border);border-bottom:0;border-radius:.4rem .4rem 0 0;background:var(--surface);color:var(--text);font:inherit;font-weight:700;cursor:pointer;margin-bottom:-2px}
+.tab[aria-selected="true"]{background:var(--card);border-color:var(--primary);color:var(--primary);box-shadow:inset 0 4px 0 var(--primary)}
+.tabpanel{background:var(--card);border:2px solid var(--border-strong);border-top:0;border-radius:0 0 .45rem .45rem;padding:1rem 1.1rem}
+.diagram{width:100%;height:auto;display:block;max-width:620px;margin:0 auto}
+.diagram-mat{border-radius:.4rem;padding:.5rem}
+.parts-table{min-width:30rem}
+
+/* pickers */
+.doc-pick{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.8rem}
+.pick-item{background:var(--card);border:1px solid var(--border);border-radius:.45rem;padding:.75rem 1rem}
+.pick-item p{margin:0 0 .45rem}
+.btn-row{display:flex;flex-wrap:wrap;gap:.5rem}
+
+/* component explorer */
+.comp-explorer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:1.25rem;align-items:start;background:var(--card);border:1px solid var(--border);border-top:6px solid var(--d2);border-radius:.5rem;padding:1.1rem;margin:1rem 0 1.5rem}
+@media (max-width:58rem){.comp-explorer{grid-template-columns:1fr}}
+.comp-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(7.6rem,1fr));gap:.45rem}
+.comp-btn{display:flex;flex-direction:column;align-items:center;gap:.25rem;width:100%;min-height:5rem;padding:.45rem .35rem;background:var(--surface);color:var(--text);border:2px solid var(--border);border-radius:.4rem;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;text-align:center;line-height:1.2}
+.comp-btn svg{width:4.4rem;height:2.2rem}
+.comp-btn:hover{border-color:var(--control-border)}
+.comp-btn[aria-pressed="true"]{border-color:var(--primary);background:var(--d1-bg)}
+.comp-detail h3{margin-top:0;font-size:1.35rem}
+.comp-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.75rem;margin:.5rem 0 1rem}
+.fig-box{margin:0;padding:.6rem;border-radius:.45rem;border:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between}
+.fig-box svg{width:100%;height:auto;display:block;max-height:8.5rem}
+.fig-box figcaption{margin-top:.35rem;font-size:.9rem;font-weight:700}
+.fig-sym{background:var(--surface);color:var(--text)}
+.fig-phys figcaption{color:#1a2233}
+.facts{display:grid;grid-template-columns:minmax(8.5rem,auto) minmax(0,1fr);gap:.45rem 1rem;margin:0}
+.facts dt{font-weight:700;color:var(--muted)}
+.facts dd{margin:0}
+@media (max-width:30rem){.facts{grid-template-columns:1fr}.facts dd{margin-bottom:.35rem}}
+.ref-table{min-width:46rem}
+.ref-table td svg{width:4.5rem;height:2.25rem;display:block;color:var(--text)}
+.ref-table td{font-size:.95rem}
+.contacts-row{display:flex;gap:1rem;flex-wrap:wrap}
+.contacts-row figure{margin:0;flex:1 1 6rem}
+
+/* speed round */
+.speed{background:var(--card);border:1px solid var(--border);border-top:6px solid var(--accent);border-radius:.5rem;padding:1.1rem 1.2rem;margin:1rem 0}
+.speed h3{margin-top:0}
+.speed-sym{display:grid;place-items:center;background:var(--surface);border:1px solid var(--border);border-radius:.45rem;padding:1rem;margin:.6rem 0;color:var(--text)}
+.speed-sym svg{width:min(100%,15rem);height:auto}
+.score-line{font-weight:700;margin:.5rem 0}
+
+/* designators + ground */
+.desig-rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.6rem;margin:.75rem 0}
+.desig-row{display:grid;grid-template-columns:3.6rem minmax(0,1fr);align-items:center;gap:.6rem;background:var(--card);border:1px solid var(--border);border-radius:.4rem;padding:.45rem .7rem}
+.desig-code{font-family:Georgia,serif;font-weight:700;font-size:1.25rem;color:var(--primary)}
+.row-mark{grid-column:1/-1;margin:0;font-size:.92rem;font-weight:700}
+.row-mark:empty{display:none}
+.ground-grid .mini-card svg{width:5.2rem;height:5.2rem;display:block;margin:0 auto .5rem;color:var(--text)}
+.ground-grid .mini-card h3{text-align:center}
+
+/* markings */
+.label-tag{display:inline-block;font-family:"Courier New",Courier,monospace;font-weight:700;font-size:1.15rem;background:#f4f1e6;color:#1a1a1a;border:1px solid #8a8370;border-radius:.3rem;padding:.15rem .6rem}
+.mark-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem;margin-top:1rem}
+.mark-card{background:var(--card);border:1px solid var(--border);border-radius:.45rem;padding:.9rem 1rem}
+.mark-card p{margin:.35rem 0 .6rem}
+.mark-card .choice{align-items:flex-start;min-height:2.2rem}
+.mark-card .choice input{margin-top:.2rem}
+.steps-out{margin:.4rem 0 0;padding-left:1.3rem}
+.steps-out li{margin:.2rem 0}
+
+/* polarity */
+.polar-grid .mini-card svg{width:100%;height:auto;max-height:7.5rem;display:block}
+.polar-figs{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.6rem;align-items:center}
+.polar-figs .sym-wrap{color:var(--text)}
+.polar-figs .mat{border-radius:.35rem;padding:.25rem}
+.polar-challenge{background:var(--card);border:1px solid var(--border);border-top:6px solid var(--d5);border-radius:.5rem;padding:1.1rem;margin:1.25rem 0}
+.polar-challenge h3{margin-top:0}
+#polar-svg{width:100%;max-width:560px;height:auto;display:block;margin:0 auto;color:var(--text)}
+
+/* bench */
+.bench{background:var(--card);border:1px solid var(--border);border-top:6px solid var(--d3);border-radius:.5rem;padding:1.1rem;margin:1rem 0 1.5rem}
+.bench-figure{margin:0 0 1rem}
+#bench-svg{width:100%;height:auto;display:block;border-radius:.4rem;background:#2d3643}
+.bench-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+.bench-controls fieldset{border:1px solid var(--border-strong);border-radius:.4rem;padding:.5rem .9rem .85rem;margin:0;min-width:0}
+.bench-controls select{margin-bottom:.4rem}
+.fn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 .75rem}
+.ctl-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+.btn-toggle[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.slider-label{display:flex;justify-content:space-between;gap:.5rem;font-weight:700;margin-top:.4rem}
+.bench .readout-list{margin-top:1rem}
+.bench .readout-list dd{font-size:1.15rem}
+.bench-notes{margin-top:1rem;border-left:6px solid var(--primary);background:var(--d1-bg);border-radius:.4rem;padding:.6rem .9rem}
+.bench-notes.warn{border-left-color:var(--d5);background:var(--d5-bg)}
+.bench-notes p{margin:.25rem 0}
+.tasks{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.9rem}
+.task{background:var(--surface);border:1px solid var(--border);border-radius:.45rem;padding:.8rem 1rem}
+.task h4{margin:0 0 .3rem;font-size:1.05rem}
+.task p{margin:0 0 .5rem}
+.unit-input{display:flex;align-items:center;gap:.5rem;max-width:15rem}
+.unit-input span{font-weight:700;white-space:nowrap}
+.task .inline-form{align-items:center}
+
+/* tracer */
+.tracer{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:1.25rem;align-items:start;background:var(--card);border:1px solid var(--border);border-top:6px solid var(--d2);border-radius:.5rem;padding:1.1rem;margin:1rem 0 1.5rem}
+@media (max-width:62rem){.tracer{grid-template-columns:1fr}}
+#ladder-svg{width:100%;height:auto;display:block;color:var(--text)}
+.w{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}
+.w.hot{stroke:var(--accent);stroke-width:5}
+@media (prefers-reduced-motion:no-preference){.w.hot{stroke-dasharray:10 7;animation:flow .9s linear infinite}@keyframes flow{to{stroke-dashoffset:-17}}}
+.lsym{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.lfill{fill:currentColor}
+.ltext{font:700 14px Arial,sans-serif;fill:currentColor}
+.lsmall{font:13px Arial,sans-serif;fill:var(--muted)}
+.hit{cursor:pointer}
+.hitbox{fill:transparent;stroke:none}
+.hit.sel .hitbox{fill:var(--d1-bg);stroke:var(--primary);stroke-width:2;stroke-dasharray:5 3}
+.glow{opacity:0}
+.glow.on{opacity:1}
+.coil-on{fill:var(--accent-tint)}
+.fuse-x{stroke:var(--d5);stroke-width:4;opacity:0}
+.fuse-x.on{opacity:1}
+.part-btns{display:flex;flex-wrap:wrap;gap:.35rem;list-style:none;margin:.5rem 0 0;padding:0}
+.part-btn{min-height:2.5rem;padding:.25rem .6rem;border:2px solid var(--control-border);background:var(--card);color:var(--text);border-radius:.35rem;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
+.part-btn[aria-pressed="true"]{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.info-panel{background:var(--surface);border:1px solid var(--border);border-top:5px solid var(--primary);border-radius:.45rem;padding:.9rem 1rem}
+.info-panel h4{margin:0 0 .3rem;font-size:1.1rem}
+.info-panel p{margin:.25rem 0}
+.trace-status{font-weight:700;background:var(--accent-tint);border-left:6px solid var(--accent);border-radius:.35rem;padding:.5rem .8rem;margin:.75rem 0}
+
+/* matching */
+.match-gallery{list-style:none;margin:1rem 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,9.5rem),1fr));gap:.6rem}
+.match-gallery figure{margin:0;border-radius:.4rem;padding:.35rem}
+.match-gallery figcaption{font-weight:700;text-align:center;color:#1a2233;font-family:Georgia,serif;font-size:1.1rem}
+.match-rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:.6rem}
+.match-row{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:.8rem;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:.4rem;padding:.5rem .8rem}
+.match-row svg{width:6rem;height:3rem;color:var(--text)}
+.match-row label{font-weight:700;display:block;margin-bottom:.2rem}
+
+
+/* ===== Lessons 7–15 shared widget styles (extend Lesson 5 base) ===== */
+.x-sim{align-items:start;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:1.25rem;background:var(--card);border:1px solid var(--border);border-top:6px solid var(--dom,var(--primary));border-radius:.5rem;padding:1.1rem;margin:1.25rem 0 1.5rem}
+.x-sim.stack{grid-template-columns:minmax(0,1fr)}
+.x-sim h3{margin-top:0}
+.x-sim .x-full{grid-column:1/-1}
+.x-controls{display:grid;gap:.75rem;align-content:start}
+.x-controls fieldset{border:1px solid var(--border-strong);border-radius:.4rem;padding:.5rem .9rem .7rem;margin:0}
+.x-controls legend{font-weight:700;padding:0 .3rem}
+.x-fig{background:var(--surface);border:1px solid var(--border);border-radius:.45rem;padding:.5rem;color:var(--text)}
+.x-fig svg{width:100%;height:auto;display:block}
+.x-range label{display:flex;justify-content:space-between;gap:.5rem;font-weight:700}
+.x-range output{font-family:Georgia,serif;font-weight:700;color:var(--heading)}
+.x-range input[type="range"]{min-height:2.5rem;margin:0}
+.x-seg{display:flex;flex-wrap:wrap;gap:.4rem}
+.x-seg button{min-height:2.75rem;min-width:2.75rem;padding:.4rem .8rem;border-radius:.4rem;border:2px solid var(--control-border);background:var(--card);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+.x-seg button[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.x-big{font-family:Georgia,serif;font-size:1.5rem;font-weight:700;color:var(--heading);margin:.2rem 0}
+.x-note{font-size:.95rem;color:var(--muted)}
+.x-key{display:inline-block;min-width:1.2rem;height:.6rem;border-radius:.2rem;vertical-align:middle;margin-right:.35rem}
+.x-legend{list-style:none;padding:0;margin:.4rem 0 0;display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;font-size:.92rem}
+.x-formula{font-family:Georgia,"Times New Roman",serif;font-size:1.25rem;background:var(--card);border:1px solid var(--border);border-radius:.4rem;padding:.5rem .9rem;display:inline-block;margin:.25rem 0 .75rem}
+.x-formula-row{display:flex;flex-wrap:wrap;gap:.75rem}
+.x-steps{counter-reset:st;list-style:none;padding:0;margin:1rem 0;display:grid;gap:.6rem}
+.x-steps>li{counter-increment:st;position:relative;padding:.7rem .9rem .7rem 3.4rem;background:var(--surface);border:1px solid var(--border);border-radius:.45rem}
+.x-steps>li::before{content:counter(st);position:absolute;left:.8rem;top:.65rem;width:1.9rem;height:1.9rem;border-radius:50%;display:grid;place-items:center;background:var(--dom,var(--primary));color:var(--card);font-weight:700;font-family:Georgia,serif}
+.x-steps h3,.x-steps h4{margin:0 0 .2rem;font-size:1.05rem}
+.x-steps p{margin:0}
+/* drills */
+.drill{background:var(--surface);border:1px solid var(--border);border-left:6px solid var(--dom,var(--primary));border-radius:.45rem;padding:1rem 1.1rem;margin:1rem 0}
+.drill h3,.drill h4{margin-top:0}
+.drill .d-q{font-size:1.08rem;margin-bottom:.6rem}
+.drill .unit-input input{max-width:10rem}
+.drill .d-score{font-weight:700;color:var(--muted);margin:.5rem 0 0}
+.drill .d-work{background:var(--card);border:1px dashed var(--border-strong);border-radius:.4rem;padding:.6rem .9rem;margin-top:.6rem}
+.drill .d-work p{margin:.2rem 0}
+/* sorter */
+.sort-list{list-style:none;padding:0;margin:.75rem 0;display:grid;gap:.5rem}
+.sort-list li{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(10rem,1fr);gap:.6rem;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:.4rem;padding:.5rem .7rem}
+.sort-list li select{margin:0}
+.sort-list li .row-mark{grid-column:1/-1;font-weight:700;font-size:.95rem}
+.sort-list li.ok{border-color:var(--accent);box-shadow:inset 5px 0 0 var(--accent)}
+.sort-list li.bad{border-color:var(--d5);box-shadow:inset 5px 0 0 var(--d5)}
+@media (max-width:40rem){.sort-list li{grid-template-columns:1fr}}
+/* orderer */
+.order-list{list-style:none;padding:0;margin:.75rem 0;display:grid;gap:.45rem}
+.order-list li{display:flex;align-items:center;gap:.5rem;background:var(--card);border:1px solid var(--border);border-radius:.4rem;padding:.4rem .6rem}
+.order-list .o-pos{font-family:Georgia,serif;font-weight:700;min-width:1.6rem;text-align:center}
+.order-list .o-txt{flex:1}
+.order-list button{min-width:2.75rem;min-height:2.75rem;border-radius:.4rem;border:2px solid var(--control-border);background:var(--card);color:var(--text);font-weight:700;cursor:pointer}
+.order-list li.ok{box-shadow:inset 5px 0 0 var(--accent)}
+.order-list li.bad{box-shadow:inset 5px 0 0 var(--d5)}
+/* generic svg classes */
+.sv-wire{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.sv-grid{fill:none;stroke:var(--border);stroke-width:1}
+.sv-axis{fill:none;stroke:var(--border-strong);stroke-width:1.5}
+.sv-a{fill:none;stroke:var(--primary);stroke-width:3}
+.sv-b{fill:none;stroke:var(--d3);stroke-width:3}
+.sv-c{fill:none;stroke:var(--accent);stroke-width:3}
+.sv-d{fill:none;stroke:var(--d5);stroke-width:3}
+.sv-t{font:13px Arial,sans-serif;fill:var(--text)}
+.sv-tb{font:700 14px Arial,sans-serif;fill:var(--text)}
+.sv-m{font:12px Arial,sans-serif;fill:var(--muted)}
+.sv-dash{stroke-dasharray:5 5}
+/* oscilloscope */
+.scope{background:#0b1a12;border-radius:.5rem;padding:.6rem;border:3px solid #39424e}
+.scope svg{display:block;width:100%;height:auto}
+.scope .g{stroke:#2a5a3d;stroke-width:1}
+.scope .g2{stroke:#3d7d55;stroke-width:1.5}
+.scope .tr{fill:none;stroke:#7dff9e;stroke-width:2.5}
+.scope .tr2{fill:none;stroke:#ffd166;stroke-width:2.5}
+.scope .tl{fill:#d9ffe4;font:13px Arial,sans-serif}
+.scope .trig{fill:#ffb347}
+/* breadboard */
+.bb-wrap{overflow-x:auto}
+.bb svg{min-width:640px}
+.bb .hole{fill:#3d4450;stroke:none;cursor:pointer}
+.bb .hole.hl{fill:#00a86b}
+.bb .hole.sel{fill:#ff8a00}
+.bb .hit{fill:transparent;cursor:pointer}
+.bb .board{fill:#f4f1ea;stroke:#b5ad9c}
+.bb .trench{fill:#ddd7c9}
+.bb .lbl{font:11px Arial,sans-serif;fill:#4a4a4a}
+.bb .rail-r{stroke:#c62828;stroke-width:2}
+.bb .rail-b{stroke:#1565c0;stroke-width:2}
+.bb-hole-btn:focus-visible{outline:3px solid var(--focus)}
+/* led glow */
+.glow-on{filter:drop-shadow(0 0 6px #ff5252)}
+/* clickable hotspots */
+.hotspot{cursor:pointer}
+.hotspot:focus{outline:none}
+.hotspot:focus-visible rect,.hotspot:focus-visible circle{stroke:var(--focus);stroke-width:4}
+.hs-ring{fill:transparent;stroke:transparent;stroke-width:3}
+.hotspot.found .hs-ring{stroke:var(--accent);stroke-width:4}
+.hotspot.miss .hs-ring{stroke:var(--d5)}
+/* meter display */
+.dmm{display:inline-block;background:#1d232c;color:#b9ffcf;font-family:"Courier New",monospace;font-size:1.6rem;font-weight:700;padding:.35rem .9rem;border-radius:.35rem;border:3px solid #ffb300;min-width:9rem;text-align:right}
+.x-pill{display:inline-block;border-radius:999px;padding:.1rem .65rem;font-size:.88rem;font-weight:700;border:1px solid var(--border-strong);background:var(--card)}
+.x-pill.on{background:var(--accent-tint);border-color:var(--accent);color:var(--text)}
+.x-pill.off{background:var(--surface)}
+.x-pill.trip{background:var(--d5-bg);border-color:var(--d5)}
+.press-btn{min-height:3rem;min-width:7rem;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;border:3px solid #333;color:#fff}
+.press-btn.green{background:#1b7f3b}
+.press-btn.red{background:#b71c1c}
+.press-btn[aria-pressed="true"]{transform:translateY(2px);box-shadow:inset 0 3px 6px rgba(0,0,0,.45)}
+.log-out{white-space:pre-wrap;font-family:"Courier New",monospace;font-size:.95rem;background:var(--surface);border:1px solid var(--border);border-radius:.4rem;padding:.75rem;margin-top:.6rem}
+.cmp-table td,.cmp-table th{padding:.45rem .6rem;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+.cmp-table{border-collapse:collapse;width:100%;min-width:34rem}
+.cmp-table caption{text-align:left;font-weight:700;margin-bottom:.4rem}
+.cmp-table th{background:var(--surface)}
+.cmp-table td.meas-bad{background:var(--d5-bg);font-weight:700}
+.cmp-table td.meas-ok{background:var(--accent-tint)}
+@media (max-width:52rem){.x-sim{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.x-anim{animation:none!important;transition:none!important}}
+.x-tasks{list-style:none;padding:0;margin:.3rem 0 0;display:grid;gap:.35rem}
+.x-tasks li{background:var(--surface);border:1px solid var(--border);border-radius:.35rem;padding:.35rem .6rem}
+.dmm{width:fit-content;max-width:100%}
+
+</style>
+</head>
+<body class="d3">
+<a class="skip-link" href="#main">Skip to main content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="i-lesson" viewBox="0 0 24 24"><path d="M3 5.5C3 4.7 3.7 4 4.5 4H10c1.1 0 2 .9 2 2v14c0-1.1-.9-2-2-2H3zM21 5.5c0-.8-.7-1.5-1.5-1.5H14c-1.1 0-2 .9-2 2v14c0-1.1.9-2 2-2h7z"/></symbol>
+<symbol id="i-activity" viewBox="0 0 24 24"><path d="M4 20l4.5-1L19 8.5 15.5 5 5 15.5zM13.5 7l3.5 3.5"/></symbol>
+<symbol id="i-lab" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6.5L4.6 18.4A1.8 1.8 0 0 0 6.2 21h11.6a1.8 1.8 0 0 0 1.6-2.6L14 9.5V3M7.2 15h9.6"/></symbol>
+<symbol id="i-d1" viewBox="0 0 24 24"><path d="M3 8h15v8H3zM18 11h2.5v2H18M6.5 10.5v3M5 12h3M12 12h3"/></symbol>
+<symbol id="i-d2" viewBox="0 0 24 24"><path d="M1.5 12h4l1.6-4 2.6 8 2.6-8 2.6 8 1.6-4h4"/></symbol>
+<symbol id="i-d3" viewBox="0 0 24 24"><path d="M2 12c1.7-6 3.3-6 5 0s3.3 6 5 0 3.3-6 5 0 3.3 6 5 0"/></symbol>
+<symbol id="i-d4" viewBox="0 0 24 24"><path d="M2 12h8M10 5.5v13M14 5.5v13M14 12h8"/></symbol>
+<symbol id="i-d5" viewBox="0 0 24 24"><path d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.3 15.3 21 21M8 10.5h5"/></symbol>
+<symbol id="i-theme" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-start" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19zM10 8l6 4-6 4z"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4.5M12 17.2v.3"/></symbol>
+</svg>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <span class="code-badge" aria-hidden="true">ELT101</span>
+    <div class="header-text">
+      <p class="site-title"><span class="sr-only">ELT101 </span>Lesson 9: Switches, Latches, and Circuit Protection</p>
+      <p class="site-meta">Electricity and Electronics, section 170, spring 2027</p>
+    </div>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-theme"/></svg>Dark theme</button>
+  </div>
+</header>
+
+<nav class="page-nav" aria-label="Course">
+  <div class="wrap nav-row">
+    <ol class="crumbs">
+      <li><a href="index.html">Course home</a></li>
+      <li><a href="index.html#lessons">Lessons</a></li>
+      <li><a href="lesson09.html" aria-current="page">Lesson 9</a></li>
+    </ol>
+    <ul class="nav-links">
+      <li><a href="lesson10.html">Next: Lesson 10</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+  <section class="hero lesson-hero" aria-labelledby="page-title">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="hero-badges">
+          <span class="num-badge big" aria-hidden="true">9</span>
+          <p class="domain-tag d3"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d3"/></svg><span class="sr-only">Content domain: </span>AC signals, control, and magnetism</p>
+        </div>
+        <h1 id="page-title"><span class="sr-only">Lesson 9: </span>Switches, Latches, and Circuit Protection</h1>
+        <p class="hero-sub">Controlling and protecting circuits</p>
+        <p class="hero-summary">Every machine you maintain is started, stopped, and protected by the circuits in this lesson. You compare switches by poles and throws, read normally open and normally closed contacts, run a relay latching circuit with real start and stop buttons, and explore how fuses and circuit breakers respond to overloads and short circuits.</p>
+        <h2 class="sr-only">Lesson facts</h2>
+        <ul class="chips">
+          <li>8 sections</li><li>7 learning objectives</li><li>8 interactive tools</li><li>10-question self-check</li>
+        </ul>
+        <div class="hero-outcomes">
+          <p class="mini-label" id="hero-out">Outcomes this lesson supports</p>
+          <ul class="outcome-badges" aria-labelledby="hero-out">
+            <li><span class="ob ob-clo"><span aria-hidden="true">CLO 2</span><span class="sr-only">Common Learning Outcome 2, Critical Thinking</span></span></li><li><span class="ob ob-plo"><span aria-hidden="true">PLO 9</span><span class="sr-only">Program Learning Outcome 9</span></span></li><li><span class="ob ob-plo"><span aria-hidden="true">PLO 10</span><span class="sr-only">Program Learning Outcome 10</span></span></li>
+          </ul>
+        </div>
+      </div>
+      <svg class="hero-art" viewBox="0 0 400 290" aria-hidden="true" focusable="false" style="color:var(--text)">
+  <path d="M30 20V250M370 20V250" stroke="currentColor" stroke-width="4"/>
+  <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+    <path d="M30 80H70M110 80H140M180 80H210M250 80H285M315 80H370"/>
+    <circle cx="74" cy="80" r="4"/><circle cx="106" cy="80" r="4"/><path d="M66 86H114M90 86V100"/>
+    <circle cx="144" cy="80" r="4"/><circle cx="176" cy="80" r="4"/><path d="M136 68H184M160 68V54"/>
+    <path d="M195 80V140H210M250 140H265V80"/><path d="M210 128V152M250 128V152M210 140H210"/>
+    <path d="M30 200H190M190 188V212M230 188V212M230 200H285M315 200H370"/>
+  </g>
+  <circle cx="300" cy="80" r="15" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="3"/><text x="300" y="85" font-family="Arial" font-weight="700" font-size="13" text-anchor="middle" fill="currentColor">CR</text>
+  <circle cx="300" cy="200" r="15" fill="#ffe08a" stroke="#b8860b" stroke-width="3"/><text x="300" y="205" font-family="Arial" font-weight="700" font-size="13" text-anchor="middle" fill="#222">M</text>
+  <text x="90" y="125" font-family="Arial" font-size="13" text-anchor="middle" fill="currentColor">STOP</text><text x="160" y="46" font-family="Arial" font-size="13" text-anchor="middle" fill="currentColor">START</text>
+  <text x="230" y="172" font-family="Arial" font-size="13" text-anchor="middle" fill="currentColor">CR-1</text><text x="210" y="232" font-family="Arial" font-size="13" text-anchor="middle" fill="currentColor">CR-2</text>
+  <text x="200" y="282" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="currentColor">Start · Seal in · Stop · Protect</text>
+</svg>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <aside class="callout safety-first" aria-labelledby="sf-title">
+      <h2 id="sf-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-warn"/></svg>Safety comes first</h2>
+      <p>Control panels hold both 120 volt control power and higher-voltage motor power. Before you touch wiring, replace a fuse, or reset a breaker in a panel, follow your site’s lockout/tagout procedure and verify zero energy with a meter you have just proven on a known source. A blown fuse or tripped breaker is a symptom: find the cause before you restore power. Never replace a fuse with a larger rating or bypass a protective device.</p>
+    </aside>
+
+    <div class="lesson-layout">
+      <nav class="roadmap" aria-labelledby="roadmap-title">
+        <h2 id="roadmap-title">Lesson roadmap</h2>
+        <div class="progress-wrap">
+          <label for="lesson-progress" class="mini-label">Your progress</label>
+          <progress id="lesson-progress" max="8" value="0"></progress>
+          <p class="progress-text" id="progress-text" role="status" aria-live="polite">0 of 8 sections marked done.</p>
+        </div>
+        <ol class="roadmap-list" id="roadmap-list">
+<li><a href="#start">Why this matters and objectives</a> <span class="rm-done" id="rm-start" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#poles">Poles and throws</a> <span class="rm-done" id="rm-poles" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#nonc">Normally open and normally closed</a> <span class="rm-done" id="rm-nonc" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#latch">The latching (seal-in) circuit</a> <span class="rm-done" id="rm-latch" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#overcurrent">Overloads and short circuits</a> <span class="rm-done" id="rm-overcurrent" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#devices">Fuses and circuit breakers</a> <span class="rm-done" id="rm-devices" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#glossary">Key terms</a> <span class="rm-done" id="rm-glossary" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#quiz">Check your understanding</a> <span class="rm-done" id="rm-quiz" hidden><span aria-hidden="true">✓</span> done</span></li>
+        </ol>
+        <p class="hint">Check off each section when you finish it. Your progress is saved in this browser only.</p>
+      </nav>
+
+      <div class="lesson-content">
+
+        <!-- 1 -->
+        <section class="lesson-section" id="start" aria-labelledby="start-title">
+          <h2 id="start-title"><span class="sec-num" aria-hidden="true">1</span>Why this matters and what you will learn</h2>
+          
+<div class="scenario">
+  <h3>On the job</h3>
+  <p>An operator calls: “The conveyor starts when I push START, but stops the moment I let go.” You open the print and see the classic three-wire start/stop circuit. Within minutes you suspect the seal-in contact, check it with your meter, and find a loose wire on the auxiliary contact block. Knowing exactly how a latch works turned a confusing complaint into a quick fix. Later that shift, a fuse on another line blows twice in a row; this time the job is to find out <em>why</em>, not just to replace it.</p>
+</div>
+<h3>Warm-up: what you already know</h3>
+<p>Think about each question, then reveal a short answer.</p>
+<div class="warmups">
+<details class="warmup"><summary>A doorbell rings only while you hold the button. A light switch stays where you put it. What is the difference?</summary><p>The doorbell button is momentary: it returns when released. The light switch is maintained: it stays in position. Start/stop circuits use momentary buttons and make the circuit remember with a relay.</p></details>
+<details class="warmup"><summary>In Lesson 5 you met the relay. What two parts does it have?</summary><p>A coil and one or more sets of contacts. Current in the coil moves the contacts. That lets a small control current switch a larger load, and lets a relay’s own contact keep its coil energized.</p></details>
+<details class="warmup"><summary>What does a fuse protect: the load, the wire, or both?</summary><p>Mainly the wiring, and through it the equipment and the building. A fuse is sized so that the wire never carries more current than it can handle without overheating.</p></details>
+</div>
+<h3 id="objectives">Learning objectives</h3>
+<p>By the end of this lesson, you will be able to:</p>
+<ol class="objectives">
+  <li>Compare switches by their number of poles and throws, and choose SPST, SPDT, DPST, or DPDT for a task.</li>
+  <li>Distinguish normally open and normally closed contacts, and predict their state at rest and when actuated.</li>
+  <li>Explain how a relay’s coil operates its contacts and isolates the control circuit from the load.</li>
+  <li>Trace the operation of a start/stop latching (seal-in) circuit and predict its response to faults and power loss.</li>
+  <li>Distinguish overloads from short circuits and calculate whether a load will exceed a protective device’s rating.</li>
+  <li>Explain how fuses and thermal-magnetic circuit breakers respond to overcurrent, and why time-delay devices are used with motors.</li>
+  <li>Apply safe practices when replacing fuses and resetting breakers.</li>
+</ol>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-start" data-sec="start"><label for="done-start">I finished this section<span class="sr-only">: Why this matters and objectives</span></label></div>
+        </section>
+
+        <!-- 2 -->
+        <section class="lesson-section" id="poles" aria-labelledby="poles-title">
+          <h2 id="poles-title"><span class="sec-num" aria-hidden="true">2</span>Poles and throws</h2>
+          
+<p>Switches are described by two numbers. A <strong>pole</strong> is a separate circuit the switch controls; each pole has its own common terminal. A <strong>throw</strong> is a position the pole can connect to. All poles in one switch move together, linked mechanically.</p>
+<div class="tool-grid">
+  <div class="mini-card"><h3>SPST</h3><p>Single pole, single throw. Simple on/off for one circuit.</p></div>
+  <div class="mini-card"><h3>SPDT</h3><p>Single pole, double throw. One common switches between two outputs. Used in three-way lighting and selectors.</p></div>
+  <div class="mini-card"><h3>DPST</h3><p>Double pole, single throw. Two circuits on and off together, such as both hot legs of a 240 V load.</p></div>
+  <div class="mini-card"><h3>DPDT</h3><p>Double pole, double throw. Two circuits each switch between two outputs; wired in a cross pattern, it reverses a DC motor.</p></div>
+</div>
+<div class="x-sim">
+  <div class="x-fig"><svg id="pt-svg" viewBox="0 0 420 260" role="img" aria-labelledby="pt-t" style="color:var(--text)"><title id="pt-t">Switch symbol.</title></svg></div>
+  <div class="x-controls">
+    <h3>Switch explorer</h3>
+    <div class="x-seg" id="pt-type" role="group" aria-label="Switch type"><button type="button" data-v="SPST" aria-pressed="true">SPST</button><button type="button" data-v="SPDT" aria-pressed="false">SPDT</button><button type="button" data-v="DPST" aria-pressed="false">DPST</button><button type="button" data-v="DPDT" aria-pressed="false">DPDT</button></div>
+    <button type="button" class="btn btn-primary" id="pt-flip">Flip the switch</button>
+    <p class="status" id="pt-out" role="status" aria-live="polite"></p>
+  </div>
+</div>
+<h3>Which switch does the job?</h3>
+<div id="sort-pt"></div>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-poles" data-sec="poles"><label for="done-poles">I finished this section<span class="sr-only">: Poles and throws</span></label></div>
+        </section>
+
+        <!-- 3 -->
+        <section class="lesson-section" id="nonc" aria-labelledby="nonc-title">
+          <h2 id="nonc-title"><span class="sec-num" aria-hidden="true">3</span>Normally open (NO) and normally closed (NC) contacts</h2>
+          
+<p>“Normal” means the contact’s state <strong>at rest</strong>: a button not pressed, a relay coil not energized, a limit switch not touched. That is how the contacts are always drawn on a schematic.</p>
+<div class="two-col">
+  <div class="mini-card"><h3>Normally open (NO)</h3><p>Open at rest, closes when actuated. START buttons are NO: pressing one makes a path.</p></div>
+  <div class="mini-card"><h3>Normally closed (NC)</h3><p>Closed at rest, opens when actuated. STOP and emergency-stop buttons are NC, so a broken wire also stops the machine. That is called fail-safe wiring.</p></div>
+</div>
+<div class="x-sim">
+  <div class="x-fig"><svg id="no-svg" viewBox="0 0 420 240" role="img" aria-labelledby="no-t" style="color:var(--text)"><title id="no-t">Pushbutton with one NO and one NC contact, each feeding a lamp.</title></svg></div>
+  <div class="x-controls">
+    <h3>Press and hold</h3>
+    <p>Hold the button with the mouse, a finger, or the space bar. Press Enter for a short tap.</p>
+    <button type="button" class="press-btn green" id="no-pb" aria-pressed="false">PUSH</button>
+    <p class="status" id="no-out" role="status" aria-live="polite"></p>
+  </div>
+</div>
+<h3>Classify each device</h3>
+<div id="sort-nonc"></div>
+<aside class="callout tip"><h3>Watch for “held” contacts</h3><p>Some switches sit actuated during normal operation. A door-closed limit switch is pressed whenever the guard is shut, so its NO contact is <strong>closed</strong> while the machine runs. Prints often mark these “held open” or “held closed.” Read the notes before you assume.</p></aside>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-nonc" data-sec="nonc"><label for="done-nonc">I finished this section<span class="sr-only">: Normally open and normally closed</span></label></div>
+        </section>
+
+        <!-- 4 -->
+        <section class="lesson-section" id="latch" aria-labelledby="latch-title">
+          <h2 id="latch-title"><span class="sec-num" aria-hidden="true">4</span>Relays and the latching (seal-in) circuit</h2>
+          
+<p>A <strong>relay</strong> is a switch worked by an electromagnet. Current in the <strong>coil</strong> pulls an armature that moves its contacts. The coil circuit and contact circuits are electrically separate, so a 24 V or 120 V control signal can switch a larger load. A heavy-duty relay for motors is called a <strong>contactor</strong>; add an overload relay and it becomes a motor starter.</p>
+<p>START is a momentary button, so how does the machine keep running after you let go? A <strong>seal-in contact</strong>: a normally open contact of the control relay (CR-1) wired in parallel with START. Once CR energizes, CR-1 closes and holds the coil on by itself. Pressing STOP breaks the path and the latch drops out. This is called <strong>three-wire control</strong>.</p>
+<div class="x-sim stack">
+  <div class="x-fig"><svg id="lt-svg" viewBox="0 0 560 340" role="img" aria-labelledby="lt-t" style="color:var(--text)"><title id="lt-t">Ladder diagram of a start/stop latching circuit.</title></svg></div>
+  <div class="two-col">
+    <div>
+      <p class="hint">Hold a button with the mouse or a finger, or focus it and hold the space bar. Enter gives a short tap.</p>
+      <div class="btn-row"><button type="button" class="press-btn green" id="lt-start" aria-pressed="false">START</button><button type="button" class="press-btn red" id="lt-stop" aria-pressed="false">STOP</button></div>
+      <div class="tool-actions"><button type="button" class="btn btn-secondary" id="lt-out">Simulate a power outage</button><button type="button" class="btn btn-secondary" id="lt-clr">Clear log</button></div>
+      <p>CR coil: <span class="x-pill off" id="lt-cr">off</span> Motor M: <span class="x-pill off" id="lt-m">stopped</span> STOPPED light: <span class="x-pill on" id="lt-sl">on</span></p>
+    </div>
+    <div class="x-controls">
+      <div class="field"><label for="lt-fault">Wiring condition</label><select id="lt-fault"><option value="ok">Wired correctly</option><option value="noseal">Seal-in wire CR-1 loose (open)</option><option value="stopno">STOP button wired to its NO contact</option><option value="sealshort">CR-1 welded closed</option></select></div>
+      <p class="mini-label" id="lt-log-h">Event log</p><ol class="log-out" id="lt-log" aria-labelledby="lt-log-h" aria-live="polite" style="padding-left:2rem;min-height:3rem"></ol>
+    </div>
+  </div>
+</div>
+<h3>Predict, then test</h3>
+<div id="mc-latch"></div>
+<aside class="callout tip"><h3>Why three-wire control is safer</h3><p>If power fails, the relay drops out and the seal-in contact opens. When power returns, the machine stays off until someone presses START. A two-wire control (a maintained switch) would restart on its own, which could surprise someone working on it. This is called low-voltage protection.</p></aside>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-latch" data-sec="latch"><label for="done-latch">I finished this section<span class="sr-only">: The latching (seal-in) circuit</span></label></div>
+        </section>
+
+        <!-- 5 -->
+        <section class="lesson-section" id="overcurrent" aria-labelledby="overcurrent-title">
+          <h2 id="overcurrent-title"><span class="sec-num" aria-hidden="true">5</span>Overcurrent: overloads and short circuits</h2>
+          
+<p><strong>Overcurrent</strong> is any current above what the wiring or equipment is rated for. It comes in two kinds, and protective devices must handle both.</p>
+<div class="two-col">
+  <div class="mini-card"><h3>Overload</h3><p>A modest excess, perhaps 1.2 to 6 times normal, flowing in the normal path. Causes: a jammed conveyor, a motor straining, too many loads on one circuit. The danger is slow heating that damages insulation. Protection can wait a little, so brief motor starting surges don’t cause nuisance trips.</p></div>
+  <div class="mini-card"><h3>Short circuit</h3><p>A low-resistance path that bypasses the load, such as touching conductors or a failed component. Current can be hundreds or thousands of times normal, limited only by the source and wiring. Protection must open in a fraction of a cycle.</p></div>
+</div>
+<div class="x-sim">
+  <div class="x-fig"><svg id="oc-svg" viewBox="0 0 420 220" role="img" aria-labelledby="oc-t" style="color:var(--text)"><title id="oc-t">Circuit with a 120 volt source, a 15 ampere fuse, and adjustable loads.</title></svg></div>
+  <div class="x-controls">
+    <h3>Load the circuit</h3>
+    <p>A 120 V branch circuit is protected by a 15 A device. Add loads and watch the current.</p>
+    <fieldset><legend>Loads switched on</legend>
+      <div class="choice"><input type="checkbox" id="oc-l1" checked><label for="oc-l1">Work light, 300 W</label></div>
+      <div class="choice"><input type="checkbox" id="oc-l2"><label for="oc-l2">Heater, 1,200 W</label></div>
+      <div class="choice"><input type="checkbox" id="oc-l3"><label for="oc-l3">Air compressor, 960 W</label></div>
+      <div class="choice"><input type="checkbox" id="oc-sh"><label for="oc-sh">Damaged cord: 0.05 Ω short</label></div>
+    </fieldset>
+    <dl class="readout-list" id="oc-ro"></dl>
+    <p class="status" id="oc-out" role="status" aria-live="polite"></p>
+  </div>
+</div>
+<p class="x-note">The short-circuit current shown ignores the source and wiring resistance, which limit it in practice. It is still enormous, which is why protective devices also carry an interrupting rating.</p>
+<div id="drill-oc"></div>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-overcurrent" data-sec="overcurrent"><label for="done-overcurrent">I finished this section<span class="sr-only">: Overloads and short circuits</span></label></div>
+        </section>
+
+        <!-- 6 -->
+        <section class="lesson-section" id="devices" aria-labelledby="devices-title">
+          <h2 id="devices-title"><span class="sec-num" aria-hidden="true">6</span>Fuses and circuit breakers</h2>
+          
+<div class="tablist" role="tablist" aria-label="Protective devices">
+  <button type="button" class="tab" role="tab" id="tab-fuse" aria-selected="true" aria-controls="panel-fuse">Fuses</button>
+  <button type="button" class="tab" role="tab" id="tab-cb" aria-selected="false" aria-controls="panel-cb" tabindex="-1">Circuit breakers</button>
+  <button type="button" class="tab" role="tab" id="tab-rate" aria-selected="false" aria-controls="panel-rate" tabindex="-1">Ratings</button>
+</div>
+<div class="tabpanel" role="tabpanel" id="panel-fuse" aria-labelledby="tab-fuse" tabindex="0">
+  <p>A <strong>fuse</strong> contains a metal link that heats with current and melts when the current is too high, opening the circuit. It is one-time: once it opens, you replace it.</p>
+  <ul><li><strong>Fast-acting</strong> fuses open quickly on any overcurrent. They protect electronics and circuits with no starting surge.</li>
+  <li><strong>Time-delay</strong> (dual-element) fuses carry a brief surge, such as a motor’s starting current, but still open fast on a short circuit.</li>
+  <li>Replace a fuse only with the same type, current rating, and voltage rating, after finding the cause.</li></ul>
+</div>
+<div class="tabpanel" role="tabpanel" id="panel-cb" aria-labelledby="tab-cb" tabindex="0" hidden>
+  <p>A <strong>circuit breaker</strong> is a resettable switch that opens automatically. Most are <strong>thermal-magnetic</strong>:</p>
+  <ul><li>A <strong>bimetal strip</strong> bends as it heats, tripping the breaker on a sustained <strong>overload</strong>. The bigger the overload, the faster it trips.</li>
+  <li>A <strong>magnetic coil</strong> trips the breaker almost instantly when a large current, like a <strong>short circuit</strong>, passes through.</li>
+  <li>The handle moves to a center or “tripped” position. Push it fully off, then on, to reset, after you have found the cause.</li></ul>
+</div>
+<div class="tabpanel" role="tabpanel" id="panel-rate" aria-labelledby="tab-rate" tabindex="0" hidden>
+  <ul><li><strong>Current rating</strong>: the current it carries continuously without opening. Size it to protect the wire.</li>
+  <li><strong>Voltage rating</strong>: the highest voltage it can safely interrupt. It must be at least the circuit voltage.</li>
+  <li><strong>Interrupting rating</strong>: the highest fault current it can safely open without exploding, often 10,000 A or more. It must be at least the available fault current.</li></ul>
+</div>
+<div class="x-sim">
+  <div class="x-fig"><svg id="tc-svg" viewBox="0 0 440 300" role="img" aria-labelledby="tc-t"><title id="tc-t">Illustrative time-current curves.</title></svg><ul class="x-legend"><li><span class="x-key" style="background:var(--d5)"></span>Fast-acting fuse (solid)</li><li><span class="x-key" style="background:var(--primary)"></span>Time-delay fuse (dashed)</li><li><span class="x-key" style="background:var(--accent)"></span>Breaker (dotted)</li></ul></div>
+  <div class="x-controls">
+    <h3>Time-current explorer</h3>
+    <p class="x-note">Illustrative curves for teaching. Real devices publish their own curves; always use the manufacturer’s data.</p>
+    <div class="x-seg" id="tc-dev" role="group" aria-label="Protective device"><button type="button" data-v="fast" aria-pressed="true">Fast-acting fuse</button><button type="button" data-v="td" aria-pressed="false">Time-delay fuse</button><button type="button" data-v="cb" aria-pressed="false">Thermal-magnetic breaker</button></div>
+    <div class="x-range"><label for="tc-m">Current, times the rating <output id="tc-m-out" for="tc-m"></output></label><input type="range" id="tc-m" min="0" max="100" step="1" value="40"></div>
+    <p class="x-big" id="tc-t-out"></p>
+    <p class="status" id="tc-msg" role="status" aria-live="polite"></p>
+  </div>
+</div>
+<div id="mc-dev"></div>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-devices" data-sec="devices"><label for="done-devices">I finished this section<span class="sr-only">: Fuses and circuit breakers</span></label></div>
+        </section>
+
+        <!-- 7 -->
+        <section class="lesson-section" id="glossary" aria-labelledby="glossary-title">
+          <h2 id="glossary-title"><span class="sec-num" aria-hidden="true">7</span>Key terms</h2>
+          <p>Say the definition to yourself before you flip each card. Retrieving it from memory is what makes it stick.</p>
+          <div class="tool-actions"><button type="button" class="btn btn-secondary" id="flip-all" aria-pressed="false">Show all definitions</button></div>
+          <ul class="flip-grid" id="flip-grid"></ul>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-glossary" data-sec="glossary"><label for="done-glossary">I finished this section<span class="sr-only">: Key terms</span></label></div>
+        </section>
+
+        <!-- 8 -->
+        <section class="lesson-section" id="quiz" aria-labelledby="quiz-title">
+          <h2 id="quiz-title"><span class="sec-num" aria-hidden="true">8</span>Check your understanding</h2>
+          <p>10 questions, no time limit, and you can retry as often as you like. This self-check does not count toward your grade.</p>
+          <form id="quiz-form" novalidate>
+            <div id="quiz-items"></div>
+            <div class="tool-actions">
+              <button type="submit" class="btn btn-primary">Check my answers</button>
+              <button type="button" class="btn btn-secondary" id="quiz-reset">Clear and try again</button>
+            </div>
+            <div class="quiz-result" id="quiz-result" role="status" aria-live="polite"></div>
+          </form>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-quiz" data-sec="quiz"><label for="done-quiz">I finished this section<span class="sr-only">: Check your understanding</span></label></div>
+        </section>
+
+        <section class="lesson-section next-steps" id="next" aria-labelledby="next-title">
+          <h2 id="next-title">Next steps</h2>
+          <ul class="card-grid">
+            <li><article class="card d3"><div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-activity"/></svg>No separate activity or lab</span></div><h3>Practice is built in</h3><p>This lesson has no separate activity or lab. The simulators and practice sets above are your hands-on work, so revisit any you found hard.</p><div class="card-actions"><a class="btn btn-secondary" href="#start">Back to the top</a></div></article></li><li><article class="card d3"><div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lesson"/></svg>Lesson 10</span></div><h3>Magnets and Magnetism</h3><p>Find out what really happens inside a relay coil, a solenoid, and a motor.</p><div class="card-actions"><a class="btn btn-primary" href="lesson10.html">Open lesson 10</a><a class="btn btn-secondary" href="index.html">Course home</a></div></article></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p><strong>ELT101: Electricity and Electronics</strong>, Lesson 9 of 16</p>
+      <p>Moraine Valley Community College, Palos Hills, Illinois</p>
+      <p>Computer Integrated Technologies, Industrial Maintenance Technician Certificate</p>
+    </div>
+    <div>
+      <p>Hybrid. 16 lessons over eight weeks, March 22 to May 12, 2027</p>
+      <p><a href="index.html">Course home</a></p>
+      <p><a href="index.html#accessibility">Accessibility and accommodations contact</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function sr(vis, spoken) { return '<span aria-hidden="true">' + vis + '</span><span class="sr-only">' + spoken + '</span>'; }
+  function storeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function storeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* unavailable */ } }
+  function fb(el, ok, html) {
+    el.className = 'feedback ' + (ok ? 'fb-correct' : 'fb-wrong');
+    el.innerHTML = '<p><strong>' + (ok ? 'Correct.' : 'Not quite.') + '</strong> ' + html + '</p>';
+  }
+  function info(el, html) { el.className = 'feedback fb-correct'; el.innerHTML = '<p>' + html + '</p>'; }
+  function clearFb(el) { el.className = 'feedback'; el.innerHTML = ''; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+  /* ---------- Theme (shared key with the course homepage) ---------- */
+  var themeBtn = $('theme-toggle');
+  function applyTheme(t) { root.setAttribute('data-theme', t); themeBtn.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false'); }
+  applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+  themeBtn.addEventListener('click', function () {
+    var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(t); storeSet('elt101-theme', t);
+  });
+
+  /* ---------- Progress ---------- */
+  var PKEY = 'elt101-l09-progress';
+  var boxes = document.querySelectorAll('.done-box');
+  var done = [];
+  try { done = JSON.parse(storeGet(PKEY) || '[]') || []; } catch (e) { done = []; }
+  function renderProgress() {
+    var n = 0;
+    each(boxes, function (b) {
+      var id = b.getAttribute('data-sec'), on = done.indexOf(id) > -1;
+      b.checked = on; $('rm-' + id).hidden = !on; if (on) { n++; }
+    });
+    $('lesson-progress').value = n;
+    var msg = n + ' of ' + boxes.length + ' sections marked done.' + (n === boxes.length ? ' Lesson complete. Nice work.' : '');
+    if ($('progress-text').textContent !== msg) { $('progress-text').textContent = msg; }
+  }
+  each(boxes, function (b) {
+    b.addEventListener('change', function () {
+      var id = b.getAttribute('data-sec');
+      done = done.filter(function (x) { return x !== id; });
+      if (b.checked) { done.push(id); }
+      storeSet(PKEY, JSON.stringify(done)); renderProgress();
+    });
+  });
+  renderProgress();
+
+  /* ---------- Engineering formatting and parsing ---------- */
+  var PFX = [{ p: 'G', e: 9, w: 'giga' }, { p: 'M', e: 6, w: 'mega' }, { p: 'k', e: 3, w: 'kilo' }, { p: '', e: 0, w: '' }, { p: 'm', e: -3, w: 'milli' }, { p: 'µ', e: -6, w: 'micro' }, { p: 'n', e: -9, w: 'nano' }, { p: 'p', e: -12, w: 'pico' }];
+  var UNAME = { 'Ω': 'ohms', 'F': 'farads', 'H': 'henries', 'V': 'volts', 'A': 'amperes', 'W': 'watts', 'Hz': 'hertz', 's': 'seconds', 'VA': 'volt-amperes', 'VAR': 'volt-amperes reactive', 'Wb': 'webers', 'T': 'teslas', 'C': 'coulombs', 'J': 'joules', '': '' };
+  function trim(n, sig) { return String(Number(n.toPrecision(sig || 4))); }
+  function eng(v, unit, sig) {
+    var un = UNAME[unit] !== undefined ? UNAME[unit] : unit;
+    if (v === 0 || !isFinite(v)) { return { t: (isFinite(v) ? '0 ' : '∞ ') + unit, s: (isFinite(v) ? '0 ' : 'infinite ') + un }; }
+    var a = Math.abs(v), P = PFX[PFX.length - 1];
+    for (var i = 0; i < PFX.length; i++) { if (a >= Math.pow(10, PFX[i].e) * 0.99995) { P = PFX[i]; break; } }
+    var n = trim(v / Math.pow(10, P.e), sig);
+    var spoken = (n + ' ' + P.w + un).replace('kiloohms', 'kilohms').replace('megaohms', 'megohms');
+    return { t: n + ' ' + P.p + unit, s: spoken };
+  }
+  function engHTML(v, unit, sig) { var e = eng(v, unit, sig); return sr(esc(e.t), esc(e.s)); }
+  function engT(v, unit, sig) { return eng(v, unit, sig).t; }
+  var SUF = { G: 1e9, M: 1e6, k: 1e3, K: 1e3, m: 1e-3, u: 1e-6, 'µ': 1e-6, 'μ': 1e-6, n: 1e-9, p: 1e-12 };
+  function parseNum(str) {
+    if (str == null) { return NaN; }
+    var s = String(str).trim().replace(/,/g, '').replace(/\s+/g, '').replace(/(ohms?|Ω|volts?|amps?|hz|Hz|seconds?|sec|farads?|henr(y|ies)|watts?|va|var)$/i, '');
+    var m = s.match(/^([+\-−]?\d*\.?\d+(?:e[+\-]?\d+)?)([GMkKmuµμnp]?)[A-Za-zΩ]*$/);
+    if (!m) { return NaN; }
+    var n = parseFloat(m[1].replace('−', '-'));
+    return n * (m[2] ? SUF[m[2]] : 1);
+  }
+
+  /* ---------- Tabs (all .tablist on the page) ---------- */
+  each(document.querySelectorAll('[role="tablist"]'), function (list) {
+    var tabs = list.querySelectorAll('[role="tab"]');
+    function sel(t, focus) {
+      each(tabs, function (x) {
+        var on = x === t; x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1;
+        $(x.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) { t.focus(); }
+      list.dispatchEvent(new CustomEvent('tabchange', { detail: t.id }));
+    }
+    each(tabs, function (t, i) {
+      t.addEventListener('click', function () { sel(t, false); });
+      t.addEventListener('keydown', function (e) {
+        var k = e.key, n = tabs.length, j = -1;
+        if (k === 'ArrowRight') { j = (i + 1) % n; } else if (k === 'ArrowLeft') { j = (i - 1 + n) % n; } else if (k === 'Home') { j = 0; } else if (k === 'End') { j = n - 1; }
+        if (j > -1) { e.preventDefault(); sel(tabs[j], true); }
+      });
+    });
+  });
+
+  /* ---------- Multiple choice ---------- */
+  function renderMC(box, items, prefix) {
+    items.forEach(function (item, i) {
+      var fs = document.createElement('fieldset'); fs.className = 'quiz-q';
+      var h = '<legend><span class="qnum">Question ' + (i + 1) + '</span> ' + esc(item.q) + '</legend>';
+      item.o.forEach(function (o, j) { h += '<div class="choice"><input type="radio" name="' + prefix + i + '" id="' + prefix + i + 'o' + j + '" value="' + j + '"><label for="' + prefix + i + 'o' + j + '">' + esc(o) + '</label></div>'; });
+      h += '<div class="feedback" id="' + prefix + 'fb' + i + '"></div>';
+      fs.innerHTML = h; box.appendChild(fs);
+    });
+  }
+  function gradeMC(items, prefix) {
+    var score = 0, blank = 0;
+    items.forEach(function (item, i) {
+      var s = document.querySelector('input[name="' + prefix + i + '"]:checked'), el = $(prefix + 'fb' + i);
+      if (!s) { blank++; el.className = 'feedback fb-wrong'; el.innerHTML = '<p><strong>Not answered.</strong> Choose an answer, then check again.</p>'; return; }
+      var ok = Number(s.value) === item.a; if (ok) { score++; }
+      fb(el, ok, (ok ? '' : 'The answer is “' + esc(item.o[item.a]) + '.” ') + esc(item.x));
+    });
+    return { score: score, blank: blank };
+  }
+  /* A small in-section check: renders questions plus a Check button. */
+  function mcCheck(boxId, items, prefix) {
+    var box = $(boxId); if (!box) { return; }
+    var inner = document.createElement('div'); box.appendChild(inner);
+    renderMC(inner, items, prefix);
+    var row = document.createElement('div'); row.className = 'tool-actions';
+    row.innerHTML = '<button type="button" class="btn btn-primary">Check answers</button>';
+    var out = document.createElement('p'); out.className = 'status'; out.setAttribute('role', 'status'); out.setAttribute('aria-live', 'polite');
+    box.appendChild(row); box.appendChild(out);
+    row.querySelector('button').addEventListener('click', function () {
+      var g = gradeMC(items, prefix);
+      out.textContent = g.score + ' of ' + items.length + ' correct.';
+    });
+  }
+
+  /* ---------- Numeric practice drill ----------
+     cfg: { box, title, gen: function () { return { q: html, a: number, unit: 'V', tol: 0.02, work: html, spoken: 'volts' }; } } */
+  function numDrill(cfg) {
+    var box = $(cfg.box); if (!box) { return; }
+    var id = cfg.box, cur = null, right = 0, tries = 0;
+    box.classList.add('drill');
+    box.innerHTML = (cfg.title ? '<h3>' + cfg.title + '</h3>' : '') +
+      '<p class="d-q" id="' + id + '-q" aria-live="polite"></p>' +
+      '<div class="inline-form"><div class="field"><label for="' + id + '-in">Your answer</label><div class="unit-input"><input type="text" inputmode="decimal" autocomplete="off" id="' + id + '-in" aria-describedby="' + id + '-hint"><span id="' + id + '-unit"></span></div>' +
+      '<p class="hint" id="' + id + '-hint">You can type prefixes, such as 4.7k or 220m.</p></div></div>' +
+      '<div class="tool-actions"><button type="button" class="btn btn-primary" id="' + id + '-chk">Check</button><button type="button" class="btn btn-secondary" id="' + id + '-sol">Show solution</button><button type="button" class="btn btn-secondary" id="' + id + '-new">New problem</button></div>' +
+      '<div class="feedback" id="' + id + '-fb"></div><div class="d-work" id="' + id + '-work" hidden></div><p class="d-score" id="' + id + '-score" role="status" aria-live="polite"></p>';
+    function next() {
+      cur = cfg.gen();
+      $(id + '-q').innerHTML = cur.q; $(id + '-unit').textContent = cur.unit || '';
+      var inp = $(id + '-in'); inp.value = ''; inp.removeAttribute('aria-invalid');
+      clearFb($(id + '-fb')); $(id + '-work').hidden = true;
+    }
+    $(id + '-chk').addEventListener('click', function () {
+      var v = parseNum($(id + '-in').value), el = $(id + '-fb');
+      if (isNaN(v)) { $(id + '-in').setAttribute('aria-invalid', 'true'); el.className = 'feedback fb-wrong'; el.innerHTML = '<p><strong>Enter a number.</strong> For example 12.5 or 4.7k.</p>'; $(id + '-in').focus(); return; }
+      $(id + '-in').removeAttribute('aria-invalid');
+      var tol = cur.tol == null ? 0.02 : cur.tol;
+      var ok = cur.a === 0 ? Math.abs(v) < 1e-9 : Math.abs(v - cur.a) <= Math.abs(cur.a) * tol;
+      tries++; if (ok) { right++; }
+      fb(el, ok, ok ? 'The answer is ' + (cur.show || engHTML(cur.a, cur.unit || '', 3)) + '.' : 'Check your setup and units, then try again, or show the solution.');
+      $(id + '-score').textContent = right + ' correct out of ' + tries + ' checked.';
+    });
+    $(id + '-sol').addEventListener('click', function () { var w = $(id + '-work'); w.innerHTML = cur.work; w.hidden = false; });
+    $(id + '-new').addEventListener('click', function () { next(); $(id + '-in').focus(); });
+    $(id + '-in').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $(id + '-chk').click(); } });
+    next();
+  }
+
+  /* ---------- Sorter: choose a category for each item ---------- */
+  function sorter(boxId, items, cats, prompt) {
+    var box = $(boxId); if (!box) { return; }
+    var list = shuffle(items);
+    var h = '<ul class="sort-list">';
+    list.forEach(function (it, i) {
+      h += '<li id="' + boxId + '-li' + i + '"><label for="' + boxId + '-s' + i + '">' + it.t + '</label><select id="' + boxId + '-s' + i + '"><option value="">' + (prompt || 'Choose…') + '</option>';
+      cats.forEach(function (c, j) { h += '<option value="' + j + '">' + esc(c) + '</option>'; });
+      h += '</select><span class="row-mark" id="' + boxId + '-m' + i + '"></span></li>';
+    });
+    h += '</ul><div class="tool-actions"><button type="button" class="btn btn-primary" id="' + boxId + '-chk">Check all</button><button type="button" class="btn btn-secondary" id="' + boxId + '-rst">Reset</button></div><p class="status" id="' + boxId + '-st" role="status" aria-live="polite"></p>';
+    box.innerHTML = h;
+    $(boxId + '-chk').addEventListener('click', function () {
+      var n = 0;
+      list.forEach(function (it, i) {
+        var s = $(boxId + '-s' + i), li = $(boxId + '-li' + i), m = $(boxId + '-m' + i);
+        var ok = s.value !== '' && Number(s.value) === it.c; if (ok) { n++; }
+        li.className = ok ? 'ok' : 'bad';
+        m.innerHTML = ok ? '<span aria-hidden="true">✓</span> Correct. ' + (it.x || '') : (s.value === '' ? '<span aria-hidden="true">✗</span> Not answered.' : '<span aria-hidden="true">✗</span> Not quite. ' + (it.x || ''));
+      });
+      $(boxId + '-st').textContent = n + ' of ' + list.length + ' correct.' + (n === list.length ? ' All sorted.' : '');
+    });
+    $(boxId + '-rst').addEventListener('click', function () {
+      list.forEach(function (it, i) { $(boxId + '-s' + i).value = ''; $(boxId + '-li' + i).className = ''; $(boxId + '-m' + i).innerHTML = ''; });
+      $(boxId + '-st').textContent = '';
+    });
+  }
+
+  /* ---------- Orderer: put steps in order with move buttons ---------- */
+  function orderer(boxId, steps, label) {
+    var box = $(boxId); if (!box) { return; }
+    var order = shuffle(steps.map(function (s, i) { return i; }));
+    if (order.every(function (v, i) { return v === i; })) { order.reverse(); }
+    box.innerHTML = '<ol class="order-list" id="' + boxId + '-ol" aria-label="' + esc(label || 'Steps to put in order') + '"></ol><div class="tool-actions"><button type="button" class="btn btn-primary" id="' + boxId + '-chk">Check order</button><button type="button" class="btn btn-secondary" id="' + boxId + '-mix">Shuffle again</button></div><p class="status" id="' + boxId + '-st" role="status" aria-live="polite"></p>';
+    var ol = $(boxId + '-ol'), st = $(boxId + '-st');
+    function render(focusIdx, dir) {
+      ol.innerHTML = '';
+      order.forEach(function (si, pos) {
+        var li = document.createElement('li');
+        li.innerHTML = '<span class="o-pos" aria-hidden="true">' + (pos + 1) + '</span><span class="o-txt">' + esc(steps[si]) + '</span>' +
+          '<button type="button" data-d="-1" ' + (pos === 0 ? 'disabled' : '') + '><span aria-hidden="true">▲</span><span class="sr-only">Move up: ' + esc(steps[si]) + '</span></button>' +
+          '<button type="button" data-d="1" ' + (pos === order.length - 1 ? 'disabled' : '') + '><span aria-hidden="true">▼</span><span class="sr-only">Move down: ' + esc(steps[si]) + '</span></button>';
+        each(li.querySelectorAll('button'), function (b) {
+          b.addEventListener('click', function () {
+            var d = Number(b.getAttribute('data-d')), np = pos + d;
+            var t = order[pos]; order[pos] = order[np]; order[np] = t;
+            render(np, d);
+            st.textContent = 'Moved to position ' + (np + 1) + ' of ' + order.length + '.';
+          });
+        });
+        ol.appendChild(li);
+      });
+      if (focusIdx != null) {
+        var btns = ol.children[focusIdx].querySelectorAll('button');
+        var b = dir < 0 ? btns[0] : btns[1]; if (b.disabled) { b = dir < 0 ? btns[1] : btns[0]; }
+        b.focus();
+      }
+    }
+    render();
+    $(boxId + '-chk').addEventListener('click', function () {
+      var n = 0;
+      each(ol.children, function (li, pos) { var ok = order[pos] === pos; if (ok) { n++; } li.className = ok ? 'ok' : 'bad'; });
+      st.textContent = n === steps.length ? 'All ' + n + ' steps are in the right order.' : n + ' of ' + steps.length + ' steps are in the right position. Green bars mark correct positions.';
+    });
+    $(boxId + '-mix').addEventListener('click', function () { order = shuffle(order); render(); st.textContent = 'Shuffled.'; });
+  }
+
+  /* ---------- Range helper: wires a slider to an output and callback ---------- */
+  function slider(id, fmtFn, onInput) {
+    var el = $(id), out = $(id + '-out');
+    function upd() { var v = Number(el.value); var f = fmtFn(v); if (out) { out.innerHTML = f; } el.setAttribute('aria-valuetext', String(f).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()); if (onInput) { onInput(v); } }
+    el.addEventListener('input', upd); upd();
+    return el;
+  }
+  /* aria-pressed segmented control */
+  function segmented(boxId, onPick) {
+    var btns = $(boxId).querySelectorAll('button');
+    each(btns, function (b) {
+      b.addEventListener('click', function () {
+        each(btns, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        onPick(b.getAttribute('data-v'), b);
+      });
+    });
+  }
+  /* svg path from a function */
+  function plotPath(fn, x0, x1, n, mapX, mapY) {
+    var d = '';
+    for (var i = 0; i <= n; i++) { var x = x0 + (x1 - x0) * i / n; var y = fn(x); d += (i ? 'L' : 'M') + mapX(x).toFixed(1) + ' ' + mapY(y).toFixed(1); }
+    return d;
+  }
+  function logspace(a, b, n) { var r = []; for (var i = 0; i < n; i++) { r.push(Math.pow(10, Math.log10(a) + (Math.log10(b) - Math.log10(a)) * i / (n - 1))); } return r; }
+  function rnd(a, b, step) { var n = Math.round((b - a) / step); return a + step * Math.floor(Math.random() * (n + 1)); }
+  var E12 = [1, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8, 8.2];
+  function e12(minExp, maxExp) { return pick(E12) * Math.pow(10, Math.floor(minExp + Math.random() * (maxExp - minExp + 1))); }
+
+
+  /* ---------- Chart frame for line plots ---------- */
+  function chartFrame(o) {
+    var lx = function (v) { return o.xlog ? Math.log10(v) : v; }, ly = function (v) { return o.ylog ? Math.log10(v) : v; };
+    var X = function (v) { return o.x0 + (lx(v) - lx(o.xmin)) / (lx(o.xmax) - lx(o.xmin)) * (o.x1 - o.x0); };
+    var Y = function (v) { return o.y1 - (ly(clamp(v, o.ymin, o.ymax)) - ly(o.ymin)) / (ly(o.ymax) - ly(o.ymin)) * (o.y1 - o.y0); };
+    var h = '';
+    (o.xticks || []).forEach(function (t) { h += '<path class="sv-grid" d="M' + X(t).toFixed(1) + ' ' + o.y0 + 'V' + o.y1 + '"/><text class="sv-m" x="' + X(t).toFixed(1) + '" y="' + (o.y1 + 15) + '" text-anchor="middle">' + (o.xfmt ? o.xfmt(t) : t) + '</text>'; });
+    (o.yticks || []).forEach(function (t) { h += '<path class="sv-grid" d="M' + o.x0 + ' ' + Y(t).toFixed(1) + 'H' + o.x1 + '"/><text class="sv-m" x="' + (o.x0 - 5) + '" y="' + (Y(t) + 4).toFixed(1) + '" text-anchor="end">' + (o.yfmt ? o.yfmt(t) : t) + '</text>'; });
+    h += '<path class="sv-axis" d="M' + o.x0 + ' ' + o.y0 + 'V' + o.y1 + 'H' + o.x1 + '"/>';
+    if (o.xlabel) { h += '<text class="sv-t" x="' + ((o.x0 + o.x1) / 2) + '" y="' + (o.y1 + 32) + '" text-anchor="middle">' + o.xlabel + '</text>'; }
+    if (o.ylabel) { h += '<text class="sv-t" x="' + (o.x0 - 8) + '" y="' + (o.y0 - 8) + '" text-anchor="start">' + o.ylabel + '</text>'; }
+    function line(fn, n, cls, extra) { var d = ''; for (var i = 0; i <= n; i++) { var xv = o.xlog ? Math.pow(10, lx(o.xmin) + (lx(o.xmax) - lx(o.xmin)) * i / n) : o.xmin + (o.xmax - o.xmin) * i / n; var yv = fn(xv); if (!isFinite(yv)) { continue; } d += (d ? 'L' : 'M') + X(xv).toFixed(1) + ' ' + Y(yv).toFixed(1); } return '<path d="' + d + '" class="' + cls + '" ' + (extra || '') + '/>'; }
+    return { h: h, X: X, Y: Y, line: line };
+  }
+
+  /* ---------- Glossary flip cards ---------- */
+  var TERMS = [["Pole", "A separate circuit a switch controls. Each pole has its own common terminal; all poles move together."], ["Throw", "A position a switch pole can connect to. Single throw is on/off; double throw selects between two outputs."], ["SPST, SPDT, DPST, DPDT", "Single or double pole combined with single or double throw: the four basic switch configurations."], ["Normally open (NO)", "A contact that is open at rest and closes when the button is pressed or the relay is energized."], ["Normally closed (NC)", "A contact that is closed at rest and opens when the button is pressed or the relay is energized."], ["Momentary switch", "A switch that returns to its normal state when released, such as a pushbutton."], ["Maintained switch", "A switch that stays in the position you put it, such as a toggle or selector switch."], ["Relay", "An electrically operated switch. A coil moves one or more contacts, isolating the control circuit from the load circuit."], ["Contactor", "A heavy-duty relay for switching motors and other high-current loads."], ["Latching (seal-in) circuit", "A circuit in which a relay’s own NO contact, wired in parallel with a momentary START button, keeps the coil energized after START is released."], ["Three-wire control", "Start/stop control with momentary buttons and a seal-in contact. It drops out on power loss and does not restart by itself."], ["Overcurrent", "Any current higher than the rating of the conductor or equipment: an overload, a short circuit, or a ground fault."], ["Overload", "A moderate overcurrent in the normal circuit path, such as a jammed or overworked motor."], ["Short circuit", "An unintended low-resistance path that bypasses the load, causing very high current."], ["Fuse", "A one-time protective device whose metal link melts and opens the circuit on overcurrent."], ["Time-delay fuse", "A fuse that withstands short surges, such as motor starting current, but still opens on sustained overload or short circuit."], ["Circuit breaker", "A resettable protective switch that opens automatically on overcurrent, usually by thermal and magnetic trip elements."], ["Interrupting rating", "The maximum fault current a fuse or breaker can safely open."]];
+  var grid = $('flip-grid');
+  TERMS.forEach(function (t, i) {
+    var li = document.createElement('li'); li.className = 'flip-card';
+    li.innerHTML = '<button type="button" class="flip" aria-expanded="false" aria-controls="def-' + i + '"><span class="flip-term">' + esc(t[0]) + '</span><span class="flip-hint">Show definition</span></button><p class="flip-def" id="def-' + i + '" hidden>' + esc(t[1]) + '</p>';
+    var b = li.querySelector('button');
+    b.addEventListener('click', function () { setFlip(li, b.getAttribute('aria-expanded') !== 'true'); });
+    grid.appendChild(li);
+  });
+  function setFlip(li, open) {
+    var b = li.querySelector('button');
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    li.querySelector('.flip-def').hidden = !open;
+    li.querySelector('.flip-hint').textContent = open ? 'Hide definition' : 'Show definition';
+    li.classList.toggle('open', open);
+  }
+  $('flip-all').addEventListener('click', function () {
+    var open = this.getAttribute('aria-pressed') !== 'true';
+    this.setAttribute('aria-pressed', open ? 'true' : 'false');
+    this.textContent = open ? 'Hide all definitions' : 'Show all definitions';
+    each(grid.children, function (li) { setFlip(li, open); });
+  });
+
+  /* ---------- Quiz ---------- */
+  var Q = [{"q": "Which switch can reverse a DC motor by swapping its two leads?", "o": ["SPST", "SPDT", "DPST", "DPDT"], "a": 3, "x": "A cross-wired DPDT switch connects the motor’s two leads to + and − in one position and swaps them in the other."}, {"q": "A switch is labeled SPDT. How many terminals does it have?", "o": ["2", "3", "4", "6"], "a": 1, "x": "One pole has one common terminal and two throw terminals: 3 in all."}, {"q": "On a schematic, contacts are always drawn in which state?", "o": ["The state while the machine runs", "Their normal (at rest, de-energized) state", "Closed", "Open"], "a": 1, "x": "Prints show the shelf state: buttons not pressed, coils de-energized."}, {"q": "Why is a STOP button wired with a normally closed contact?", "o": ["NC contacts are cheaper", "A broken wire or loose terminal will stop the machine instead of making STOP useless", "NO contacts cannot carry control current", "It makes the START button work"], "a": 1, "x": "With NC wiring, any open in the STOP circuit stops the machine. That is fail-safe."}, {"q": "In a start/stop circuit, the seal-in contact is wired:", "o": ["In series with STOP", "In parallel with START", "In series with the coil’s L2 side", "In parallel with STOP"], "a": 1, "x": "In parallel with START, the seal-in contact provides a second path to the coil after START is released."}, {"q": "The motor runs only while START is held, and stops when it is released. The most likely cause is:", "o": ["STOP is stuck open", "The seal-in contact or its wiring is open", "The coil is shorted", "The overload has tripped"], "a": 1, "x": "Without the seal-in path, the coil only has power through START."}, {"q": "Power fails for two seconds and returns. A three-wire start/stop circuit will:", "o": ["Restart the motor automatically", "Stay off until START is pressed", "Trip the breaker", "Run the motor in reverse"], "a": 1, "x": "The relay dropped out, opening its seal-in contact. That is low-voltage protection."}, {"q": "A 120 V circuit feeds a 1,500 W heater and a 600 W lamp. What is the total current?", "o": ["12.5 A", "17.5 A", "5 A", "21 A"], "a": 1, "x": "I = P ÷ V = 2,100 W ÷ 120 V = 17.5 A, which would overload a 15 A circuit."}, {"q": "Which part of a thermal-magnetic breaker responds almost instantly to a short circuit?", "o": ["The bimetal strip", "The magnetic trip coil", "The handle", "The arc chute"], "a": 1, "x": "The magnetic element trips on a large current surge. The bimetal handles slower, sustained overloads."}, {"q": "A motor circuit keeps blowing its fast-acting fuse every time the motor starts, but runs fine on a jumper. What is the best fix?", "o": ["Install a larger fast-acting fuse", "Install the correct time-delay fuse of the proper rating", "Leave the jumper in", "Use a fuse with a lower voltage rating"], "a": 1, "x": "Motor starting current is a brief surge. A properly rated time-delay fuse rides through it. Oversizing or bypassing removes protection."}];
+  renderMC($('quiz-items'), Q, 'q');
+  $('quiz-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var g = gradeMC(Q, 'q');
+    $('quiz-result').innerHTML = '<p><strong>You answered ' + g.score + ' of ' + Q.length + ' correctly.</strong> ' +
+      (g.blank ? g.blank + ' question' + (g.blank === 1 ? ' was' : 's were') + ' left blank. ' : '') +
+      (g.score >= 8 ? 'You have a solid grip on control and protection. Revisit the latch simulator any time before Lesson 10.' : 'Review the feedback under each question, revisit those sections, and try again.') + '</p>';
+  });
+  $('quiz-reset').addEventListener('click', function () {
+    $('quiz-form').reset();
+    Q.forEach(function (item, i) { $('qfb' + i).className = 'feedback'; $('qfb' + i).innerHTML = ''; });
+    $('quiz-result').innerHTML = '';
+    document.querySelector('input[name="q0"]').focus();
+  });
+
+  /* ================= Lesson-specific code ================= */
+
+  /* ---- Section 2: poles and throws ---- */
+  (function () {
+    var type = 'SPST', pos = 0, svg = $('pt-svg');
+    function draw() {
+      var poles = type[0] === 'D' ? 2 : 1, throws = type[2] === 'D' ? 2 : 1, h = '', conn = [];
+      for (var p = 0; p < poles; p++) {
+        var y = 70 + p * 110, cx = 120, ax = 260;
+        h += '<circle cx="' + cx + '" cy="' + y + '" r="5" class="fillc"/><path d="M40 ' + y + 'H' + cx + '"/><text class="ltext" x="36" y="' + (y - 10) + '">C' + (p + 1) + '</text>';
+        var ty = throws === 2 ? [y - 30, y + 30] : [y];
+        ty.forEach(function (yy, k) {
+          h += '<circle cx="' + ax + '" cy="' + yy + '" r="5"/><path d="M' + (ax + 5) + ' ' + yy + 'H330"/>';
+          var on = throws === 2 ? pos === k : pos === 1;
+          h += '<circle cx="350" cy="' + yy + '" r="13" fill="' + (on ? '#ffe08a' : 'var(--surface)') + '" stroke="currentColor" stroke-width="2"/><path d="M341 ' + (yy - 9) + 'L359 ' + (yy + 9) + 'M359 ' + (yy - 9) + 'L341 ' + (yy + 9) + '" stroke-width="2"/><text class="ltext" x="' + (ax - 2) + '" y="' + (yy - 10) + '">' + (p + 1) + String.fromCharCode(65 + k) + '</text>';
+          if (on) { conn.push('C' + (p + 1) + ' to ' + (p + 1) + String.fromCharCode(65 + k)); }
+        });
+        var target = throws === 2 ? ty[pos] : (pos === 1 ? ty[0] : y - 32);
+        h += '<path d="M' + cx + ' ' + y + 'L' + (ax - 6) + ' ' + target + '" stroke-width="4"/>';
+      }
+      if (poles === 2) { h += '<path d="M190 ' + (throws === 2 ? 95 : 55) + 'V' + (throws === 2 ? 175 : 165) + '" stroke-dasharray="6 5" stroke-width="2"/><text class="lsmall" x="196" y="140">linked</text>'; }
+      svg.innerHTML = svg.querySelector('title').outerHTML + '<g class="sym">' + h + '</g>';
+      svg.querySelector('title').textContent = type + ' switch. ' + (conn.length ? 'Connected: ' + conn.join(', ') + '.' : 'All contacts open.');
+      $('pt-out').textContent = type + ': ' + poles + ' pole' + (poles > 1 ? 's' : '') + ', ' + throws + ' throw' + (throws > 1 ? 's' : '') + ', ' + (poles * (1 + throws)) + ' terminals. ' + (conn.length ? 'Now connected: ' + conn.join(' and ') + '.' : 'Now open: nothing is connected.');
+    }
+    segmented('pt-type', function (v) { type = v; pos = 0; draw(); });
+    $('pt-flip').addEventListener('click', function () { pos = 1 - pos; draw(); });
+    draw();
+  })();
+  sorter('sort-pt', [
+    { t: 'Turn one work light on and off.', c: 0, x: 'One circuit, on/off: SPST.' },
+    { t: 'Switch one lamp feed between a green and a red indicator.', c: 1, x: 'One input selecting one of two outputs: SPDT.' },
+    { t: 'Disconnect both ungrounded conductors of a 240 V heater at once.', c: 2, x: 'Two circuits, on/off together: DPST.' },
+    { t: 'Reverse the direction of a small DC motor.', c: 3, x: 'Cross-wired DPDT swaps the polarity.' },
+    { t: 'Control a stair light from the top and the bottom of the stairs (one switch at each end).', c: 1, x: 'Each end uses an SPDT, called a three-way switch.' },
+    { t: 'Switch both the signal and its return line between two sensors.', c: 3, x: 'Two circuits, each selecting one of two sources: DPDT.' }
+  ], ['SPST', 'SPDT', 'DPST', 'DPDT'], 'Which switch?');
+
+  /* ---- press-and-hold helper ---- */
+  function holdButton(btn, onChange) {
+    var down = false;
+    function set(v) { if (down === v) { return; } down = v; btn.setAttribute('aria-pressed', v ? 'true' : 'false'); onChange(v); }
+    btn.addEventListener('pointerdown', function (e) { e.preventDefault(); btn.focus(); set(true); try { btn.setPointerCapture(e.pointerId); } catch (x) { } });
+    btn.addEventListener('pointerup', function () { set(false); });
+    btn.addEventListener('pointercancel', function () { set(false); });
+    btn.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); set(true); } else if (e.key === 'Enter') { e.preventDefault(); set(true); setTimeout(function () { set(false); }, 600); } });
+    btn.addEventListener('keyup', function (e) { if (e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); set(false); } });
+    btn.addEventListener('blur', function () { set(false); });
+    btn.addEventListener('click', function (e) { if (e.detail === 0 && !down) { set(true); setTimeout(function () { set(false); }, 600); } });
+  }
+
+  /* ---- Section 3: NO / NC ---- */
+  (function () {
+    var svg = $('no-svg');
+    function draw(p) {
+      var on = 'var(--accent)', off = 'currentColor', h = '';
+      h += '<path d="M30 30V220M390 30V220" stroke="currentColor" stroke-width="4"/><text class="ltext" x="22" y="22">+24 V</text><text class="ltext" x="376" y="22">0 V</text>';
+      /* NO rung y=80 */
+      h += '<g class="sym" style="color:' + on + '"><path d="M30 80H130"/></g><circle cx="134" cy="80" r="4" class="fillc"/><circle cx="186" cy="80" r="4"/>';
+      h += '<g class="sym"><path d="M' + (p ? '126 76H194' : '126 64H194') + 'M160 ' + (p ? '76V52' : '64V40') + '"/></g>';
+      h += '<g class="sym" style="color:' + (p ? on : off) + '"><path d="M190 80H290M318 80H390"/></g><circle cx="304" cy="80" r="14" fill="' + (p ? '#9be7b4' : 'var(--surface)') + '" stroke="currentColor" stroke-width="2"/><text class="ltext" x="304" y="85" text-anchor="middle">G</text>';
+      h += '<text class="ltext" x="160" y="110" text-anchor="middle">NO contact</text>';
+      /* NC rung y=170 */
+      h += '<g class="sym" style="color:' + on + '"><path d="M30 170H130"/></g><circle cx="134" cy="170" r="4" class="fillc"/><circle cx="186" cy="170" r="4"/>';
+      h += '<g class="sym"><path d="M' + (p ? '126 150H194' : '126 174H194') + 'M160 ' + (p ? '150V128' : '174V132') + '"/></g>';
+      h += '<g class="sym" style="color:' + (!p ? on : off) + '"><path d="M190 170H290M318 170H390"/></g><circle cx="304" cy="170" r="14" fill="' + (!p ? '#ff9e9e' : 'var(--surface)') + '" stroke="currentColor" stroke-width="2"/><text class="ltext" x="304" y="175" text-anchor="middle">R</text>';
+      h += '<text class="ltext" x="160" y="205" text-anchor="middle">NC contact</text>';
+      svg.innerHTML = svg.querySelector('title').outerHTML + h;
+      $('no-out').textContent = p ? 'Pressed: NO contact closed, green lamp on. NC contact open, red lamp off.' : 'At rest: NO contact open, green lamp off. NC contact closed, red lamp on.';
+    }
+    holdButton($('no-pb'), draw); draw(false);
+  })();
+  sorter('sort-nonc', [
+    { t: 'A START pushbutton', c: 0, x: 'START makes a path only while pressed: NO.' },
+    { t: 'A STOP pushbutton', c: 1, x: 'STOP breaks the path when pressed: NC.' },
+    { t: 'An emergency stop (E-stop) mushroom button', c: 1, x: 'E-stops use NC contacts so any fault opens the circuit.' },
+    { t: 'A relay seal-in contact that closes when the coil energizes', c: 0, x: 'It closes when actuated: NO.' },
+    { t: 'An overload relay contact in series with a motor starter coil, which opens when the overload trips', c: 1, x: 'Closed normally, opens on trip: NC.' },
+    { t: 'A “STOPPED” pilot light fed through a relay contact so it lights only when the relay is off', c: 1, x: 'The contact is closed when the coil is off: NC.' }
+  ], ['Normally open (NO)', 'Normally closed (NC)'], 'NO or NC?');
+
+  /* ---- Section 4: latch ---- */
+  (function () {
+    var svg = $('lt-svg'), st = { start: false, stop: false, cr: false, power: true }, fault = 'ok';
+    function solve() {
+      var stopClosed = fault === 'stopno' ? st.stop : !st.stop;
+      var seal = fault === 'noseal' ? false : (fault === 'sealshort' ? true : st.cr);
+      for (var k = 0; k < 3; k++) { st.cr = st.power && stopClosed && (st.start || (fault === 'noseal' ? false : (fault === 'sealshort' ? true : st.cr))); }
+      return { A: st.power && stopClosed, seal: fault === 'noseal' ? false : (fault === 'sealshort' ? true : st.cr) };
+    }
+    function seg(d, hot) { return '<path d="' + d + '" fill="none" stroke="' + (hot ? 'var(--accent)' : 'currentColor') + '" stroke-width="' + (hot ? 5 : 2.5) + '" stroke-linecap="round"/>'; }
+    function nc(x, y, closed, lab) { return '<path d="M' + x + ' ' + (y - 14) + 'V' + (y + 14) + 'M' + (x + 30) + ' ' + (y - 14) + 'V' + (y + 14) + '" stroke="currentColor" stroke-width="3"/>' + (closed ? '<path d="M' + x + ' ' + y + 'H' + (x + 30) + '" stroke="var(--accent)" stroke-width="4"/>' : '') + (lab ? '<text class="ltext" x="' + (x + 15) + '" y="' + (y + 32) + '" text-anchor="middle">' + lab + '</text>' : ''); }
+    function pb(x, y, isNC, pressed, lab) {
+      var closed = isNC ? !pressed : pressed;
+      var by = isNC ? (pressed ? y - 14 : y + 4) : (pressed ? y - 4 : y - 16);
+      return '<circle cx="' + x + '" cy="' + y + '" r="4" fill="currentColor"/><circle cx="' + (x + 40) + '" cy="' + y + '" r="4" fill="currentColor"/>' +
+        '<path d="M' + (x - 6) + ' ' + by + 'H' + (x + 46) + 'M' + (x + 20) + ' ' + by + 'V' + (by - 16) + '" stroke="' + (closed ? 'var(--accent)' : 'currentColor') + '" stroke-width="3"/><text class="ltext" x="' + (x + 20) + '" y="' + (y + 30) + '" text-anchor="middle">' + lab + '</text>';
+    }
+    function draw() {
+      var s = solve(), P = st.power, hotB = s.A && (st.start || s.seal);
+      var stopClosed = fault === 'stopno' ? st.stop : !st.stop;
+      var h = '<path d="M40 20V320M520 20V320" stroke="' + (P ? 'var(--d5)' : 'currentColor') + '" stroke-width="5"/><text class="ltext" x="32" y="14">L1</text><text class="ltext" x="510" y="14">L2</text>';
+      /* rung 1 y=70 */
+      h += seg('M40 70H90', P) + pb(90, 70, fault !== 'stopno', st.stop, 'STOP') + seg('M130 70H200', s.A) + pb(200, 70, false, st.start, 'START') + seg('M240 70H400', hotB);
+      h += seg('M160 70V140H240', s.A) + nc(240, 140, s.seal, 'CR-1') + seg('M270 140H330V70', hotB);
+      h += '<circle cx="420" cy="70" r="20" fill="' + (st.cr ? 'var(--accent-tint)' : 'var(--surface)') + '" stroke="' + (st.cr ? 'var(--accent)' : 'currentColor') + '" stroke-width="3"/><text class="ltext" x="420" y="75" text-anchor="middle">CR</text>' + seg('M440 70H520', st.cr);
+      /* rung 2 y=220 */
+      h += seg('M40 220H220', P) + nc(220, 220, st.cr, 'CR-2') + seg('M250 220H400', st.cr) + '<circle cx="420" cy="220" r="20" fill="' + (st.cr ? '#ffe08a' : 'var(--surface)') + '" stroke="currentColor" stroke-width="3"/><text class="ltext" x="420" y="225" text-anchor="middle">M</text>' + seg('M440 220H520', st.cr);
+      /* rung 3 y=290 NC */
+      var ncClosed = !st.cr;
+      h += seg('M40 290H220', P) + nc(220, 290, ncClosed, 'CR-3') + '<path d="M220 304L250 276" stroke="currentColor" stroke-width="3"/>' + seg('M250 290H400', P && ncClosed) + '<circle cx="420" cy="290" r="18" fill="' + (P && ncClosed ? '#ff9e9e' : 'var(--surface)') + '" stroke="currentColor" stroke-width="3"/><text class="ltext" x="420" y="295" text-anchor="middle">SL</text>' + seg('M438 290H520', P && ncClosed);
+      h += '<text class="lsmall" x="420" y="106" text-anchor="middle">relay coil</text><text class="lsmall" x="420" y="256" text-anchor="middle">motor starter</text><text class="lsmall" x="420" y="326" text-anchor="middle">STOPPED light</text>';
+      svg.innerHTML = svg.querySelector('title').outerHTML + h;
+      $('lt-cr').textContent = st.cr ? 'energized' : 'off'; $('lt-cr').className = 'x-pill ' + (st.cr ? 'on' : 'off');
+      $('lt-m').textContent = st.cr ? 'running' : 'stopped'; $('lt-m').className = 'x-pill ' + (st.cr ? 'on' : 'off');
+      $('lt-sl').textContent = P && !st.cr ? 'on' : 'off'; $('lt-sl').className = 'x-pill ' + (P && !st.cr ? 'trip' : 'off');
+      svg.querySelector('title').textContent = 'Ladder diagram. STOP ' + (stopClosed ? 'closed' : 'open') + ', START ' + (st.start ? 'pressed' : 'released') + ', relay CR ' + (st.cr ? 'energized, seal-in CR-1 closed, motor running' : 'off, motor stopped') + '.';
+    }
+    var logN = 0, lastCr = false;
+    function log(msg) { var li = document.createElement('li'); li.textContent = msg; $('lt-log').appendChild(li); logN++; if (logN > 8) { $('lt-log').removeChild($('lt-log').firstChild); logN--; } }
+    function after(what) { var before = lastCr; draw(); if (st.cr !== before) { log(what + ': CR ' + (st.cr ? 'energizes, motor starts' : 'drops out, motor stops') + '.'); } else { log(what + ': no change, motor ' + (st.cr ? 'still running' : 'still stopped') + '.'); } lastCr = st.cr; }
+    holdButton($('lt-start'), function (v) { st.start = v; after(v ? 'START pressed' : 'START released'); });
+    holdButton($('lt-stop'), function (v) { st.stop = v; after(v ? 'STOP pressed' : 'STOP released'); });
+    $('lt-out').addEventListener('click', function () {
+      var b = this; b.disabled = true; st.power = false; after('Power lost');
+      setTimeout(function () { st.power = true; after('Power restored'); b.disabled = false; b.focus(); }, 1500);
+    });
+    $('lt-fault').addEventListener('change', function () { fault = this.value; st.cr = fault === 'sealshort' ? st.cr : false; after('Wiring changed to “' + this.options[this.selectedIndex].text + '”'); });
+    $('lt-clr').addEventListener('click', function () { $('lt-log').innerHTML = ''; logN = 0; });
+    draw();
+  })();
+  mcCheck('mc-latch', [
+    { q: 'Wired correctly, the motor is running. You press and release STOP. What happens?', o: ['The motor stops and stays stopped', 'The motor stops, then restarts when STOP is released', 'Nothing', 'The fuse blows'], a: 0, x: 'STOP de-energizes CR. CR-1 opens, so releasing STOP leaves no path to the coil. Try it above.' },
+    { q: 'With “STOP button wired to its NO contact,” what happens when you press START?', o: ['The motor starts normally', 'Nothing: the STOP contact is open at rest, so the rung never gets power', 'The motor starts and can’t be stopped', 'The STOPPED light goes out'], a: 1, x: 'An NO contact is open at rest, so it blocks the whole rung. Holding STOP and pressing START would run it, which is the opposite of what you want.' },
+    { q: 'With “CR-1 welded closed,” what happens after power is first restored?', o: ['The machine stays off', 'The machine starts by itself because the welded contact gives the coil a path', 'The STOP button no longer works', 'Nothing changes'], a: 1, x: 'A welded seal-in contact defeats the low-voltage protection. STOP still works while held, but the motor restarts on release. This is a dangerous fault.' }
+  ], 'ml');
+
+  /* ---- Section 5: overcurrent ---- */
+  (function () {
+    var svg = $('oc-svg'), blown = false;
+    function draw() {
+      var P = (($('oc-l1').checked ? 300 : 0) + ($('oc-l2').checked ? 1200 : 0) + ($('oc-l3').checked ? 960 : 0));
+      var I = P / 120, sh = $('oc-sh').checked;
+      if (sh) { I = 120 / 0.05; }
+      blown = I > 15;
+      var h = '<g class="sym"><path d="M40 60V170H380V60H250M190 60H40"/><circle cx="40" cy="115" r="20"/><path d="M30 115q5-10 10 0t10 0"/></g>';
+      h += '<rect x="190" y="51" width="60" height="18" rx="4" fill="' + (blown ? 'var(--d5-bg)' : 'var(--surface)') + '" stroke="currentColor" stroke-width="2"/>' + (blown ? '<path d="M210 52l20 16M230 52l-20 16" stroke="var(--d5)" stroke-width="3"/>' : '<path d="M190 60H250" stroke="currentColor" stroke-width="2"/>');
+      h += '<text class="ltext" x="220" y="40" text-anchor="middle">15 A</text><text class="ltext" x="76" y="120">120 V</text>';
+      [['oc-l1', 'Light'], ['oc-l2', 'Heater'], ['oc-l3', 'Comp.']].forEach(function (l, k) { var x = 300 + k * 0; });
+      h += '<rect x="290" y="90" width="80" height="60" rx="6" fill="var(--surface)" stroke="currentColor" stroke-width="2"/><text class="ltext" x="330" y="125" text-anchor="middle">' + P + ' W</text>';
+      if (sh) { h += '<path d="M260 60L280 170" stroke="var(--d5)" stroke-width="4" stroke-dasharray="6 4"/><text class="ltext" x="226" y="120" fill="var(--d5)">short</text>'; }
+      h += '<text class="ltext" x="210" y="200" text-anchor="middle">' + (blown ? 'Protective device OPEN' : 'Circuit closed') + '</text>';
+      svg.innerHTML = svg.querySelector('title').outerHTML + h;
+      $('oc-ro').innerHTML = '<div><dt>Total load</dt><dd>' + (sh ? 'short' : P + ' W') + '</dd></div><div><dt>Current demanded</dt><dd>' + engHTML(I, 'A', 3) + '</dd></div><div><dt>Percent of 15 A</dt><dd>' + Math.round(I / 15 * 100) + '%</dd></div>';
+      $('oc-out').textContent = sh ? 'Short circuit: about ' + Math.round(I) + ' amperes, ' + Math.round(I / 15) + ' times the rating. The device must open within a fraction of a cycle.' :
+        (I > 15 ? 'Overload: ' + I.toFixed(1) + ' A is ' + Math.round(I / 15 * 100) + '% of the rating. The device opens after a delay that depends on how large the overload is.' : 'Normal: ' + I.toFixed(1) + ' A is within the 15 A rating.');
+    }
+    ['oc-l1', 'oc-l2', 'oc-l3', 'oc-sh'].forEach(function (id) { $(id).addEventListener('change', draw); }); draw();
+  })();
+  numDrill({ box: 'drill-oc', title: 'Practice: load current', gen: function () {
+    var V = pick([24, 120, 120, 240]), loads = [], n = 2 + Math.floor(Math.random() * 2), P = 0;
+    for (var i = 0; i < n; i++) { var p = V === 24 ? pick([12, 24, 36, 48, 60]) : pick([150, 300, 500, 600, 900, 1000, 1200, 1500]); loads.push(p); P += p; }
+    var I = P / V, rating = V === 24 ? pick([3, 5]) : pick([15, 20]);
+    return { q: 'A <strong>' + V + ' V</strong> circuit protected at <strong>' + rating + ' A</strong> feeds loads of ' + loads.join(' W, ') + ' W. What total current do they draw?', a: I, unit: 'A', tol: 0.02,
+      work: '<p>Total power = ' + loads.join(' + ') + ' = ' + P + ' W.</p><p>I = P ÷ V = ' + P + ' ÷ ' + V + ' = <strong>' + trim(I, 4) + ' A</strong>, which is ' + (I > rating ? 'more than the ' + rating + ' A rating: an overload.' : 'within the ' + rating + ' A rating.') + '</p>' };
+  } });
+
+  /* ---- Section 6: time-current ---- */
+  (function () {
+    var dev = 'fast', svg = $('tc-svg');
+    var K = { fast: 1, td: 80, cb: 150 };
+    function tTrip(d, m) {
+      if (m <= 1.05) { return Infinity; }
+      if (d === 'cb' && m >= 10) { return 0.02; }
+      var t = K[d] / (m * m - 1);
+      return Math.max(t, d === 'fast' ? 0.002 : 0.01);
+    }
+    function mOf(v) { return Math.pow(10, v / 50); } /* 1..100 */
+    var x0 = 60, x1 = 420, y0 = 20, y1 = 260;
+    function X(m) { return x0 + Math.log10(m) / 2 * (x1 - x0); }
+    function Y(t) { return y0 + (4 - Math.log10(clamp(t, 0.001, 10000))) / 7 * (y1 - y0); }
+    function draw() {
+      var m = mOf(Number($('tc-m').value)), t = tTrip(dev, m);
+      var h = '';
+      [1, 2, 5, 10, 20, 50, 100].forEach(function (v) { h += '<path class="sv-grid" d="M' + X(v) + ' ' + y0 + 'V' + y1 + '"/><text class="sv-m" x="' + X(v) + '" y="' + (y1 + 16) + '" text-anchor="middle">' + v + '×</text>'; });
+      [10000, 1000, 100, 10, 1, 0.1, 0.01, 0.001].forEach(function (v) { h += '<path class="sv-grid" d="M' + x0 + ' ' + Y(v) + 'H' + x1 + '"/><text class="sv-m" x="' + (x0 - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + (v >= 1 ? v : v) + ' s</text>'; });
+      ['fast', 'td', 'cb'].forEach(function (d) {
+        var pts = ''; for (var i = 2; i <= 200; i++) { var mm = Math.pow(10, i / 100); var tt = tTrip(d, mm); if (!isFinite(tt) || tt > 10000) { continue; } pts += (pts ? 'L' : 'M') + X(mm).toFixed(1) + ' ' + Y(tt).toFixed(1); }
+        h += '<path d="' + pts + '" class="' + (d === 'fast' ? 'sv-d' : d === 'td' ? 'sv-a' : 'sv-c') + '" opacity="' + (d === dev ? 1 : 0.25) + '"' + (d === 'td' ? ' stroke-dasharray="8 4"' : d === 'cb' ? ' stroke-dasharray="2 4"' : '') + '/>';
+      });
+      h += '<path d="M' + X(6) + ' ' + Y(2) + 'm-6 0h12" stroke="var(--text)" stroke-width="2"/><text class="sv-m" x="' + (X(6) + 8) + '" y="' + (Y(2) - 6) + '">motor start: 6× for 2 s</text>';
+      if (isFinite(t)) { h += '<circle cx="' + X(m) + '" cy="' + Y(t) + '" r="7" fill="var(--focus)" stroke="var(--text)" stroke-width="2"/>'; }
+      else { h += '<path d="M' + X(m) + ' ' + y0 + 'V' + y1 + '" stroke="var(--focus)" stroke-width="2" stroke-dasharray="4 4"/>'; }
+      h += '<text class="sv-t" x="' + ((x0 + x1) / 2) + '" y="' + (y1 + 34) + '" text-anchor="middle">Current, multiples of rating</text>';
+      svg.innerHTML = svg.querySelector('title').outerHTML + h;
+      var name = { fast: 'Fast-acting fuse', td: 'Time-delay fuse', cb: 'Thermal-magnetic breaker' }[dev];
+      $('tc-t-out').textContent = isFinite(t) ? 'Opens in about ' + (t >= 1 ? trim(t, 3) + ' s' : trim(t * 1000, 3) + ' ms') : 'Carries this current indefinitely';
+      var msg = name + ' at ' + trim(m, 3) + ' times its rating: ' + $('tc-t-out').textContent.toLowerCase() + '. ';
+      if (dev === 'cb' && m >= 10) { msg += 'The magnetic element trips instantly. '; }
+      var t6 = tTrip(dev, 6); msg += 'A motor drawing 6 times rating for 2 seconds while starting would ' + (t6 < 2 ? 'blow or trip this device: a nuisance trip.' : 'ride through on this device.');
+      $('tc-msg').textContent = msg;
+      svg.querySelector('title').textContent = 'Illustrative time-current curves for a fast-acting fuse, a time-delay fuse, and a thermal-magnetic breaker. ' + msg;
+    }
+    segmented('tc-dev', function (v) { dev = v; draw(); });
+    slider('tc-m', function (v) { return trim(mOf(v), 3) + '×'; }, draw);
+  })();
+  mcCheck('mc-dev', [
+    { q: 'A fuse’s voltage rating must be:', o: ['Lower than the circuit voltage', 'At least the circuit voltage', 'Exactly the load voltage', 'It doesn’t matter'], a: 1, x: 'The voltage rating is the most it can safely interrupt. Lower-rated fuses can arc across after opening.' },
+    { q: 'A breaker trips again right after reset. What should you do?', o: ['Reset it repeatedly until it holds', 'Replace it with a larger breaker', 'Lock out the circuit and find the fault', 'Tape the handle on'], a: 2, x: 'Repeated trips mean a real fault. Locking out and troubleshooting is the safe response.' }
+  ], 'md');
+
+})();
+
+</script>
+</body>
+</html>

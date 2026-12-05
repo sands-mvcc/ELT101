@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson 13: Circuit Impedance | ELT101 Electricity and Electronics</title>
+<meta name="description" content="ELT101 Lesson 13: phase relationships in resistors, inductors, and capacitors, impedance of series RC and RL circuits, impedance triangles and phasor diagrams, leading and lagging current, and true, reactive, and apparent power with power factor.">
+<script>(function(){var t='light';try{var s=localStorage.getItem('elt101-theme');if(s==='dark'||s==='light'){t=s;}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<style>
+
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#ffffff; --surface:#f3f6fb; --card:#ffffff; --header-bg:#ffffff;
+  --text:#1a2233; --heading:#10213f; --muted:#48536a;
+  --border:#d3dbe8; --border-strong:#8d98ae; --control-border:#6b7690; --input-bg:#ffffff;
+  --primary:#0047ab; --on-primary:#ffffff; --link:#0047ab;
+  --accent:#007a4d; --on-accent:#ffffff; --accent-brand:#00a86b; --accent-tint:#e7f6ee;
+  --focus:#c2410c; --dot:#c9d3e4; --footer-bg:#0d2b5c; --footer-text:#ffffff;
+  --d1:#0047ab; --d1-bg:#e7eefb; --d2:#006a43; --d2-bg:#e3f4ec; --d3:#8a4b00; --d3-bg:#fbefe0;
+  --d4:#6a3fb5; --d4-bg:#f0eafb; --d5:#b0233a; --d5-bg:#fbe8eb;
+  color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1623; --surface:#141d2d; --card:#182234; --header-bg:#111a29;
+  --text:#e8edf6; --heading:#f3f6fc; --muted:#aab5c9;
+  --border:#2e3b53; --border-strong:#7c89a3; --control-border:#8a96ad; --input-bg:#0f1623;
+  --primary:#8db8ff; --on-primary:#0f1623; --link:#9cc2ff;
+  --accent:#4fdba0; --on-accent:#0f1623; --accent-brand:#4fdba0; --accent-tint:#13302a;
+  --focus:#ffd166; --dot:#26324a; --footer-bg:#0a101b; --footer-text:#e8edf6;
+  --d1:#8db8ff; --d1-bg:#1a2a47; --d2:#5fd6a0; --d2-bg:#143328; --d3:#f2b766; --d3-bg:#34271a;
+  --d4:#c4a8ff; --d4-bg:#2a2245; --d5:#ff95a5; --d5-bg:#3a1d25;
+  color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f1623; --surface:#141d2d; --card:#182234; --header-bg:#111a29;
+  --text:#e8edf6; --heading:#f3f6fc; --muted:#aab5c9;
+  --border:#2e3b53; --border-strong:#7c89a3; --control-border:#8a96ad; --input-bg:#0f1623;
+  --primary:#8db8ff; --on-primary:#0f1623; --link:#9cc2ff;
+  --accent:#4fdba0; --on-accent:#0f1623; --accent-brand:#4fdba0; --accent-tint:#13302a;
+  --focus:#ffd166; --dot:#26324a; --footer-bg:#0a101b; --footer-text:#e8edf6;
+  --d1:#8db8ff; --d1-bg:#1a2a47; --d2:#5fd6a0; --d2-bg:#143328; --d3:#f2b766; --d3-bg:#34271a;
+  --d4:#c4a8ff; --d4-bg:#2a2245; --d5:#ff95a5; --d5-bg:#3a1d25;
+  color-scheme:dark;}
+html{scroll-padding-top:calc(5.5rem + env(safe-area-inset-top,0px));-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;font-size:1.0625rem;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--header-bg)}
+[hidden]{display:none!important}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;color:var(--heading);line-height:1.25;margin:0 0 .5em}
+h1{font-size:clamp(2rem,1.35rem + 2.6vw,3.1rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,1.25rem + 1vw,1.9rem)}
+h3{font-size:1.2rem}
+p{margin:0 0 .9em;max-width:70ch}
+a{color:var(--link);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.icon{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em}
+.wrap{max-width:76rem;margin:0 auto;padding:0 clamp(1rem,3vw,2rem)}
+.skip-link{position:absolute;left:1rem;top:-10rem;z-index:40;background:var(--primary);color:var(--on-primary);padding:.75rem 1rem;border-radius:.375rem;font-weight:700}
+.skip-link:focus{top:calc(.75rem + env(safe-area-inset-top,0px))}
+
+/* header */
+.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--header-bg);border-bottom:1px solid var(--border)}
+.header-inner{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;padding-top:.6rem;padding-bottom:.6rem}
+.code-badge{font-family:Georgia,serif;font-weight:700;font-size:1.05rem;background:var(--primary);color:var(--on-primary);padding:.3rem .65rem;border-radius:.35rem}
+.header-text{flex:1 1 16rem;min-width:0}
+.site-title{font-family:Georgia,serif;font-weight:700;font-size:1.15rem;color:var(--heading);margin:0;line-height:1.3}
+.site-meta{margin:0;font-size:.9rem;color:var(--muted)}
+.btn,.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:2.75rem;padding:.5rem 1rem;border-radius:.4rem;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none;line-height:1.2}
+.theme-toggle{background:var(--card);color:var(--text);border:2px solid var(--control-border)}
+.theme-toggle[aria-pressed="true"]{border-color:var(--primary)}
+@media (max-width:40rem),(max-height:32rem){.site-header{position:static}html{scroll-padding-top:1rem}}
+
+/* page nav */
+.page-nav{border-bottom:1px solid var(--border);background:var(--surface)}
+.page-nav ul{list-style:none;margin:0;padding:.35rem 0;display:flex;flex-wrap:wrap;gap:.15rem 1.1rem}
+.page-nav a{display:inline-block;padding:.45rem .1rem;font-weight:700;font-size:.95rem}
+
+/* hero */
+.hero{background-color:var(--surface);background-image:radial-gradient(var(--dot) 1.3px,transparent 1.6px);background-size:20px 20px;border-bottom:1px solid var(--border)}
+.hero-inner{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:2rem;align-items:center;padding-top:clamp(2rem,5vw,3.5rem);padding-bottom:clamp(2rem,5vw,3.5rem)}
+.hero-kicker{font-weight:700;color:var(--accent);margin-bottom:.35rem}
+.hero-summary{font-size:1.1rem}
+.hero-art{width:100%;height:auto;color:var(--primary)}
+.chips{list-style:none;margin:1.1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.chips li{background:var(--card);border:1px solid var(--border-strong);border-radius:999px;padding:.3rem .8rem;font-size:.92rem;font-weight:700}
+@media (max-width:52rem){.hero-inner{grid-template-columns:1fr}.hero-art{max-width:26rem}}
+
+/* sections */
+main section.block{padding:clamp(2rem,4vw,3rem) 0;border-bottom:1px solid var(--border)}
+.section-intro{color:var(--muted)}
+.section-toggle{display:inline-flex;align-items:center;gap:.6rem;background:none;border:0;padding:.2rem 0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:left;min-height:2.75rem}
+.section-toggle .chev{width:1.1em;height:1.1em}
+@media (prefers-reduced-motion:no-preference){.section-toggle .chev{transition:transform .2s ease}}
+.section-toggle[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+
+/* domain map */
+.domain-list{list-style:none;margin:0;padding:0;display:grid;gap:.85rem}
+.domain-row{display:grid;grid-template-columns:minmax(12rem,1fr) minmax(0,2fr);gap:.5rem 1.5rem;align-items:center;background:var(--card);border:1px solid var(--border);border-left:6px solid var(--dom);border-radius:.4rem;padding:.85rem 1rem}
+.domain-row h3{display:flex;align-items:center;gap:.5rem;margin:0;font-size:1.05rem;color:var(--dom)}
+.domain-range{margin:.15rem 0 0;font-size:.92rem;color:var(--muted)}
+.strip{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;margin-bottom:.45rem}
+.strip span{height:.7rem;border-radius:2px;background:var(--border)}
+.strip span.on{background:var(--dom)}
+.domain-links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.1rem 1rem;font-size:.95rem}
+.domain-links a{display:inline-block;padding:.2rem 0}
+@media (max-width:44rem){.domain-row{grid-template-columns:1fr}}
+.d1{--dom:var(--d1);--dom-bg:var(--d1-bg)}.d2{--dom:var(--d2);--dom-bg:var(--d2-bg)}.d3{--dom:var(--d3);--dom-bg:var(--d3-bg)}.d4{--dom:var(--d4);--dom-bg:var(--d4-bg)}.d5{--dom:var(--d5);--dom-bg:var(--d5-bg)}
+
+/* notice */
+.notice{background:var(--accent-tint);border:1px solid var(--accent);border-left:8px solid var(--accent);border-radius:.4rem;padding:1.25rem 1.4rem}
+.notice h2{display:flex;align-items:center;gap:.6rem;font-size:1.4rem}
+.notice ol{margin:0;padding-left:1.4rem}
+.notice li{margin:.35rem 0;max-width:70ch}
+
+/* finder */
+.finder{display:grid;gap:1rem;background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1.1rem 1.25rem}
+.field label,.field-label{display:block;font-weight:700;margin-bottom:.3rem}
+.hint{font-size:.92rem;color:var(--muted);margin:.3rem 0 0}
+input[type="search"],select,textarea{width:100%;font:inherit;color:var(--text);background:var(--input-bg);border:2px solid var(--control-border);border-radius:.4rem;padding:.55rem .7rem;min-height:2.75rem}
+.filter-group{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;border:0}
+.filter-btn{display:inline-flex;align-items:center;gap:.4rem;min-height:2.75rem;padding:.4rem .85rem;border-radius:999px;border:2px solid var(--control-border);background:var(--card);color:var(--text);font:inherit;font-size:.93rem;font-weight:700;cursor:pointer}
+.filter-btn[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.filter-btn[aria-pressed="true"]::before{content:"\2713";font-weight:700}
+.finder-foot{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center}
+.status{margin:0;font-weight:700}
+.btn-plain{background:none;border:2px solid var(--control-border);color:var(--text)}
+
+/* cards */
+.card-grid{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr))}
+.card{height:100%;display:flex;flex-direction:column;gap:.7rem;background:var(--card);border:1px solid var(--border);border-left:6px solid var(--dom);border-radius:.45rem;padding:1.1rem 1.15rem 1.2rem;scroll-margin-top:6rem}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.type-label{display:inline-flex;align-items:center;gap:.4rem;font-weight:700;font-size:.92rem;color:var(--muted)}
+.num-badge{display:inline-grid;place-items:center;min-width:2.4rem;height:2.4rem;padding:0 .4rem;border-radius:.4rem;background:var(--primary);color:var(--on-primary);font-family:Georgia,serif;font-weight:700;font-size:1.15rem}
+.card h3{margin:0;font-size:1.18rem}
+.card .subtitle{margin:-.35rem 0 0;font-style:italic;color:var(--muted)}
+.card p{margin:0}
+.domain-tag{display:inline-flex;align-items:center;gap:.35rem;align-self:flex-start;font-size:.86rem;font-weight:700;color:var(--dom);background:var(--dom-bg);border:1px solid var(--dom);border-radius:999px;padding:.12rem .6rem}
+.belongs{font-size:.93rem;color:var(--muted)}
+.mini-label{font-size:.86rem;font-weight:700;color:var(--muted);margin:0 0 .3rem!important}
+.terms,.outcome-badges{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem}
+.terms li{font-size:.86rem;background:var(--surface);border:1px solid var(--border);border-radius:.3rem;padding:.1rem .5rem}
+.ob{display:inline-block;font-size:.82rem;font-weight:700;border-radius:.3rem;padding:.08rem .45rem;border:1.5px solid var(--primary)}
+.ob-clo{color:var(--primary);background:var(--card)}
+.ob-plo{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.card-actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:.5rem;padding-top:.4rem}
+.btn-primary{background:var(--primary);color:var(--on-primary);border:2px solid var(--primary)}
+.btn-secondary{background:var(--card);color:var(--link);border:2px solid var(--control-border)}
+.btn-primary:hover,.btn-secondary:hover{text-decoration:underline}
+.empty{margin-top:1rem;font-weight:700}
+.platform{font-size:.86rem;color:var(--muted)}
+
+/* outcomes */
+.outcome-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:2rem}
+@media (max-width:56rem){.outcome-cols{grid-template-columns:1fr}}
+.outcome-list{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
+.outcome-list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.75rem;align-items:start;background:var(--card);border:1px solid var(--border);border-radius:.4rem;padding:.8rem .9rem}
+.o-badge{display:inline-grid;place-items:center;min-width:3.6rem;padding:.3rem .45rem;border-radius:.35rem;font-weight:700;font-size:.9rem;font-family:Georgia,serif}
+.o-badge.clo{border:2px solid var(--primary);color:var(--primary)}
+.o-badge.plo{background:var(--accent);color:var(--on-accent)}
+.o-text{margin:0 0 .25rem}
+.o-meta{margin:0;font-size:.92rem;color:var(--muted)}
+.o-meta a{display:inline-block;padding:.1rem 0}
+.not-targeted{opacity:1;background:var(--surface)!important}
+
+/* tables */
+.table-wrap{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;min-width:34rem;background:var(--card)}
+caption{text-align:left;font-weight:700;font-family:Georgia,serif;font-size:1.05rem;padding-bottom:.5rem;color:var(--heading)}
+th,td{border:1px solid var(--border-strong);padding:.6rem .7rem;text-align:left;vertical-align:top}
+thead th{background:var(--surface)}
+.placeholder{font-weight:700;color:var(--d5)}
+
+/* tools */
+.tool{background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1.25rem;display:grid;gap:1rem}
+.tool fieldset{border:1px solid var(--border-strong);border-radius:.4rem;padding:.6rem .9rem .8rem;margin:0}
+.tool legend{font-weight:700;padding:0 .3rem}
+.choice{display:flex;align-items:center;gap:.5rem;min-height:2.5rem}
+.choice input{width:1.25rem;height:1.25rem;accent-color:var(--primary);margin:0}
+.choice-row{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+.tool-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+textarea{min-height:16rem;line-height:1.5;font-size:.95rem;resize:vertical}
+
+/* accessibility */
+.a11y-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1.5rem}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:.45rem;padding:1.1rem 1.2rem}
+.panel ul,.panel ol{padding-left:1.25rem;margin:.3rem 0 .8rem}
+.panel li{margin:.25rem 0}
+.verify{font-weight:700;color:var(--d5)}
+
+/* footer */
+.site-footer{background:var(--footer-bg);color:var(--footer-text);padding:2rem 0}
+.site-footer a{color:var(--footer-text)}
+.site-footer p{margin:.25rem 0;max-width:none}
+.footer-grid{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;justify-content:space-between}
+.site-footer :focus-visible{outline-color:#ffd166}
+@media print{.site-header{position:static}.page-nav,.finder,.theme-toggle,.tool{display:none}}
+
+.table-wrap{position:relative}
+.nav-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.25rem 1.5rem}
+.crumbs,.nav-links{list-style:none;margin:0;padding:.35rem 0;display:flex;flex-wrap:wrap;gap:.15rem 1rem}
+.crumbs li+li::before{content:"/";margin-right:.6rem;color:var(--muted)}
+.crumbs a,.nav-links a{display:inline-block;padding:.45rem .1rem;font-weight:700;font-size:.95rem}
+.crumbs a[aria-current="page"]{color:var(--text);text-decoration:none}
+.lesson-hero .hero-inner{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.hero-badges{display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem;flex-wrap:wrap}
+.hero-badges .domain-tag{--dom:var(--d1);--dom-bg:var(--d1-bg)}
+.num-badge.big{min-width:3.2rem;height:3.2rem;font-size:1.6rem}
+.hero-sub{font-family:Georgia,serif;font-style:italic;font-size:1.2rem;color:var(--muted);margin-top:-.25rem}
+.hero-outcomes{margin-top:1rem}
+.callout{border:1px solid var(--border);border-left:8px solid var(--d5);background:var(--d5-bg);border-radius:.45rem;padding:1rem 1.25rem;margin:1.75rem 0}
+.callout h2,.callout h3{display:flex;align-items:center;gap:.5rem;font-size:1.25rem}
+.callout.tip{border-left-color:var(--primary);background:var(--d1-bg)}
+.lesson-layout{display:grid;grid-template-columns:17rem minmax(0,1fr);gap:2.5rem;align-items:start;padding-bottom:2rem}
+.roadmap{position:sticky;top:calc(5.75rem + env(safe-area-inset-top,0px));background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1rem;max-height:calc(100vh - 7rem);overflow:auto}
+.roadmap h2{font-size:1.15rem}
+.roadmap-list{margin:.5rem 0;padding-left:1.4rem}
+.roadmap-list li{margin:.15rem 0}
+.roadmap-list a{display:inline;padding:.15rem 0}
+.roadmap-list li{padding:.2rem 0}
+.rm-done{font-size:.85rem;font-weight:700;color:var(--accent)}
+progress{width:100%;height:.9rem;accent-color:var(--accent)}
+.progress-text{margin:.3rem 0 0;font-size:.9rem;font-weight:700}
+@media (max-width:64rem){.lesson-layout{grid-template-columns:minmax(0,1fr)}.roadmap{position:static;max-height:none}}
+.lesson-section{padding:2.25rem 0;border-bottom:1px solid var(--border);scroll-margin-top:6rem}
+.lesson-section h2{display:flex;align-items:center;gap:.75rem}
+.sec-num{display:inline-grid;place-items:center;flex:none;width:2.3rem;height:2.3rem;border-radius:50%;background:var(--primary);color:var(--on-primary);font-size:1.1rem}
+.lesson-section h3{margin-top:1.5rem}
+.scenario{background:var(--surface);border:1px solid var(--border);border-radius:.45rem;padding:1rem 1.2rem}
+.scenario h3{margin-top:0}
+.warmups{display:grid;gap:.6rem}
+.warmup{background:var(--card);border:1px solid var(--border-strong);border-radius:.4rem;padding:.2rem 1rem}
+.warmup summary{cursor:pointer;font-weight:700;padding:.6rem 0;min-height:2.75rem}
+.warmup p{margin:.25rem 0 .8rem}
+.objectives li{margin:.35rem 0;max-width:70ch}
+.done-row{display:flex;align-items:center;gap:.6rem;margin-top:1.5rem;padding:.6rem .9rem;background:var(--accent-tint);border:1px solid var(--accent);border-radius:.4rem;width:fit-content;max-width:100%}
+.done-row input{width:1.35rem;height:1.35rem;accent-color:var(--accent);margin:0}
+.done-row label{font-weight:700}
+.timeline{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:1.25rem;align-items:start}
+@media (max-width:48rem){.timeline{grid-template-columns:1fr}}
+.timeline-list{list-style:none;margin:0;padding:0 0 0 1rem;border-left:3px solid var(--border-strong);display:grid;gap:.35rem}
+.tl-btn{position:relative;display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;background:var(--card);color:var(--text);border:2px solid var(--border);border-radius:.4rem;padding:.4rem .7rem;font:inherit;cursor:pointer;min-height:2.75rem}
+.tl-btn::before{content:"";position:absolute;left:calc(-1rem - 9px);top:50%;width:13px;height:13px;margin-top:-6.5px;border-radius:50%;background:var(--card);border:3px solid var(--border-strong)}
+.tl-btn[aria-pressed="true"]{border-color:var(--primary);background:var(--d1-bg)}
+.tl-btn[aria-pressed="true"]::before{background:var(--primary);border-color:var(--primary)}
+.tl-btn-year{font-weight:700;font-size:.85rem;color:var(--muted)}
+.tl-btn-name{font-size:.95rem}
+.timeline-panel{position:sticky;top:7rem;background:var(--card);border:1px solid var(--border);border-top:6px solid var(--primary);border-radius:.45rem;padding:1.1rem 1.25rem}
+@media (max-width:48rem){.timeline-panel{position:static}}
+.tl-year{font-weight:700;color:var(--accent);margin-bottom:.2rem}
+.tl-unit{font-weight:700;background:var(--accent-tint);border-radius:.3rem;padding:.4rem .6rem}
+.tl-nav{display:flex;flex-wrap:wrap;gap:.5rem}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.explorer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:1.5rem;align-items:start;background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1.1rem}
+@media (max-width:48rem){.explorer{grid-template-columns:1fr}}
+.explorer fieldset,.sim fieldset,.tool-box fieldset{border:1px solid var(--border-strong);border-radius:.4rem;padding:.5rem .9rem .7rem;margin:0 0 .75rem}
+legend{font-weight:700;padding:0 .3rem}
+.choice{display:flex;align-items:center;gap:.5rem;min-height:2.5rem}
+.choice input{width:1.2rem;height:1.2rem;accent-color:var(--primary);margin:0;flex:none}
+.choice-row{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}
+.legend{list-style:none;margin:0;padding:0;font-size:.92rem}
+.legend li{display:flex;align-items:center;gap:.5rem}
+.legend svg{width:1.4rem;height:1.4rem}
+.atom-figure,.sim-figure,.res-figure,.graph-figure{margin:0}
+#atom-svg{width:100%;max-width:340px;display:block;margin:0 auto}
+.shell{fill:none;stroke:var(--border-strong);stroke-width:1.5}
+.valence-shell{stroke:var(--accent);stroke-dasharray:5 4}
+.e-inner{fill:var(--primary)}
+.e-valence{fill:var(--accent);stroke:var(--text);stroke-width:2}
+.nucleus{fill:var(--d3-bg);stroke:var(--d3);stroke-width:2}
+.nuc-sym{font:700 20px Georgia,serif;fill:var(--text)}
+.nuc-z{font:700 12px Arial,sans-serif;fill:var(--text)}
+figcaption{font-size:.95rem;margin-top:.5rem}
+.three-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem;margin:1.25rem 0}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.25rem;align-items:start;margin:1rem 0}
+.mini-card{background:var(--card);border:1px solid var(--border);border-radius:.45rem;padding:1rem 1.1rem}
+.mini-card h3{margin-top:0;font-size:1.08rem}
+.mini-card p:last-child,.mini-card ul:last-child,.mini-card ol:last-child{margin-bottom:0}
+.mini-card ul,.mini-card ol{padding-left:1.25rem}
+.mini-card li{margin:.25rem 0}
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:1.25rem;background:var(--card);border:1px solid var(--border);border-top:6px solid var(--d1);border-radius:.5rem;padding:1.1rem;margin:1rem 0 1.5rem}
+@media (max-width:52rem){.sim{grid-template-columns:1fr}}
+.sim .readouts{grid-column:1/-1}
+input[type="range"]{width:100%;min-height:2.75rem;accent-color:var(--primary)}
+output{font-weight:700;color:var(--primary)}
+#circuit-svg{width:100%;height:auto;display:block}
+.wire{fill:none;stroke:var(--text);stroke-width:3}
+.gap{fill:var(--card)}
+.part{fill:none;stroke:var(--text);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.part.hot{stroke:var(--d5);stroke-width:5}
+.meter{fill:var(--card);stroke:var(--text);stroke-width:3}
+.svg-label{font:700 18px Arial,sans-serif;fill:var(--text)}
+.svg-small{font:13px Arial,sans-serif;fill:var(--muted)}
+.electron{fill:var(--primary);stroke:var(--card);stroke-width:1.5}
+.flow-arrow{fill:var(--accent);stroke:var(--card);stroke-width:1}
+.readout-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.6rem;margin:0}
+.readout-list div{background:var(--surface);border:1px solid var(--border);border-radius:.4rem;padding:.5rem .7rem}
+.readout-list dt{font-size:.85rem;font-weight:700;color:var(--muted)}
+.readout-list dd{margin:0;font-family:Georgia,serif;font-size:1.35rem;font-weight:700}
+.rating{font-weight:700;margin:.75rem 0 .25rem;padding:.45rem .7rem;border-radius:.35rem}
+.rating.ok{background:var(--accent-tint);color:var(--text)}
+.rating.over{background:var(--d5-bg);color:var(--text);border-left:5px solid var(--d5)}
+.quantity-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem}
+.q-card{background:var(--card);border:1px solid var(--border);border-top:5px solid var(--primary);border-radius:.45rem;padding:1rem 1.1rem}
+.q-card h3{margin:0 0 .25rem}
+.q-meta{font-weight:700;font-size:.92rem;color:var(--accent);margin-bottom:.4rem}
+.q-card p{margin:0 0 .5rem}
+.axis{stroke:var(--border-strong);stroke-width:1.5}
+.dc-line{stroke:var(--primary);stroke-width:4}
+.ac-line{fill:none;stroke:var(--accent);stroke-width:4;stroke-dasharray:9 6}
+.worked{background:var(--surface);border-left:6px solid var(--primary);border-radius:.4rem;padding:1rem 1.2rem;margin:1.25rem 0}
+.worked h3{margin-top:0}
+.tool-box{background:var(--card);border:1px solid var(--border);border-top:6px solid var(--accent);border-radius:.5rem;padding:1.1rem 1.2rem;margin:1.25rem 0}
+.tool-box h3{margin-top:0}
+.conv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.9rem}
+input[type="text"]{width:100%;font:inherit;color:var(--text);background:var(--input-bg);border:2px solid var(--control-border);border-radius:.4rem;padding:.55rem .7rem;min-height:2.75rem}
+input[aria-invalid="true"]{border-color:var(--d5)}
+.error{color:var(--d5);font-weight:700;margin:.3rem 0 0}
+.conv-out,.res-out{margin-top:.9rem;background:var(--surface);border-radius:.4rem;padding:.75rem 1rem}
+.conv-out p,.res-out p{margin:.2rem 0}
+.conv-main{font-size:1.15rem}
+.inline-form{display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-end}
+.inline-form .field{flex:1 1 12rem}
+.practice-q{font-size:1.1rem}
+.feedback:empty{display:none}
+.feedback{margin-top:.75rem;border-radius:.4rem;padding:.6rem .9rem}
+.feedback p{margin:0}
+.fb-correct{background:var(--accent-tint);border-left:6px solid var(--accent)}
+.fb-wrong{background:var(--d5-bg);border-left:6px solid var(--d5)}
+.inline-fieldset{display:inline-block}
+.band-selects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.75rem;margin-bottom:.75rem}
+#res-svg,#rq-svg{width:100%;max-width:460px;display:block;margin:0 auto}
+.lead{stroke:#8a8f99;stroke-width:4;stroke-linecap:round}
+.res-body{fill:#e8d3a7;stroke:#6b5a3a;stroke-width:2}
+.band{stroke:#333;stroke-width:1}
+.answer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.5rem}
+.answer-btn{width:100%}
+.tool-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.75rem}
+.tool-actions .hint{margin:0}
+.cc-table{min-width:26rem}
+.swatch{display:inline-block;width:1.4rem;height:1.1rem;border:1px solid #333;border-radius:.2rem;margin-right:.5rem;vertical-align:-.2rem}
+.swatch.none{background:repeating-linear-gradient(45deg,transparent 0 3px,var(--border-strong) 3px 5px)}
+.scenarios{padding-left:1.4rem;display:grid;gap:.9rem}
+.scenario-item p{margin:0}
+.scenario-item .tool-actions{margin-top:.4rem}
+.esd{margin-top:1rem;border-left:6px solid var(--d4)}
+.verify{font-weight:700;color:var(--d5)}
+.flip-grid{list-style:none;margin:1rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,14rem),1fr));gap:.8rem}
+.flip-card{background:var(--card);border:2px solid var(--border-strong);border-radius:.5rem;overflow:hidden}
+.flip-card.open{border-color:var(--primary)}
+.flip{display:flex;flex-direction:column;gap:.25rem;width:100%;text-align:left;background:none;border:0;padding:.9rem 1rem;font:inherit;color:var(--text);cursor:pointer;min-height:4.5rem}
+.flip-term{font-family:Georgia,serif;font-weight:700;font-size:1.08rem}
+.flip-hint{font-size:.85rem;color:var(--link);font-weight:700;text-decoration:underline}
+.flip-def{margin:0;padding:.75rem 1rem 1rem;background:var(--d1-bg);border-top:1px solid var(--border)}
+@media (prefers-reduced-motion:no-preference){.flip-card.open .flip-def{animation:reveal .25s ease}@keyframes reveal{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+.quiz-q{border:1px solid var(--border);border-radius:.45rem;padding:.8rem 1rem 1rem;margin:0 0 1rem;background:var(--card)}
+.quiz-q legend{font-weight:700;padding:0 .3rem;max-width:100%}
+.qnum{display:inline-block;background:var(--primary);color:var(--on-primary);border-radius:.3rem;padding:0 .45rem;margin-right:.35rem;font-size:.85rem}
+.quiz-result p{font-size:1.1rem;margin-top:1rem}
+.next-steps{border-bottom:0}
+
+/* ---------- Lesson 5 additions ---------- */
+.hero-badges .domain-tag{--dom:var(--d2);--dom-bg:var(--d2-bg)}
+.sym{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.sym .fillc{fill:currentColor;stroke:none}
+.sym .thick{stroke-width:7;stroke-linecap:butt}
+.sym text{fill:currentColor;stroke:none;font:700 17px Arial,sans-serif}
+.phys{display:block;width:100%;height:auto}
+.mat{background:#e9edf2;border:1px solid #8d98ae;color:#1a2233}
+
+/* tabs */
+.tablist{display:flex;flex-wrap:wrap;gap:.4rem;border-bottom:2px solid var(--border-strong)}
+.tab{min-height:2.75rem;padding:.5rem 1rem;border:2px solid var(--control-border);border-bottom:0;border-radius:.4rem .4rem 0 0;background:var(--surface);color:var(--text);font:inherit;font-weight:700;cursor:pointer;margin-bottom:-2px}
+.tab[aria-selected="true"]{background:var(--card);border-color:var(--primary);color:var(--primary);box-shadow:inset 0 4px 0 var(--primary)}
+.tabpanel{background:var(--card);border:2px solid var(--border-strong);border-top:0;border-radius:0 0 .45rem .45rem;padding:1rem 1.1rem}
+.diagram{width:100%;height:auto;display:block;max-width:620px;margin:0 auto}
+.diagram-mat{border-radius:.4rem;padding:.5rem}
+.parts-table{min-width:30rem}
+
+/* pickers */
+.doc-pick{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.8rem}
+.pick-item{background:var(--card);border:1px solid var(--border);border-radius:.45rem;padding:.75rem 1rem}
+.pick-item p{margin:0 0 .45rem}
+.btn-row{display:flex;flex-wrap:wrap;gap:.5rem}
+
+/* component explorer */
+.comp-explorer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:1.25rem;align-items:start;background:var(--card);border:1px solid var(--border);border-top:6px solid var(--d2);border-radius:.5rem;padding:1.1rem;margin:1rem 0 1.5rem}
+@media (max-width:58rem){.comp-explorer{grid-template-columns:1fr}}
+.comp-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(7.6rem,1fr));gap:.45rem}
+.comp-btn{display:flex;flex-direction:column;align-items:center;gap:.25rem;width:100%;min-height:5rem;padding:.45rem .35rem;background:var(--surface);color:var(--text);border:2px solid var(--border);border-radius:.4rem;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;text-align:center;line-height:1.2}
+.comp-btn svg{width:4.4rem;height:2.2rem}
+.comp-btn:hover{border-color:var(--control-border)}
+.comp-btn[aria-pressed="true"]{border-color:var(--primary);background:var(--d1-bg)}
+.comp-detail h3{margin-top:0;font-size:1.35rem}
+.comp-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.75rem;margin:.5rem 0 1rem}
+.fig-box{margin:0;padding:.6rem;border-radius:.45rem;border:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between}
+.fig-box svg{width:100%;height:auto;display:block;max-height:8.5rem}
+.fig-box figcaption{margin-top:.35rem;font-size:.9rem;font-weight:700}
+.fig-sym{background:var(--surface);color:var(--text)}
+.fig-phys figcaption{color:#1a2233}
+.facts{display:grid;grid-template-columns:minmax(8.5rem,auto) minmax(0,1fr);gap:.45rem 1rem;margin:0}
+.facts dt{font-weight:700;color:var(--muted)}
+.facts dd{margin:0}
+@media (max-width:30rem){.facts{grid-template-columns:1fr}.facts dd{margin-bottom:.35rem}}
+.ref-table{min-width:46rem}
+.ref-table td svg{width:4.5rem;height:2.25rem;display:block;color:var(--text)}
+.ref-table td{font-size:.95rem}
+.contacts-row{display:flex;gap:1rem;flex-wrap:wrap}
+.contacts-row figure{margin:0;flex:1 1 6rem}
+
+/* speed round */
+.speed{background:var(--card);border:1px solid var(--border);border-top:6px solid var(--accent);border-radius:.5rem;padding:1.1rem 1.2rem;margin:1rem 0}
+.speed h3{margin-top:0}
+.speed-sym{display:grid;place-items:center;background:var(--surface);border:1px solid var(--border);border-radius:.45rem;padding:1rem;margin:.6rem 0;color:var(--text)}
+.speed-sym svg{width:min(100%,15rem);height:auto}
+.score-line{font-weight:700;margin:.5rem 0}
+
+/* designators + ground */
+.desig-rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.6rem;margin:.75rem 0}
+.desig-row{display:grid;grid-template-columns:3.6rem minmax(0,1fr);align-items:center;gap:.6rem;background:var(--card);border:1px solid var(--border);border-radius:.4rem;padding:.45rem .7rem}
+.desig-code{font-family:Georgia,serif;font-weight:700;font-size:1.25rem;color:var(--primary)}
+.row-mark{grid-column:1/-1;margin:0;font-size:.92rem;font-weight:700}
+.row-mark:empty{display:none}
+.ground-grid .mini-card svg{width:5.2rem;height:5.2rem;display:block;margin:0 auto .5rem;color:var(--text)}
+.ground-grid .mini-card h3{text-align:center}
+
+/* markings */
+.label-tag{display:inline-block;font-family:"Courier New",Courier,monospace;font-weight:700;font-size:1.15rem;background:#f4f1e6;color:#1a1a1a;border:1px solid #8a8370;border-radius:.3rem;padding:.15rem .6rem}
+.mark-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem;margin-top:1rem}
+.mark-card{background:var(--card);border:1px solid var(--border);border-radius:.45rem;padding:.9rem 1rem}
+.mark-card p{margin:.35rem 0 .6rem}
+.mark-card .choice{align-items:flex-start;min-height:2.2rem}
+.mark-card .choice input{margin-top:.2rem}
+.steps-out{margin:.4rem 0 0;padding-left:1.3rem}
+.steps-out li{margin:.2rem 0}
+
+/* polarity */
+.polar-grid .mini-card svg{width:100%;height:auto;max-height:7.5rem;display:block}
+.polar-figs{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.6rem;align-items:center}
+.polar-figs .sym-wrap{color:var(--text)}
+.polar-figs .mat{border-radius:.35rem;padding:.25rem}
+.polar-challenge{background:var(--card);border:1px solid var(--border);border-top:6px solid var(--d5);border-radius:.5rem;padding:1.1rem;margin:1.25rem 0}
+.polar-challenge h3{margin-top:0}
+#polar-svg{width:100%;max-width:560px;height:auto;display:block;margin:0 auto;color:var(--text)}
+
+/* bench */
+.bench{background:var(--card);border:1px solid var(--border);border-top:6px solid var(--d3);border-radius:.5rem;padding:1.1rem;margin:1rem 0 1.5rem}
+.bench-figure{margin:0 0 1rem}
+#bench-svg{width:100%;height:auto;display:block;border-radius:.4rem;background:#2d3643}
+.bench-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+.bench-controls fieldset{border:1px solid var(--border-strong);border-radius:.4rem;padding:.5rem .9rem .85rem;margin:0;min-width:0}
+.bench-controls select{margin-bottom:.4rem}
+.fn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 .75rem}
+.ctl-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+.btn-toggle[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.slider-label{display:flex;justify-content:space-between;gap:.5rem;font-weight:700;margin-top:.4rem}
+.bench .readout-list{margin-top:1rem}
+.bench .readout-list dd{font-size:1.15rem}
+.bench-notes{margin-top:1rem;border-left:6px solid var(--primary);background:var(--d1-bg);border-radius:.4rem;padding:.6rem .9rem}
+.bench-notes.warn{border-left-color:var(--d5);background:var(--d5-bg)}
+.bench-notes p{margin:.25rem 0}
+.tasks{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.9rem}
+.task{background:var(--surface);border:1px solid var(--border);border-radius:.45rem;padding:.8rem 1rem}
+.task h4{margin:0 0 .3rem;font-size:1.05rem}
+.task p{margin:0 0 .5rem}
+.unit-input{display:flex;align-items:center;gap:.5rem;max-width:15rem}
+.unit-input span{font-weight:700;white-space:nowrap}
+.task .inline-form{align-items:center}
+
+/* tracer */
+.tracer{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:1.25rem;align-items:start;background:var(--card);border:1px solid var(--border);border-top:6px solid var(--d2);border-radius:.5rem;padding:1.1rem;margin:1rem 0 1.5rem}
+@media (max-width:62rem){.tracer{grid-template-columns:1fr}}
+#ladder-svg{width:100%;height:auto;display:block;color:var(--text)}
+.w{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}
+.w.hot{stroke:var(--accent);stroke-width:5}
+@media (prefers-reduced-motion:no-preference){.w.hot{stroke-dasharray:10 7;animation:flow .9s linear infinite}@keyframes flow{to{stroke-dashoffset:-17}}}
+.lsym{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.lfill{fill:currentColor}
+.ltext{font:700 14px Arial,sans-serif;fill:currentColor}
+.lsmall{font:13px Arial,sans-serif;fill:var(--muted)}
+.hit{cursor:pointer}
+.hitbox{fill:transparent;stroke:none}
+.hit.sel .hitbox{fill:var(--d1-bg);stroke:var(--primary);stroke-width:2;stroke-dasharray:5 3}
+.glow{opacity:0}
+.glow.on{opacity:1}
+.coil-on{fill:var(--accent-tint)}
+.fuse-x{stroke:var(--d5);stroke-width:4;opacity:0}
+.fuse-x.on{opacity:1}
+.part-btns{display:flex;flex-wrap:wrap;gap:.35rem;list-style:none;margin:.5rem 0 0;padding:0}
+.part-btn{min-height:2.5rem;padding:.25rem .6rem;border:2px solid var(--control-border);background:var(--card);color:var(--text);border-radius:.35rem;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
+.part-btn[aria-pressed="true"]{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.info-panel{background:var(--surface);border:1px solid var(--border);border-top:5px solid var(--primary);border-radius:.45rem;padding:.9rem 1rem}
+.info-panel h4{margin:0 0 .3rem;font-size:1.1rem}
+.info-panel p{margin:.25rem 0}
+.trace-status{font-weight:700;background:var(--accent-tint);border-left:6px solid var(--accent);border-radius:.35rem;padding:.5rem .8rem;margin:.75rem 0}
+
+/* matching */
+.match-gallery{list-style:none;margin:1rem 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,9.5rem),1fr));gap:.6rem}
+.match-gallery figure{margin:0;border-radius:.4rem;padding:.35rem}
+.match-gallery figcaption{font-weight:700;text-align:center;color:#1a2233;font-family:Georgia,serif;font-size:1.1rem}
+.match-rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:.6rem}
+.match-row{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:.8rem;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:.4rem;padding:.5rem .8rem}
+.match-row svg{width:6rem;height:3rem;color:var(--text)}
+.match-row label{font-weight:700;display:block;margin-bottom:.2rem}
+
+
+/* ===== Lessons 7–15 shared widget styles (extend Lesson 5 base) ===== */
+.x-sim{align-items:start;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:1.25rem;background:var(--card);border:1px solid var(--border);border-top:6px solid var(--dom,var(--primary));border-radius:.5rem;padding:1.1rem;margin:1.25rem 0 1.5rem}
+.x-sim.stack{grid-template-columns:minmax(0,1fr)}
+.x-sim h3{margin-top:0}
+.x-sim .x-full{grid-column:1/-1}
+.x-controls{display:grid;gap:.75rem;align-content:start}
+.x-controls fieldset{border:1px solid var(--border-strong);border-radius:.4rem;padding:.5rem .9rem .7rem;margin:0}
+.x-controls legend{font-weight:700;padding:0 .3rem}
+.x-fig{background:var(--surface);border:1px solid var(--border);border-radius:.45rem;padding:.5rem;color:var(--text)}
+.x-fig svg{width:100%;height:auto;display:block}
+.x-range label{display:flex;justify-content:space-between;gap:.5rem;font-weight:700}
+.x-range output{font-family:Georgia,serif;font-weight:700;color:var(--heading)}
+.x-range input[type="range"]{min-height:2.5rem;margin:0}
+.x-seg{display:flex;flex-wrap:wrap;gap:.4rem}
+.x-seg button{min-height:2.75rem;min-width:2.75rem;padding:.4rem .8rem;border-radius:.4rem;border:2px solid var(--control-border);background:var(--card);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+.x-seg button[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.x-big{font-family:Georgia,serif;font-size:1.5rem;font-weight:700;color:var(--heading);margin:.2rem 0}
+.x-note{font-size:.95rem;color:var(--muted)}
+.x-key{display:inline-block;min-width:1.2rem;height:.6rem;border-radius:.2rem;vertical-align:middle;margin-right:.35rem}
+.x-legend{list-style:none;padding:0;margin:.4rem 0 0;display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;font-size:.92rem}
+.x-formula{font-family:Georgia,"Times New Roman",serif;font-size:1.25rem;background:var(--card);border:1px solid var(--border);border-radius:.4rem;padding:.5rem .9rem;display:inline-block;margin:.25rem 0 .75rem}
+.x-formula-row{display:flex;flex-wrap:wrap;gap:.75rem}
+.x-steps{counter-reset:st;list-style:none;padding:0;margin:1rem 0;display:grid;gap:.6rem}
+.x-steps>li{counter-increment:st;position:relative;padding:.7rem .9rem .7rem 3.4rem;background:var(--surface);border:1px solid var(--border);border-radius:.45rem}
+.x-steps>li::before{content:counter(st);position:absolute;left:.8rem;top:.65rem;width:1.9rem;height:1.9rem;border-radius:50%;display:grid;place-items:center;background:var(--dom,var(--primary));color:var(--card);font-weight:700;font-family:Georgia,serif}
+.x-steps h3,.x-steps h4{margin:0 0 .2rem;font-size:1.05rem}
+.x-steps p{margin:0}
+/* drills */
+.drill{background:var(--surface);border:1px solid var(--border);border-left:6px solid var(--dom,var(--primary));border-radius:.45rem;padding:1rem 1.1rem;margin:1rem 0}
+.drill h3,.drill h4{margin-top:0}
+.drill .d-q{font-size:1.08rem;margin-bottom:.6rem}
+.drill .unit-input input{max-width:10rem}
+.drill .d-score{font-weight:700;color:var(--muted);margin:.5rem 0 0}
+.drill .d-work{background:var(--card);border:1px dashed var(--border-strong);border-radius:.4rem;padding:.6rem .9rem;margin-top:.6rem}
+.drill .d-work p{margin:.2rem 0}
+/* sorter */
+.sort-list{list-style:none;padding:0;margin:.75rem 0;display:grid;gap:.5rem}
+.sort-list li{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(10rem,1fr);gap:.6rem;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:.4rem;padding:.5rem .7rem}
+.sort-list li select{margin:0}
+.sort-list li .row-mark{grid-column:1/-1;font-weight:700;font-size:.95rem}
+.sort-list li.ok{border-color:var(--accent);box-shadow:inset 5px 0 0 var(--accent)}
+.sort-list li.bad{border-color:var(--d5);box-shadow:inset 5px 0 0 var(--d5)}
+@media (max-width:40rem){.sort-list li{grid-template-columns:1fr}}
+/* orderer */
+.order-list{list-style:none;padding:0;margin:.75rem 0;display:grid;gap:.45rem}
+.order-list li{display:flex;align-items:center;gap:.5rem;background:var(--card);border:1px solid var(--border);border-radius:.4rem;padding:.4rem .6rem}
+.order-list .o-pos{font-family:Georgia,serif;font-weight:700;min-width:1.6rem;text-align:center}
+.order-list .o-txt{flex:1}
+.order-list button{min-width:2.75rem;min-height:2.75rem;border-radius:.4rem;border:2px solid var(--control-border);background:var(--card);color:var(--text);font-weight:700;cursor:pointer}
+.order-list li.ok{box-shadow:inset 5px 0 0 var(--accent)}
+.order-list li.bad{box-shadow:inset 5px 0 0 var(--d5)}
+/* generic svg classes */
+.sv-wire{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.sv-grid{fill:none;stroke:var(--border);stroke-width:1}
+.sv-axis{fill:none;stroke:var(--border-strong);stroke-width:1.5}
+.sv-a{fill:none;stroke:var(--primary);stroke-width:3}
+.sv-b{fill:none;stroke:var(--d3);stroke-width:3}
+.sv-c{fill:none;stroke:var(--accent);stroke-width:3}
+.sv-d{fill:none;stroke:var(--d5);stroke-width:3}
+.sv-t{font:13px Arial,sans-serif;fill:var(--text)}
+.sv-tb{font:700 14px Arial,sans-serif;fill:var(--text)}
+.sv-m{font:12px Arial,sans-serif;fill:var(--muted)}
+.sv-dash{stroke-dasharray:5 5}
+/* oscilloscope */
+.scope{background:#0b1a12;border-radius:.5rem;padding:.6rem;border:3px solid #39424e}
+.scope svg{display:block;width:100%;height:auto}
+.scope .g{stroke:#2a5a3d;stroke-width:1}
+.scope .g2{stroke:#3d7d55;stroke-width:1.5}
+.scope .tr{fill:none;stroke:#7dff9e;stroke-width:2.5}
+.scope .tr2{fill:none;stroke:#ffd166;stroke-width:2.5}
+.scope .tl{fill:#d9ffe4;font:13px Arial,sans-serif}
+.scope .trig{fill:#ffb347}
+/* breadboard */
+.bb-wrap{overflow-x:auto}
+.bb svg{min-width:640px}
+.bb .hole{fill:#3d4450;stroke:none;cursor:pointer}
+.bb .hole.hl{fill:#00a86b}
+.bb .hole.sel{fill:#ff8a00}
+.bb .hit{fill:transparent;cursor:pointer}
+.bb .board{fill:#f4f1ea;stroke:#b5ad9c}
+.bb .trench{fill:#ddd7c9}
+.bb .lbl{font:11px Arial,sans-serif;fill:#4a4a4a}
+.bb .rail-r{stroke:#c62828;stroke-width:2}
+.bb .rail-b{stroke:#1565c0;stroke-width:2}
+.bb-hole-btn:focus-visible{outline:3px solid var(--focus)}
+/* led glow */
+.glow-on{filter:drop-shadow(0 0 6px #ff5252)}
+/* clickable hotspots */
+.hotspot{cursor:pointer}
+.hotspot:focus{outline:none}
+.hotspot:focus-visible rect,.hotspot:focus-visible circle{stroke:var(--focus);stroke-width:4}
+.hs-ring{fill:transparent;stroke:transparent;stroke-width:3}
+.hotspot.found .hs-ring{stroke:var(--accent);stroke-width:4}
+.hotspot.miss .hs-ring{stroke:var(--d5)}
+/* meter display */
+.dmm{display:inline-block;background:#1d232c;color:#b9ffcf;font-family:"Courier New",monospace;font-size:1.6rem;font-weight:700;padding:.35rem .9rem;border-radius:.35rem;border:3px solid #ffb300;min-width:9rem;text-align:right}
+.x-pill{display:inline-block;border-radius:999px;padding:.1rem .65rem;font-size:.88rem;font-weight:700;border:1px solid var(--border-strong);background:var(--card)}
+.x-pill.on{background:var(--accent-tint);border-color:var(--accent);color:var(--text)}
+.x-pill.off{background:var(--surface)}
+.x-pill.trip{background:var(--d5-bg);border-color:var(--d5)}
+.press-btn{min-height:3rem;min-width:7rem;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;border:3px solid #333;color:#fff}
+.press-btn.green{background:#1b7f3b}
+.press-btn.red{background:#b71c1c}
+.press-btn[aria-pressed="true"]{transform:translateY(2px);box-shadow:inset 0 3px 6px rgba(0,0,0,.45)}
+.log-out{white-space:pre-wrap;font-family:"Courier New",monospace;font-size:.95rem;background:var(--surface);border:1px solid var(--border);border-radius:.4rem;padding:.75rem;margin-top:.6rem}
+.cmp-table td,.cmp-table th{padding:.45rem .6rem;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+.cmp-table{border-collapse:collapse;width:100%;min-width:34rem}
+.cmp-table caption{text-align:left;font-weight:700;margin-bottom:.4rem}
+.cmp-table th{background:var(--surface)}
+.cmp-table td.meas-bad{background:var(--d5-bg);font-weight:700}
+.cmp-table td.meas-ok{background:var(--accent-tint)}
+@media (max-width:52rem){.x-sim{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.x-anim{animation:none!important;transition:none!important}}
+.x-tasks{list-style:none;padding:0;margin:.3rem 0 0;display:grid;gap:.35rem}
+.x-tasks li{background:var(--surface);border:1px solid var(--border);border-radius:.35rem;padding:.35rem .6rem}
+.dmm{width:fit-content;max-width:100%}
+
+</style>
+</head>
+<body class="d4">
+<a class="skip-link" href="#main">Skip to main content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="i-lesson" viewBox="0 0 24 24"><path d="M3 5.5C3 4.7 3.7 4 4.5 4H10c1.1 0 2 .9 2 2v14c0-1.1-.9-2-2-2H3zM21 5.5c0-.8-.7-1.5-1.5-1.5H14c-1.1 0-2 .9-2 2v14c0-1.1.9-2 2-2h7z"/></symbol>
+<symbol id="i-activity" viewBox="0 0 24 24"><path d="M4 20l4.5-1L19 8.5 15.5 5 5 15.5zM13.5 7l3.5 3.5"/></symbol>
+<symbol id="i-lab" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6.5L4.6 18.4A1.8 1.8 0 0 0 6.2 21h11.6a1.8 1.8 0 0 0 1.6-2.6L14 9.5V3M7.2 15h9.6"/></symbol>
+<symbol id="i-d1" viewBox="0 0 24 24"><path d="M3 8h15v8H3zM18 11h2.5v2H18M6.5 10.5v3M5 12h3M12 12h3"/></symbol>
+<symbol id="i-d2" viewBox="0 0 24 24"><path d="M1.5 12h4l1.6-4 2.6 8 2.6-8 2.6 8 1.6-4h4"/></symbol>
+<symbol id="i-d3" viewBox="0 0 24 24"><path d="M2 12c1.7-6 3.3-6 5 0s3.3 6 5 0 3.3-6 5 0 3.3 6 5 0"/></symbol>
+<symbol id="i-d4" viewBox="0 0 24 24"><path d="M2 12h8M10 5.5v13M14 5.5v13M14 12h8"/></symbol>
+<symbol id="i-d5" viewBox="0 0 24 24"><path d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.3 15.3 21 21M8 10.5h5"/></symbol>
+<symbol id="i-theme" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-start" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19zM10 8l6 4-6 4z"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4.5M12 17.2v.3"/></symbol>
+</svg>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <span class="code-badge" aria-hidden="true">ELT101</span>
+    <div class="header-text">
+      <p class="site-title"><span class="sr-only">ELT101 </span>Lesson 13: Circuit Impedance</p>
+      <p class="site-meta">Electricity and Electronics, section 170, spring 2027</p>
+    </div>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-theme"/></svg>Dark theme</button>
+  </div>
+</header>
+
+<nav class="page-nav" aria-label="Course">
+  <div class="wrap nav-row">
+    <ol class="crumbs">
+      <li><a href="index.html">Course home</a></li>
+      <li><a href="index.html#lessons">Lessons</a></li>
+      <li><a href="lesson13.html" aria-current="page">Lesson 13</a></li>
+    </ol>
+    <ul class="nav-links">
+      <li><a href="lab09.html">Lab 9</a></li><li><a href="lesson14.html">Next: Lesson 14</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+  <section class="hero lesson-hero" aria-labelledby="page-title">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="hero-badges">
+          <span class="num-badge big" aria-hidden="true">13</span>
+          <p class="domain-tag d4"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d4"/></svg><span class="sr-only">Content domain: </span>Reactive circuits</p>
+        </div>
+        <h1 id="page-title"><span class="sr-only">Lesson 13: </span>Circuit Impedance</h1>
+        <p class="hero-sub">Combining resistance and reactance</p>
+        <p class="hero-summary">Resistance and reactance both oppose current, but they don’t simply add, because reactance pushes current out of step with voltage. In this lesson you combine them into impedance, use phasor diagrams to show the phase angle, and see why a motor’s power factor changes how much current the plant has to supply.</p>
+        <h2 class="sr-only">Lesson facts</h2>
+        <ul class="chips">
+          <li>8 sections</li><li>7 learning objectives</li><li>8 interactive tools</li><li>10-question self-check</li>
+        </ul>
+        <div class="hero-outcomes">
+          <p class="mini-label" id="hero-out">Outcomes this lesson supports</p>
+          <ul class="outcome-badges" aria-labelledby="hero-out">
+            <li><span class="ob ob-clo"><span aria-hidden="true">CLO 2</span><span class="sr-only">Common Learning Outcome 2, Critical Thinking</span></span></li><li><span class="ob ob-clo"><span aria-hidden="true">CLO 5</span><span class="sr-only">Common Learning Outcome 5, Quantitative Literacy</span></span></li><li><span class="ob ob-plo"><span aria-hidden="true">PLO 8</span><span class="sr-only">Program Learning Outcome 8</span></span></li>
+          </ul>
+        </div>
+      </div>
+      <svg class="hero-art" viewBox="0 0 400 290" aria-hidden="true" focusable="false">
+  <path d="M60 230H330" stroke="var(--primary)" stroke-width="6"/><path d="M330 230V70" stroke="var(--d3)" stroke-width="6"/><path d="M60 230L330 70" stroke="var(--d4)" stroke-width="6"/>
+  <path d="M120 230A60 60 0 0 0 112 199" fill="none" stroke="currentColor" stroke-width="3"/>
+  <text x="190" y="258" font-family="Georgia,serif" font-size="20" text-anchor="middle" fill="currentColor">R</text><text x="348" y="156" font-family="Georgia,serif" font-size="20" fill="currentColor">X</text><text x="170" y="138" font-family="Georgia,serif" font-size="22" fill="currentColor">Z</text><text x="128" y="218" font-family="Georgia,serif" font-size="18" fill="currentColor">θ</text>
+  <text x="200" y="286" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="currentColor">Z = √(R² + X²)</text>
+</svg>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <aside class="callout safety-first" aria-labelledby="sf-title">
+      <h2 id="sf-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-warn"/></svg>Safety comes first</h2>
+      <p>In AC circuits with inductors and capacitors, the voltage across one part can be larger than the source voltage, and capacitors can stay charged after power is removed. Use a meter rated for the circuit’s category (CAT rating), verify the meter on a known source before and after testing, and never assume a part is safe to touch because the supply is low voltage.</p>
+    </aside>
+
+    <div class="lesson-layout">
+      <nav class="roadmap" aria-labelledby="roadmap-title">
+        <h2 id="roadmap-title">Lesson roadmap</h2>
+        <div class="progress-wrap">
+          <label for="lesson-progress" class="mini-label">Your progress</label>
+          <progress id="lesson-progress" max="8" value="0"></progress>
+          <p class="progress-text" id="progress-text" role="status" aria-live="polite">0 of 8 sections marked done.</p>
+        </div>
+        <ol class="roadmap-list" id="roadmap-list">
+<li><a href="#start">Why this matters and objectives</a> <span class="rm-done" id="rm-start" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#phase">Phase in R, L, and C</a> <span class="rm-done" id="rm-phase" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#impedance">Impedance of series RL and RC</a> <span class="rm-done" id="rm-impedance" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#phasors">Reading phasor diagrams</a> <span class="rm-done" id="rm-phasors" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#power">True, reactive, and apparent power</a> <span class="rm-done" id="rm-power" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#lab">From measurements to impedance</a> <span class="rm-done" id="rm-lab" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#glossary">Key terms</a> <span class="rm-done" id="rm-glossary" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#quiz">Check your understanding</a> <span class="rm-done" id="rm-quiz" hidden><span aria-hidden="true">✓</span> done</span></li>
+        </ol>
+        <p class="hint">Check off each section when you finish it. Your progress is saved in this browser only.</p>
+      </nav>
+
+      <div class="lesson-content">
+
+        <!-- 1 -->
+        <section class="lesson-section" id="start" aria-labelledby="start-title">
+          <h2 id="start-title"><span class="sec-num" aria-hidden="true">1</span>Why this matters and what you will learn</h2>
+          
+<div class="scenario">
+  <h3>On the job</h3>
+  <p>The utility bill for your plant includes a power factor penalty. A large group of lightly loaded motors draws more current than the work they do would suggest, because their current lags the voltage. The fix may be a capacitor bank, but sizing it, and understanding why a clamp meter reads more amps than the wattmeter predicts, starts with impedance and phase angle.</p>
+</div>
+<h3>Warm-up: what you already know</h3>
+<p>Think about each question, then reveal a short answer.</p>
+<div class="warmups">
+<details class="warmup"><summary>A 30 Ω resistor and a coil with 40 Ω of reactance are in series. Is the total opposition 70 Ω?</summary><p>No. It is 50 Ω. Resistance and reactance are 90 degrees apart, so they add like the two sides of a right triangle. That is what this lesson is about.</p></details>
+<details class="warmup"><summary>From Lessons 11 and 12: what does a capacitor oppose, and what does an inductor oppose?</summary><p>A capacitor opposes changes in voltage, an inductor opposes changes in current. That timing difference is why their current and voltage peaks don’t line up.</p></details>
+<details class="warmup"><summary>Can 3 V and 4 V add up to 5 V?</summary><p>Yes, if they are 90 degrees out of phase. You will measure exactly this in an RL or RC circuit.</p></details>
+</div>
+<h3 id="objectives">Learning objectives</h3>
+<p>By the end of this lesson, you will be able to:</p>
+<ol class="objectives">
+  <li>Describe the phase relationship between voltage and current in a resistor, an inductor, and a capacitor.</li>
+  <li>Calculate the impedance and phase angle of series RL and RC circuits.</li>
+  <li>Draw and interpret impedance triangles and phasor diagrams, and identify leading and lagging current.</li>
+  <li>Calculate current and component voltages in series RL and RC circuits, and explain why the voltages add as phasors.</li>
+  <li>Distinguish true power, reactive power, and apparent power, with their units.</li>
+  <li>Calculate power factor and explain its effect on line current.</li>
+  <li>Determine impedance and phase angle from measured lab values.</li>
+</ol>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-start" data-sec="start"><label for="done-start">I finished this section<span class="sr-only">: Why this matters and objectives</span></label></div>
+        </section>
+
+        <!-- 2 -->
+        <section class="lesson-section" id="phase" aria-labelledby="phase-title">
+          <h2 id="phase-title"><span class="sec-num" aria-hidden="true">2</span>Phase: when current and voltage fall out of step</h2>
+          
+<p>The <strong>phase angle</strong> tells how far apart, in degrees, the current and voltage waves are. One full cycle is 360 degrees.</p>
+<div class="tool-grid">
+  <div class="mini-card"><h3>Resistor</h3><p>Current and voltage are <strong>in phase</strong>: they peak and cross zero together. Phase angle 0°.</p></div>
+  <div class="mini-card"><h3>Inductor</h3><p>Current <strong>lags</strong> voltage by 90°. The inductor fights each rise in current, so current peaks a quarter-cycle late.</p></div>
+  <div class="mini-card"><h3>Capacitor</h3><p>Current <strong>leads</strong> voltage by 90°. Current must flow first to build up the voltage on the plates.</p></div>
+</div>
+<aside class="callout tip"><h3>Memory aid: ELI the ICE man</h3><p><strong>ELI</strong>: in an inductor (L), voltage (E) comes before current (I). <strong>ICE</strong>: in a capacitor (C), current (I) comes before voltage (E).</p></aside>
+<div class="x-sim">
+  <div>
+    <div class="x-fig"><svg id="ph-svg" viewBox="0 0 540 240" role="img" aria-labelledby="ph-t"><title id="ph-t">Voltage and current waveforms with a phasor diagram.</title></svg></div>
+    <ul class="x-legend"><li><span class="x-key" style="background:var(--primary)"></span>Voltage (solid)</li><li><span class="x-key" style="background:var(--d5)"></span>Current (dashed)</li></ul>
+  </div>
+  <div class="x-controls">
+    <h3>Phase explorer</h3>
+    <div class="x-seg" id="ph-part" role="group" aria-label="Component"><button type="button" data-v="R" aria-pressed="true">Resistor</button><button type="button" data-v="L" aria-pressed="false">Inductor</button><button type="button" data-v="C" aria-pressed="false">Capacitor</button></div>
+    <div class="x-range"><label for="ph-t0">Moment in the cycle <output id="ph-t0-out" for="ph-t0"></output></label><input type="range" id="ph-t0" min="0" max="360" step="5" value="45"></div>
+    <button type="button" class="btn btn-secondary" id="ph-play" aria-pressed="false">Play</button>
+    <p class="status" id="ph-out" role="status" aria-live="polite"></p>
+  </div>
+</div>
+<p>A <strong>phasor</strong> is an arrow whose length is a wave’s peak (or RMS) value and whose angle is its phase. Phasors rotate counterclockwise once per cycle; the height of the arrow tip is the wave’s instantaneous value. On a diagram we freeze them at one moment, usually with the reference (often current in series circuits) pointing right.</p>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-phase" data-sec="phase"><label for="done-phase">I finished this section<span class="sr-only">: Phase in R, L, and C</span></label></div>
+        </section>
+
+        <!-- 3 -->
+        <section class="lesson-section" id="impedance" aria-labelledby="impedance-title">
+          <h2 id="impedance-title"><span class="sec-num" aria-hidden="true">3</span>Impedance of series RL and RC circuits</h2>
+          
+<p><strong>Impedance</strong> (Z) is the total opposition to AC, in ohms. In a series circuit the same current flows through both parts. The resistor’s voltage is in phase with that current; the reactive part’s voltage is 90° away. So the opposition adds like the sides of a right triangle, the <strong>impedance triangle</strong>:</p>
+<div class="x-formula-row"><p class="x-formula">Z = √(R² + X²)</p><p class="x-formula">θ = arctan(X ÷ R)</p><p class="x-formula">I = V ÷ Z</p></div>
+<div class="x-sim">
+  <div>
+    <div class="x-fig"><svg id="zi-svg" viewBox="0 0 520 260" role="img" aria-labelledby="zi-t"><title id="zi-t">Series circuit, impedance triangle, and voltage phasors.</title></svg></div>
+    <dl class="readout-list" id="zi-ro" aria-live="polite"></dl>
+  </div>
+  <div class="x-controls">
+    <h3>Series circuit lab</h3>
+    <div class="x-seg" id="zi-type" role="group" aria-label="Circuit type"><button type="button" data-v="RL" aria-pressed="true">Series RL</button><button type="button" data-v="RC" aria-pressed="false">Series RC</button></div>
+    <div class="x-range"><label for="zi-r">Resistance <output id="zi-r-out" for="zi-r"></output></label><input type="range" id="zi-r" min="10" max="500" step="10" value="100"></div>
+    <div class="x-range"><label for="zi-x">Inductance or capacitance <output id="zi-x-out" for="zi-x"></output></label><input type="range" id="zi-x" min="1" max="100" step="1" value="40"></div>
+    <div class="x-range"><label for="zi-f">Frequency <output id="zi-f-out" for="zi-f"></output></label><input type="range" id="zi-f" min="20" max="1000" step="10" value="60"></div>
+    <p class="status" id="zi-out" role="status" aria-live="polite"></p>
+  </div>
+</div>
+<p class="x-note">Source: 120 V RMS. For RL the second slider sets inductance in tens of millihenries (1 to 1,000 mH); for RC it sets capacitance (1 to 100 µF).</p>
+<aside class="callout tip"><h3>Why your meter readings “don’t add up”</h3><p>Measure V<sub>R</sub> and V<sub>L</sub> with a meter and their sum is more than the source. That isn’t an error. They peak at different times, so they add as phasors: V = √(V<sub>R</sub>² + V<sub>X</sub>²). You will see this in Lab 9.</p></aside>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-impedance" data-sec="impedance"><label for="done-impedance">I finished this section<span class="sr-only">: Impedance of series RL and RC</span></label></div>
+        </section>
+
+        <!-- 4 -->
+        <section class="lesson-section" id="phasors" aria-labelledby="phasors-title">
+          <h2 id="phasors-title"><span class="sec-num" aria-hidden="true">4</span>Reading impedance triangles and phasor diagrams</h2>
+          
+<p>Practice reading diagrams like a technician: identify the circuit, decide whether current leads or lags, and calculate the numbers.</p>
+<div id="mc-ph"></div>
+<div id="drill-z"></div>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-phasors" data-sec="phasors"><label for="done-phasors">I finished this section<span class="sr-only">: Reading phasor diagrams</span></label></div>
+        </section>
+
+        <!-- 5 -->
+        <section class="lesson-section" id="power" aria-labelledby="power-title">
+          <h2 id="power-title"><span class="sec-num" aria-hidden="true">5</span>True power, apparent power, and power factor</h2>
+          
+<p>In a reactive circuit, not all of the current does useful work. Energy flows into an inductor’s field or a capacitor’s plates, then back to the source, every cycle. That splits power three ways.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Power types">
+<table class="cmp-table"><caption>Three kinds of power</caption>
+<thead><tr><th scope="col">Name</th><th scope="col">Symbol and unit</th><th scope="col">Formula</th><th scope="col">Meaning</th></tr></thead>
+<tbody>
+<tr><td>True (real) power</td><td>P, watts (W)</td><td>I² × R, or V × I × cos θ</td><td>Power actually turned into heat, light, or motion. What a wattmeter reads.</td></tr>
+<tr><td>Reactive power</td><td>Q, volt-amperes reactive (VAR)</td><td>I² × X</td><td>Power that sloshes back and forth between the source and the field. Does no work but still loads the wires.</td></tr>
+<tr><td>Apparent power</td><td>S, volt-amperes (VA)</td><td>V × I</td><td>What a voltmeter times an ammeter shows. Sets the size of wires, transformers, and generators.</td></tr>
+</tbody></table></div>
+<div class="x-formula-row"><p class="x-formula">S = √(P² + Q²)</p><p class="x-formula">PF = P ÷ S = cos θ</p></div>
+<p><strong>Power factor</strong> (PF) runs from 0 to 1. A heater is near 1. A lightly loaded induction motor may be 0.5 or lower. Lagging PF (inductive loads) is the common industrial problem; adding capacitors supplies leading VARs that cancel some of the lagging VARs. That is called <strong>power factor correction</strong>.</p>
+<div class="x-sim">
+  <div>
+    <div class="x-fig"><svg id="pw-svg" viewBox="0 0 460 260" role="img" aria-labelledby="pw-t"><title id="pw-t">Power triangle.</title></svg></div>
+    <dl class="readout-list" id="pw-ro" aria-live="polite"></dl>
+  </div>
+  <div class="x-controls">
+    <h3>Power triangle</h3>
+    <p>A 240 V single-phase motor delivers 2.4 kW of true power.</p>
+    <div class="x-range"><label for="pw-pf">Power factor (lagging) <output id="pw-pf-out" for="pw-pf"></output></label><input type="range" id="pw-pf" min="0.4" max="1" step="0.01" value="0.7"></div>
+    <div class="x-range"><label for="pw-qc">Correction capacitors <output id="pw-qc-out" for="pw-qc"></output></label><input type="range" id="pw-qc" min="0" max="3000" step="100" value="0"></div>
+    <p class="status" id="pw-out" role="status" aria-live="polite"></p>
+  </div>
+</div>
+<div id="drill-pf"></div>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-power" data-sec="power"><label for="done-power">I finished this section<span class="sr-only">: True, reactive, and apparent power</span></label></div>
+        </section>
+
+        <!-- 6 -->
+        <section class="lesson-section" id="lab" aria-labelledby="lab-title">
+          <h2 id="lab-title"><span class="sec-num" aria-hidden="true">6</span>From lab measurements to impedance</h2>
+          
+<p>In Lab 9 you will not be handed R and X. You measure, then calculate. Here is the method using only an AC voltmeter and ammeter:</p>
+<ol class="x-steps">
+  <li><h3>Measure source voltage V and current I</h3><p>Z = V ÷ I.</p></li>
+  <li><h3>Measure the resistor voltage V<sub>R</sub></h3><p>R = V<sub>R</sub> ÷ I, and cos θ = V<sub>R</sub> ÷ V, so θ = arccos(V<sub>R</sub> ÷ V).</p></li>
+  <li><h3>Measure the reactive part’s voltage V<sub>X</sub></h3><p>X = V<sub>X</sub> ÷ I. Check: √(V<sub>R</sub>² + V<sub>X</sub>²) should be close to V.</p></li>
+  <li><h3>Back out L or C</h3><p>L = X<sub>L</sub> ÷ (2πf), or C = 1 ÷ (2πf × X<sub>C</sub>). Compare with the part’s marked value.</p></li>
+</ol>
+<div id="drill-lab"></div>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-lab" data-sec="lab"><label for="done-lab">I finished this section<span class="sr-only">: From measurements to impedance</span></label></div>
+        </section>
+
+        <!-- 7 -->
+        <section class="lesson-section" id="glossary" aria-labelledby="glossary-title">
+          <h2 id="glossary-title"><span class="sec-num" aria-hidden="true">7</span>Key terms</h2>
+          <p>Say the definition to yourself before you flip each card. Retrieving it from memory is what makes it stick.</p>
+          <div class="tool-actions"><button type="button" class="btn btn-secondary" id="flip-all" aria-pressed="false">Show all definitions</button></div>
+          <ul class="flip-grid" id="flip-grid"></ul>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-glossary" data-sec="glossary"><label for="done-glossary">I finished this section<span class="sr-only">: Key terms</span></label></div>
+        </section>
+
+        <!-- 8 -->
+        <section class="lesson-section" id="quiz" aria-labelledby="quiz-title">
+          <h2 id="quiz-title"><span class="sec-num" aria-hidden="true">8</span>Check your understanding</h2>
+          <p>10 questions, no time limit, and you can retry as often as you like. This self-check does not count toward your grade.</p>
+          <form id="quiz-form" novalidate>
+            <div id="quiz-items"></div>
+            <div class="tool-actions">
+              <button type="submit" class="btn btn-primary">Check my answers</button>
+              <button type="button" class="btn btn-secondary" id="quiz-reset">Clear and try again</button>
+            </div>
+            <div class="quiz-result" id="quiz-result" role="status" aria-live="polite"></div>
+          </form>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-quiz" data-sec="quiz"><label for="done-quiz">I finished this section<span class="sr-only">: Check your understanding</span></label></div>
+        </section>
+
+        <section class="lesson-section next-steps" id="next" aria-labelledby="next-title">
+          <h2 id="next-title">Next steps</h2>
+          <ul class="card-grid">
+            <li><article class="card d4"><div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 9</span></div><h3>Impedance and phase in RC and RL circuits</h3><p>Measure voltage drops and current in AC RC and RL circuits and compare them with your impedance calculations.</p><p class="hint">Platform: TinkerCad Circuits simulation</p><div class="card-actions"><a class="btn btn-primary" href="lab09.html">Open lab<span class="sr-only"> 9: Impedance and phase in RC and RL circuits</span></a></div></article></li><li><article class="card d4"><div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lesson"/></svg>Lesson 14</span></div><h3>RLC Circuits</h3><p>Put a resistor, an inductor, and a capacitor together and find where their reactances cancel.</p><div class="card-actions"><a class="btn btn-primary" href="lesson14.html">Open lesson 14</a><a class="btn btn-secondary" href="index.html">Course home</a></div></article></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p><strong>ELT101: Electricity and Electronics</strong>, Lesson 13 of 16</p>
+      <p>Moraine Valley Community College, Palos Hills, Illinois</p>
+      <p>Computer Integrated Technologies, Industrial Maintenance Technician Certificate</p>
+    </div>
+    <div>
+      <p>Hybrid. 16 lessons over eight weeks, March 22 to May 12, 2027</p>
+      <p><a href="index.html">Course home</a></p>
+      <p><a href="index.html#accessibility">Accessibility and accommodations contact</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function sr(vis, spoken) { return '<span aria-hidden="true">' + vis + '</span><span class="sr-only">' + spoken + '</span>'; }
+  function storeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function storeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* unavailable */ } }
+  function fb(el, ok, html) {
+    el.className = 'feedback ' + (ok ? 'fb-correct' : 'fb-wrong');
+    el.innerHTML = '<p><strong>' + (ok ? 'Correct.' : 'Not quite.') + '</strong> ' + html + '</p>';
+  }
+  function info(el, html) { el.className = 'feedback fb-correct'; el.innerHTML = '<p>' + html + '</p>'; }
+  function clearFb(el) { el.className = 'feedback'; el.innerHTML = ''; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+  /* ---------- Theme (shared key with the course homepage) ---------- */
+  var themeBtn = $('theme-toggle');
+  function applyTheme(t) { root.setAttribute('data-theme', t); themeBtn.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false'); }
+  applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+  themeBtn.addEventListener('click', function () {
+    var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(t); storeSet('elt101-theme', t);
+  });
+
+  /* ---------- Progress ---------- */
+  var PKEY = 'elt101-l13-progress';
+  var boxes = document.querySelectorAll('.done-box');
+  var done = [];
+  try { done = JSON.parse(storeGet(PKEY) || '[]') || []; } catch (e) { done = []; }
+  function renderProgress() {
+    var n = 0;
+    each(boxes, function (b) {
+      var id = b.getAttribute('data-sec'), on = done.indexOf(id) > -1;
+      b.checked = on; $('rm-' + id).hidden = !on; if (on) { n++; }
+    });
+    $('lesson-progress').value = n;
+    var msg = n + ' of ' + boxes.length + ' sections marked done.' + (n === boxes.length ? ' Lesson complete. Nice work.' : '');
+    if ($('progress-text').textContent !== msg) { $('progress-text').textContent = msg; }
+  }
+  each(boxes, function (b) {
+    b.addEventListener('change', function () {
+      var id = b.getAttribute('data-sec');
+      done = done.filter(function (x) { return x !== id; });
+      if (b.checked) { done.push(id); }
+      storeSet(PKEY, JSON.stringify(done)); renderProgress();
+    });
+  });
+  renderProgress();
+
+  /* ---------- Engineering formatting and parsing ---------- */
+  var PFX = [{ p: 'G', e: 9, w: 'giga' }, { p: 'M', e: 6, w: 'mega' }, { p: 'k', e: 3, w: 'kilo' }, { p: '', e: 0, w: '' }, { p: 'm', e: -3, w: 'milli' }, { p: 'µ', e: -6, w: 'micro' }, { p: 'n', e: -9, w: 'nano' }, { p: 'p', e: -12, w: 'pico' }];
+  var UNAME = { 'Ω': 'ohms', 'F': 'farads', 'H': 'henries', 'V': 'volts', 'A': 'amperes', 'W': 'watts', 'Hz': 'hertz', 's': 'seconds', 'VA': 'volt-amperes', 'VAR': 'volt-amperes reactive', 'Wb': 'webers', 'T': 'teslas', 'C': 'coulombs', 'J': 'joules', '': '' };
+  function trim(n, sig) { return String(Number(n.toPrecision(sig || 4))); }
+  function eng(v, unit, sig) {
+    var un = UNAME[unit] !== undefined ? UNAME[unit] : unit;
+    if (v === 0 || !isFinite(v)) { return { t: (isFinite(v) ? '0 ' : '∞ ') + unit, s: (isFinite(v) ? '0 ' : 'infinite ') + un }; }
+    var a = Math.abs(v), P = PFX[PFX.length - 1];
+    for (var i = 0; i < PFX.length; i++) { if (a >= Math.pow(10, PFX[i].e) * 0.99995) { P = PFX[i]; break; } }
+    var n = trim(v / Math.pow(10, P.e), sig);
+    var spoken = (n + ' ' + P.w + un).replace('kiloohms', 'kilohms').replace('megaohms', 'megohms');
+    return { t: n + ' ' + P.p + unit, s: spoken };
+  }
+  function engHTML(v, unit, sig) { var e = eng(v, unit, sig); return sr(esc(e.t), esc(e.s)); }
+  function engT(v, unit, sig) { return eng(v, unit, sig).t; }
+  var SUF = { G: 1e9, M: 1e6, k: 1e3, K: 1e3, m: 1e-3, u: 1e-6, 'µ': 1e-6, 'μ': 1e-6, n: 1e-9, p: 1e-12 };
+  function parseNum(str) {
+    if (str == null) { return NaN; }
+    var s = String(str).trim().replace(/,/g, '').replace(/\s+/g, '').replace(/(ohms?|Ω|volts?|amps?|hz|Hz|seconds?|sec|farads?|henr(y|ies)|watts?|va|var)$/i, '');
+    var m = s.match(/^([+\-−]?\d*\.?\d+(?:e[+\-]?\d+)?)([GMkKmuµμnp]?)[A-Za-zΩ]*$/);
+    if (!m) { return NaN; }
+    var n = parseFloat(m[1].replace('−', '-'));
+    return n * (m[2] ? SUF[m[2]] : 1);
+  }
+
+  /* ---------- Tabs (all .tablist on the page) ---------- */
+  each(document.querySelectorAll('[role="tablist"]'), function (list) {
+    var tabs = list.querySelectorAll('[role="tab"]');
+    function sel(t, focus) {
+      each(tabs, function (x) {
+        var on = x === t; x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1;
+        $(x.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) { t.focus(); }
+      list.dispatchEvent(new CustomEvent('tabchange', { detail: t.id }));
+    }
+    each(tabs, function (t, i) {
+      t.addEventListener('click', function () { sel(t, false); });
+      t.addEventListener('keydown', function (e) {
+        var k = e.key, n = tabs.length, j = -1;
+        if (k === 'ArrowRight') { j = (i + 1) % n; } else if (k === 'ArrowLeft') { j = (i - 1 + n) % n; } else if (k === 'Home') { j = 0; } else if (k === 'End') { j = n - 1; }
+        if (j > -1) { e.preventDefault(); sel(tabs[j], true); }
+      });
+    });
+  });
+
+  /* ---------- Multiple choice ---------- */
+  function renderMC(box, items, prefix) {
+    items.forEach(function (item, i) {
+      var fs = document.createElement('fieldset'); fs.className = 'quiz-q';
+      var h = '<legend><span class="qnum">Question ' + (i + 1) + '</span> ' + esc(item.q) + '</legend>';
+      item.o.forEach(function (o, j) { h += '<div class="choice"><input type="radio" name="' + prefix + i + '" id="' + prefix + i + 'o' + j + '" value="' + j + '"><label for="' + prefix + i + 'o' + j + '">' + esc(o) + '</label></div>'; });
+      h += '<div class="feedback" id="' + prefix + 'fb' + i + '"></div>';
+      fs.innerHTML = h; box.appendChild(fs);
+    });
+  }
+  function gradeMC(items, prefix) {
+    var score = 0, blank = 0;
+    items.forEach(function (item, i) {
+      var s = document.querySelector('input[name="' + prefix + i + '"]:checked'), el = $(prefix + 'fb' + i);
+      if (!s) { blank++; el.className = 'feedback fb-wrong'; el.innerHTML = '<p><strong>Not answered.</strong> Choose an answer, then check again.</p>'; return; }
+      var ok = Number(s.value) === item.a; if (ok) { score++; }
+      fb(el, ok, (ok ? '' : 'The answer is “' + esc(item.o[item.a]) + '.” ') + esc(item.x));
+    });
+    return { score: score, blank: blank };
+  }
+  /* A small in-section check: renders questions plus a Check button. */
+  function mcCheck(boxId, items, prefix) {
+    var box = $(boxId); if (!box) { return; }
+    var inner = document.createElement('div'); box.appendChild(inner);
+    renderMC(inner, items, prefix);
+    var row = document.createElement('div'); row.className = 'tool-actions';
+    row.innerHTML = '<button type="button" class="btn btn-primary">Check answers</button>';
+    var out = document.createElement('p'); out.className = 'status'; out.setAttribute('role', 'status'); out.setAttribute('aria-live', 'polite');
+    box.appendChild(row); box.appendChild(out);
+    row.querySelector('button').addEventListener('click', function () {
+      var g = gradeMC(items, prefix);
+      out.textContent = g.score + ' of ' + items.length + ' correct.';
+    });
+  }
+
+  /* ---------- Numeric practice drill ----------
+     cfg: { box, title, gen: function () { return { q: html, a: number, unit: 'V', tol: 0.02, work: html, spoken: 'volts' }; } } */
+  function numDrill(cfg) {
+    var box = $(cfg.box); if (!box) { return; }
+    var id = cfg.box, cur = null, right = 0, tries = 0;
+    box.classList.add('drill');
+    box.innerHTML = (cfg.title ? '<h3>' + cfg.title + '</h3>' : '') +
+      '<p class="d-q" id="' + id + '-q" aria-live="polite"></p>' +
+      '<div class="inline-form"><div class="field"><label for="' + id + '-in">Your answer</label><div class="unit-input"><input type="text" inputmode="decimal" autocomplete="off" id="' + id + '-in" aria-describedby="' + id + '-hint"><span id="' + id + '-unit"></span></div>' +
+      '<p class="hint" id="' + id + '-hint">You can type prefixes, such as 4.7k or 220m.</p></div></div>' +
+      '<div class="tool-actions"><button type="button" class="btn btn-primary" id="' + id + '-chk">Check</button><button type="button" class="btn btn-secondary" id="' + id + '-sol">Show solution</button><button type="button" class="btn btn-secondary" id="' + id + '-new">New problem</button></div>' +
+      '<div class="feedback" id="' + id + '-fb"></div><div class="d-work" id="' + id + '-work" hidden></div><p class="d-score" id="' + id + '-score" role="status" aria-live="polite"></p>';
+    function next() {
+      cur = cfg.gen();
+      $(id + '-q').innerHTML = cur.q; $(id + '-unit').textContent = cur.unit || '';
+      var inp = $(id + '-in'); inp.value = ''; inp.removeAttribute('aria-invalid');
+      clearFb($(id + '-fb')); $(id + '-work').hidden = true;
+    }
+    $(id + '-chk').addEventListener('click', function () {
+      var v = parseNum($(id + '-in').value), el = $(id + '-fb');
+      if (isNaN(v)) { $(id + '-in').setAttribute('aria-invalid', 'true'); el.className = 'feedback fb-wrong'; el.innerHTML = '<p><strong>Enter a number.</strong> For example 12.5 or 4.7k.</p>'; $(id + '-in').focus(); return; }
+      $(id + '-in').removeAttribute('aria-invalid');
+      var tol = cur.tol == null ? 0.02 : cur.tol;
+      var ok = cur.a === 0 ? Math.abs(v) < 1e-9 : Math.abs(v - cur.a) <= Math.abs(cur.a) * tol;
+      tries++; if (ok) { right++; }
+      fb(el, ok, ok ? 'The answer is ' + (cur.show || engHTML(cur.a, cur.unit || '', 3)) + '.' : 'Check your setup and units, then try again, or show the solution.');
+      $(id + '-score').textContent = right + ' correct out of ' + tries + ' checked.';
+    });
+    $(id + '-sol').addEventListener('click', function () { var w = $(id + '-work'); w.innerHTML = cur.work; w.hidden = false; });
+    $(id + '-new').addEventListener('click', function () { next(); $(id + '-in').focus(); });
+    $(id + '-in').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $(id + '-chk').click(); } });
+    next();
+  }
+
+  /* ---------- Sorter: choose a category for each item ---------- */
+  function sorter(boxId, items, cats, prompt) {
+    var box = $(boxId); if (!box) { return; }
+    var list = shuffle(items);
+    var h = '<ul class="sort-list">';
+    list.forEach(function (it, i) {
+      h += '<li id="' + boxId + '-li' + i + '"><label for="' + boxId + '-s' + i + '">' + it.t + '</label><select id="' + boxId + '-s' + i + '"><option value="">' + (prompt || 'Choose…') + '</option>';
+      cats.forEach(function (c, j) { h += '<option value="' + j + '">' + esc(c) + '</option>'; });
+      h += '</select><span class="row-mark" id="' + boxId + '-m' + i + '"></span></li>';
+    });
+    h += '</ul><div class="tool-actions"><button type="button" class="btn btn-primary" id="' + boxId + '-chk">Check all</button><button type="button" class="btn btn-secondary" id="' + boxId + '-rst">Reset</button></div><p class="status" id="' + boxId + '-st" role="status" aria-live="polite"></p>';
+    box.innerHTML = h;
+    $(boxId + '-chk').addEventListener('click', function () {
+      var n = 0;
+      list.forEach(function (it, i) {
+        var s = $(boxId + '-s' + i), li = $(boxId + '-li' + i), m = $(boxId + '-m' + i);
+        var ok = s.value !== '' && Number(s.value) === it.c; if (ok) { n++; }
+        li.className = ok ? 'ok' : 'bad';
+        m.innerHTML = ok ? '<span aria-hidden="true">✓</span> Correct. ' + (it.x || '') : (s.value === '' ? '<span aria-hidden="true">✗</span> Not answered.' : '<span aria-hidden="true">✗</span> Not quite. ' + (it.x || ''));
+      });
+      $(boxId + '-st').textContent = n + ' of ' + list.length + ' correct.' + (n === list.length ? ' All sorted.' : '');
+    });
+    $(boxId + '-rst').addEventListener('click', function () {
+      list.forEach(function (it, i) { $(boxId + '-s' + i).value = ''; $(boxId + '-li' + i).className = ''; $(boxId + '-m' + i).innerHTML = ''; });
+      $(boxId + '-st').textContent = '';
+    });
+  }
+
+  /* ---------- Orderer: put steps in order with move buttons ---------- */
+  function orderer(boxId, steps, label) {
+    var box = $(boxId); if (!box) { return; }
+    var order = shuffle(steps.map(function (s, i) { return i; }));
+    if (order.every(function (v, i) { return v === i; })) { order.reverse(); }
+    box.innerHTML = '<ol class="order-list" id="' + boxId + '-ol" aria-label="' + esc(label || 'Steps to put in order') + '"></ol><div class="tool-actions"><button type="button" class="btn btn-primary" id="' + boxId + '-chk">Check order</button><button type="button" class="btn btn-secondary" id="' + boxId + '-mix">Shuffle again</button></div><p class="status" id="' + boxId + '-st" role="status" aria-live="polite"></p>';
+    var ol = $(boxId + '-ol'), st = $(boxId + '-st');
+    function render(focusIdx, dir) {
+      ol.innerHTML = '';
+      order.forEach(function (si, pos) {
+        var li = document.createElement('li');
+        li.innerHTML = '<span class="o-pos" aria-hidden="true">' + (pos + 1) + '</span><span class="o-txt">' + esc(steps[si]) + '</span>' +
+          '<button type="button" data-d="-1" ' + (pos === 0 ? 'disabled' : '') + '><span aria-hidden="true">▲</span><span class="sr-only">Move up: ' + esc(steps[si]) + '</span></button>' +
+          '<button type="button" data-d="1" ' + (pos === order.length - 1 ? 'disabled' : '') + '><span aria-hidden="true">▼</span><span class="sr-only">Move down: ' + esc(steps[si]) + '</span></button>';
+        each(li.querySelectorAll('button'), function (b) {
+          b.addEventListener('click', function () {
+            var d = Number(b.getAttribute('data-d')), np = pos + d;
+            var t = order[pos]; order[pos] = order[np]; order[np] = t;
+            render(np, d);
+            st.textContent = 'Moved to position ' + (np + 1) + ' of ' + order.length + '.';
+          });
+        });
+        ol.appendChild(li);
+      });
+      if (focusIdx != null) {
+        var btns = ol.children[focusIdx].querySelectorAll('button');
+        var b = dir < 0 ? btns[0] : btns[1]; if (b.disabled) { b = dir < 0 ? btns[1] : btns[0]; }
+        b.focus();
+      }
+    }
+    render();
+    $(boxId + '-chk').addEventListener('click', function () {
+      var n = 0;
+      each(ol.children, function (li, pos) { var ok = order[pos] === pos; if (ok) { n++; } li.className = ok ? 'ok' : 'bad'; });
+      st.textContent = n === steps.length ? 'All ' + n + ' steps are in the right order.' : n + ' of ' + steps.length + ' steps are in the right position. Green bars mark correct positions.';
+    });
+    $(boxId + '-mix').addEventListener('click', function () { order = shuffle(order); render(); st.textContent = 'Shuffled.'; });
+  }
+
+  /* ---------- Range helper: wires a slider to an output and callback ---------- */
+  function slider(id, fmtFn, onInput) {
+    var el = $(id), out = $(id + '-out');
+    function upd() { var v = Number(el.value); var f = fmtFn(v); if (out) { out.innerHTML = f; } el.setAttribute('aria-valuetext', String(f).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()); if (onInput) { onInput(v); } }
+    el.addEventListener('input', upd); upd();
+    return el;
+  }
+  /* aria-pressed segmented control */
+  function segmented(boxId, onPick) {
+    var btns = $(boxId).querySelectorAll('button');
+    each(btns, function (b) {
+      b.addEventListener('click', function () {
+        each(btns, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        onPick(b.getAttribute('data-v'), b);
+      });
+    });
+  }
+  /* svg path from a function */
+  function plotPath(fn, x0, x1, n, mapX, mapY) {
+    var d = '';
+    for (var i = 0; i <= n; i++) { var x = x0 + (x1 - x0) * i / n; var y = fn(x); d += (i ? 'L' : 'M') + mapX(x).toFixed(1) + ' ' + mapY(y).toFixed(1); }
+    return d;
+  }
+  function logspace(a, b, n) { var r = []; for (var i = 0; i < n; i++) { r.push(Math.pow(10, Math.log10(a) + (Math.log10(b) - Math.log10(a)) * i / (n - 1))); } return r; }
+  function rnd(a, b, step) { var n = Math.round((b - a) / step); return a + step * Math.floor(Math.random() * (n + 1)); }
+  var E12 = [1, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8, 8.2];
+  function e12(minExp, maxExp) { return pick(E12) * Math.pow(10, Math.floor(minExp + Math.random() * (maxExp - minExp + 1))); }
+
+
+  /* ---------- Chart frame for line plots ---------- */
+  function chartFrame(o) {
+    var lx = function (v) { return o.xlog ? Math.log10(v) : v; }, ly = function (v) { return o.ylog ? Math.log10(v) : v; };
+    var X = function (v) { return o.x0 + (lx(v) - lx(o.xmin)) / (lx(o.xmax) - lx(o.xmin)) * (o.x1 - o.x0); };
+    var Y = function (v) { return o.y1 - (ly(clamp(v, o.ymin, o.ymax)) - ly(o.ymin)) / (ly(o.ymax) - ly(o.ymin)) * (o.y1 - o.y0); };
+    var h = '';
+    (o.xticks || []).forEach(function (t) { h += '<path class="sv-grid" d="M' + X(t).toFixed(1) + ' ' + o.y0 + 'V' + o.y1 + '"/><text class="sv-m" x="' + X(t).toFixed(1) + '" y="' + (o.y1 + 15) + '" text-anchor="middle">' + (o.xfmt ? o.xfmt(t) : t) + '</text>'; });
+    (o.yticks || []).forEach(function (t) { h += '<path class="sv-grid" d="M' + o.x0 + ' ' + Y(t).toFixed(1) + 'H' + o.x1 + '"/><text class="sv-m" x="' + (o.x0 - 5) + '" y="' + (Y(t) + 4).toFixed(1) + '" text-anchor="end">' + (o.yfmt ? o.yfmt(t) : t) + '</text>'; });
+    h += '<path class="sv-axis" d="M' + o.x0 + ' ' + o.y0 + 'V' + o.y1 + 'H' + o.x1 + '"/>';
+    if (o.xlabel) { h += '<text class="sv-t" x="' + ((o.x0 + o.x1) / 2) + '" y="' + (o.y1 + 32) + '" text-anchor="middle">' + o.xlabel + '</text>'; }
+    if (o.ylabel) { h += '<text class="sv-t" x="' + (o.x0 - 8) + '" y="' + (o.y0 - 8) + '" text-anchor="start">' + o.ylabel + '</text>'; }
+    function line(fn, n, cls, extra) { var d = ''; for (var i = 0; i <= n; i++) { var xv = o.xlog ? Math.pow(10, lx(o.xmin) + (lx(o.xmax) - lx(o.xmin)) * i / n) : o.xmin + (o.xmax - o.xmin) * i / n; var yv = fn(xv); if (!isFinite(yv)) { continue; } d += (d ? 'L' : 'M') + X(xv).toFixed(1) + ' ' + Y(yv).toFixed(1); } return '<path d="' + d + '" class="' + cls + '" ' + (extra || '') + '/>'; }
+    return { h: h, X: X, Y: Y, line: line };
+  }
+
+  /* ---------- Glossary flip cards ---------- */
+  var TERMS = [["Impedance", "The total opposition to AC in a circuit, combining resistance and reactance, symbol Z, in ohms. In series, Z = √(R² + X²)."], ["Reactance", "Opposition to AC from inductance (X_L) or capacitance (X_C), in ohms. It stores and returns energy rather than turning it into heat."], ["Phase angle", "The angle θ, in degrees, between the voltage and current waves. In a series circuit, θ = arctan(X ÷ R)."], ["In phase", "Two waves that peak and cross zero at the same moments, as voltage and current do in a resistor."], ["Leading current", "Current that peaks before voltage, as in a capacitive circuit."], ["Lagging current", "Current that peaks after voltage, as in an inductive circuit."], ["Phasor diagram", "A drawing of rotating arrows frozen at one instant, showing the magnitudes and phase angles of AC voltages and currents."], ["Impedance triangle", "A right triangle with R along the bottom, X as the vertical side, and Z as the hypotenuse; the angle at the origin is θ."], ["True power", "Power actually consumed as heat, light, or motion, P, in watts (W). P = V × I × cos θ."], ["Reactive power", "Power exchanged back and forth between source and reactance, Q, in volt-amperes reactive (VAR)."], ["Apparent power", "The product of RMS voltage and current, S, in volt-amperes (VA). S = √(P² + Q²)."], ["Power factor", "The ratio of true power to apparent power, P ÷ S = cos θ, from 0 to 1. Described as lagging (inductive) or leading (capacitive)."], ["Power factor correction", "Adding capacitors to an inductive load to cancel lagging VARs, raising power factor and lowering line current."]];
+  var grid = $('flip-grid');
+  TERMS.forEach(function (t, i) {
+    var li = document.createElement('li'); li.className = 'flip-card';
+    li.innerHTML = '<button type="button" class="flip" aria-expanded="false" aria-controls="def-' + i + '"><span class="flip-term">' + esc(t[0]) + '</span><span class="flip-hint">Show definition</span></button><p class="flip-def" id="def-' + i + '" hidden>' + esc(t[1]) + '</p>';
+    var b = li.querySelector('button');
+    b.addEventListener('click', function () { setFlip(li, b.getAttribute('aria-expanded') !== 'true'); });
+    grid.appendChild(li);
+  });
+  function setFlip(li, open) {
+    var b = li.querySelector('button');
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    li.querySelector('.flip-def').hidden = !open;
+    li.querySelector('.flip-hint').textContent = open ? 'Hide definition' : 'Show definition';
+    li.classList.toggle('open', open);
+  }
+  $('flip-all').addEventListener('click', function () {
+    var open = this.getAttribute('aria-pressed') !== 'true';
+    this.setAttribute('aria-pressed', open ? 'true' : 'false');
+    this.textContent = open ? 'Hide all definitions' : 'Show all definitions';
+    each(grid.children, function (li) { setFlip(li, open); });
+  });
+
+  /* ---------- Quiz ---------- */
+  var Q = [{"q": "In a pure inductor, the current:", "o": ["Is in phase with voltage", "Leads voltage by 90°", "Lags voltage by 90°", "Lags voltage by 180°"], "a": 2, "x": "ELI: voltage (E) before current (I) in an inductor (L)."}, {"q": "In a pure capacitor, the current:", "o": ["Leads voltage by 90°", "Lags voltage by 90°", "Is in phase with voltage", "Is zero"], "a": 0, "x": "ICE: current (I) before voltage (E) in a capacitor (C)."}, {"q": "A series circuit has R = 30 Ω and X_L = 40 Ω. What is its impedance?", "o": ["10 Ω", "50 Ω", "70 Ω", "1,200 Ω"], "a": 1, "x": "Z = √(30² + 40²) = √2,500 = 50 Ω."}, {"q": "For the same circuit (R = 30 Ω, X_L = 40 Ω), the phase angle is about:", "o": ["37°", "53°", "45°", "90°"], "a": 1, "x": "θ = arctan(40 ÷ 30) ≈ 53.1°, with current lagging."}, {"q": "In a series RC circuit, VR = 6 V and VC = 8 V. What is the source voltage?", "o": ["2 V", "10 V", "14 V", "48 V"], "a": 1, "x": "The voltages are 90° apart: V = √(6² + 8²) = 10 V."}, {"q": "If the frequency of a series RL circuit increases, the phase angle:", "o": ["Increases", "Decreases", "Stays the same", "Becomes negative"], "a": 0, "x": "X_L rises with frequency, so X ÷ R and θ both increase."}, {"q": "What unit is used for apparent power?", "o": ["Watts", "VAR", "Volt-amperes", "Ohms"], "a": 2, "x": "Apparent power S = V × I is in volt-amperes (VA). True power is in watts, reactive power in VAR."}, {"q": "A load draws 10 A at 240 V and a wattmeter reads 1,920 W. What is its power factor?", "o": ["0.8", "1.25", "0.08", "0.6"], "a": 0, "x": "S = 240 × 10 = 2,400 VA. PF = 1,920 ÷ 2,400 = 0.8."}, {"q": "Raising a motor’s power factor from 0.6 to 0.95, with the same true power, will:", "o": ["Raise the line current", "Lower the line current", "Not change the current", "Lower the true power"], "a": 1, "x": "I = P ÷ (V × PF). A higher PF means less current for the same work."}, {"q": "Which device is usually added to correct a lagging power factor?", "o": ["Inductors", "Resistors", "Capacitors", "Fuses"], "a": 2, "x": "Capacitors supply leading VARs that cancel the lagging VARs of inductive loads."}];
+  renderMC($('quiz-items'), Q, 'q');
+  $('quiz-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var g = gradeMC(Q, 'q');
+    $('quiz-result').innerHTML = '<p><strong>You answered ' + g.score + ' of ' + Q.length + ' correctly.</strong> ' +
+      (g.blank ? g.blank + ' question' + (g.blank === 1 ? ' was' : 's were') + ' left blank. ' : '') +
+      (g.score >= 8 ? 'You are ready for Lab 9.' : 'Review the feedback under each question, revisit those sections, and try again.') + '</p>';
+  });
+  $('quiz-reset').addEventListener('click', function () {
+    $('quiz-form').reset();
+    Q.forEach(function (item, i) { $('qfb' + i).className = 'feedback'; $('qfb' + i).innerHTML = ''; });
+    $('quiz-result').innerHTML = '';
+    document.querySelector('input[name="q0"]').focus();
+  });
+
+  /* ================= Lesson-specific code ================= */
+
+  var TAU = Math.PI * 2, D = Math.PI / 180;
+  /* ---- Section 2: phase explorer ---- */
+  (function () {
+    var part = 'R', timer = null;
+    function draw() {
+      var t0 = Number($('ph-t0').value), sh = { R: 0, L: -90, C: 90 }[part];
+      var F = chartFrame({ x0: 30, x1: 340, y0: 20, y1: 210, xmin: 0, xmax: 720, ymin: -1.2, ymax: 1.2, xticks: [0, 180, 360, 540, 720], yticks: [], xfmt: function (t) { return t + '°'; } });
+      var h = F.h + '<path class="sv-axis" d="M30 ' + F.Y(0) + 'H340"/>' + F.line(function (d) { return Math.sin(d * D); }, 240, 'sv-a') + F.line(function (d) { return 0.7 * Math.sin((d + sh) * D); }, 240, 'sv-d', 'stroke-dasharray="7 5"');
+      h += '<path d="M' + F.X(t0) + ' 20V210" stroke="var(--focus)" stroke-width="2"/>';
+      var cx = 440, cy = 115, r = 80;
+      h += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" class="sv-axis"/><path class="sv-axis" d="M' + (cx - r - 6) + ' ' + cy + 'H' + (cx + r + 6) + 'M' + cx + ' ' + (cy - r - 6) + 'V' + (cy + r + 6) + '"/>';
+      function arrow(len, ang, col, dash) { var x = cx + len * Math.cos(ang * D), y = cy - len * Math.sin(ang * D); var a1 = (ang + 155) * D, a2 = (ang - 155) * D; return '<path d="M' + cx + ' ' + cy + 'L' + x + ' ' + y + '" stroke="' + col + '" stroke-width="4"' + (dash ? ' stroke-dasharray="7 5"' : '') + '/><path d="M' + x + ' ' + y + 'L' + (x + 12 * Math.cos(a1)) + ' ' + (y - 12 * Math.sin(a1)) + 'M' + x + ' ' + y + 'L' + (x + 12 * Math.cos(a2)) + ' ' + (y - 12 * Math.sin(a2)) + '" stroke="' + col + '" stroke-width="4"/>'; }
+      h += arrow(r, t0, 'var(--primary)') + arrow(r * 0.7, t0 + sh, 'var(--d5)', true);
+      h += '<text class="sv-m" x="' + cx + '" y="232" text-anchor="middle">phasors at ' + t0 + '°</text>';
+      $('ph-svg').innerHTML = $('ph-svg').querySelector('title').outerHTML + h;
+      var msg = { R: 'Resistor: current and voltage in phase, 0°. Both arrows point the same way.', L: 'Inductor: current lags voltage by 90°. The current arrow trails the voltage arrow by a quarter turn, and its wave peaks 90° later.', C: 'Capacitor: current leads voltage by 90°. The current arrow is a quarter turn ahead, and its wave peaks 90° earlier.' }[part];
+      $('ph-out').textContent = msg; $('ph-svg').querySelector('title').textContent = msg;
+    }
+    segmented('ph-part', function (v) { part = v; draw(); });
+    slider('ph-t0', function (v) { return v + '°'; }, draw);
+    $('ph-play').addEventListener('click', function () {
+      var b = this, on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.textContent = on ? 'Pause' : 'Play';
+      if (on) { timer = setInterval(function () { var s = $('ph-t0'); s.value = (Number(s.value) + 5) % 365; s.dispatchEvent(new Event('input')); }, reduceMotion ? 400 : 60); } else { clearInterval(timer); }
+    });
+  })();
+
+  /* ---- Section 3: impedance lab ---- */
+  (function () {
+    var type = 'RL', V = 120;
+    function draw() {
+      var R = Number($('zi-r').value), k = Number($('zi-x').value), f = Number($('zi-f').value);
+      var X = type === 'RL' ? TAU * f * k * 0.01 : 1 / (TAU * f * k * 1e-6);
+      var Z = Math.hypot(R, X), th = Math.atan(X / R) / D, I = V / Z, VR = I * R, VX = I * X;
+      var h = '';
+      /* impedance triangle */
+      var sc = 150 / Math.max(R, X, 1), x0 = 30, y0 = type === 'RL' ? 200 : 40;
+      var dir = type === 'RL' ? -1 : 1;
+      h += '<path d="M' + x0 + ' ' + y0 + 'H' + (x0 + R * sc) + '" stroke="var(--primary)" stroke-width="5"/><path d="M' + (x0 + R * sc) + ' ' + y0 + 'V' + (y0 + dir * X * sc) + '" stroke="var(--d3)" stroke-width="5"/><path d="M' + x0 + ' ' + y0 + 'L' + (x0 + R * sc) + ' ' + (y0 + dir * X * sc) + '" stroke="var(--d4)" stroke-width="5"/>';
+      h += '<text class="sv-tb" x="' + (x0 + R * sc / 2) + '" y="' + (y0 - dir * 14) + '" text-anchor="middle">R</text><text class="sv-tb" x="' + (x0 + R * sc + 8) + '" y="' + (y0 + dir * X * sc / 2) + '">X' + (type === 'RL' ? 'L' : 'C') + '</text><text class="sv-tb" x="' + (x0 + R * sc / 2 - 14) + '" y="' + (y0 + dir * X * sc / 2 - dir * 10) + '" text-anchor="end">Z</text>';
+      h += '<text class="sv-m" x="30" y="248">Impedance triangle (to scale)</text>';
+      /* voltage phasors, current reference */
+      var cx = 300, cy = 130, vs = 100 / V;
+      h += '<path class="sv-axis" d="M' + cx + ' ' + (cy - 110) + 'V' + (cy + 110) + 'M' + (cx - 10) + ' ' + cy + 'H' + (cx + 200) + '"/>';
+      h += '<path d="M' + cx + ' ' + cy + 'H' + (cx + 150) + '" stroke="var(--d5)" stroke-width="3" stroke-dasharray="6 4"/><text class="sv-m" x="' + (cx + 154) + '" y="' + (cy + 4) + '">I (ref.)</text>';
+      h += '<path d="M' + cx + ' ' + cy + 'H' + (cx + VR * vs) + '" stroke="var(--primary)" stroke-width="4"/><path d="M' + cx + ' ' + cy + 'V' + (cy + dir * VX * vs) + '" stroke="var(--d3)" stroke-width="4"/><path d="M' + cx + ' ' + cy + 'L' + (cx + VR * vs) + ' ' + (cy + dir * VX * vs) + '" stroke="var(--d4)" stroke-width="4"/><path d="M' + (cx + VR * vs) + ' ' + cy + 'V' + (cy + dir * VX * vs) + 'M' + cx + ' ' + (cy + dir * VX * vs) + 'H' + (cx + VR * vs) + '" stroke="var(--border-strong)" stroke-dasharray="3 3"/>';
+      h += '<text class="sv-t" x="' + (cx + VR * vs / 2) + '" y="' + (cy - dir * 8 + (dir > 0 ? -4 : 12)) + '" text-anchor="middle">V<tspan baseline-shift="sub" font-size="10">R</tspan></text><text class="sv-t" x="' + (cx - 6) + '" y="' + (cy + dir * VX * vs / 2) + '" text-anchor="end">V<tspan baseline-shift="sub" font-size="10">' + (type === 'RL' ? 'L' : 'C') + '</tspan></text><text class="sv-tb" x="' + (cx + VR * vs + 6) + '" y="' + (cy + dir * VX * vs) + '">V source</text>';
+      h += '<text class="sv-m" x="300" y="248">Voltage phasors</text>';
+      $('zi-svg').innerHTML = $('zi-svg').querySelector('title').outerHTML + h;
+      $('zi-ro').innerHTML = '<div><dt>X<sub>' + (type === 'RL' ? 'L' : 'C') + '</sub></dt><dd>' + engHTML(X, 'Ω', 3) + '</dd></div><div><dt>Z</dt><dd>' + engHTML(Z, 'Ω', 3) + '</dd></div><div><dt>Phase angle</dt><dd>' + th.toFixed(1) + '° ' + (type === 'RL' ? 'lag' : 'lead') + '</dd></div><div><dt>Current</dt><dd>' + engHTML(I, 'A', 3) + '</dd></div><div><dt>V<sub>R</sub></dt><dd>' + engHTML(VR, 'V', 3) + '</dd></div><div><dt>V<sub>' + (type === 'RL' ? 'L' : 'C') + '</sub></dt><dd>' + engHTML(VX, 'V', 3) + '</dd></div>';
+      var msg = 'Z = √(' + trim(R, 3) + '² + ' + trim(X, 3) + '²) = ' + trim(Z, 3) + ' Ω, current ' + (type === 'RL' ? 'lags' : 'leads') + ' by ' + th.toFixed(1) + '°. Meter readings V_R + V_X = ' + trim(VR + VX, 3) + ' V, more than the 120 V source, but √(V_R² + V_X²) = ' + trim(Math.hypot(VR, VX), 4) + ' V.';
+      $('zi-out').textContent = msg; $('zi-svg').querySelector('title').textContent = 'Series ' + type + ' circuit. ' + msg;
+    }
+    segmented('zi-type', function (v) { type = v; $('zi-x').dispatchEvent(new Event('input')); });
+    slider('zi-r', function (v) { return engHTML(v, 'Ω'); }, draw);
+    slider('zi-x', function (v) { return type === 'RL' ? engHTML(v * 0.01, 'H') : engHTML(v * 1e-6, 'F'); }, draw);
+    slider('zi-f', function (v) { return v + ' Hz'; }, draw);
+  })();
+
+  /* ---- Section 4: reading phasors ---- */
+  mcCheck('mc-ph', [
+    { q: 'A phasor diagram shows the current arrow 30° clockwise from (behind) the voltage arrow. The circuit is:', o: ['Purely resistive', 'Inductive, current lagging', 'Capacitive, current leading', 'Resonant'], a: 1, x: 'Phasors rotate counterclockwise, so an arrow clockwise of another is behind it. Lagging current means inductive.' },
+    { q: 'An impedance triangle has R = 80 Ω and Z = 100 Ω. What is X?', o: ['20 Ω', '60 Ω', '128 Ω', '180 Ω'], a: 1, x: 'X = √(Z² − R²) = √(10,000 − 6,400) = 60 Ω.' },
+    { q: 'Which change makes a series RC circuit more resistive (smaller phase angle)?', o: ['Lower the frequency', 'Raise the frequency', 'Use a smaller capacitor', 'Use a smaller resistor'], a: 1, x: 'Higher frequency lowers X_C, so X ÷ R and θ shrink.' }
+  ], 'mp');
+  numDrill({ box: 'drill-z', title: 'Practice: impedance and phase angle', gen: function () {
+    var trip = pick([[3, 4], [6, 8], [5, 12], [8, 15], [7, 24], [20, 21], [9, 40], [1, 1], [2, 3], [10, 7]]), m = pick([1, 2, 5, 10, 20]);
+    var R = trip[0] * m, X = trip[1] * m, Z = Math.hypot(R, X), th = Math.atan(X / R) / D, kind = pick(['L', 'C']);
+    if (Math.random() < 0.55) { return { q: 'A series R' + kind + ' circuit has R = <strong>' + R + ' Ω</strong> and X<sub>' + kind + '</sub> = <strong>' + X + ' Ω</strong>. What is its impedance?', a: Z, unit: 'Ω', tol: 0.01, work: '<p>Z = √(R² + X²) = √(' + R + '² + ' + X + '²) = √' + (R * R + X * X) + ' = <strong>' + trim(Z, 4) + ' Ω</strong>.</p>' }; }
+    return { q: 'A series R' + kind + ' circuit has R = <strong>' + R + ' Ω</strong> and X<sub>' + kind + '</sub> = <strong>' + X + ' Ω</strong>. What is the phase angle in degrees? (Does current lead or lag? Think about it, then enter the size.)', a: th, unit: '°', tol: 0.015, show: th.toFixed(1) + '°',
+      work: '<p>θ = arctan(X ÷ R) = arctan(' + X + ' ÷ ' + R + ') = <strong>' + th.toFixed(1) + '°</strong>, current ' + (kind === 'L' ? 'lagging (inductive)' : 'leading (capacitive)') + '.</p>' };
+  } });
+
+  /* ---- Section 5: power triangle ---- */
+  (function () {
+    var P = 2400, V = 240;
+    function draw() {
+      var pf = Number($('pw-pf').value), Qc = Number($('pw-qc').value);
+      var Q0 = P * Math.tan(Math.acos(pf)), Q = Q0 - Qc, S = Math.hypot(P, Q), pf2 = P / S, I = S / V, I0 = P / pf / V;
+      var sc = Math.min(300 / P, 190 / Math.max(Math.abs(Q0), Math.abs(Q), 1)), x0 = 40, y0 = Q >= 0 ? 40 : 220, h = '';
+      h += '<path d="M' + x0 + ' ' + y0 + 'H' + (x0 + P * sc) + '" stroke="var(--primary)" stroke-width="6"/><path d="M' + (x0 + P * sc) + ' ' + y0 + 'V' + (y0 + Q * sc) + '" stroke="var(--d3)" stroke-width="6"/><path d="M' + x0 + ' ' + y0 + 'L' + (x0 + P * sc) + ' ' + (y0 + Q * sc) + '" stroke="var(--d4)" stroke-width="6"/>';
+      if (Qc > 0) { h += '<path d="M' + (x0 + P * sc + 14) + ' ' + y0 + 'V' + (y0 + Q0 * sc) + '" stroke="var(--d3)" stroke-width="2" stroke-dasharray="4 4"/><text class="sv-m" x="' + (x0 + P * sc + 20) + '" y="' + (y0 + Q0 * sc) + '">before correction</text>'; }
+      h += '<text class="sv-tb" x="' + (x0 + P * sc / 2) + '" y="' + (y0 - 10) + '" text-anchor="middle">P ' + trim(P / 1000, 3) + ' kW</text><text class="sv-tb" x="' + (x0 + P * sc + 10) + '" y="' + (y0 + Q * sc / 2 + 4) + '">Q ' + trim(Q / 1000, 3) + ' kVAR</text><text class="sv-tb" x="' + (x0 + P * sc / 2 - 10) + '" y="' + (y0 + Q * sc / 2 + 24) + '" text-anchor="end">S ' + trim(S / 1000, 3) + ' kVA</text>';
+      $('pw-svg').innerHTML = $('pw-svg').querySelector('title').outerHTML + h;
+      $('pw-ro').innerHTML = '<div><dt>Apparent power S</dt><dd>' + sr(trim(S / 1000, 3) + ' kVA', trim(S / 1000, 3) + ' kilovolt-amperes') + '</dd></div><div><dt>Reactive power Q</dt><dd>' + sr(trim(Q / 1000, 3) + ' kVAR', trim(Q / 1000, 3) + ' kilovolt-amperes reactive') + '</dd></div><div><dt>Power factor</dt><dd>' + pf2.toFixed(2) + (Q < -1 ? ' leading' : Q > 1 ? ' lagging' : '') + '</dd></div><div><dt>Line current</dt><dd>' + engHTML(I, 'A', 3) + '</dd></div>';
+      var msg = 'The motor does the same 2.4 kW of work, but at power factor ' + pf2.toFixed(2) + ' the line carries ' + trim(I, 3) + ' A. At unity power factor it would need only 10 A.' + (Qc > 0 ? ' Correction cut the current from ' + trim(I0, 3) + ' A.' : '') + (Q < -1 ? ' Too much correction: the load is now leading.' : '');
+      $('pw-out').textContent = msg; $('pw-svg').querySelector('title').textContent = 'Power triangle. ' + msg;
+    }
+    slider('pw-pf', function (v) { return v.toFixed(2); }, draw);
+    slider('pw-qc', function (v) { return sr(trim(v / 1000, 2) + ' kVAR', trim(v / 1000, 2) + ' kilovolt-amperes reactive'); }, draw);
+  })();
+  numDrill({ box: 'drill-pf', title: 'Practice: power factor', gen: function () {
+    var V = pick([120, 240, 480]), I = pick([2, 4, 5, 8, 10, 12, 20]), pf = pick([0.6, 0.7, 0.75, 0.8, 0.85, 0.9]), S = V * I, P = S * pf;
+    var k = Math.random();
+    if (k < 0.4) { return { q: 'A load draws <strong>' + I + ' A</strong> at <strong>' + V + ' V</strong>, and a wattmeter reads <strong>' + trim(P, 4) + ' W</strong>. What is its power factor? Enter a decimal.', a: pf, unit: '', tol: 0.01, show: pf.toFixed(2), work: '<p>S = V × I = ' + V + ' × ' + I + ' = ' + S + ' VA.</p><p>PF = P ÷ S = ' + trim(P, 4) + ' ÷ ' + S + ' = <strong>' + pf.toFixed(2) + '</strong>.</p>' }; }
+    if (k < 0.7) { return { q: 'A load draws <strong>' + I + ' A</strong> at <strong>' + V + ' V</strong> with a power factor of <strong>' + pf + '</strong>. What is its true power in watts?', a: P, unit: 'W', tol: 0.01, work: '<p>P = V × I × PF = ' + V + ' × ' + I + ' × ' + pf + ' = <strong>' + trim(P, 4) + ' W</strong>.</p>' }; }
+    var Q = Math.sqrt(S * S - P * P);
+    return { q: 'A load has <strong>' + trim(P, 4) + ' W</strong> of true power and <strong>' + trim(Q, 4) + ' VAR</strong> of reactive power. What is its apparent power in volt-amperes?', a: S, unit: 'VA', tol: 0.01, work: '<p>S = √(P² + Q²) = √(' + trim(P, 4) + '² + ' + trim(Q, 4) + '²) = <strong>' + trim(S, 4) + ' VA</strong>.</p>' };
+  } });
+
+  /* ---- Section 6: lab data ---- */
+  numDrill({ box: 'drill-lab', title: 'Practice: work from measurements', gen: function () {
+    var f = 60, R = pick([47, 100, 150, 220, 330]), kind = pick(['L', 'C']);
+    var X = kind === 'L' ? TAU * f * pick([0.1, 0.22, 0.47, 1]) : 1 / (TAU * f * pick([4.7, 10, 22, 47]) * 1e-6);
+    var V = 12, Z = Math.hypot(R, X), I = V / Z, VR = I * R, VX = I * X;
+    var ask = pick(['Z', 'R', 'X', 'th', 'part']);
+    var given = 'Series R' + kind + ' circuit at 60 Hz. Meter readings: source <strong>' + V + ' V</strong>, current <strong>' + engHTML(I, 'A', 3) + '</strong>, V<sub>R</sub> = <strong>' + engHTML(VR, 'V', 3) + '</strong>, V<sub>' + kind + '</sub> = <strong>' + engHTML(VX, 'V', 3) + '</strong>. ';
+    var I3 = Number(I.toPrecision(3)), VR3 = Number(VR.toPrecision(3)), VX3 = Number(VX.toPrecision(3));
+    var Q = {
+      Z: ['What is the impedance?', V / I3, 'Ω', '<p>Z = V ÷ I = ' + V + ' ÷ ' + I3 + ' = <strong>' + trim(V / I3, 3) + ' Ω</strong>.</p>'],
+      R: ['What is the resistance?', VR3 / I3, 'Ω', '<p>R = V<sub>R</sub> ÷ I = ' + VR3 + ' ÷ ' + I3 + ' = <strong>' + trim(VR3 / I3, 3) + ' Ω</strong>.</p>'],
+      X: ['What is the reactance?', VX3 / I3, 'Ω', '<p>X = V<sub>X</sub> ÷ I = ' + VX3 + ' ÷ ' + I3 + ' = <strong>' + trim(VX3 / I3, 3) + ' Ω</strong>.</p>'],
+      th: ['What is the phase angle in degrees?', Math.acos(VR3 / V) / D, '°', '<p>θ = arccos(V<sub>R</sub> ÷ V) = arccos(' + VR3 + ' ÷ ' + V + ') = <strong>' + (Math.acos(VR3 / V) / D).toFixed(1) + '°</strong>.</p>'],
+      part: [kind === 'L' ? 'What is the inductance?' : 'What is the capacitance?', kind === 'L' ? (VX3 / I3) / (TAU * f) : 1 / (TAU * f * (VX3 / I3)), kind === 'L' ? 'H' : 'F', '<p>X = V<sub>X</sub> ÷ I = ' + trim(VX3 / I3, 4) + ' Ω.</p><p>' + (kind === 'L' ? 'L = X ÷ (2πf) = ' + trim(VX3 / I3, 4) + ' ÷ 377 = <strong>' + engT((VX3 / I3) / (TAU * f), 'H', 3) + '</strong>' : 'C = 1 ÷ (2πf × X) = 1 ÷ (377 × ' + trim(VX3 / I3, 4) + ') = <strong>' + engT(1 / (TAU * f * (VX3 / I3)), 'F', 3) + '</strong>') + '.</p>']
+    }[ask];
+    return { q: given + Q[0], a: Q[1], unit: Q[2], tol: 0.03, show: Q[2] === '°' ? Q[1].toFixed(1) + '°' : undefined, work: Q[3] };
+  } });
+
+})();
+
+</script>
+</body>
+</html>

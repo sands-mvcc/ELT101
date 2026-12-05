@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesson 12: Inductance and RL Time Constant | ELT101 Electricity and Electronics</title>
+<meta name="description" content="ELT101 Lesson 12: how an inductor stores energy in a magnetic field and opposes changes in current, counter voltage, series and parallel inductors, RL current rise and decay, inductive kick and flyback diodes, inductive reactance, and transformer turns ratios.">
+<script>(function(){var t='light';try{var s=localStorage.getItem('elt101-theme');if(s==='dark'||s==='light'){t=s;}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<style>
+
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#ffffff; --surface:#f3f6fb; --card:#ffffff; --header-bg:#ffffff;
+  --text:#1a2233; --heading:#10213f; --muted:#48536a;
+  --border:#d3dbe8; --border-strong:#8d98ae; --control-border:#6b7690; --input-bg:#ffffff;
+  --primary:#0047ab; --on-primary:#ffffff; --link:#0047ab;
+  --accent:#007a4d; --on-accent:#ffffff; --accent-brand:#00a86b; --accent-tint:#e7f6ee;
+  --focus:#c2410c; --dot:#c9d3e4; --footer-bg:#0d2b5c; --footer-text:#ffffff;
+  --d1:#0047ab; --d1-bg:#e7eefb; --d2:#006a43; --d2-bg:#e3f4ec; --d3:#8a4b00; --d3-bg:#fbefe0;
+  --d4:#6a3fb5; --d4-bg:#f0eafb; --d5:#b0233a; --d5-bg:#fbe8eb;
+  color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1623; --surface:#141d2d; --card:#182234; --header-bg:#111a29;
+  --text:#e8edf6; --heading:#f3f6fc; --muted:#aab5c9;
+  --border:#2e3b53; --border-strong:#7c89a3; --control-border:#8a96ad; --input-bg:#0f1623;
+  --primary:#8db8ff; --on-primary:#0f1623; --link:#9cc2ff;
+  --accent:#4fdba0; --on-accent:#0f1623; --accent-brand:#4fdba0; --accent-tint:#13302a;
+  --focus:#ffd166; --dot:#26324a; --footer-bg:#0a101b; --footer-text:#e8edf6;
+  --d1:#8db8ff; --d1-bg:#1a2a47; --d2:#5fd6a0; --d2-bg:#143328; --d3:#f2b766; --d3-bg:#34271a;
+  --d4:#c4a8ff; --d4-bg:#2a2245; --d5:#ff95a5; --d5-bg:#3a1d25;
+  color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f1623; --surface:#141d2d; --card:#182234; --header-bg:#111a29;
+  --text:#e8edf6; --heading:#f3f6fc; --muted:#aab5c9;
+  --border:#2e3b53; --border-strong:#7c89a3; --control-border:#8a96ad; --input-bg:#0f1623;
+  --primary:#8db8ff; --on-primary:#0f1623; --link:#9cc2ff;
+  --accent:#4fdba0; --on-accent:#0f1623; --accent-brand:#4fdba0; --accent-tint:#13302a;
+  --focus:#ffd166; --dot:#26324a; --footer-bg:#0a101b; --footer-text:#e8edf6;
+  --d1:#8db8ff; --d1-bg:#1a2a47; --d2:#5fd6a0; --d2-bg:#143328; --d3:#f2b766; --d3-bg:#34271a;
+  --d4:#c4a8ff; --d4-bg:#2a2245; --d5:#ff95a5; --d5-bg:#3a1d25;
+  color-scheme:dark;}
+html{scroll-padding-top:calc(5.5rem + env(safe-area-inset-top,0px));-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;font-size:1.0625rem;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--header-bg)}
+[hidden]{display:none!important}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;color:var(--heading);line-height:1.25;margin:0 0 .5em}
+h1{font-size:clamp(2rem,1.35rem + 2.6vw,3.1rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,1.25rem + 1vw,1.9rem)}
+h3{font-size:1.2rem}
+p{margin:0 0 .9em;max-width:70ch}
+a{color:var(--link);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.icon{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em}
+.wrap{max-width:76rem;margin:0 auto;padding:0 clamp(1rem,3vw,2rem)}
+.skip-link{position:absolute;left:1rem;top:-10rem;z-index:40;background:var(--primary);color:var(--on-primary);padding:.75rem 1rem;border-radius:.375rem;font-weight:700}
+.skip-link:focus{top:calc(.75rem + env(safe-area-inset-top,0px))}
+
+/* header */
+.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--header-bg);border-bottom:1px solid var(--border)}
+.header-inner{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;padding-top:.6rem;padding-bottom:.6rem}
+.code-badge{font-family:Georgia,serif;font-weight:700;font-size:1.05rem;background:var(--primary);color:var(--on-primary);padding:.3rem .65rem;border-radius:.35rem}
+.header-text{flex:1 1 16rem;min-width:0}
+.site-title{font-family:Georgia,serif;font-weight:700;font-size:1.15rem;color:var(--heading);margin:0;line-height:1.3}
+.site-meta{margin:0;font-size:.9rem;color:var(--muted)}
+.btn,.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:2.75rem;padding:.5rem 1rem;border-radius:.4rem;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none;line-height:1.2}
+.theme-toggle{background:var(--card);color:var(--text);border:2px solid var(--control-border)}
+.theme-toggle[aria-pressed="true"]{border-color:var(--primary)}
+@media (max-width:40rem),(max-height:32rem){.site-header{position:static}html{scroll-padding-top:1rem}}
+
+/* page nav */
+.page-nav{border-bottom:1px solid var(--border);background:var(--surface)}
+.page-nav ul{list-style:none;margin:0;padding:.35rem 0;display:flex;flex-wrap:wrap;gap:.15rem 1.1rem}
+.page-nav a{display:inline-block;padding:.45rem .1rem;font-weight:700;font-size:.95rem}
+
+/* hero */
+.hero{background-color:var(--surface);background-image:radial-gradient(var(--dot) 1.3px,transparent 1.6px);background-size:20px 20px;border-bottom:1px solid var(--border)}
+.hero-inner{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:2rem;align-items:center;padding-top:clamp(2rem,5vw,3.5rem);padding-bottom:clamp(2rem,5vw,3.5rem)}
+.hero-kicker{font-weight:700;color:var(--accent);margin-bottom:.35rem}
+.hero-summary{font-size:1.1rem}
+.hero-art{width:100%;height:auto;color:var(--primary)}
+.chips{list-style:none;margin:1.1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.chips li{background:var(--card);border:1px solid var(--border-strong);border-radius:999px;padding:.3rem .8rem;font-size:.92rem;font-weight:700}
+@media (max-width:52rem){.hero-inner{grid-template-columns:1fr}.hero-art{max-width:26rem}}
+
+/* sections */
+main section.block{padding:clamp(2rem,4vw,3rem) 0;border-bottom:1px solid var(--border)}
+.section-intro{color:var(--muted)}
+.section-toggle{display:inline-flex;align-items:center;gap:.6rem;background:none;border:0;padding:.2rem 0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:left;min-height:2.75rem}
+.section-toggle .chev{width:1.1em;height:1.1em}
+@media (prefers-reduced-motion:no-preference){.section-toggle .chev{transition:transform .2s ease}}
+.section-toggle[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+
+/* domain map */
+.domain-list{list-style:none;margin:0;padding:0;display:grid;gap:.85rem}
+.domain-row{display:grid;grid-template-columns:minmax(12rem,1fr) minmax(0,2fr);gap:.5rem 1.5rem;align-items:center;background:var(--card);border:1px solid var(--border);border-left:6px solid var(--dom);border-radius:.4rem;padding:.85rem 1rem}
+.domain-row h3{display:flex;align-items:center;gap:.5rem;margin:0;font-size:1.05rem;color:var(--dom)}
+.domain-range{margin:.15rem 0 0;font-size:.92rem;color:var(--muted)}
+.strip{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;margin-bottom:.45rem}
+.strip span{height:.7rem;border-radius:2px;background:var(--border)}
+.strip span.on{background:var(--dom)}
+.domain-links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.1rem 1rem;font-size:.95rem}
+.domain-links a{display:inline-block;padding:.2rem 0}
+@media (max-width:44rem){.domain-row{grid-template-columns:1fr}}
+.d1{--dom:var(--d1);--dom-bg:var(--d1-bg)}.d2{--dom:var(--d2);--dom-bg:var(--d2-bg)}.d3{--dom:var(--d3);--dom-bg:var(--d3-bg)}.d4{--dom:var(--d4);--dom-bg:var(--d4-bg)}.d5{--dom:var(--d5);--dom-bg:var(--d5-bg)}
+
+/* notice */
+.notice{background:var(--accent-tint);border:1px solid var(--accent);border-left:8px solid var(--accent);border-radius:.4rem;padding:1.25rem 1.4rem}
+.notice h2{display:flex;align-items:center;gap:.6rem;font-size:1.4rem}
+.notice ol{margin:0;padding-left:1.4rem}
+.notice li{margin:.35rem 0;max-width:70ch}
+
+/* finder */
+.finder{display:grid;gap:1rem;background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1.1rem 1.25rem}
+.field label,.field-label{display:block;font-weight:700;margin-bottom:.3rem}
+.hint{font-size:.92rem;color:var(--muted);margin:.3rem 0 0}
+input[type="search"],select,textarea{width:100%;font:inherit;color:var(--text);background:var(--input-bg);border:2px solid var(--control-border);border-radius:.4rem;padding:.55rem .7rem;min-height:2.75rem}
+.filter-group{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;border:0}
+.filter-btn{display:inline-flex;align-items:center;gap:.4rem;min-height:2.75rem;padding:.4rem .85rem;border-radius:999px;border:2px solid var(--control-border);background:var(--card);color:var(--text);font:inherit;font-size:.93rem;font-weight:700;cursor:pointer}
+.filter-btn[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.filter-btn[aria-pressed="true"]::before{content:"\2713";font-weight:700}
+.finder-foot{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center}
+.status{margin:0;font-weight:700}
+.btn-plain{background:none;border:2px solid var(--control-border);color:var(--text)}
+
+/* cards */
+.card-grid{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr))}
+.card{height:100%;display:flex;flex-direction:column;gap:.7rem;background:var(--card);border:1px solid var(--border);border-left:6px solid var(--dom);border-radius:.45rem;padding:1.1rem 1.15rem 1.2rem;scroll-margin-top:6rem}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.type-label{display:inline-flex;align-items:center;gap:.4rem;font-weight:700;font-size:.92rem;color:var(--muted)}
+.num-badge{display:inline-grid;place-items:center;min-width:2.4rem;height:2.4rem;padding:0 .4rem;border-radius:.4rem;background:var(--primary);color:var(--on-primary);font-family:Georgia,serif;font-weight:700;font-size:1.15rem}
+.card h3{margin:0;font-size:1.18rem}
+.card .subtitle{margin:-.35rem 0 0;font-style:italic;color:var(--muted)}
+.card p{margin:0}
+.domain-tag{display:inline-flex;align-items:center;gap:.35rem;align-self:flex-start;font-size:.86rem;font-weight:700;color:var(--dom);background:var(--dom-bg);border:1px solid var(--dom);border-radius:999px;padding:.12rem .6rem}
+.belongs{font-size:.93rem;color:var(--muted)}
+.mini-label{font-size:.86rem;font-weight:700;color:var(--muted);margin:0 0 .3rem!important}
+.terms,.outcome-badges{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem}
+.terms li{font-size:.86rem;background:var(--surface);border:1px solid var(--border);border-radius:.3rem;padding:.1rem .5rem}
+.ob{display:inline-block;font-size:.82rem;font-weight:700;border-radius:.3rem;padding:.08rem .45rem;border:1.5px solid var(--primary)}
+.ob-clo{color:var(--primary);background:var(--card)}
+.ob-plo{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.card-actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:.5rem;padding-top:.4rem}
+.btn-primary{background:var(--primary);color:var(--on-primary);border:2px solid var(--primary)}
+.btn-secondary{background:var(--card);color:var(--link);border:2px solid var(--control-border)}
+.btn-primary:hover,.btn-secondary:hover{text-decoration:underline}
+.empty{margin-top:1rem;font-weight:700}
+.platform{font-size:.86rem;color:var(--muted)}
+
+/* outcomes */
+.outcome-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:2rem}
+@media (max-width:56rem){.outcome-cols{grid-template-columns:1fr}}
+.outcome-list{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
+.outcome-list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.75rem;align-items:start;background:var(--card);border:1px solid var(--border);border-radius:.4rem;padding:.8rem .9rem}
+.o-badge{display:inline-grid;place-items:center;min-width:3.6rem;padding:.3rem .45rem;border-radius:.35rem;font-weight:700;font-size:.9rem;font-family:Georgia,serif}
+.o-badge.clo{border:2px solid var(--primary);color:var(--primary)}
+.o-badge.plo{background:var(--accent);color:var(--on-accent)}
+.o-text{margin:0 0 .25rem}
+.o-meta{margin:0;font-size:.92rem;color:var(--muted)}
+.o-meta a{display:inline-block;padding:.1rem 0}
+.not-targeted{opacity:1;background:var(--surface)!important}
+
+/* tables */
+.table-wrap{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;min-width:34rem;background:var(--card)}
+caption{text-align:left;font-weight:700;font-family:Georgia,serif;font-size:1.05rem;padding-bottom:.5rem;color:var(--heading)}
+th,td{border:1px solid var(--border-strong);padding:.6rem .7rem;text-align:left;vertical-align:top}
+thead th{background:var(--surface)}
+.placeholder{font-weight:700;color:var(--d5)}
+
+/* tools */
+.tool{background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1.25rem;display:grid;gap:1rem}
+.tool fieldset{border:1px solid var(--border-strong);border-radius:.4rem;padding:.6rem .9rem .8rem;margin:0}
+.tool legend{font-weight:700;padding:0 .3rem}
+.choice{display:flex;align-items:center;gap:.5rem;min-height:2.5rem}
+.choice input{width:1.25rem;height:1.25rem;accent-color:var(--primary);margin:0}
+.choice-row{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+.tool-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+textarea{min-height:16rem;line-height:1.5;font-size:.95rem;resize:vertical}
+
+/* accessibility */
+.a11y-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1.5rem}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:.45rem;padding:1.1rem 1.2rem}
+.panel ul,.panel ol{padding-left:1.25rem;margin:.3rem 0 .8rem}
+.panel li{margin:.25rem 0}
+.verify{font-weight:700;color:var(--d5)}
+
+/* footer */
+.site-footer{background:var(--footer-bg);color:var(--footer-text);padding:2rem 0}
+.site-footer a{color:var(--footer-text)}
+.site-footer p{margin:.25rem 0;max-width:none}
+.footer-grid{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;justify-content:space-between}
+.site-footer :focus-visible{outline-color:#ffd166}
+@media print{.site-header{position:static}.page-nav,.finder,.theme-toggle,.tool{display:none}}
+
+.table-wrap{position:relative}
+.nav-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.25rem 1.5rem}
+.crumbs,.nav-links{list-style:none;margin:0;padding:.35rem 0;display:flex;flex-wrap:wrap;gap:.15rem 1rem}
+.crumbs li+li::before{content:"/";margin-right:.6rem;color:var(--muted)}
+.crumbs a,.nav-links a{display:inline-block;padding:.45rem .1rem;font-weight:700;font-size:.95rem}
+.crumbs a[aria-current="page"]{color:var(--text);text-decoration:none}
+.lesson-hero .hero-inner{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.hero-badges{display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem;flex-wrap:wrap}
+.hero-badges .domain-tag{--dom:var(--d1);--dom-bg:var(--d1-bg)}
+.num-badge.big{min-width:3.2rem;height:3.2rem;font-size:1.6rem}
+.hero-sub{font-family:Georgia,serif;font-style:italic;font-size:1.2rem;color:var(--muted);margin-top:-.25rem}
+.hero-outcomes{margin-top:1rem}
+.callout{border:1px solid var(--border);border-left:8px solid var(--d5);background:var(--d5-bg);border-radius:.45rem;padding:1rem 1.25rem;margin:1.75rem 0}
+.callout h2,.callout h3{display:flex;align-items:center;gap:.5rem;font-size:1.25rem}
+.callout.tip{border-left-color:var(--primary);background:var(--d1-bg)}
+.lesson-layout{display:grid;grid-template-columns:17rem minmax(0,1fr);gap:2.5rem;align-items:start;padding-bottom:2rem}
+.roadmap{position:sticky;top:calc(5.75rem + env(safe-area-inset-top,0px));background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1rem;max-height:calc(100vh - 7rem);overflow:auto}
+.roadmap h2{font-size:1.15rem}
+.roadmap-list{margin:.5rem 0;padding-left:1.4rem}
+.roadmap-list li{margin:.15rem 0}
+.roadmap-list a{display:inline;padding:.15rem 0}
+.roadmap-list li{padding:.2rem 0}
+.rm-done{font-size:.85rem;font-weight:700;color:var(--accent)}
+progress{width:100%;height:.9rem;accent-color:var(--accent)}
+.progress-text{margin:.3rem 0 0;font-size:.9rem;font-weight:700}
+@media (max-width:64rem){.lesson-layout{grid-template-columns:minmax(0,1fr)}.roadmap{position:static;max-height:none}}
+.lesson-section{padding:2.25rem 0;border-bottom:1px solid var(--border);scroll-margin-top:6rem}
+.lesson-section h2{display:flex;align-items:center;gap:.75rem}
+.sec-num{display:inline-grid;place-items:center;flex:none;width:2.3rem;height:2.3rem;border-radius:50%;background:var(--primary);color:var(--on-primary);font-size:1.1rem}
+.lesson-section h3{margin-top:1.5rem}
+.scenario{background:var(--surface);border:1px solid var(--border);border-radius:.45rem;padding:1rem 1.2rem}
+.scenario h3{margin-top:0}
+.warmups{display:grid;gap:.6rem}
+.warmup{background:var(--card);border:1px solid var(--border-strong);border-radius:.4rem;padding:.2rem 1rem}
+.warmup summary{cursor:pointer;font-weight:700;padding:.6rem 0;min-height:2.75rem}
+.warmup p{margin:.25rem 0 .8rem}
+.objectives li{margin:.35rem 0;max-width:70ch}
+.done-row{display:flex;align-items:center;gap:.6rem;margin-top:1.5rem;padding:.6rem .9rem;background:var(--accent-tint);border:1px solid var(--accent);border-radius:.4rem;width:fit-content;max-width:100%}
+.done-row input{width:1.35rem;height:1.35rem;accent-color:var(--accent);margin:0}
+.done-row label{font-weight:700}
+.timeline{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:1.25rem;align-items:start}
+@media (max-width:48rem){.timeline{grid-template-columns:1fr}}
+.timeline-list{list-style:none;margin:0;padding:0 0 0 1rem;border-left:3px solid var(--border-strong);display:grid;gap:.35rem}
+.tl-btn{position:relative;display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;background:var(--card);color:var(--text);border:2px solid var(--border);border-radius:.4rem;padding:.4rem .7rem;font:inherit;cursor:pointer;min-height:2.75rem}
+.tl-btn::before{content:"";position:absolute;left:calc(-1rem - 9px);top:50%;width:13px;height:13px;margin-top:-6.5px;border-radius:50%;background:var(--card);border:3px solid var(--border-strong)}
+.tl-btn[aria-pressed="true"]{border-color:var(--primary);background:var(--d1-bg)}
+.tl-btn[aria-pressed="true"]::before{background:var(--primary);border-color:var(--primary)}
+.tl-btn-year{font-weight:700;font-size:.85rem;color:var(--muted)}
+.tl-btn-name{font-size:.95rem}
+.timeline-panel{position:sticky;top:7rem;background:var(--card);border:1px solid var(--border);border-top:6px solid var(--primary);border-radius:.45rem;padding:1.1rem 1.25rem}
+@media (max-width:48rem){.timeline-panel{position:static}}
+.tl-year{font-weight:700;color:var(--accent);margin-bottom:.2rem}
+.tl-unit{font-weight:700;background:var(--accent-tint);border-radius:.3rem;padding:.4rem .6rem}
+.tl-nav{display:flex;flex-wrap:wrap;gap:.5rem}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.explorer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:1.5rem;align-items:start;background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1.1rem}
+@media (max-width:48rem){.explorer{grid-template-columns:1fr}}
+.explorer fieldset,.sim fieldset,.tool-box fieldset{border:1px solid var(--border-strong);border-radius:.4rem;padding:.5rem .9rem .7rem;margin:0 0 .75rem}
+legend{font-weight:700;padding:0 .3rem}
+.choice{display:flex;align-items:center;gap:.5rem;min-height:2.5rem}
+.choice input{width:1.2rem;height:1.2rem;accent-color:var(--primary);margin:0;flex:none}
+.choice-row{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}
+.legend{list-style:none;margin:0;padding:0;font-size:.92rem}
+.legend li{display:flex;align-items:center;gap:.5rem}
+.legend svg{width:1.4rem;height:1.4rem}
+.atom-figure,.sim-figure,.res-figure,.graph-figure{margin:0}
+#atom-svg{width:100%;max-width:340px;display:block;margin:0 auto}
+.shell{fill:none;stroke:var(--border-strong);stroke-width:1.5}
+.valence-shell{stroke:var(--accent);stroke-dasharray:5 4}
+.e-inner{fill:var(--primary)}
+.e-valence{fill:var(--accent);stroke:var(--text);stroke-width:2}
+.nucleus{fill:var(--d3-bg);stroke:var(--d3);stroke-width:2}
+.nuc-sym{font:700 20px Georgia,serif;fill:var(--text)}
+.nuc-z{font:700 12px Arial,sans-serif;fill:var(--text)}
+figcaption{font-size:.95rem;margin-top:.5rem}
+.three-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem;margin:1.25rem 0}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.25rem;align-items:start;margin:1rem 0}
+.mini-card{background:var(--card);border:1px solid var(--border);border-radius:.45rem;padding:1rem 1.1rem}
+.mini-card h3{margin-top:0;font-size:1.08rem}
+.mini-card p:last-child,.mini-card ul:last-child,.mini-card ol:last-child{margin-bottom:0}
+.mini-card ul,.mini-card ol{padding-left:1.25rem}
+.mini-card li{margin:.25rem 0}
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:1.25rem;background:var(--card);border:1px solid var(--border);border-top:6px solid var(--d1);border-radius:.5rem;padding:1.1rem;margin:1rem 0 1.5rem}
+@media (max-width:52rem){.sim{grid-template-columns:1fr}}
+.sim .readouts{grid-column:1/-1}
+input[type="range"]{width:100%;min-height:2.75rem;accent-color:var(--primary)}
+output{font-weight:700;color:var(--primary)}
+#circuit-svg{width:100%;height:auto;display:block}
+.wire{fill:none;stroke:var(--text);stroke-width:3}
+.gap{fill:var(--card)}
+.part{fill:none;stroke:var(--text);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.part.hot{stroke:var(--d5);stroke-width:5}
+.meter{fill:var(--card);stroke:var(--text);stroke-width:3}
+.svg-label{font:700 18px Arial,sans-serif;fill:var(--text)}
+.svg-small{font:13px Arial,sans-serif;fill:var(--muted)}
+.electron{fill:var(--primary);stroke:var(--card);stroke-width:1.5}
+.flow-arrow{fill:var(--accent);stroke:var(--card);stroke-width:1}
+.readout-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.6rem;margin:0}
+.readout-list div{background:var(--surface);border:1px solid var(--border);border-radius:.4rem;padding:.5rem .7rem}
+.readout-list dt{font-size:.85rem;font-weight:700;color:var(--muted)}
+.readout-list dd{margin:0;font-family:Georgia,serif;font-size:1.35rem;font-weight:700}
+.rating{font-weight:700;margin:.75rem 0 .25rem;padding:.45rem .7rem;border-radius:.35rem}
+.rating.ok{background:var(--accent-tint);color:var(--text)}
+.rating.over{background:var(--d5-bg);color:var(--text);border-left:5px solid var(--d5)}
+.quantity-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem}
+.q-card{background:var(--card);border:1px solid var(--border);border-top:5px solid var(--primary);border-radius:.45rem;padding:1rem 1.1rem}
+.q-card h3{margin:0 0 .25rem}
+.q-meta{font-weight:700;font-size:.92rem;color:var(--accent);margin-bottom:.4rem}
+.q-card p{margin:0 0 .5rem}
+.axis{stroke:var(--border-strong);stroke-width:1.5}
+.dc-line{stroke:var(--primary);stroke-width:4}
+.ac-line{fill:none;stroke:var(--accent);stroke-width:4;stroke-dasharray:9 6}
+.worked{background:var(--surface);border-left:6px solid var(--primary);border-radius:.4rem;padding:1rem 1.2rem;margin:1.25rem 0}
+.worked h3{margin-top:0}
+.tool-box{background:var(--card);border:1px solid var(--border);border-top:6px solid var(--accent);border-radius:.5rem;padding:1.1rem 1.2rem;margin:1.25rem 0}
+.tool-box h3{margin-top:0}
+.conv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.9rem}
+input[type="text"]{width:100%;font:inherit;color:var(--text);background:var(--input-bg);border:2px solid var(--control-border);border-radius:.4rem;padding:.55rem .7rem;min-height:2.75rem}
+input[aria-invalid="true"]{border-color:var(--d5)}
+.error{color:var(--d5);font-weight:700;margin:.3rem 0 0}
+.conv-out,.res-out{margin-top:.9rem;background:var(--surface);border-radius:.4rem;padding:.75rem 1rem}
+.conv-out p,.res-out p{margin:.2rem 0}
+.conv-main{font-size:1.15rem}
+.inline-form{display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-end}
+.inline-form .field{flex:1 1 12rem}
+.practice-q{font-size:1.1rem}
+.feedback:empty{display:none}
+.feedback{margin-top:.75rem;border-radius:.4rem;padding:.6rem .9rem}
+.feedback p{margin:0}
+.fb-correct{background:var(--accent-tint);border-left:6px solid var(--accent)}
+.fb-wrong{background:var(--d5-bg);border-left:6px solid var(--d5)}
+.inline-fieldset{display:inline-block}
+.band-selects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.75rem;margin-bottom:.75rem}
+#res-svg,#rq-svg{width:100%;max-width:460px;display:block;margin:0 auto}
+.lead{stroke:#8a8f99;stroke-width:4;stroke-linecap:round}
+.res-body{fill:#e8d3a7;stroke:#6b5a3a;stroke-width:2}
+.band{stroke:#333;stroke-width:1}
+.answer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.5rem}
+.answer-btn{width:100%}
+.tool-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.75rem}
+.tool-actions .hint{margin:0}
+.cc-table{min-width:26rem}
+.swatch{display:inline-block;width:1.4rem;height:1.1rem;border:1px solid #333;border-radius:.2rem;margin-right:.5rem;vertical-align:-.2rem}
+.swatch.none{background:repeating-linear-gradient(45deg,transparent 0 3px,var(--border-strong) 3px 5px)}
+.scenarios{padding-left:1.4rem;display:grid;gap:.9rem}
+.scenario-item p{margin:0}
+.scenario-item .tool-actions{margin-top:.4rem}
+.esd{margin-top:1rem;border-left:6px solid var(--d4)}
+.verify{font-weight:700;color:var(--d5)}
+.flip-grid{list-style:none;margin:1rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,14rem),1fr));gap:.8rem}
+.flip-card{background:var(--card);border:2px solid var(--border-strong);border-radius:.5rem;overflow:hidden}
+.flip-card.open{border-color:var(--primary)}
+.flip{display:flex;flex-direction:column;gap:.25rem;width:100%;text-align:left;background:none;border:0;padding:.9rem 1rem;font:inherit;color:var(--text);cursor:pointer;min-height:4.5rem}
+.flip-term{font-family:Georgia,serif;font-weight:700;font-size:1.08rem}
+.flip-hint{font-size:.85rem;color:var(--link);font-weight:700;text-decoration:underline}
+.flip-def{margin:0;padding:.75rem 1rem 1rem;background:var(--d1-bg);border-top:1px solid var(--border)}
+@media (prefers-reduced-motion:no-preference){.flip-card.open .flip-def{animation:reveal .25s ease}@keyframes reveal{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+.quiz-q{border:1px solid var(--border);border-radius:.45rem;padding:.8rem 1rem 1rem;margin:0 0 1rem;background:var(--card)}
+.quiz-q legend{font-weight:700;padding:0 .3rem;max-width:100%}
+.qnum{display:inline-block;background:var(--primary);color:var(--on-primary);border-radius:.3rem;padding:0 .45rem;margin-right:.35rem;font-size:.85rem}
+.quiz-result p{font-size:1.1rem;margin-top:1rem}
+.next-steps{border-bottom:0}
+
+/* ---------- Lesson 5 additions ---------- */
+.hero-badges .domain-tag{--dom:var(--d2);--dom-bg:var(--d2-bg)}
+.sym{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.sym .fillc{fill:currentColor;stroke:none}
+.sym .thick{stroke-width:7;stroke-linecap:butt}
+.sym text{fill:currentColor;stroke:none;font:700 17px Arial,sans-serif}
+.phys{display:block;width:100%;height:auto}
+.mat{background:#e9edf2;border:1px solid #8d98ae;color:#1a2233}
+
+/* tabs */
+.tablist{display:flex;flex-wrap:wrap;gap:.4rem;border-bottom:2px solid var(--border-strong)}
+.tab{min-height:2.75rem;padding:.5rem 1rem;border:2px solid var(--control-border);border-bottom:0;border-radius:.4rem .4rem 0 0;background:var(--surface);color:var(--text);font:inherit;font-weight:700;cursor:pointer;margin-bottom:-2px}
+.tab[aria-selected="true"]{background:var(--card);border-color:var(--primary);color:var(--primary);box-shadow:inset 0 4px 0 var(--primary)}
+.tabpanel{background:var(--card);border:2px solid var(--border-strong);border-top:0;border-radius:0 0 .45rem .45rem;padding:1rem 1.1rem}
+.diagram{width:100%;height:auto;display:block;max-width:620px;margin:0 auto}
+.diagram-mat{border-radius:.4rem;padding:.5rem}
+.parts-table{min-width:30rem}
+
+/* pickers */
+.doc-pick{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.8rem}
+.pick-item{background:var(--card);border:1px solid var(--border);border-radius:.45rem;padding:.75rem 1rem}
+.pick-item p{margin:0 0 .45rem}
+.btn-row{display:flex;flex-wrap:wrap;gap:.5rem}
+
+/* component explorer */
+.comp-explorer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:1.25rem;align-items:start;background:var(--card);border:1px solid var(--border);border-top:6px solid var(--d2);border-radius:.5rem;padding:1.1rem;margin:1rem 0 1.5rem}
+@media (max-width:58rem){.comp-explorer{grid-template-columns:1fr}}
+.comp-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(7.6rem,1fr));gap:.45rem}
+.comp-btn{display:flex;flex-direction:column;align-items:center;gap:.25rem;width:100%;min-height:5rem;padding:.45rem .35rem;background:var(--surface);color:var(--text);border:2px solid var(--border);border-radius:.4rem;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;text-align:center;line-height:1.2}
+.comp-btn svg{width:4.4rem;height:2.2rem}
+.comp-btn:hover{border-color:var(--control-border)}
+.comp-btn[aria-pressed="true"]{border-color:var(--primary);background:var(--d1-bg)}
+.comp-detail h3{margin-top:0;font-size:1.35rem}
+.comp-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.75rem;margin:.5rem 0 1rem}
+.fig-box{margin:0;padding:.6rem;border-radius:.45rem;border:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between}
+.fig-box svg{width:100%;height:auto;display:block;max-height:8.5rem}
+.fig-box figcaption{margin-top:.35rem;font-size:.9rem;font-weight:700}
+.fig-sym{background:var(--surface);color:var(--text)}
+.fig-phys figcaption{color:#1a2233}
+.facts{display:grid;grid-template-columns:minmax(8.5rem,auto) minmax(0,1fr);gap:.45rem 1rem;margin:0}
+.facts dt{font-weight:700;color:var(--muted)}
+.facts dd{margin:0}
+@media (max-width:30rem){.facts{grid-template-columns:1fr}.facts dd{margin-bottom:.35rem}}
+.ref-table{min-width:46rem}
+.ref-table td svg{width:4.5rem;height:2.25rem;display:block;color:var(--text)}
+.ref-table td{font-size:.95rem}
+.contacts-row{display:flex;gap:1rem;flex-wrap:wrap}
+.contacts-row figure{margin:0;flex:1 1 6rem}
+
+/* speed round */
+.speed{background:var(--card);border:1px solid var(--border);border-top:6px solid var(--accent);border-radius:.5rem;padding:1.1rem 1.2rem;margin:1rem 0}
+.speed h3{margin-top:0}
+.speed-sym{display:grid;place-items:center;background:var(--surface);border:1px solid var(--border);border-radius:.45rem;padding:1rem;margin:.6rem 0;color:var(--text)}
+.speed-sym svg{width:min(100%,15rem);height:auto}
+.score-line{font-weight:700;margin:.5rem 0}
+
+/* designators + ground */
+.desig-rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.6rem;margin:.75rem 0}
+.desig-row{display:grid;grid-template-columns:3.6rem minmax(0,1fr);align-items:center;gap:.6rem;background:var(--card);border:1px solid var(--border);border-radius:.4rem;padding:.45rem .7rem}
+.desig-code{font-family:Georgia,serif;font-weight:700;font-size:1.25rem;color:var(--primary)}
+.row-mark{grid-column:1/-1;margin:0;font-size:.92rem;font-weight:700}
+.row-mark:empty{display:none}
+.ground-grid .mini-card svg{width:5.2rem;height:5.2rem;display:block;margin:0 auto .5rem;color:var(--text)}
+.ground-grid .mini-card h3{text-align:center}
+
+/* markings */
+.label-tag{display:inline-block;font-family:"Courier New",Courier,monospace;font-weight:700;font-size:1.15rem;background:#f4f1e6;color:#1a1a1a;border:1px solid #8a8370;border-radius:.3rem;padding:.15rem .6rem}
+.mark-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem;margin-top:1rem}
+.mark-card{background:var(--card);border:1px solid var(--border);border-radius:.45rem;padding:.9rem 1rem}
+.mark-card p{margin:.35rem 0 .6rem}
+.mark-card .choice{align-items:flex-start;min-height:2.2rem}
+.mark-card .choice input{margin-top:.2rem}
+.steps-out{margin:.4rem 0 0;padding-left:1.3rem}
+.steps-out li{margin:.2rem 0}
+
+/* polarity */
+.polar-grid .mini-card svg{width:100%;height:auto;max-height:7.5rem;display:block}
+.polar-figs{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.6rem;align-items:center}
+.polar-figs .sym-wrap{color:var(--text)}
+.polar-figs .mat{border-radius:.35rem;padding:.25rem}
+.polar-challenge{background:var(--card);border:1px solid var(--border);border-top:6px solid var(--d5);border-radius:.5rem;padding:1.1rem;margin:1.25rem 0}
+.polar-challenge h3{margin-top:0}
+#polar-svg{width:100%;max-width:560px;height:auto;display:block;margin:0 auto;color:var(--text)}
+
+/* bench */
+.bench{background:var(--card);border:1px solid var(--border);border-top:6px solid var(--d3);border-radius:.5rem;padding:1.1rem;margin:1rem 0 1.5rem}
+.bench-figure{margin:0 0 1rem}
+#bench-svg{width:100%;height:auto;display:block;border-radius:.4rem;background:#2d3643}
+.bench-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+.bench-controls fieldset{border:1px solid var(--border-strong);border-radius:.4rem;padding:.5rem .9rem .85rem;margin:0;min-width:0}
+.bench-controls select{margin-bottom:.4rem}
+.fn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 .75rem}
+.ctl-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+.btn-toggle[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.slider-label{display:flex;justify-content:space-between;gap:.5rem;font-weight:700;margin-top:.4rem}
+.bench .readout-list{margin-top:1rem}
+.bench .readout-list dd{font-size:1.15rem}
+.bench-notes{margin-top:1rem;border-left:6px solid var(--primary);background:var(--d1-bg);border-radius:.4rem;padding:.6rem .9rem}
+.bench-notes.warn{border-left-color:var(--d5);background:var(--d5-bg)}
+.bench-notes p{margin:.25rem 0}
+.tasks{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.9rem}
+.task{background:var(--surface);border:1px solid var(--border);border-radius:.45rem;padding:.8rem 1rem}
+.task h4{margin:0 0 .3rem;font-size:1.05rem}
+.task p{margin:0 0 .5rem}
+.unit-input{display:flex;align-items:center;gap:.5rem;max-width:15rem}
+.unit-input span{font-weight:700;white-space:nowrap}
+.task .inline-form{align-items:center}
+
+/* tracer */
+.tracer{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:1.25rem;align-items:start;background:var(--card);border:1px solid var(--border);border-top:6px solid var(--d2);border-radius:.5rem;padding:1.1rem;margin:1rem 0 1.5rem}
+@media (max-width:62rem){.tracer{grid-template-columns:1fr}}
+#ladder-svg{width:100%;height:auto;display:block;color:var(--text)}
+.w{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}
+.w.hot{stroke:var(--accent);stroke-width:5}
+@media (prefers-reduced-motion:no-preference){.w.hot{stroke-dasharray:10 7;animation:flow .9s linear infinite}@keyframes flow{to{stroke-dashoffset:-17}}}
+.lsym{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.lfill{fill:currentColor}
+.ltext{font:700 14px Arial,sans-serif;fill:currentColor}
+.lsmall{font:13px Arial,sans-serif;fill:var(--muted)}
+.hit{cursor:pointer}
+.hitbox{fill:transparent;stroke:none}
+.hit.sel .hitbox{fill:var(--d1-bg);stroke:var(--primary);stroke-width:2;stroke-dasharray:5 3}
+.glow{opacity:0}
+.glow.on{opacity:1}
+.coil-on{fill:var(--accent-tint)}
+.fuse-x{stroke:var(--d5);stroke-width:4;opacity:0}
+.fuse-x.on{opacity:1}
+.part-btns{display:flex;flex-wrap:wrap;gap:.35rem;list-style:none;margin:.5rem 0 0;padding:0}
+.part-btn{min-height:2.5rem;padding:.25rem .6rem;border:2px solid var(--control-border);background:var(--card);color:var(--text);border-radius:.35rem;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
+.part-btn[aria-pressed="true"]{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.info-panel{background:var(--surface);border:1px solid var(--border);border-top:5px solid var(--primary);border-radius:.45rem;padding:.9rem 1rem}
+.info-panel h4{margin:0 0 .3rem;font-size:1.1rem}
+.info-panel p{margin:.25rem 0}
+.trace-status{font-weight:700;background:var(--accent-tint);border-left:6px solid var(--accent);border-radius:.35rem;padding:.5rem .8rem;margin:.75rem 0}
+
+/* matching */
+.match-gallery{list-style:none;margin:1rem 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,9.5rem),1fr));gap:.6rem}
+.match-gallery figure{margin:0;border-radius:.4rem;padding:.35rem}
+.match-gallery figcaption{font-weight:700;text-align:center;color:#1a2233;font-family:Georgia,serif;font-size:1.1rem}
+.match-rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:.6rem}
+.match-row{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:.8rem;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:.4rem;padding:.5rem .8rem}
+.match-row svg{width:6rem;height:3rem;color:var(--text)}
+.match-row label{font-weight:700;display:block;margin-bottom:.2rem}
+
+
+/* ===== Lessons 7–15 shared widget styles (extend Lesson 5 base) ===== */
+.x-sim{align-items:start;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:1.25rem;background:var(--card);border:1px solid var(--border);border-top:6px solid var(--dom,var(--primary));border-radius:.5rem;padding:1.1rem;margin:1.25rem 0 1.5rem}
+.x-sim.stack{grid-template-columns:minmax(0,1fr)}
+.x-sim h3{margin-top:0}
+.x-sim .x-full{grid-column:1/-1}
+.x-controls{display:grid;gap:.75rem;align-content:start}
+.x-controls fieldset{border:1px solid var(--border-strong);border-radius:.4rem;padding:.5rem .9rem .7rem;margin:0}
+.x-controls legend{font-weight:700;padding:0 .3rem}
+.x-fig{background:var(--surface);border:1px solid var(--border);border-radius:.45rem;padding:.5rem;color:var(--text)}
+.x-fig svg{width:100%;height:auto;display:block}
+.x-range label{display:flex;justify-content:space-between;gap:.5rem;font-weight:700}
+.x-range output{font-family:Georgia,serif;font-weight:700;color:var(--heading)}
+.x-range input[type="range"]{min-height:2.5rem;margin:0}
+.x-seg{display:flex;flex-wrap:wrap;gap:.4rem}
+.x-seg button{min-height:2.75rem;min-width:2.75rem;padding:.4rem .8rem;border-radius:.4rem;border:2px solid var(--control-border);background:var(--card);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+.x-seg button[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.x-big{font-family:Georgia,serif;font-size:1.5rem;font-weight:700;color:var(--heading);margin:.2rem 0}
+.x-note{font-size:.95rem;color:var(--muted)}
+.x-key{display:inline-block;min-width:1.2rem;height:.6rem;border-radius:.2rem;vertical-align:middle;margin-right:.35rem}
+.x-legend{list-style:none;padding:0;margin:.4rem 0 0;display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;font-size:.92rem}
+.x-formula{font-family:Georgia,"Times New Roman",serif;font-size:1.25rem;background:var(--card);border:1px solid var(--border);border-radius:.4rem;padding:.5rem .9rem;display:inline-block;margin:.25rem 0 .75rem}
+.x-formula-row{display:flex;flex-wrap:wrap;gap:.75rem}
+.x-steps{counter-reset:st;list-style:none;padding:0;margin:1rem 0;display:grid;gap:.6rem}
+.x-steps>li{counter-increment:st;position:relative;padding:.7rem .9rem .7rem 3.4rem;background:var(--surface);border:1px solid var(--border);border-radius:.45rem}
+.x-steps>li::before{content:counter(st);position:absolute;left:.8rem;top:.65rem;width:1.9rem;height:1.9rem;border-radius:50%;display:grid;place-items:center;background:var(--dom,var(--primary));color:var(--card);font-weight:700;font-family:Georgia,serif}
+.x-steps h3,.x-steps h4{margin:0 0 .2rem;font-size:1.05rem}
+.x-steps p{margin:0}
+/* drills */
+.drill{background:var(--surface);border:1px solid var(--border);border-left:6px solid var(--dom,var(--primary));border-radius:.45rem;padding:1rem 1.1rem;margin:1rem 0}
+.drill h3,.drill h4{margin-top:0}
+.drill .d-q{font-size:1.08rem;margin-bottom:.6rem}
+.drill .unit-input input{max-width:10rem}
+.drill .d-score{font-weight:700;color:var(--muted);margin:.5rem 0 0}
+.drill .d-work{background:var(--card);border:1px dashed var(--border-strong);border-radius:.4rem;padding:.6rem .9rem;margin-top:.6rem}
+.drill .d-work p{margin:.2rem 0}
+/* sorter */
+.sort-list{list-style:none;padding:0;margin:.75rem 0;display:grid;gap:.5rem}
+.sort-list li{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(10rem,1fr);gap:.6rem;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:.4rem;padding:.5rem .7rem}
+.sort-list li select{margin:0}
+.sort-list li .row-mark{grid-column:1/-1;font-weight:700;font-size:.95rem}
+.sort-list li.ok{border-color:var(--accent);box-shadow:inset 5px 0 0 var(--accent)}
+.sort-list li.bad{border-color:var(--d5);box-shadow:inset 5px 0 0 var(--d5)}
+@media (max-width:40rem){.sort-list li{grid-template-columns:1fr}}
+/* orderer */
+.order-list{list-style:none;padding:0;margin:.75rem 0;display:grid;gap:.45rem}
+.order-list li{display:flex;align-items:center;gap:.5rem;background:var(--card);border:1px solid var(--border);border-radius:.4rem;padding:.4rem .6rem}
+.order-list .o-pos{font-family:Georgia,serif;font-weight:700;min-width:1.6rem;text-align:center}
+.order-list .o-txt{flex:1}
+.order-list button{min-width:2.75rem;min-height:2.75rem;border-radius:.4rem;border:2px solid var(--control-border);background:var(--card);color:var(--text);font-weight:700;cursor:pointer}
+.order-list li.ok{box-shadow:inset 5px 0 0 var(--accent)}
+.order-list li.bad{box-shadow:inset 5px 0 0 var(--d5)}
+/* generic svg classes */
+.sv-wire{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.sv-grid{fill:none;stroke:var(--border);stroke-width:1}
+.sv-axis{fill:none;stroke:var(--border-strong);stroke-width:1.5}
+.sv-a{fill:none;stroke:var(--primary);stroke-width:3}
+.sv-b{fill:none;stroke:var(--d3);stroke-width:3}
+.sv-c{fill:none;stroke:var(--accent);stroke-width:3}
+.sv-d{fill:none;stroke:var(--d5);stroke-width:3}
+.sv-t{font:13px Arial,sans-serif;fill:var(--text)}
+.sv-tb{font:700 14px Arial,sans-serif;fill:var(--text)}
+.sv-m{font:12px Arial,sans-serif;fill:var(--muted)}
+.sv-dash{stroke-dasharray:5 5}
+/* oscilloscope */
+.scope{background:#0b1a12;border-radius:.5rem;padding:.6rem;border:3px solid #39424e}
+.scope svg{display:block;width:100%;height:auto}
+.scope .g{stroke:#2a5a3d;stroke-width:1}
+.scope .g2{stroke:#3d7d55;stroke-width:1.5}
+.scope .tr{fill:none;stroke:#7dff9e;stroke-width:2.5}
+.scope .tr2{fill:none;stroke:#ffd166;stroke-width:2.5}
+.scope .tl{fill:#d9ffe4;font:13px Arial,sans-serif}
+.scope .trig{fill:#ffb347}
+/* breadboard */
+.bb-wrap{overflow-x:auto}
+.bb svg{min-width:640px}
+.bb .hole{fill:#3d4450;stroke:none;cursor:pointer}
+.bb .hole.hl{fill:#00a86b}
+.bb .hole.sel{fill:#ff8a00}
+.bb .hit{fill:transparent;cursor:pointer}
+.bb .board{fill:#f4f1ea;stroke:#b5ad9c}
+.bb .trench{fill:#ddd7c9}
+.bb .lbl{font:11px Arial,sans-serif;fill:#4a4a4a}
+.bb .rail-r{stroke:#c62828;stroke-width:2}
+.bb .rail-b{stroke:#1565c0;stroke-width:2}
+.bb-hole-btn:focus-visible{outline:3px solid var(--focus)}
+/* led glow */
+.glow-on{filter:drop-shadow(0 0 6px #ff5252)}
+/* clickable hotspots */
+.hotspot{cursor:pointer}
+.hotspot:focus{outline:none}
+.hotspot:focus-visible rect,.hotspot:focus-visible circle{stroke:var(--focus);stroke-width:4}
+.hs-ring{fill:transparent;stroke:transparent;stroke-width:3}
+.hotspot.found .hs-ring{stroke:var(--accent);stroke-width:4}
+.hotspot.miss .hs-ring{stroke:var(--d5)}
+/* meter display */
+.dmm{display:inline-block;background:#1d232c;color:#b9ffcf;font-family:"Courier New",monospace;font-size:1.6rem;font-weight:700;padding:.35rem .9rem;border-radius:.35rem;border:3px solid #ffb300;min-width:9rem;text-align:right}
+.x-pill{display:inline-block;border-radius:999px;padding:.1rem .65rem;font-size:.88rem;font-weight:700;border:1px solid var(--border-strong);background:var(--card)}
+.x-pill.on{background:var(--accent-tint);border-color:var(--accent);color:var(--text)}
+.x-pill.off{background:var(--surface)}
+.x-pill.trip{background:var(--d5-bg);border-color:var(--d5)}
+.press-btn{min-height:3rem;min-width:7rem;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;border:3px solid #333;color:#fff}
+.press-btn.green{background:#1b7f3b}
+.press-btn.red{background:#b71c1c}
+.press-btn[aria-pressed="true"]{transform:translateY(2px);box-shadow:inset 0 3px 6px rgba(0,0,0,.45)}
+.log-out{white-space:pre-wrap;font-family:"Courier New",monospace;font-size:.95rem;background:var(--surface);border:1px solid var(--border);border-radius:.4rem;padding:.75rem;margin-top:.6rem}
+.cmp-table td,.cmp-table th{padding:.45rem .6rem;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+.cmp-table{border-collapse:collapse;width:100%;min-width:34rem}
+.cmp-table caption{text-align:left;font-weight:700;margin-bottom:.4rem}
+.cmp-table th{background:var(--surface)}
+.cmp-table td.meas-bad{background:var(--d5-bg);font-weight:700}
+.cmp-table td.meas-ok{background:var(--accent-tint)}
+@media (max-width:52rem){.x-sim{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.x-anim{animation:none!important;transition:none!important}}
+.x-tasks{list-style:none;padding:0;margin:.3rem 0 0;display:grid;gap:.35rem}
+.x-tasks li{background:var(--surface);border:1px solid var(--border);border-radius:.35rem;padding:.35rem .6rem}
+.dmm{width:fit-content;max-width:100%}
+
+</style>
+</head>
+<body class="d4">
+<a class="skip-link" href="#main">Skip to main content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="i-lesson" viewBox="0 0 24 24"><path d="M3 5.5C3 4.7 3.7 4 4.5 4H10c1.1 0 2 .9 2 2v14c0-1.1-.9-2-2-2H3zM21 5.5c0-.8-.7-1.5-1.5-1.5H14c-1.1 0-2 .9-2 2v14c0-1.1.9-2 2-2h7z"/></symbol>
+<symbol id="i-activity" viewBox="0 0 24 24"><path d="M4 20l4.5-1L19 8.5 15.5 5 5 15.5zM13.5 7l3.5 3.5"/></symbol>
+<symbol id="i-lab" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6.5L4.6 18.4A1.8 1.8 0 0 0 6.2 21h11.6a1.8 1.8 0 0 0 1.6-2.6L14 9.5V3M7.2 15h9.6"/></symbol>
+<symbol id="i-d1" viewBox="0 0 24 24"><path d="M3 8h15v8H3zM18 11h2.5v2H18M6.5 10.5v3M5 12h3M12 12h3"/></symbol>
+<symbol id="i-d2" viewBox="0 0 24 24"><path d="M1.5 12h4l1.6-4 2.6 8 2.6-8 2.6 8 1.6-4h4"/></symbol>
+<symbol id="i-d3" viewBox="0 0 24 24"><path d="M2 12c1.7-6 3.3-6 5 0s3.3 6 5 0 3.3-6 5 0 3.3 6 5 0"/></symbol>
+<symbol id="i-d4" viewBox="0 0 24 24"><path d="M2 12h8M10 5.5v13M14 5.5v13M14 12h8"/></symbol>
+<symbol id="i-d5" viewBox="0 0 24 24"><path d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.3 15.3 21 21M8 10.5h5"/></symbol>
+<symbol id="i-theme" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-start" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19zM10 8l6 4-6 4z"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4.5M12 17.2v.3"/></symbol>
+</svg>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <span class="code-badge" aria-hidden="true">ELT101</span>
+    <div class="header-text">
+      <p class="site-title"><span class="sr-only">ELT101 </span>Lesson 12: Inductance and RL Time Constant</p>
+      <p class="site-meta">Electricity and Electronics, section 170, spring 2027</p>
+    </div>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-theme"/></svg>Dark theme</button>
+  </div>
+</header>
+
+<nav class="page-nav" aria-label="Course">
+  <div class="wrap nav-row">
+    <ol class="crumbs">
+      <li><a href="index.html">Course home</a></li>
+      <li><a href="index.html#lessons">Lessons</a></li>
+      <li><a href="lesson12.html" aria-current="page">Lesson 12</a></li>
+    </ol>
+    <ul class="nav-links">
+      <li><a href="lab08.html">Lab 8</a></li><li><a href="lesson13.html">Next: Lesson 13</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+  <section class="hero lesson-hero" aria-labelledby="page-title">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="hero-badges">
+          <span class="num-badge big" aria-hidden="true">12</span>
+          <p class="domain-tag d4"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d4"/></svg><span class="sr-only">Content domain: </span>Reactive circuits</p>
+        </div>
+        <h1 id="page-title"><span class="sr-only">Lesson 12: </span>Inductance and RL Time Constant</h1>
+        <p class="hero-sub">Opposing changes in current</p>
+        <p class="hero-summary">An inductor is a coil that resists any change in its current. In this lesson you see how it stores energy in a magnetic field, watch current rise and decay in an RL circuit, tame the voltage spike that appears when a coil is switched off, calculate inductive reactance, and use mutual inductance to step voltage up or down with a transformer.</p>
+        <h2 class="sr-only">Lesson facts</h2>
+        <ul class="chips">
+          <li>8 sections</li><li>7 learning objectives</li><li>8 interactive tools</li><li>10-question self-check</li>
+        </ul>
+        <div class="hero-outcomes">
+          <p class="mini-label" id="hero-out">Outcomes this lesson supports</p>
+          <ul class="outcome-badges" aria-labelledby="hero-out">
+            <li><span class="ob ob-clo"><span aria-hidden="true">CLO 5</span><span class="sr-only">Common Learning Outcome 5, Quantitative Literacy</span></span></li><li><span class="ob ob-plo"><span aria-hidden="true">PLO 7</span><span class="sr-only">Program Learning Outcome 7</span></span></li>
+          </ul>
+        </div>
+      </div>
+      <svg class="hero-art" viewBox="0 0 400 290" aria-hidden="true" focusable="false">
+  <rect x="140" y="40" width="120" height="190" rx="6" fill="none" stroke="#8d939b" stroke-width="22"/>
+  <ellipse cx="140" cy="70" rx="26" ry="7" fill="none" stroke="#c77b30" stroke-width="4"/><ellipse cx="140" cy="86" rx="26" ry="7" fill="none" stroke="#c77b30" stroke-width="4"/><ellipse cx="140" cy="102" rx="26" ry="7" fill="none" stroke="#c77b30" stroke-width="4"/><ellipse cx="140" cy="118" rx="26" ry="7" fill="none" stroke="#c77b30" stroke-width="4"/><ellipse cx="140" cy="134" rx="26" ry="7" fill="none" stroke="#c77b30" stroke-width="4"/><ellipse cx="140" cy="150" rx="26" ry="7" fill="none" stroke="#c77b30" stroke-width="4"/><ellipse cx="140" cy="166" rx="26" ry="7" fill="none" stroke="#c77b30" stroke-width="4"/><ellipse cx="140" cy="182" rx="26" ry="7" fill="none" stroke="#c77b30" stroke-width="4"/><ellipse cx="260" cy="90" rx="26" ry="7" fill="none" stroke="#c77b30" stroke-width="4"/><ellipse cx="260" cy="112" rx="26" ry="7" fill="none" stroke="#c77b30" stroke-width="4"/><ellipse cx="260" cy="134" rx="26" ry="7" fill="none" stroke="#c77b30" stroke-width="4"/><ellipse cx="260" cy="156" rx="26" ry="7" fill="none" stroke="#c77b30" stroke-width="4"/><ellipse cx="260" cy="178" rx="26" ry="7" fill="none" stroke="#c77b30" stroke-width="4"/>
+  <path d="M40 80H114M40 190H114M286 100H360M286 180H360" stroke="currentColor" stroke-width="3"/>
+  <text x="60" y="140" font-family="Georgia,serif" font-size="18" fill="currentColor">Np</text><text x="315" y="146" font-family="Georgia,serif" font-size="18" fill="currentColor">Ns</text>
+  <text x="200" y="278" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="currentColor">τ = L ÷ R · Vs ÷ Vp = Ns ÷ Np</text>
+</svg>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <aside class="callout safety-first" aria-labelledby="sf-title">
+      <h2 id="sf-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-warn"/></svg>Safety comes first</h2>
+      <p>Interrupting current in a coil makes a voltage spike that can be many times the supply voltage. It can arc across switch contacts, damage transistors and PLC outputs, and give you a shock even from a low-voltage circuit. Keep suppression diodes and surge suppressors in place. Transformers can backfeed: a transformer connected backward or energized from the secondary side puts high voltage on the primary, so lock out and test both sides.</p>
+    </aside>
+
+    <div class="lesson-layout">
+      <nav class="roadmap" aria-labelledby="roadmap-title">
+        <h2 id="roadmap-title">Lesson roadmap</h2>
+        <div class="progress-wrap">
+          <label for="lesson-progress" class="mini-label">Your progress</label>
+          <progress id="lesson-progress" max="8" value="0"></progress>
+          <p class="progress-text" id="progress-text" role="status" aria-live="polite">0 of 8 sections marked done.</p>
+        </div>
+        <ol class="roadmap-list" id="roadmap-list">
+<li><a href="#start">Why this matters and objectives</a> <span class="rm-done" id="rm-start" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#inductor">How an inductor stores energy</a> <span class="rm-done" id="rm-inductor" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#combine">Series and parallel inductors</a> <span class="rm-done" id="rm-combine" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#rl">RL rise, decay, and inductive kick</a> <span class="rm-done" id="rm-rl" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#reactance">Inductive reactance</a> <span class="rm-done" id="rm-reactance" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#transformer">Transformers and turns ratio</a> <span class="rm-done" id="rm-transformer" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#glossary">Key terms</a> <span class="rm-done" id="rm-glossary" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#quiz">Check your understanding</a> <span class="rm-done" id="rm-quiz" hidden><span aria-hidden="true">✓</span> done</span></li>
+        </ol>
+        <p class="hint">Check off each section when you finish it. Your progress is saved in this browser only.</p>
+      </nav>
+
+      <div class="lesson-content">
+
+        <!-- 1 -->
+        <section class="lesson-section" id="start" aria-labelledby="start-title">
+          <h2 id="start-title"><span class="sec-num" aria-hidden="true">1</span>Why this matters and what you will learn</h2>
+          
+<div class="scenario">
+  <h3>On the job</h3>
+  <p>A PLC output card keeps failing on the channel that drives a hydraulic valve solenoid. The replacement card fails again within a week. The cause isn’t the card: someone removed the suppression diode across the solenoid coil, so every time the output turns off, the coil’s collapsing field kicks back a spike of hundreds of volts. The same physics lets the panel’s control transformer turn 480 volts into a safer 120 volts. Both come from inductance.</p>
+</div>
+<h3>Warm-up: what you already know</h3>
+<p>Think about each question, then reveal a short answer.</p>
+<div class="warmups">
+<details class="warmup"><summary>In Lesson 10, what induced a voltage in a coil?</summary><p>A changing magnetic flux through it. An inductor’s own changing current changes its own flux, so it induces a voltage in itself.</p></details>
+<details class="warmup"><summary>A capacitor resists sudden changes in what?</summary><p>Voltage. An inductor is its mirror image: it resists sudden changes in current.</p></details>
+<details class="warmup"><summary>Why doesn’t a transformer work on DC?</summary><p>Induction needs changing flux. Steady DC makes a steady field, so after the instant it is switched on, nothing is induced in the secondary.</p></details>
+</div>
+<h3 id="objectives">Learning objectives</h3>
+<p>By the end of this lesson, you will be able to:</p>
+<ol class="objectives">
+  <li>Explain how an inductor stores energy in a magnetic field and produces a counter voltage that opposes changes in current.</li>
+  <li>Predict how turns, core material, and coil dimensions change inductance, and combine inductors in series and parallel.</li>
+  <li>Calculate the RL time constant and the current at each of five time constants during rise and decay.</li>
+  <li>Explain inductive kick and how a flyback diode protects switching devices.</li>
+  <li>Calculate inductive reactance and explain how it changes with frequency and inductance.</li>
+  <li>Explain mutual inductance and calculate transformer secondary voltage and current from the turns ratio.</li>
+  <li>Identify step-up, step-down, and isolation transformers and their ratings.</li>
+</ol>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-start" data-sec="start"><label for="done-start">I finished this section<span class="sr-only">: Why this matters and objectives</span></label></div>
+        </section>
+
+        <!-- 2 -->
+        <section class="lesson-section" id="inductor" aria-labelledby="inductor-title">
+          <h2 id="inductor-title"><span class="sec-num" aria-hidden="true">2</span>How an inductor stores energy and opposes change</h2>
+          
+<p>An <strong>inductor</strong> is a coil of wire, often wound on an iron or ferrite core. Current through it builds a magnetic field, and the field stores energy. When the current tries to change, the changing flux induces a voltage in the coil itself, called <strong>counter voltage</strong> or <strong>back EMF</strong> (electromotive force). By Lenz’s law it always opposes the change: it pushes back when current rises and tries to keep current flowing when it falls.</p>
+<div class="x-formula-row"><p class="x-formula">v = L × Δi ÷ Δt</p><p class="x-formula">L = µ₀ × µᵣ × N² × A ÷ ℓ</p><p class="x-formula">W = ½ × L × I²</p></div>
+<p><strong>Inductance</strong> (L) is measured in <strong>henries</strong> (H). One henry produces 1 volt of counter voltage when current changes at 1 ampere per second. Inductance rises with the <strong>square</strong> of the turns, so doubling the turns gives four times the inductance.</p>
+<div class="x-sim">
+  <div class="x-fig"><svg id="lb-svg" viewBox="0 0 420 220" role="img" aria-labelledby="lb-t"><title id="lb-t">Inductor coil.</title></svg></div>
+  <div class="x-controls">
+    <h3>Build an inductor</h3>
+    <div class="x-range"><label for="lb-n">Turns <output id="lb-n-out" for="lb-n"></output></label><input type="range" id="lb-n" min="50" max="1000" step="50" value="200"></div>
+    <div class="x-range"><label for="lb-d">Coil diameter <output id="lb-d-out" for="lb-d"></output></label><input type="range" id="lb-d" min="1" max="5" step="0.5" value="2"></div>
+    <div class="x-range"><label for="lb-l">Coil length <output id="lb-l-out" for="lb-l"></output></label><input type="range" id="lb-l" min="2" max="10" step="1" value="5"></div>
+    <div class="field"><label for="lb-core">Core</label><select id="lb-core"><option value="1">Air (µᵣ = 1)</option><option value="100" selected>Ferrite rod (effective µᵣ ≈ 100)</option><option value="1000">Laminated iron (effective µᵣ ≈ 1,000)</option></select></div>
+    <div class="x-range"><label for="lb-i">Current <output id="lb-i-out" for="lb-i"></output></label><input type="range" id="lb-i" min="0" max="2" step="0.1" value="0.5"></div>
+    <dl class="readout-list" id="lb-ro"></dl>
+  </div>
+</div>
+<p class="x-note">Effective permeabilities are teaching values. Real cores depend on shape, air gaps, and current level.</p>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-inductor" data-sec="inductor"><label for="done-inductor">I finished this section<span class="sr-only">: How an inductor stores energy</span></label></div>
+        </section>
+
+        <!-- 3 -->
+        <section class="lesson-section" id="combine" aria-labelledby="combine-title">
+          <h2 id="combine-title"><span class="sec-num" aria-hidden="true">3</span>Inductors in series and parallel</h2>
+          
+<p>As long as their magnetic fields don’t interact, inductors combine <strong>the same way resistors do</strong>.</p>
+<div class="two-col">
+  <div class="mini-card"><h3>Series: inductances add</h3><p class="x-formula">L<sub>T</sub> = L₁ + L₂ + L₃ …</p></div>
+  <div class="mini-card"><h3>Parallel: reciprocals add</h3><p class="x-formula">1 ÷ L<sub>T</sub> = 1 ÷ L₁ + 1 ÷ L₂ …</p><p>Two equal inductors in parallel give half the value of one.</p></div>
+</div>
+<p class="x-note">If the coils are close enough to share flux (mutual inductance), the totals change. Keep inductors apart or at right angles when you don’t want coupling.</p>
+<div id="drill-lt"></div>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-combine" data-sec="combine"><label for="done-combine">I finished this section<span class="sr-only">: Series and parallel inductors</span></label></div>
+        </section>
+
+        <!-- 4 -->
+        <section class="lesson-section" id="rl" aria-labelledby="rl-title">
+          <h2 id="rl-title"><span class="sec-num" aria-hidden="true">4</span>RL current rise, decay, and inductive kick</h2>
+          
+<p>In series with a resistor, an inductor slows current down. When the switch closes, the counter voltage first equals the full source voltage, so current starts at zero and climbs. The time constant is:</p>
+<p class="x-formula">τ = L ÷ R &nbsp;&nbsp;(henries ÷ ohms = seconds)</p>
+<p>Current reaches 63.2 percent of its final value (V ÷ R) after 1τ, and is considered fully up after <strong>5τ</strong>, the same percentages as the RC table in Lesson 11. The difference: in RC the <em>voltage</em> follows the curve; in RL the <em>current</em> does.</p>
+<div class="x-sim">
+  <div>
+    <div class="x-fig"><svg id="rl-svg" viewBox="0 0 520 300" role="img" aria-labelledby="rl-t"><title id="rl-t">RL current rise curve.</title></svg></div>
+    <ul class="x-legend"><li><span class="x-key" style="background:var(--primary)"></span>Current (solid)</li><li><span class="x-key" style="background:var(--d3)"></span>Voltage across the inductor (dashed)</li></ul>
+  </div>
+  <div class="x-controls">
+    <h3>RL simulator</h3>
+    <div class="x-seg" id="rl-mode" role="group" aria-label="Rise or decay"><button type="button" data-v="rise" aria-pressed="true">Switch closed: rise</button><button type="button" data-v="decay" aria-pressed="false">Decay</button></div>
+    <div class="field"><label for="rl-l">Inductance</label><select id="rl-l"></select></div>
+    <div class="field"><label for="rl-r">Resistance</label><select id="rl-r"></select></div>
+    <div class="x-range"><label for="rl-t0">Time <output id="rl-t0-out" for="rl-t0"></output></label><input type="range" id="rl-t0" min="0" max="6" step="0.1" value="1"></div>
+    <dl class="readout-list" id="rl-ro" aria-live="polite"></dl>
+  </div>
+</div>
+<p class="x-note">Source: 24 V DC.</p>
+<h3>Inductive kick and the flyback diode</h3>
+<p>Open the switch on an energized coil and the current tries to drop to zero instantly. The inductor fights back with v = L × Δi ÷ Δt; with a tiny Δt, the voltage can reach hundreds or thousands of volts, enough to arc across contacts or destroy a transistor. A <strong>flyback diode</strong> (also called a freewheeling or suppression diode) across the coil, band toward the positive side, gives the current a safe loop to decay through.</p>
+<div class="x-sim">
+  <div class="x-fig"><svg id="fk-svg" viewBox="0 0 520 260" role="img" aria-labelledby="fk-t"><title id="fk-t">Coil voltage when the switch opens.</title></svg></div>
+  <div class="x-controls">
+    <h3>Switch off a relay coil</h3>
+    <p>A 24 V DC relay coil: 0.5 H and 240 Ω, drawing 100 mA.</p>
+    <div class="done-row" style="margin:0"><input type="checkbox" id="fk-d" checked><label for="fk-d">Flyback diode installed</label></div>
+    <button type="button" class="btn btn-primary" id="fk-go">Open the switch</button>
+    <p class="status" id="fk-out" role="status" aria-live="polite"></p>
+  </div>
+</div>
+<div id="drill-rl"></div>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-rl" data-sec="rl"><label for="done-rl">I finished this section<span class="sr-only">: RL rise, decay, and inductive kick</span></label></div>
+        </section>
+
+        <!-- 5 -->
+        <section class="lesson-section" id="reactance" aria-labelledby="reactance-title">
+          <h2 id="reactance-title"><span class="sec-num" aria-hidden="true">5</span>Inductive reactance</h2>
+          
+<p>On AC, current is always changing, so the inductor always opposes it. That opposition is <strong>inductive reactance</strong>, X<sub>L</sub>, in ohms:</p>
+<p class="x-formula">X<sub>L</sub> = 2π × f × L</p>
+<p>Unlike a capacitor, an inductor’s reactance <strong>rises</strong> with frequency. At DC (0 Hz) an ideal inductor is just a piece of wire; only the coil’s winding resistance limits current. That is why a motor or transformer winding that measures only a few ohms with your meter can still limit AC current to a safe level, and why applying DC to an AC coil can burn it out.</p>
+<div class="x-sim">
+  <div class="x-fig"><svg id="xl-svg" viewBox="0 0 520 300" role="img" aria-labelledby="xl-t"><title id="xl-t">Inductive reactance versus frequency.</title></svg></div>
+  <div class="x-controls">
+    <h3>Reactance explorer</h3>
+    <div class="x-range"><label for="xl-f">Frequency <output id="xl-f-out" for="xl-f"></output></label><input type="range" id="xl-f" min="0" max="500" step="1" value="178"></div>
+    <div class="field"><label for="xl-l">Inductance</label><select id="xl-l"></select></div>
+    <dl class="readout-list" id="xl-ro" aria-live="polite"></dl>
+    <p class="x-note">Current assumes 12 V RMS across an ideal inductor.</p>
+  </div>
+</div>
+<div class="two-col">
+  <div class="mini-card"><h3>Capacitor (Lesson 11)</h3><p>X<sub>C</sub> falls as frequency rises. Blocks DC, passes high frequencies.</p></div>
+  <div class="mini-card"><h3>Inductor</h3><p>X<sub>L</sub> rises as frequency rises. Passes DC, blocks high frequencies. Used as chokes to keep noise out of supplies.</p></div>
+</div>
+<div id="drill-xl"></div>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-reactance" data-sec="reactance"><label for="done-reactance">I finished this section<span class="sr-only">: Inductive reactance</span></label></div>
+        </section>
+
+        <!-- 6 -->
+        <section class="lesson-section" id="transformer" aria-labelledby="transformer-title">
+          <h2 id="transformer-title"><span class="sec-num" aria-hidden="true">6</span>Mutual inductance and the transformer</h2>
+          
+<p>Put two coils on one iron core. AC in the <strong>primary</strong> makes a changing flux that passes through the <strong>secondary</strong> and induces a voltage there. That coupling is <strong>mutual inductance</strong>. Each turn on either coil sees the same flux, so voltage per turn is the same on both sides:</p>
+<div class="x-formula-row"><p class="x-formula">V<sub>S</sub> ÷ V<sub>P</sub> = N<sub>S</sub> ÷ N<sub>P</sub></p><p class="x-formula">I<sub>S</sub> ÷ I<sub>P</sub> = N<sub>P</sub> ÷ N<sub>S</sub></p><p class="x-formula">V<sub>P</sub> × I<sub>P</sub> = V<sub>S</sub> × I<sub>S</sub> (ideal)</p></div>
+<p>Fewer secondary turns: <strong>step-down</strong>. More secondary turns: <strong>step-up</strong>. Equal turns: <strong>isolation</strong>, which separates a circuit from the supply’s ground reference. Power is (ideally) the same on both sides, so stepping voltage down steps current up.</p>
+<div class="x-sim">
+  <div>
+    <div class="x-fig"><svg id="tx-svg" viewBox="0 0 460 240" role="img" aria-labelledby="tx-t"><title id="tx-t">Transformer.</title></svg></div>
+    <dl class="readout-list" id="tx-ro" aria-live="polite"></dl>
+  </div>
+  <div class="x-controls">
+    <h3>Transformer bench</h3>
+    <div class="field"><label for="tx-vp">Primary voltage</label><select id="tx-vp"><option value="120">120 V AC</option><option value="240">240 V AC</option><option value="480" selected>480 V AC</option></select></div>
+    <div class="x-range"><label for="tx-np">Primary turns <output id="tx-np-out" for="tx-np"></output></label><input type="range" id="tx-np" min="100" max="1200" step="50" value="800"></div>
+    <div class="x-range"><label for="tx-ns">Secondary turns <output id="tx-ns-out" for="tx-ns"></output></label><input type="range" id="tx-ns" min="50" max="1200" step="50" value="200"></div>
+    <div class="x-range"><label for="tx-rl">Load resistance <output id="tx-rl-out" for="tx-rl"></output></label><input type="range" id="tx-rl" min="50" max="1000" step="10" value="200"></div>
+    <p class="status" id="tx-out" role="status" aria-live="polite"></p>
+  </div>
+</div>
+<aside class="callout tip"><h3>Reading a control transformer nameplate</h3><p>Primary terminals are marked H1, H2 (H3, H4 on dual-voltage units); secondary terminals X1, X2. A nameplate such as “480 V primary, 120 V secondary, 150 VA” means a 4 to 1 ratio, and the secondary can deliver 150 ÷ 120 = 1.25 A continuously. Its primary and secondary fuses protect the transformer and the control wiring.</p></aside>
+<div id="drill-tx"></div>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-transformer" data-sec="transformer"><label for="done-transformer">I finished this section<span class="sr-only">: Transformers and turns ratio</span></label></div>
+        </section>
+
+        <!-- 7 -->
+        <section class="lesson-section" id="glossary" aria-labelledby="glossary-title">
+          <h2 id="glossary-title"><span class="sec-num" aria-hidden="true">7</span>Key terms</h2>
+          <p>Say the definition to yourself before you flip each card. Retrieving it from memory is what makes it stick.</p>
+          <div class="tool-actions"><button type="button" class="btn btn-secondary" id="flip-all" aria-pressed="false">Show all definitions</button></div>
+          <ul class="flip-grid" id="flip-grid"></ul>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-glossary" data-sec="glossary"><label for="done-glossary">I finished this section<span class="sr-only">: Key terms</span></label></div>
+        </section>
+
+        <!-- 8 -->
+        <section class="lesson-section" id="quiz" aria-labelledby="quiz-title">
+          <h2 id="quiz-title"><span class="sec-num" aria-hidden="true">8</span>Check your understanding</h2>
+          <p>10 questions, no time limit, and you can retry as often as you like. This self-check does not count toward your grade.</p>
+          <form id="quiz-form" novalidate>
+            <div id="quiz-items"></div>
+            <div class="tool-actions">
+              <button type="submit" class="btn btn-primary">Check my answers</button>
+              <button type="button" class="btn btn-secondary" id="quiz-reset">Clear and try again</button>
+            </div>
+            <div class="quiz-result" id="quiz-result" role="status" aria-live="polite"></div>
+          </form>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-quiz" data-sec="quiz"><label for="done-quiz">I finished this section<span class="sr-only">: Check your understanding</span></label></div>
+        </section>
+
+        <section class="lesson-section next-steps" id="next" aria-labelledby="next-title">
+          <h2 id="next-title">Next steps</h2>
+          <ul class="card-grid">
+            <li><article class="card d4"><div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 8</span></div><h3>RL circuits and transformer ratios</h3><p>Observe current rise in an RL circuit, then measure primary and secondary voltages to confirm a turns ratio.</p><p class="hint">Platform: TinkerCad Circuits simulation</p><div class="card-actions"><a class="btn btn-primary" href="lab08.html">Open lab<span class="sr-only"> 8: RL circuits and transformer ratios</span></a></div></article></li><li><article class="card d4"><div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lesson"/></svg>Lesson 13</span></div><h3>Circuit Impedance</h3><p>Combine resistance and reactance into impedance, and see why current and voltage fall out of step.</p><div class="card-actions"><a class="btn btn-primary" href="lesson13.html">Open lesson 13</a><a class="btn btn-secondary" href="index.html">Course home</a></div></article></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p><strong>ELT101: Electricity and Electronics</strong>, Lesson 12 of 16</p>
+      <p>Moraine Valley Community College, Palos Hills, Illinois</p>
+      <p>Computer Integrated Technologies, Industrial Maintenance Technician Certificate</p>
+    </div>
+    <div>
+      <p>Hybrid. 16 lessons over eight weeks, March 22 to May 12, 2027</p>
+      <p><a href="index.html">Course home</a></p>
+      <p><a href="index.html#accessibility">Accessibility and accommodations contact</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function sr(vis, spoken) { return '<span aria-hidden="true">' + vis + '</span><span class="sr-only">' + spoken + '</span>'; }
+  function storeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function storeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* unavailable */ } }
+  function fb(el, ok, html) {
+    el.className = 'feedback ' + (ok ? 'fb-correct' : 'fb-wrong');
+    el.innerHTML = '<p><strong>' + (ok ? 'Correct.' : 'Not quite.') + '</strong> ' + html + '</p>';
+  }
+  function info(el, html) { el.className = 'feedback fb-correct'; el.innerHTML = '<p>' + html + '</p>'; }
+  function clearFb(el) { el.className = 'feedback'; el.innerHTML = ''; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+  /* ---------- Theme (shared key with the course homepage) ---------- */
+  var themeBtn = $('theme-toggle');
+  function applyTheme(t) { root.setAttribute('data-theme', t); themeBtn.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false'); }
+  applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+  themeBtn.addEventListener('click', function () {
+    var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(t); storeSet('elt101-theme', t);
+  });
+
+  /* ---------- Progress ---------- */
+  var PKEY = 'elt101-l12-progress';
+  var boxes = document.querySelectorAll('.done-box');
+  var done = [];
+  try { done = JSON.parse(storeGet(PKEY) || '[]') || []; } catch (e) { done = []; }
+  function renderProgress() {
+    var n = 0;
+    each(boxes, function (b) {
+      var id = b.getAttribute('data-sec'), on = done.indexOf(id) > -1;
+      b.checked = on; $('rm-' + id).hidden = !on; if (on) { n++; }
+    });
+    $('lesson-progress').value = n;
+    var msg = n + ' of ' + boxes.length + ' sections marked done.' + (n === boxes.length ? ' Lesson complete. Nice work.' : '');
+    if ($('progress-text').textContent !== msg) { $('progress-text').textContent = msg; }
+  }
+  each(boxes, function (b) {
+    b.addEventListener('change', function () {
+      var id = b.getAttribute('data-sec');
+      done = done.filter(function (x) { return x !== id; });
+      if (b.checked) { done.push(id); }
+      storeSet(PKEY, JSON.stringify(done)); renderProgress();
+    });
+  });
+  renderProgress();
+
+  /* ---------- Engineering formatting and parsing ---------- */
+  var PFX = [{ p: 'G', e: 9, w: 'giga' }, { p: 'M', e: 6, w: 'mega' }, { p: 'k', e: 3, w: 'kilo' }, { p: '', e: 0, w: '' }, { p: 'm', e: -3, w: 'milli' }, { p: 'µ', e: -6, w: 'micro' }, { p: 'n', e: -9, w: 'nano' }, { p: 'p', e: -12, w: 'pico' }];
+  var UNAME = { 'Ω': 'ohms', 'F': 'farads', 'H': 'henries', 'V': 'volts', 'A': 'amperes', 'W': 'watts', 'Hz': 'hertz', 's': 'seconds', 'VA': 'volt-amperes', 'VAR': 'volt-amperes reactive', 'Wb': 'webers', 'T': 'teslas', 'C': 'coulombs', 'J': 'joules', '': '' };
+  function trim(n, sig) { return String(Number(n.toPrecision(sig || 4))); }
+  function eng(v, unit, sig) {
+    var un = UNAME[unit] !== undefined ? UNAME[unit] : unit;
+    if (v === 0 || !isFinite(v)) { return { t: (isFinite(v) ? '0 ' : '∞ ') + unit, s: (isFinite(v) ? '0 ' : 'infinite ') + un }; }
+    var a = Math.abs(v), P = PFX[PFX.length - 1];
+    for (var i = 0; i < PFX.length; i++) { if (a >= Math.pow(10, PFX[i].e) * 0.99995) { P = PFX[i]; break; } }
+    var n = trim(v / Math.pow(10, P.e), sig);
+    var spoken = (n + ' ' + P.w + un).replace('kiloohms', 'kilohms').replace('megaohms', 'megohms');
+    return { t: n + ' ' + P.p + unit, s: spoken };
+  }
+  function engHTML(v, unit, sig) { var e = eng(v, unit, sig); return sr(esc(e.t), esc(e.s)); }
+  function engT(v, unit, sig) { return eng(v, unit, sig).t; }
+  var SUF = { G: 1e9, M: 1e6, k: 1e3, K: 1e3, m: 1e-3, u: 1e-6, 'µ': 1e-6, 'μ': 1e-6, n: 1e-9, p: 1e-12 };
+  function parseNum(str) {
+    if (str == null) { return NaN; }
+    var s = String(str).trim().replace(/,/g, '').replace(/\s+/g, '').replace(/(ohms?|Ω|volts?|amps?|hz|Hz|seconds?|sec|farads?|henr(y|ies)|watts?|va|var)$/i, '');
+    var m = s.match(/^([+\-−]?\d*\.?\d+(?:e[+\-]?\d+)?)([GMkKmuµμnp]?)[A-Za-zΩ]*$/);
+    if (!m) { return NaN; }
+    var n = parseFloat(m[1].replace('−', '-'));
+    return n * (m[2] ? SUF[m[2]] : 1);
+  }
+
+  /* ---------- Tabs (all .tablist on the page) ---------- */
+  each(document.querySelectorAll('[role="tablist"]'), function (list) {
+    var tabs = list.querySelectorAll('[role="tab"]');
+    function sel(t, focus) {
+      each(tabs, function (x) {
+        var on = x === t; x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1;
+        $(x.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) { t.focus(); }
+      list.dispatchEvent(new CustomEvent('tabchange', { detail: t.id }));
+    }
+    each(tabs, function (t, i) {
+      t.addEventListener('click', function () { sel(t, false); });
+      t.addEventListener('keydown', function (e) {
+        var k = e.key, n = tabs.length, j = -1;
+        if (k === 'ArrowRight') { j = (i + 1) % n; } else if (k === 'ArrowLeft') { j = (i - 1 + n) % n; } else if (k === 'Home') { j = 0; } else if (k === 'End') { j = n - 1; }
+        if (j > -1) { e.preventDefault(); sel(tabs[j], true); }
+      });
+    });
+  });
+
+  /* ---------- Multiple choice ---------- */
+  function renderMC(box, items, prefix) {
+    items.forEach(function (item, i) {
+      var fs = document.createElement('fieldset'); fs.className = 'quiz-q';
+      var h = '<legend><span class="qnum">Question ' + (i + 1) + '</span> ' + esc(item.q) + '</legend>';
+      item.o.forEach(function (o, j) { h += '<div class="choice"><input type="radio" name="' + prefix + i + '" id="' + prefix + i + 'o' + j + '" value="' + j + '"><label for="' + prefix + i + 'o' + j + '">' + esc(o) + '</label></div>'; });
+      h += '<div class="feedback" id="' + prefix + 'fb' + i + '"></div>';
+      fs.innerHTML = h; box.appendChild(fs);
+    });
+  }
+  function gradeMC(items, prefix) {
+    var score = 0, blank = 0;
+    items.forEach(function (item, i) {
+      var s = document.querySelector('input[name="' + prefix + i + '"]:checked'), el = $(prefix + 'fb' + i);
+      if (!s) { blank++; el.className = 'feedback fb-wrong'; el.innerHTML = '<p><strong>Not answered.</strong> Choose an answer, then check again.</p>'; return; }
+      var ok = Number(s.value) === item.a; if (ok) { score++; }
+      fb(el, ok, (ok ? '' : 'The answer is “' + esc(item.o[item.a]) + '.” ') + esc(item.x));
+    });
+    return { score: score, blank: blank };
+  }
+  /* A small in-section check: renders questions plus a Check button. */
+  function mcCheck(boxId, items, prefix) {
+    var box = $(boxId); if (!box) { return; }
+    var inner = document.createElement('div'); box.appendChild(inner);
+    renderMC(inner, items, prefix);
+    var row = document.createElement('div'); row.className = 'tool-actions';
+    row.innerHTML = '<button type="button" class="btn btn-primary">Check answers</button>';
+    var out = document.createElement('p'); out.className = 'status'; out.setAttribute('role', 'status'); out.setAttribute('aria-live', 'polite');
+    box.appendChild(row); box.appendChild(out);
+    row.querySelector('button').addEventListener('click', function () {
+      var g = gradeMC(items, prefix);
+      out.textContent = g.score + ' of ' + items.length + ' correct.';
+    });
+  }
+
+  /* ---------- Numeric practice drill ----------
+     cfg: { box, title, gen: function () { return { q: html, a: number, unit: 'V', tol: 0.02, work: html, spoken: 'volts' }; } } */
+  function numDrill(cfg) {
+    var box = $(cfg.box); if (!box) { return; }
+    var id = cfg.box, cur = null, right = 0, tries = 0;
+    box.classList.add('drill');
+    box.innerHTML = (cfg.title ? '<h3>' + cfg.title + '</h3>' : '') +
+      '<p class="d-q" id="' + id + '-q" aria-live="polite"></p>' +
+      '<div class="inline-form"><div class="field"><label for="' + id + '-in">Your answer</label><div class="unit-input"><input type="text" inputmode="decimal" autocomplete="off" id="' + id + '-in" aria-describedby="' + id + '-hint"><span id="' + id + '-unit"></span></div>' +
+      '<p class="hint" id="' + id + '-hint">You can type prefixes, such as 4.7k or 220m.</p></div></div>' +
+      '<div class="tool-actions"><button type="button" class="btn btn-primary" id="' + id + '-chk">Check</button><button type="button" class="btn btn-secondary" id="' + id + '-sol">Show solution</button><button type="button" class="btn btn-secondary" id="' + id + '-new">New problem</button></div>' +
+      '<div class="feedback" id="' + id + '-fb"></div><div class="d-work" id="' + id + '-work" hidden></div><p class="d-score" id="' + id + '-score" role="status" aria-live="polite"></p>';
+    function next() {
+      cur = cfg.gen();
+      $(id + '-q').innerHTML = cur.q; $(id + '-unit').textContent = cur.unit || '';
+      var inp = $(id + '-in'); inp.value = ''; inp.removeAttribute('aria-invalid');
+      clearFb($(id + '-fb')); $(id + '-work').hidden = true;
+    }
+    $(id + '-chk').addEventListener('click', function () {
+      var v = parseNum($(id + '-in').value), el = $(id + '-fb');
+      if (isNaN(v)) { $(id + '-in').setAttribute('aria-invalid', 'true'); el.className = 'feedback fb-wrong'; el.innerHTML = '<p><strong>Enter a number.</strong> For example 12.5 or 4.7k.</p>'; $(id + '-in').focus(); return; }
+      $(id + '-in').removeAttribute('aria-invalid');
+      var tol = cur.tol == null ? 0.02 : cur.tol;
+      var ok = cur.a === 0 ? Math.abs(v) < 1e-9 : Math.abs(v - cur.a) <= Math.abs(cur.a) * tol;
+      tries++; if (ok) { right++; }
+      fb(el, ok, ok ? 'The answer is ' + (cur.show || engHTML(cur.a, cur.unit || '', 3)) + '.' : 'Check your setup and units, then try again, or show the solution.');
+      $(id + '-score').textContent = right + ' correct out of ' + tries + ' checked.';
+    });
+    $(id + '-sol').addEventListener('click', function () { var w = $(id + '-work'); w.innerHTML = cur.work; w.hidden = false; });
+    $(id + '-new').addEventListener('click', function () { next(); $(id + '-in').focus(); });
+    $(id + '-in').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $(id + '-chk').click(); } });
+    next();
+  }
+
+  /* ---------- Sorter: choose a category for each item ---------- */
+  function sorter(boxId, items, cats, prompt) {
+    var box = $(boxId); if (!box) { return; }
+    var list = shuffle(items);
+    var h = '<ul class="sort-list">';
+    list.forEach(function (it, i) {
+      h += '<li id="' + boxId + '-li' + i + '"><label for="' + boxId + '-s' + i + '">' + it.t + '</label><select id="' + boxId + '-s' + i + '"><option value="">' + (prompt || 'Choose…') + '</option>';
+      cats.forEach(function (c, j) { h += '<option value="' + j + '">' + esc(c) + '</option>'; });
+      h += '</select><span class="row-mark" id="' + boxId + '-m' + i + '"></span></li>';
+    });
+    h += '</ul><div class="tool-actions"><button type="button" class="btn btn-primary" id="' + boxId + '-chk">Check all</button><button type="button" class="btn btn-secondary" id="' + boxId + '-rst">Reset</button></div><p class="status" id="' + boxId + '-st" role="status" aria-live="polite"></p>';
+    box.innerHTML = h;
+    $(boxId + '-chk').addEventListener('click', function () {
+      var n = 0;
+      list.forEach(function (it, i) {
+        var s = $(boxId + '-s' + i), li = $(boxId + '-li' + i), m = $(boxId + '-m' + i);
+        var ok = s.value !== '' && Number(s.value) === it.c; if (ok) { n++; }
+        li.className = ok ? 'ok' : 'bad';
+        m.innerHTML = ok ? '<span aria-hidden="true">✓</span> Correct. ' + (it.x || '') : (s.value === '' ? '<span aria-hidden="true">✗</span> Not answered.' : '<span aria-hidden="true">✗</span> Not quite. ' + (it.x || ''));
+      });
+      $(boxId + '-st').textContent = n + ' of ' + list.length + ' correct.' + (n === list.length ? ' All sorted.' : '');
+    });
+    $(boxId + '-rst').addEventListener('click', function () {
+      list.forEach(function (it, i) { $(boxId + '-s' + i).value = ''; $(boxId + '-li' + i).className = ''; $(boxId + '-m' + i).innerHTML = ''; });
+      $(boxId + '-st').textContent = '';
+    });
+  }
+
+  /* ---------- Orderer: put steps in order with move buttons ---------- */
+  function orderer(boxId, steps, label) {
+    var box = $(boxId); if (!box) { return; }
+    var order = shuffle(steps.map(function (s, i) { return i; }));
+    if (order.every(function (v, i) { return v === i; })) { order.reverse(); }
+    box.innerHTML = '<ol class="order-list" id="' + boxId + '-ol" aria-label="' + esc(label || 'Steps to put in order') + '"></ol><div class="tool-actions"><button type="button" class="btn btn-primary" id="' + boxId + '-chk">Check order</button><button type="button" class="btn btn-secondary" id="' + boxId + '-mix">Shuffle again</button></div><p class="status" id="' + boxId + '-st" role="status" aria-live="polite"></p>';
+    var ol = $(boxId + '-ol'), st = $(boxId + '-st');
+    function render(focusIdx, dir) {
+      ol.innerHTML = '';
+      order.forEach(function (si, pos) {
+        var li = document.createElement('li');
+        li.innerHTML = '<span class="o-pos" aria-hidden="true">' + (pos + 1) + '</span><span class="o-txt">' + esc(steps[si]) + '</span>' +
+          '<button type="button" data-d="-1" ' + (pos === 0 ? 'disabled' : '') + '><span aria-hidden="true">▲</span><span class="sr-only">Move up: ' + esc(steps[si]) + '</span></button>' +
+          '<button type="button" data-d="1" ' + (pos === order.length - 1 ? 'disabled' : '') + '><span aria-hidden="true">▼</span><span class="sr-only">Move down: ' + esc(steps[si]) + '</span></button>';
+        each(li.querySelectorAll('button'), function (b) {
+          b.addEventListener('click', function () {
+            var d = Number(b.getAttribute('data-d')), np = pos + d;
+            var t = order[pos]; order[pos] = order[np]; order[np] = t;
+            render(np, d);
+            st.textContent = 'Moved to position ' + (np + 1) + ' of ' + order.length + '.';
+          });
+        });
+        ol.appendChild(li);
+      });
+      if (focusIdx != null) {
+        var btns = ol.children[focusIdx].querySelectorAll('button');
+        var b = dir < 0 ? btns[0] : btns[1]; if (b.disabled) { b = dir < 0 ? btns[1] : btns[0]; }
+        b.focus();
+      }
+    }
+    render();
+    $(boxId + '-chk').addEventListener('click', function () {
+      var n = 0;
+      each(ol.children, function (li, pos) { var ok = order[pos] === pos; if (ok) { n++; } li.className = ok ? 'ok' : 'bad'; });
+      st.textContent = n === steps.length ? 'All ' + n + ' steps are in the right order.' : n + ' of ' + steps.length + ' steps are in the right position. Green bars mark correct positions.';
+    });
+    $(boxId + '-mix').addEventListener('click', function () { order = shuffle(order); render(); st.textContent = 'Shuffled.'; });
+  }
+
+  /* ---------- Range helper: wires a slider to an output and callback ---------- */
+  function slider(id, fmtFn, onInput) {
+    var el = $(id), out = $(id + '-out');
+    function upd() { var v = Number(el.value); var f = fmtFn(v); if (out) { out.innerHTML = f; } el.setAttribute('aria-valuetext', String(f).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()); if (onInput) { onInput(v); } }
+    el.addEventListener('input', upd); upd();
+    return el;
+  }
+  /* aria-pressed segmented control */
+  function segmented(boxId, onPick) {
+    var btns = $(boxId).querySelectorAll('button');
+    each(btns, function (b) {
+      b.addEventListener('click', function () {
+        each(btns, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        onPick(b.getAttribute('data-v'), b);
+      });
+    });
+  }
+  /* svg path from a function */
+  function plotPath(fn, x0, x1, n, mapX, mapY) {
+    var d = '';
+    for (var i = 0; i <= n; i++) { var x = x0 + (x1 - x0) * i / n; var y = fn(x); d += (i ? 'L' : 'M') + mapX(x).toFixed(1) + ' ' + mapY(y).toFixed(1); }
+    return d;
+  }
+  function logspace(a, b, n) { var r = []; for (var i = 0; i < n; i++) { r.push(Math.pow(10, Math.log10(a) + (Math.log10(b) - Math.log10(a)) * i / (n - 1))); } return r; }
+  function rnd(a, b, step) { var n = Math.round((b - a) / step); return a + step * Math.floor(Math.random() * (n + 1)); }
+  var E12 = [1, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8, 8.2];
+  function e12(minExp, maxExp) { return pick(E12) * Math.pow(10, Math.floor(minExp + Math.random() * (maxExp - minExp + 1))); }
+
+
+  /* ---------- Chart frame for line plots ---------- */
+  function chartFrame(o) {
+    var lx = function (v) { return o.xlog ? Math.log10(v) : v; }, ly = function (v) { return o.ylog ? Math.log10(v) : v; };
+    var X = function (v) { return o.x0 + (lx(v) - lx(o.xmin)) / (lx(o.xmax) - lx(o.xmin)) * (o.x1 - o.x0); };
+    var Y = function (v) { return o.y1 - (ly(clamp(v, o.ymin, o.ymax)) - ly(o.ymin)) / (ly(o.ymax) - ly(o.ymin)) * (o.y1 - o.y0); };
+    var h = '';
+    (o.xticks || []).forEach(function (t) { h += '<path class="sv-grid" d="M' + X(t).toFixed(1) + ' ' + o.y0 + 'V' + o.y1 + '"/><text class="sv-m" x="' + X(t).toFixed(1) + '" y="' + (o.y1 + 15) + '" text-anchor="middle">' + (o.xfmt ? o.xfmt(t) : t) + '</text>'; });
+    (o.yticks || []).forEach(function (t) { h += '<path class="sv-grid" d="M' + o.x0 + ' ' + Y(t).toFixed(1) + 'H' + o.x1 + '"/><text class="sv-m" x="' + (o.x0 - 5) + '" y="' + (Y(t) + 4).toFixed(1) + '" text-anchor="end">' + (o.yfmt ? o.yfmt(t) : t) + '</text>'; });
+    h += '<path class="sv-axis" d="M' + o.x0 + ' ' + o.y0 + 'V' + o.y1 + 'H' + o.x1 + '"/>';
+    if (o.xlabel) { h += '<text class="sv-t" x="' + ((o.x0 + o.x1) / 2) + '" y="' + (o.y1 + 32) + '" text-anchor="middle">' + o.xlabel + '</text>'; }
+    if (o.ylabel) { h += '<text class="sv-t" x="' + (o.x0 - 8) + '" y="' + (o.y0 - 8) + '" text-anchor="start">' + o.ylabel + '</text>'; }
+    function line(fn, n, cls, extra) { var d = ''; for (var i = 0; i <= n; i++) { var xv = o.xlog ? Math.pow(10, lx(o.xmin) + (lx(o.xmax) - lx(o.xmin)) * i / n) : o.xmin + (o.xmax - o.xmin) * i / n; var yv = fn(xv); if (!isFinite(yv)) { continue; } d += (d ? 'L' : 'M') + X(xv).toFixed(1) + ' ' + Y(yv).toFixed(1); } return '<path d="' + d + '" class="' + cls + '" ' + (extra || '') + '/>'; }
+    return { h: h, X: X, Y: Y, line: line };
+  }
+
+  /* ---------- Glossary flip cards ---------- */
+  var TERMS = [["Inductance (henry)", "The property of a coil that opposes changes in current, measured in henries (H). One henry gives 1 V of counter voltage when current changes at 1 A per second."], ["Inductor", "A coil of wire, often on a magnetic core, that stores energy in its magnetic field."], ["Counter voltage (back EMF)", "The voltage an inductor induces in itself when its current changes, always opposing the change (Lenz’s law)."], ["RL time constant", "τ = L ÷ R, in seconds: the time for current in an RL circuit to reach 63.2 percent of its final value."], ["Inductive kick", "The high voltage spike produced when current through an inductor is interrupted suddenly."], ["Flyback diode", "A diode across a DC coil, reverse-biased in normal operation, that gives the coil’s current a path to decay and clamps the turn-off spike."], ["Inductive reactance", "An inductor’s opposition to AC, X_L = 2πfL, in ohms. It rises with frequency and inductance."], ["Choke", "An inductor used to block high-frequency AC or noise while passing DC or low frequencies."], ["Mutual inductance", "The coupling between two coils by which a changing current in one induces a voltage in the other."], ["Transformer", "Two or more coils on a shared core that transfer AC power by mutual inductance, changing voltage and current by the turns ratio."], ["Transformer turns ratio", "Primary turns to secondary turns, Np : Ns. Vs ÷ Vp = Ns ÷ Np and Is ÷ Ip = Np ÷ Ns."], ["Step-down and step-up", "A step-down transformer has fewer secondary turns and lowers voltage; a step-up has more and raises voltage."], ["Isolation transformer", "A 1 to 1 transformer that separates a circuit from the supply’s ground reference."], ["VA rating", "A transformer’s capacity in volt-amperes: rated voltage times the maximum continuous current."]];
+  var grid = $('flip-grid');
+  TERMS.forEach(function (t, i) {
+    var li = document.createElement('li'); li.className = 'flip-card';
+    li.innerHTML = '<button type="button" class="flip" aria-expanded="false" aria-controls="def-' + i + '"><span class="flip-term">' + esc(t[0]) + '</span><span class="flip-hint">Show definition</span></button><p class="flip-def" id="def-' + i + '" hidden>' + esc(t[1]) + '</p>';
+    var b = li.querySelector('button');
+    b.addEventListener('click', function () { setFlip(li, b.getAttribute('aria-expanded') !== 'true'); });
+    grid.appendChild(li);
+  });
+  function setFlip(li, open) {
+    var b = li.querySelector('button');
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    li.querySelector('.flip-def').hidden = !open;
+    li.querySelector('.flip-hint').textContent = open ? 'Hide definition' : 'Show definition';
+    li.classList.toggle('open', open);
+  }
+  $('flip-all').addEventListener('click', function () {
+    var open = this.getAttribute('aria-pressed') !== 'true';
+    this.setAttribute('aria-pressed', open ? 'true' : 'false');
+    this.textContent = open ? 'Hide all definitions' : 'Show all definitions';
+    each(grid.children, function (li) { setFlip(li, open); });
+  });
+
+  /* ---------- Quiz ---------- */
+  var Q = [{"q": "An inductor opposes changes in:", "o": ["Voltage", "Current", "Resistance", "Frequency only"], "a": 1, "x": "Its counter voltage opposes any change in current. A capacitor opposes changes in voltage."}, {"q": "If the number of turns on a coil is doubled (all else equal), inductance:", "o": ["Doubles", "Halves", "Quadruples", "Stays the same"], "a": 2, "x": "L is proportional to N², so 2² = 4 times."}, {"q": "Two 10 mH inductors in series (no coupling) total:", "o": ["5 mH", "10 mH", "20 mH", "100 mH"], "a": 2, "x": "Series inductors add, like resistors: 10 + 10 = 20 mH."}, {"q": "What is the time constant of a 2 H inductor with 100 Ω of resistance?", "o": ["200 s", "50 s", "20 ms", "0.2 ms"], "a": 2, "x": "τ = L ÷ R = 2 ÷ 100 = 0.02 s = 20 ms."}, {"q": "A 12 V source drives a coil with 60 Ω resistance. What current flows after 5 time constants?", "o": ["0.2 A", "0.126 A", "0 A", "720 A"], "a": 0, "x": "After 5τ the current is at its final value, V ÷ R = 12 ÷ 60 = 0.2 A."}, {"q": "Why is a diode placed across a DC relay coil driven by a transistor or PLC output?", "o": ["To make the relay faster", "To clamp the voltage spike when the coil is switched off", "To convert AC to DC", "To limit inrush current"], "a": 1, "x": "The flyback diode lets the coil’s current decay safely instead of creating a destructive spike."}, {"q": "What is the reactance of a 100 mH inductor at 60 Hz?", "o": ["6 Ω", "About 37.7 Ω", "About 377 Ω", "About 26.5 Ω"], "a": 1, "x": "X_L = 2π × 60 × 0.1 ≈ 37.7 Ω."}, {"q": "If frequency triples, inductive reactance:", "o": ["Triples", "Is one third", "Stays the same", "Becomes zero"], "a": 0, "x": "X_L = 2πfL, directly proportional to frequency."}, {"q": "A transformer has 960 primary turns and 240 secondary turns. With 480 V on the primary, the secondary voltage is:", "o": ["1,920 V", "240 V", "120 V", "60 V"], "a": 2, "x": "Vs = Vp × Ns ÷ Np = 480 × 240 ÷ 960 = 120 V. A 4 to 1 step-down."}, {"q": "A 120 V, 150 VA control transformer secondary can safely supply about:", "o": ["0.8 A", "1.25 A", "18 A", "150 A"], "a": 1, "x": "I = VA ÷ V = 150 ÷ 120 = 1.25 A."}];
+  renderMC($('quiz-items'), Q, 'q');
+  $('quiz-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var g = gradeMC(Q, 'q');
+    $('quiz-result').innerHTML = '<p><strong>You answered ' + g.score + ' of ' + Q.length + ' correctly.</strong> ' +
+      (g.blank ? g.blank + ' question' + (g.blank === 1 ? ' was' : 's were') + ' left blank. ' : '') +
+      (g.score >= 8 ? 'You are ready for Lab 8.' : 'Review the feedback under each question, revisit those sections, and try again.') + '</p>';
+  });
+  $('quiz-reset').addEventListener('click', function () {
+    $('quiz-form').reset();
+    Q.forEach(function (item, i) { $('qfb' + i).className = 'feedback'; $('qfb' + i).innerHTML = ''; });
+    $('quiz-result').innerHTML = '';
+    document.querySelector('input[name="q0"]').focus();
+  });
+
+  /* ================= Lesson-specific code ================= */
+
+  var TAU = Math.PI * 2;
+  /* ---- Section 2: inductor builder ---- */
+  (function () {
+    var svg = $('lb-svg');
+    function draw() {
+      var N = Number($('lb-n').value), dcm = Number($('lb-d').value), lcm = Number($('lb-l').value), mu = Number($('lb-core').value), I = Number($('lb-i').value);
+      var A = Math.PI * Math.pow(dcm / 200, 2), Lh = 4e-7 * Math.PI * mu * N * N * A / (lcm / 100), W = 0.5 * Lh * I * I;
+      var w = lcm * 30, hh = dcm * 26, x0 = 210 - w / 2, h = '';
+      if (mu > 1) { h += '<rect x="' + (x0 - 10) + '" y="' + (110 - hh / 2 + 6) + '" width="' + (w + 20) + '" height="' + (hh - 12) + '" rx="4" fill="' + (mu > 500 ? '#6f757d' : '#3c3f44') + '"/>'; }
+      var nt = Math.min(30, Math.round(N / 35) + 3);
+      for (var k = 0; k < nt; k++) { h += '<ellipse cx="' + (x0 + (k + 0.5) * w / nt).toFixed(1) + '" cy="110" rx="' + Math.max(2, w / nt / 2.4).toFixed(1) + '" ry="' + (hh / 2) + '" fill="none" stroke="#c77b30" stroke-width="2.5"/>'; }
+      h += '<path d="M20 110H' + x0 + 'M' + (x0 + w) + ' 110H400" stroke="currentColor" stroke-width="2.5" style="color:var(--text)"/>';
+      svg.innerHTML = svg.querySelector('title').outerHTML + h;
+      $('lb-ro').innerHTML = '<div><dt>Inductance</dt><dd>' + engHTML(Lh, 'H', 3) + '</dd></div><div><dt>Stored energy</dt><dd>' + sr(engT(W, '', 3) + 'J', eng(W, '', 3).s + ' joules') + '</dd></div>';
+      svg.querySelector('title').textContent = 'Coil of ' + N + ' turns, ' + dcm + ' cm across and ' + lcm + ' cm long. Inductance ' + engT(Lh, 'H', 3) + '.';
+    }
+    slider('lb-n', function (v) { return v; }, draw);
+    slider('lb-d', function (v) { return v + ' cm'; }, draw);
+    slider('lb-l', function (v) { return v + ' cm'; }, draw);
+    slider('lb-i', function (v) { return v.toFixed(1) + ' A'; }, draw);
+    $('lb-core').addEventListener('change', draw);
+  })();
+  numDrill({ box: 'drill-lt', title: 'Practice: combining inductors', gen: function () {
+    var V = [1, 2.2, 4.7, 10, 15, 22, 33, 47, 100], n = pick([2, 2, 3]), ls = [];
+    for (var i = 0; i < n; i++) { ls.push(pick(V) * 1e-3); }
+    var ser = Math.random() < 0.5, LT = ser ? ls.reduce(function (a, b) { return a + b; }, 0) : 1 / ls.reduce(function (a, b) { return a + 1 / b; }, 0);
+    return { q: 'Inductors of ' + ls.map(function (l) { return engT(l, 'H'); }).join(', ') + ' are connected in <strong>' + (ser ? 'series' : 'parallel') + '</strong>, with no coupling. What is the total inductance?', a: LT, unit: 'H', tol: 0.02,
+      work: ser ? '<p>Series: add. Total = <strong>' + engT(LT, 'H', 4) + '</strong>.</p>' : '<p>Parallel: 1 ÷ L<sub>T</sub> = ' + ls.map(function (l) { return '1 ÷ ' + trim(l * 1e3, 3); }).join(' + ') + ' (in mH). L<sub>T</sub> = <strong>' + engT(LT, 'H', 4) + '</strong>, less than the smallest.</p>' };
+  } });
+
+  /* ---- Section 4: RL ---- */
+  var LV = [10e-3, 47e-3, 100e-3, 220e-3, 470e-3, 1, 2], RV = [10, 22, 47, 100, 220, 470, 1000];
+  (function () {
+    LV.forEach(function (l) { var o = document.createElement('option'); o.value = l; o.textContent = engT(l, 'H'); if (l === 1) { o.selected = true; } $('rl-l').appendChild(o); });
+    RV.forEach(function (r) { var o = document.createElement('option'); o.value = r; o.textContent = engT(r, 'Ω'); if (r === 100) { o.selected = true; } $('rl-r').appendChild(o); });
+    var mode = 'rise', Vs = 24;
+    function draw() {
+      var Lh = Number($('rl-l').value), R = Number($('rl-r').value), tau = Lh / R, tn = Number($('rl-t0').value), If = Vs / R;
+      var iN = function (n) { return mode === 'rise' ? 1 - Math.exp(-n) : Math.exp(-n); };
+      var vL = function (n) { return mode === 'rise' ? Math.exp(-n) : -Math.exp(-n); };
+      var F = chartFrame({ x0: 50, x1: 500, y0: 20, y1: 250, xmin: 0, xmax: 6, ymin: mode === 'rise' ? 0 : -1, ymax: 1, xticks: [0, 1, 2, 3, 4, 5, 6], yticks: mode === 'rise' ? [0, 0.25, 0.5, 0.75, 1] : [-1, -0.5, 0, 0.5, 1], xfmt: function (t) { return t + 'τ'; }, yfmt: function (t) { return Math.round(t * 100) + '%'; }, xlabel: 'Time (1τ = ' + engT(tau, 's', 3) + ')', ylabel: '% of final current, or of 24 V' });
+      var h = F.h + F.line(iN, 200, 'sv-a') + F.line(vL, 200, 'sv-b', 'stroke-dasharray="7 5"');
+      h += '<path d="M' + F.X(tn) + ' 20V250" stroke="var(--focus)" stroke-width="2"/><circle cx="' + F.X(tn) + '" cy="' + F.Y(iN(tn)) + '" r="7" fill="var(--focus)" stroke="var(--text)"/>';
+      $('rl-svg').innerHTML = $('rl-svg').querySelector('title').outerHTML + h;
+      var i = If * iN(tn);
+      $('rl-ro').innerHTML = '<div><dt>τ = L ÷ R</dt><dd>' + engHTML(tau, 's', 3) + '</dd></div><div><dt>Final current</dt><dd>' + engHTML(If, 'A', 3) + '</dd></div><div><dt>At ' + trim(tn, 2) + 'τ</dt><dd>' + engHTML(i, 'A', 3) + '</dd></div><div><dt>Voltage across L</dt><dd>' + engHTML(Math.abs(vL(tn) * Vs), 'V', 3) + '</dd></div>';
+      $('rl-svg').querySelector('title').textContent = (mode === 'rise' ? 'Current rising' : 'Current decaying') + '. At ' + trim(tn, 2) + ' time constants the current is ' + engT(i, 'A', 3) + ', ' + Math.round(iN(tn) * 1000) / 10 + ' percent of the final value.';
+    }
+    segmented('rl-mode', function (v) { mode = v; draw(); });
+    $('rl-l').addEventListener('change', draw); $('rl-r').addEventListener('change', draw);
+    slider('rl-t0', function (v) { return trim(v, 2) + 'τ'; }, draw);
+  })();
+  (function () {
+    var svg = $('fk-svg');
+    function draw(opened) {
+      var diode = $('fk-d').checked;
+      var F = chartFrame({ x0: 70, x1: 500, y0: 20, y1: 220, xmin: -2, xmax: 10, ymin: -60, ymax: 40, xticks: [0, 2, 4, 6, 8, 10], yticks: [-60, -40, -20, 0, 20, 40], xfmt: function (t) { return t + ' ms'; }, yfmt: function (t) { return t + ' V'; }, xlabel: 'Time after the switch opens', ylabel: 'Coil voltage' });
+      var h = F.h + '<path d="M' + F.X(0) + ' 20V220" stroke="var(--muted)" stroke-dasharray="4 4"/>';
+      if (!opened) { h += F.line(function (t) { return t < 0 ? 24 : 24; }, 50, 'sv-a'); }
+      else if (diode) {
+        /* clamped at -0.7, current decays with tau = 0.5/240 ≈ 2.1 ms */
+        h += F.line(function (t) { return t < 0 ? 24 : -0.7 * Math.exp(-t / 2.1) - 0.0; }, 300, 'sv-a');
+        h += '<text class="sv-t" x="' + F.X(3) + '" y="' + (F.Y(-0.7) + 20) + '">clamped near −0.7 V; current decays through the diode</text>';
+      } else {
+        h += '<path d="M' + F.X(-2) + ' ' + F.Y(24) + 'H' + F.X(0) + 'L' + F.X(0.02) + ' 20" class="sv-d"/><path d="M' + (F.X(0.02) + 4) + ' 40l-4 -20 4 0" fill="none"/>';
+        h += '<path d="M' + F.X(0.08) + ' 20L' + F.X(0.3) + ' ' + F.Y(0) + 'H' + F.X(10) + '" class="sv-d"/>';
+        h += '<text class="sv-tb" x="' + (F.X(0) + 12) + '" y="38" fill="var(--d5)">spike far off scale: hundreds of volts</text>';
+      }
+      svg.innerHTML = svg.querySelector('title').outerHTML + h;
+    }
+    $('fk-go').addEventListener('click', function () {
+      var diode = $('fk-d').checked; draw(true);
+      $('fk-out').textContent = diode ? 'With the diode: the coil voltage reverses and is clamped to about 0.7 V. The 100 mA keeps flowing around the diode loop and dies away in about 5τ = 5 × (0.5 ÷ 240) ≈ 10 ms. The switch sees only 24.7 V. The relay drops out a few milliseconds slower.' :
+        'No diode: the current tries to stop in microseconds. v = L × Δi ÷ Δt = 0.5 × 0.1 ÷ 0.000 01 = 5,000 V in theory. In practice the switch contacts arc, or a transistor output breaks down. Either way, damage builds with every operation.';
+      $('fk-svg').querySelector('title').textContent = 'Coil voltage after the switch opens. ' + $('fk-out').textContent;
+    });
+    $('fk-d').addEventListener('change', function () { draw(false); $('fk-out').textContent = 'Diode ' + (this.checked ? 'installed' : 'removed') + '. Coil energized at 24 V. Open the switch to see what happens.'; });
+    draw(false);
+  })();
+  numDrill({ box: 'drill-rl', title: 'Practice: RL time constants', gen: function () {
+    var Lh = pick(LV), R = pick(RV), tau = Lh / R, V = pick([12, 24]), k = Math.random();
+    if (k < 0.4) { return { q: 'What is the time constant of a <strong>' + engHTML(Lh, 'H') + '</strong> inductor in series with <strong>' + engHTML(R, 'Ω') + '</strong>?', a: tau, unit: 's', tol: 0.02, work: '<p>τ = L ÷ R = ' + trim(Lh, 3) + ' ÷ ' + R + ' = <strong>' + engT(tau, 's', 3) + '</strong>.</p>' }; }
+    var n = pick([1, 2, 3, 5]), i = V / R * (1 - Math.exp(-n));
+    return { q: 'A <strong>' + V + ' V</strong> source is switched onto a <strong>' + engHTML(Lh, 'H') + '</strong> inductor and <strong>' + engHTML(R, 'Ω') + '</strong> resistor. What is the current after <strong>' + n + 'τ</strong>?', a: i, unit: 'A', tol: 0.02,
+      work: '<p>Final current = V ÷ R = ' + V + ' ÷ ' + R + ' = ' + engT(V / R, 'A', 3) + '.</p><p>At ' + n + 'τ, current is ' + ((1 - Math.exp(-n)) * 100).toFixed(1) + '% of final: <strong>' + engT(i, 'A', 3) + '</strong>.</p>' };
+  } });
+
+  /* ---- Section 5: XL ---- */
+  (function () {
+    var LS = [1e-3, 10e-3, 100e-3, 1];
+    LS.forEach(function (l) { var o = document.createElement('option'); o.value = l; o.textContent = engT(l, 'H'); if (l === 100e-3) { o.selected = true; } $('xl-l').appendChild(o); });
+    function fOf(v) { return Math.round(Math.pow(10, 1 + v / 100)); }
+    function draw() {
+      var f = fOf(Number($('xl-f').value)), Lh = Number($('xl-l').value), XL = TAU * f * Lh;
+      var F = chartFrame({ x0: 70, x1: 500, y0: 20, y1: 250, xmin: 10, xmax: 1e6, ymin: 0.01, ymax: 1e7, xlog: true, ylog: true, xticks: [10, 100, 1e3, 1e4, 1e5, 1e6], yticks: [0.01, 1, 100, 1e4, 1e6], xfmt: function (t) { return engT(t, 'Hz'); }, yfmt: function (t) { return engT(t, 'Ω'); }, xlabel: 'Frequency', ylabel: 'Reactance' });
+      var h = F.h;
+      LS.forEach(function (l) { h += F.line(function (fr) { return TAU * fr * l; }, 120, l === Lh ? 'sv-a' : 'sv-grid', l === Lh ? '' : 'style="stroke:var(--border-strong);stroke-width:1.5"'); });
+      h += '<circle cx="' + F.X(f) + '" cy="' + F.Y(XL) + '" r="7" fill="var(--focus)" stroke="var(--text)"/>';
+      $('xl-svg').innerHTML = $('xl-svg').querySelector('title').outerHTML + h;
+      $('xl-ro').innerHTML = '<div><dt>X<sub>L</sub></dt><dd>' + engHTML(XL, 'Ω', 3) + '</dd></div><div><dt>Current at 12 V</dt><dd>' + engHTML(12 / XL, 'A', 3) + '</dd></div>';
+      $('xl-svg').querySelector('title').textContent = 'Inductive reactance rising with frequency on log scales. ' + engT(Lh, 'H') + ' at ' + engT(f, 'Hz', 3) + ' gives ' + engT(XL, 'Ω', 3) + '.';
+    }
+    slider('xl-f', function (v) { return engHTML(fOf(v), 'Hz', 3); }, draw);
+    $('xl-l').addEventListener('change', draw);
+  })();
+  numDrill({ box: 'drill-xl', title: 'Practice: inductive reactance', gen: function () {
+    var f = pick([60, 120, 400, 1000, 5000, 10000]), Lh = pick([1, 2.2, 4.7, 10, 22, 47, 100, 220, 500]) * 1e-3, XL = TAU * f * Lh;
+    if (Math.random() < 0.7) { return { q: 'What is the reactance of a <strong>' + engHTML(Lh, 'H') + '</strong> inductor at <strong>' + engHTML(f, 'Hz') + '</strong>?', a: XL, unit: 'Ω', tol: 0.02, work: '<p>X<sub>L</sub> = 2π × f × L = 6.283 × ' + f + ' × ' + trim(Lh, 3) + ' = <strong>' + engT(XL, 'Ω', 4) + '</strong>.</p>' }; }
+    var V = pick([12, 24, 120]); return { q: 'A <strong>' + engHTML(Lh, 'H') + '</strong> inductor is connected to <strong>' + V + ' V</strong> at <strong>' + engHTML(f, 'Hz') + '</strong>. Ignoring winding resistance, how much current flows?', a: V / XL, unit: 'A', tol: 0.02,
+      work: '<p>X<sub>L</sub> = 2π × ' + f + ' × ' + trim(Lh, 3) + ' = ' + engT(XL, 'Ω', 4) + '.</p><p>I = V ÷ X<sub>L</sub> = ' + V + ' ÷ ' + trim(XL, 4) + ' = <strong>' + engT(V / XL, 'A', 3) + '</strong>.</p>' };
+  } });
+
+  /* ---- Section 6: transformer ---- */
+  (function () {
+    var svg = $('tx-svg');
+    function draw() {
+      var Vp = Number($('tx-vp').value), Np = Number($('tx-np').value), Ns = Number($('tx-ns').value), RL = Number($('tx-rl').value);
+      var Vs = Vp * Ns / Np, Is = Vs / RL, Ip = Is * Ns / Np, P = Vs * Is;
+      var h = '<rect x="150" y="30" width="160" height="180" rx="6" fill="none" stroke="#8d939b" stroke-width="20"/>';
+      var np = clamp(Math.round(Np / 80), 2, 14), ns = clamp(Math.round(Ns / 80), 1, 14);
+      for (var k = 0; k < np; k++) { h += '<ellipse cx="150" cy="' + (60 + k * 120 / np).toFixed(1) + '" rx="22" ry="5" fill="none" stroke="#c77b30" stroke-width="3"/>'; }
+      for (k = 0; k < ns; k++) { h += '<ellipse cx="310" cy="' + (60 + k * 120 / ns).toFixed(1) + '" rx="22" ry="5" fill="none" stroke="#2e7d32" stroke-width="3"/>'; }
+      h += '<g style="color:var(--text)"><path d="M128 60H40V180H128M332 60H420V95M420 145V180H332" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="408" y="95" width="24" height="50" fill="var(--surface)" stroke="currentColor" stroke-width="2"/></g>';
+      h += '<circle cx="40" cy="120" r="16" fill="var(--surface)" stroke="var(--text)" stroke-width="2"/><path d="M30 120q5-9 10 0t10 0" fill="none" stroke="var(--text)" stroke-width="2"/>';
+      h += '<text class="sv-tb" x="40" y="22">H1</text><text class="sv-tb" x="40" y="205">H2</text><text class="sv-tb" x="400" y="22" text-anchor="end">X1</text><text class="sv-tb" x="400" y="205" text-anchor="end">X2</text>';
+      h += '<text class="sv-t" x="150" y="232" text-anchor="middle">Np ' + Np + '</text><text class="sv-t" x="310" y="232" text-anchor="middle">Ns ' + Ns + '</text><text class="sv-m" x="440" y="124" text-anchor="end">load</text>';
+      svg.innerHTML = svg.querySelector('title').outerHTML + h;
+      var kind = Ns < Np ? 'Step-down' : Ns > Np ? 'Step-up' : 'Isolation (1 to 1)';
+      var ratio = Np >= Ns ? trim(Np / Ns, 3) + ' : 1' : '1 : ' + trim(Ns / Np, 3);
+      $('tx-ro').innerHTML = '<div><dt>Type</dt><dd>' + kind + '</dd></div><div><dt>Turns ratio Np : Ns</dt><dd>' + ratio + '</dd></div><div><dt>Secondary voltage</dt><dd>' + engHTML(Vs, 'V', 4) + '</dd></div><div><dt>Secondary current</dt><dd>' + engHTML(Is, 'A', 3) + '</dd></div><div><dt>Primary current</dt><dd>' + engHTML(Ip, 'A', 3) + '</dd></div><div><dt>Power (ideal)</dt><dd>' + sr(trim(P, 4) + ' VA', trim(P, 4) + ' volt-amperes') + '</dd></div>';
+      var over = P > 150;
+      $('tx-out').textContent = kind + ' transformer, ' + ratio + '. ' + Vp + ' V in, ' + trim(Vs, 4) + ' V out. Power in equals power out: ' + Vp + ' × ' + trim(Ip, 3) + ' ≈ ' + trim(Vs, 4) + ' × ' + trim(Is, 3) + '.' + (over ? ' If this were a 150 VA control transformer, ' + trim(P, 3) + ' VA would overload it.' : '');
+      svg.querySelector('title').textContent = 'Transformer: ' + $('tx-out').textContent;
+    }
+    $('tx-vp').addEventListener('change', draw);
+    slider('tx-np', function (v) { return v; }, draw);
+    slider('tx-ns', function (v) { return v; }, draw);
+    slider('tx-rl', function (v) { return engHTML(v, 'Ω'); }, draw);
+  })();
+  numDrill({ box: 'drill-tx', title: 'Practice: turns ratio', gen: function () {
+    var Vp = pick([120, 208, 240, 480]), ratio = pick([2, 4, 5, 10, 20]), Np = pick([200, 400, 500, 1000]), up = Math.random() < 0.25;
+    var Ns = up ? Np * ratio : Np / ratio, Vs = Vp * Ns / Np, k = Math.random();
+    if (k < 0.5) { return { q: 'A transformer has <strong>' + Np + '</strong> primary turns and <strong>' + Ns + '</strong> secondary turns. With <strong>' + Vp + ' V</strong> on the primary, what is the secondary voltage?', a: Vs, unit: 'V', tol: 0.01, work: '<p>V<sub>S</sub> = V<sub>P</sub> × N<sub>S</sub> ÷ N<sub>P</sub> = ' + Vp + ' × ' + Ns + ' ÷ ' + Np + ' = <strong>' + trim(Vs, 4) + ' V</strong>.</p>' }; }
+    var Is = pick([0.5, 1, 2, 5]), Ip = Is * Ns / Np;
+    return { q: 'A <strong>' + Vp + ' V</strong> to <strong>' + trim(Vs, 4) + ' V</strong> transformer supplies <strong>' + Is + ' A</strong> to its load. Assuming an ideal transformer, what is the primary current?', a: Ip, unit: 'A', tol: 0.02,
+      work: '<p>Power in = power out: V<sub>P</sub> × I<sub>P</sub> = V<sub>S</sub> × I<sub>S</sub>.</p><p>I<sub>P</sub> = ' + trim(Vs, 4) + ' × ' + Is + ' ÷ ' + Vp + ' = <strong>' + engT(Ip, 'A', 3) + '</strong>.</p>' };
+  } });
+
+})();
+
+</script>
+</body>
+</html>
