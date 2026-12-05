@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lab 2: Verifying Ohm’s law | ELT101 Electricity and Electronics</title>
+<meta name="description" content="ELT101 Lab 2: verify Ohm’s law by varying voltage and resistance, recording current, plotting an I–V graph, finding an unknown resistor from its slope, and comparing measured and calculated values.">
+<script>(function(){var t='light';try{var s=localStorage.getItem('elt101-theme');if(s==='dark'||s==='light'){t=s;}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<style>
+
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#ffffff; --surface:#f3f6fb; --card:#ffffff; --header-bg:#ffffff;
+  --text:#1a2233; --heading:#10213f; --muted:#48536a;
+  --border:#d3dbe8; --border-strong:#8d98ae; --control-border:#6b7690; --input-bg:#ffffff;
+  --primary:#0047ab; --on-primary:#ffffff; --link:#0047ab;
+  --accent:#007a4d; --on-accent:#ffffff; --accent-brand:#00a86b; --accent-tint:#e7f6ee;
+  --focus:#c2410c; --dot:#c9d3e4; --footer-bg:#0d2b5c; --footer-text:#ffffff;
+  --d1:#0047ab; --d1-bg:#e7eefb; --d2:#006a43; --d2-bg:#e3f4ec; --d3:#8a4b00; --d3-bg:#fbefe0;
+  --d4:#6a3fb5; --d4-bg:#f0eafb; --d5:#b0233a; --d5-bg:#fbe8eb;
+  color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1623; --surface:#141d2d; --card:#182234; --header-bg:#111a29;
+  --text:#e8edf6; --heading:#f3f6fc; --muted:#aab5c9;
+  --border:#2e3b53; --border-strong:#7c89a3; --control-border:#8a96ad; --input-bg:#0f1623;
+  --primary:#8db8ff; --on-primary:#0f1623; --link:#9cc2ff;
+  --accent:#4fdba0; --on-accent:#0f1623; --accent-brand:#4fdba0; --accent-tint:#13302a;
+  --focus:#ffd166; --dot:#26324a; --footer-bg:#0a101b; --footer-text:#e8edf6;
+  --d1:#8db8ff; --d1-bg:#1a2a47; --d2:#5fd6a0; --d2-bg:#143328; --d3:#f2b766; --d3-bg:#34271a;
+  --d4:#c4a8ff; --d4-bg:#2a2245; --d5:#ff95a5; --d5-bg:#3a1d25;
+  color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f1623; --surface:#141d2d; --card:#182234; --header-bg:#111a29;
+  --text:#e8edf6; --heading:#f3f6fc; --muted:#aab5c9;
+  --border:#2e3b53; --border-strong:#7c89a3; --control-border:#8a96ad; --input-bg:#0f1623;
+  --primary:#8db8ff; --on-primary:#0f1623; --link:#9cc2ff;
+  --accent:#4fdba0; --on-accent:#0f1623; --accent-brand:#4fdba0; --accent-tint:#13302a;
+  --focus:#ffd166; --dot:#26324a; --footer-bg:#0a101b; --footer-text:#e8edf6;
+  --d1:#8db8ff; --d1-bg:#1a2a47; --d2:#5fd6a0; --d2-bg:#143328; --d3:#f2b766; --d3-bg:#34271a;
+  --d4:#c4a8ff; --d4-bg:#2a2245; --d5:#ff95a5; --d5-bg:#3a1d25;
+  color-scheme:dark;}
+html{scroll-padding-top:calc(5.5rem + env(safe-area-inset-top,0px));-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;font-size:1.0625rem;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--header-bg)}
+[hidden]{display:none!important}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;color:var(--heading);line-height:1.25;margin:0 0 .5em}
+h1{font-size:clamp(2rem,1.35rem + 2.6vw,3.1rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,1.25rem + 1vw,1.9rem)}
+h3{font-size:1.2rem}
+p{margin:0 0 .9em;max-width:70ch}
+a{color:var(--link);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.icon{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em}
+.wrap{max-width:76rem;margin:0 auto;padding:0 clamp(1rem,3vw,2rem)}
+.skip-link{position:absolute;left:1rem;top:-10rem;z-index:40;background:var(--primary);color:var(--on-primary);padding:.75rem 1rem;border-radius:.375rem;font-weight:700}
+.skip-link:focus{top:calc(.75rem + env(safe-area-inset-top,0px))}
+
+/* header */
+.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--header-bg);border-bottom:1px solid var(--border)}
+.header-inner{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;padding-top:.6rem;padding-bottom:.6rem}
+.code-badge{font-family:Georgia,serif;font-weight:700;font-size:1.05rem;background:var(--primary);color:var(--on-primary);padding:.3rem .65rem;border-radius:.35rem}
+.header-text{flex:1 1 16rem;min-width:0}
+.site-title{font-family:Georgia,serif;font-weight:700;font-size:1.15rem;color:var(--heading);margin:0;line-height:1.3}
+.site-meta{margin:0;font-size:.9rem;color:var(--muted)}
+.btn,.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:2.75rem;padding:.5rem 1rem;border-radius:.4rem;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none;line-height:1.2}
+.theme-toggle{background:var(--card);color:var(--text);border:2px solid var(--control-border)}
+.theme-toggle[aria-pressed="true"]{border-color:var(--primary)}
+@media (max-width:40rem),(max-height:32rem){.site-header{position:static}html{scroll-padding-top:1rem}}
+
+/* page nav */
+.page-nav{border-bottom:1px solid var(--border);background:var(--surface)}
+.page-nav ul{list-style:none;margin:0;padding:.35rem 0;display:flex;flex-wrap:wrap;gap:.15rem 1.1rem}
+.page-nav a{display:inline-block;padding:.45rem .1rem;font-weight:700;font-size:.95rem}
+
+/* hero */
+.hero{background-color:var(--surface);background-image:radial-gradient(var(--dot) 1.3px,transparent 1.6px);background-size:20px 20px;border-bottom:1px solid var(--border)}
+.hero-inner{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:2rem;align-items:center;padding-top:clamp(2rem,5vw,3.5rem);padding-bottom:clamp(2rem,5vw,3.5rem)}
+.hero-kicker{font-weight:700;color:var(--accent);margin-bottom:.35rem}
+.hero-summary{font-size:1.1rem}
+.hero-art{width:100%;height:auto;color:var(--primary)}
+.chips{list-style:none;margin:1.1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.chips li{background:var(--card);border:1px solid var(--border-strong);border-radius:999px;padding:.3rem .8rem;font-size:.92rem;font-weight:700}
+@media (max-width:52rem){.hero-inner{grid-template-columns:1fr}.hero-art{max-width:26rem}}
+
+/* sections */
+main section.block{padding:clamp(2rem,4vw,3rem) 0;border-bottom:1px solid var(--border)}
+.section-intro{color:var(--muted)}
+.section-toggle{display:inline-flex;align-items:center;gap:.6rem;background:none;border:0;padding:.2rem 0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:left;min-height:2.75rem}
+.section-toggle .chev{width:1.1em;height:1.1em}
+@media (prefers-reduced-motion:no-preference){.section-toggle .chev{transition:transform .2s ease}}
+.section-toggle[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+
+/* domain map */
+.domain-list{list-style:none;margin:0;padding:0;display:grid;gap:.85rem}
+.domain-row{display:grid;grid-template-columns:minmax(12rem,1fr) minmax(0,2fr);gap:.5rem 1.5rem;align-items:center;background:var(--card);border:1px solid var(--border);border-left:6px solid var(--dom);border-radius:.4rem;padding:.85rem 1rem}
+.domain-row h3{display:flex;align-items:center;gap:.5rem;margin:0;font-size:1.05rem;color:var(--dom)}
+.domain-range{margin:.15rem 0 0;font-size:.92rem;color:var(--muted)}
+.strip{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;margin-bottom:.45rem}
+.strip span{height:.7rem;border-radius:2px;background:var(--border)}
+.strip span.on{background:var(--dom)}
+.domain-links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.1rem 1rem;font-size:.95rem}
+.domain-links a{display:inline-block;padding:.2rem 0}
+@media (max-width:44rem){.domain-row{grid-template-columns:1fr}}
+.d1{--dom:var(--d1);--dom-bg:var(--d1-bg)}.d2{--dom:var(--d2);--dom-bg:var(--d2-bg)}.d3{--dom:var(--d3);--dom-bg:var(--d3-bg)}.d4{--dom:var(--d4);--dom-bg:var(--d4-bg)}.d5{--dom:var(--d5);--dom-bg:var(--d5-bg)}
+
+/* notice */
+.notice{background:var(--accent-tint);border:1px solid var(--accent);border-left:8px solid var(--accent);border-radius:.4rem;padding:1.25rem 1.4rem}
+.notice h2{display:flex;align-items:center;gap:.6rem;font-size:1.4rem}
+.notice ol{margin:0;padding-left:1.4rem}
+.notice li{margin:.35rem 0;max-width:70ch}
+
+/* finder */
+.finder{display:grid;gap:1rem;background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1.1rem 1.25rem}
+.field label,.field-label{display:block;font-weight:700;margin-bottom:.3rem}
+.hint{font-size:.92rem;color:var(--muted);margin:.3rem 0 0}
+input[type="search"],select,textarea{width:100%;font:inherit;color:var(--text);background:var(--input-bg);border:2px solid var(--control-border);border-radius:.4rem;padding:.55rem .7rem;min-height:2.75rem}
+.filter-group{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;border:0}
+.filter-btn{display:inline-flex;align-items:center;gap:.4rem;min-height:2.75rem;padding:.4rem .85rem;border-radius:999px;border:2px solid var(--control-border);background:var(--card);color:var(--text);font:inherit;font-size:.93rem;font-weight:700;cursor:pointer}
+.filter-btn[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.filter-btn[aria-pressed="true"]::before{content:"\2713";font-weight:700}
+.finder-foot{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center}
+.status{margin:0;font-weight:700}
+.btn-plain{background:none;border:2px solid var(--control-border);color:var(--text)}
+
+/* cards */
+.card-grid{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr))}
+.card{height:100%;display:flex;flex-direction:column;gap:.7rem;background:var(--card);border:1px solid var(--border);border-left:6px solid var(--dom);border-radius:.45rem;padding:1.1rem 1.15rem 1.2rem;scroll-margin-top:6rem}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.type-label{display:inline-flex;align-items:center;gap:.4rem;font-weight:700;font-size:.92rem;color:var(--muted)}
+.num-badge{display:inline-grid;place-items:center;min-width:2.4rem;height:2.4rem;padding:0 .4rem;border-radius:.4rem;background:var(--primary);color:var(--on-primary);font-family:Georgia,serif;font-weight:700;font-size:1.15rem}
+.card h3{margin:0;font-size:1.18rem}
+.card .subtitle{margin:-.35rem 0 0;font-style:italic;color:var(--muted)}
+.card p{margin:0}
+.domain-tag{display:inline-flex;align-items:center;gap:.35rem;align-self:flex-start;font-size:.86rem;font-weight:700;color:var(--dom);background:var(--dom-bg);border:1px solid var(--dom);border-radius:999px;padding:.12rem .6rem}
+.belongs{font-size:.93rem;color:var(--muted)}
+.mini-label{font-size:.86rem;font-weight:700;color:var(--muted);margin:0 0 .3rem!important}
+.terms,.outcome-badges{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem}
+.terms li{font-size:.86rem;background:var(--surface);border:1px solid var(--border);border-radius:.3rem;padding:.1rem .5rem}
+.ob{display:inline-block;font-size:.82rem;font-weight:700;border-radius:.3rem;padding:.08rem .45rem;border:1.5px solid var(--primary)}
+.ob-clo{color:var(--primary);background:var(--card)}
+.ob-plo{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.card-actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:.5rem;padding-top:.4rem}
+.btn-primary{background:var(--primary);color:var(--on-primary);border:2px solid var(--primary)}
+.btn-secondary{background:var(--card);color:var(--link);border:2px solid var(--control-border)}
+.btn-primary:hover,.btn-secondary:hover{text-decoration:underline}
+.empty{margin-top:1rem;font-weight:700}
+.platform{font-size:.86rem;color:var(--muted)}
+
+/* outcomes */
+.outcome-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:2rem}
+@media (max-width:56rem){.outcome-cols{grid-template-columns:1fr}}
+.outcome-list{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
+.outcome-list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.75rem;align-items:start;background:var(--card);border:1px solid var(--border);border-radius:.4rem;padding:.8rem .9rem}
+.o-badge{display:inline-grid;place-items:center;min-width:3.6rem;padding:.3rem .45rem;border-radius:.35rem;font-weight:700;font-size:.9rem;font-family:Georgia,serif}
+.o-badge.clo{border:2px solid var(--primary);color:var(--primary)}
+.o-badge.plo{background:var(--accent);color:var(--on-accent)}
+.o-text{margin:0 0 .25rem}
+.o-meta{margin:0;font-size:.92rem;color:var(--muted)}
+.o-meta a{display:inline-block;padding:.1rem 0}
+.not-targeted{opacity:1;background:var(--surface)!important}
+
+/* tables */
+.table-wrap{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;min-width:34rem;background:var(--card)}
+caption{text-align:left;font-weight:700;font-family:Georgia,serif;font-size:1.05rem;padding-bottom:.5rem;color:var(--heading)}
+th,td{border:1px solid var(--border-strong);padding:.6rem .7rem;text-align:left;vertical-align:top}
+thead th{background:var(--surface)}
+.placeholder{font-weight:700;color:var(--d5)}
+
+/* tools */
+.tool{background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1.25rem;display:grid;gap:1rem}
+.tool fieldset{border:1px solid var(--border-strong);border-radius:.4rem;padding:.6rem .9rem .8rem;margin:0}
+.tool legend{font-weight:700;padding:0 .3rem}
+.choice{display:flex;align-items:center;gap:.5rem;min-height:2.5rem}
+.choice input{width:1.25rem;height:1.25rem;accent-color:var(--primary);margin:0}
+.choice-row{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+.tool-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+textarea{min-height:16rem;line-height:1.5;font-size:.95rem;resize:vertical}
+
+/* accessibility */
+.a11y-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1.5rem}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:.45rem;padding:1.1rem 1.2rem}
+.panel ul,.panel ol{padding-left:1.25rem;margin:.3rem 0 .8rem}
+.panel li{margin:.25rem 0}
+.verify{font-weight:700;color:var(--d5)}
+
+/* footer */
+.site-footer{background:var(--footer-bg);color:var(--footer-text);padding:2rem 0}
+.site-footer a{color:var(--footer-text)}
+.site-footer p{margin:.25rem 0;max-width:none}
+.footer-grid{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;justify-content:space-between}
+.site-footer :focus-visible{outline-color:#ffd166}
+@media print{.site-header{position:static}.page-nav,.finder,.theme-toggle,.tool{display:none}}
+
+.table-wrap{position:relative}
+.nav-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.25rem 1.5rem}
+.crumbs,.nav-links{list-style:none;margin:0;padding:.35rem 0;display:flex;flex-wrap:wrap;gap:.15rem 1rem}
+.crumbs li+li::before{content:"/";margin-right:.6rem;color:var(--muted)}
+.crumbs a,.nav-links a{display:inline-block;padding:.45rem .1rem;font-weight:700;font-size:.95rem}
+.crumbs a[aria-current="page"]{color:var(--text);text-decoration:none}
+.lesson-hero .hero-inner{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.hero-badges{display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem;flex-wrap:wrap}
+.hero-badges .domain-tag{--dom:var(--d1);--dom-bg:var(--d1-bg)}
+.num-badge.big{min-width:3.2rem;height:3.2rem;font-size:1.6rem}
+.hero-sub{font-family:Georgia,serif;font-style:italic;font-size:1.2rem;color:var(--muted);margin-top:-.25rem}
+.hero-outcomes{margin-top:1rem}
+.callout{border:1px solid var(--border);border-left:8px solid var(--d5);background:var(--d5-bg);border-radius:.45rem;padding:1rem 1.25rem;margin:1.75rem 0}
+.callout h2,.callout h3{display:flex;align-items:center;gap:.5rem;font-size:1.25rem}
+.callout.tip{border-left-color:var(--primary);background:var(--d1-bg)}
+.lesson-layout{display:grid;grid-template-columns:17rem minmax(0,1fr);gap:2.5rem;align-items:start;padding-bottom:2rem}
+.roadmap{position:sticky;top:calc(5.75rem + env(safe-area-inset-top,0px));background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1rem;max-height:calc(100vh - 7rem);overflow:auto}
+.roadmap h2{font-size:1.15rem}
+.roadmap-list{margin:.5rem 0;padding-left:1.4rem}
+.roadmap-list li{margin:.15rem 0}
+.roadmap-list a{display:inline;padding:.15rem 0}
+.roadmap-list li{padding:.2rem 0}
+.rm-done{font-size:.85rem;font-weight:700;color:var(--accent)}
+progress{width:100%;height:.9rem;accent-color:var(--accent)}
+.progress-text{margin:.3rem 0 0;font-size:.9rem;font-weight:700}
+@media (max-width:64rem){.lesson-layout{grid-template-columns:minmax(0,1fr)}.roadmap{position:static;max-height:none}}
+.lesson-section{padding:2.25rem 0;border-bottom:1px solid var(--border);scroll-margin-top:6rem}
+.lesson-section h2{display:flex;align-items:center;gap:.75rem}
+.sec-num{display:inline-grid;place-items:center;flex:none;width:2.3rem;height:2.3rem;border-radius:50%;background:var(--primary);color:var(--on-primary);font-size:1.1rem}
+.lesson-section h3{margin-top:1.5rem}
+.scenario{background:var(--surface);border:1px solid var(--border);border-radius:.45rem;padding:1rem 1.2rem}
+.scenario h3{margin-top:0}
+.warmups{display:grid;gap:.6rem}
+.warmup{background:var(--card);border:1px solid var(--border-strong);border-radius:.4rem;padding:.2rem 1rem}
+.warmup summary{cursor:pointer;font-weight:700;padding:.6rem 0;min-height:2.75rem}
+.warmup p{margin:.25rem 0 .8rem}
+.objectives li{margin:.35rem 0;max-width:70ch}
+.done-row{display:flex;align-items:center;gap:.6rem;margin-top:1.5rem;padding:.6rem .9rem;background:var(--accent-tint);border:1px solid var(--accent);border-radius:.4rem;width:fit-content;max-width:100%}
+.done-row input{width:1.35rem;height:1.35rem;accent-color:var(--accent);margin:0}
+.done-row label{font-weight:700}
+.timeline{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:1.25rem;align-items:start}
+@media (max-width:48rem){.timeline{grid-template-columns:1fr}}
+.timeline-list{list-style:none;margin:0;padding:0 0 0 1rem;border-left:3px solid var(--border-strong);display:grid;gap:.35rem}
+.tl-btn{position:relative;display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;background:var(--card);color:var(--text);border:2px solid var(--border);border-radius:.4rem;padding:.4rem .7rem;font:inherit;cursor:pointer;min-height:2.75rem}
+.tl-btn::before{content:"";position:absolute;left:calc(-1rem - 9px);top:50%;width:13px;height:13px;margin-top:-6.5px;border-radius:50%;background:var(--card);border:3px solid var(--border-strong)}
+.tl-btn[aria-pressed="true"]{border-color:var(--primary);background:var(--d1-bg)}
+.tl-btn[aria-pressed="true"]::before{background:var(--primary);border-color:var(--primary)}
+.tl-btn-year{font-weight:700;font-size:.85rem;color:var(--muted)}
+.tl-btn-name{font-size:.95rem}
+.timeline-panel{position:sticky;top:7rem;background:var(--card);border:1px solid var(--border);border-top:6px solid var(--primary);border-radius:.45rem;padding:1.1rem 1.25rem}
+@media (max-width:48rem){.timeline-panel{position:static}}
+.tl-year{font-weight:700;color:var(--accent);margin-bottom:.2rem}
+.tl-unit{font-weight:700;background:var(--accent-tint);border-radius:.3rem;padding:.4rem .6rem}
+.tl-nav{display:flex;flex-wrap:wrap;gap:.5rem}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.explorer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:1.5rem;align-items:start;background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1.1rem}
+@media (max-width:48rem){.explorer{grid-template-columns:1fr}}
+.explorer fieldset,.sim fieldset,.tool-box fieldset{border:1px solid var(--border-strong);border-radius:.4rem;padding:.5rem .9rem .7rem;margin:0 0 .75rem}
+legend{font-weight:700;padding:0 .3rem}
+.choice{display:flex;align-items:center;gap:.5rem;min-height:2.5rem}
+.choice input{width:1.2rem;height:1.2rem;accent-color:var(--primary);margin:0;flex:none}
+.choice-row{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}
+.legend{list-style:none;margin:0;padding:0;font-size:.92rem}
+.legend li{display:flex;align-items:center;gap:.5rem}
+.legend svg{width:1.4rem;height:1.4rem}
+.atom-figure,.sim-figure,.res-figure,.graph-figure{margin:0}
+#atom-svg{width:100%;max-width:340px;display:block;margin:0 auto}
+.shell{fill:none;stroke:var(--border-strong);stroke-width:1.5}
+.valence-shell{stroke:var(--accent);stroke-dasharray:5 4}
+.e-inner{fill:var(--primary)}
+.e-valence{fill:var(--accent);stroke:var(--text);stroke-width:2}
+.nucleus{fill:var(--d3-bg);stroke:var(--d3);stroke-width:2}
+.nuc-sym{font:700 20px Georgia,serif;fill:var(--text)}
+.nuc-z{font:700 12px Arial,sans-serif;fill:var(--text)}
+figcaption{font-size:.95rem;margin-top:.5rem}
+.three-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem;margin:1.25rem 0}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.25rem;align-items:start;margin:1rem 0}
+.mini-card{background:var(--card);border:1px solid var(--border);border-radius:.45rem;padding:1rem 1.1rem}
+.mini-card h3{margin-top:0;font-size:1.08rem}
+.mini-card p:last-child,.mini-card ul:last-child,.mini-card ol:last-child{margin-bottom:0}
+.mini-card ul,.mini-card ol{padding-left:1.25rem}
+.mini-card li{margin:.25rem 0}
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:1.25rem;background:var(--card);border:1px solid var(--border);border-top:6px solid var(--d1);border-radius:.5rem;padding:1.1rem;margin:1rem 0 1.5rem}
+@media (max-width:52rem){.sim{grid-template-columns:1fr}}
+.sim .readouts{grid-column:1/-1}
+input[type="range"]{width:100%;min-height:2.75rem;accent-color:var(--primary)}
+output{font-weight:700;color:var(--primary)}
+#circuit-svg{width:100%;height:auto;display:block}
+.wire{fill:none;stroke:var(--text);stroke-width:3}
+.gap{fill:var(--card)}
+.part{fill:none;stroke:var(--text);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.part.hot{stroke:var(--d5);stroke-width:5}
+.meter{fill:var(--card);stroke:var(--text);stroke-width:3}
+.svg-label{font:700 18px Arial,sans-serif;fill:var(--text)}
+.svg-small{font:13px Arial,sans-serif;fill:var(--muted)}
+.electron{fill:var(--primary);stroke:var(--card);stroke-width:1.5}
+.flow-arrow{fill:var(--accent);stroke:var(--card);stroke-width:1}
+.readout-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.6rem;margin:0}
+.readout-list div{background:var(--surface);border:1px solid var(--border);border-radius:.4rem;padding:.5rem .7rem}
+.readout-list dt{font-size:.85rem;font-weight:700;color:var(--muted)}
+.readout-list dd{margin:0;font-family:Georgia,serif;font-size:1.35rem;font-weight:700}
+.rating{font-weight:700;margin:.75rem 0 .25rem;padding:.45rem .7rem;border-radius:.35rem}
+.rating.ok{background:var(--accent-tint);color:var(--text)}
+.rating.over{background:var(--d5-bg);color:var(--text);border-left:5px solid var(--d5)}
+.quantity-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem}
+.q-card{background:var(--card);border:1px solid var(--border);border-top:5px solid var(--primary);border-radius:.45rem;padding:1rem 1.1rem}
+.q-card h3{margin:0 0 .25rem}
+.q-meta{font-weight:700;font-size:.92rem;color:var(--accent);margin-bottom:.4rem}
+.q-card p{margin:0 0 .5rem}
+.axis{stroke:var(--border-strong);stroke-width:1.5}
+.dc-line{stroke:var(--primary);stroke-width:4}
+.ac-line{fill:none;stroke:var(--accent);stroke-width:4;stroke-dasharray:9 6}
+.worked{background:var(--surface);border-left:6px solid var(--primary);border-radius:.4rem;padding:1rem 1.2rem;margin:1.25rem 0}
+.worked h3{margin-top:0}
+.tool-box{background:var(--card);border:1px solid var(--border);border-top:6px solid var(--accent);border-radius:.5rem;padding:1.1rem 1.2rem;margin:1.25rem 0}
+.tool-box h3{margin-top:0}
+.conv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.9rem}
+input[type="text"]{width:100%;font:inherit;color:var(--text);background:var(--input-bg);border:2px solid var(--control-border);border-radius:.4rem;padding:.55rem .7rem;min-height:2.75rem}
+input[aria-invalid="true"]{border-color:var(--d5)}
+.error{color:var(--d5);font-weight:700;margin:.3rem 0 0}
+.conv-out,.res-out{margin-top:.9rem;background:var(--surface);border-radius:.4rem;padding:.75rem 1rem}
+.conv-out p,.res-out p{margin:.2rem 0}
+.conv-main{font-size:1.15rem}
+.inline-form{display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-end}
+.inline-form .field{flex:1 1 12rem}
+.practice-q{font-size:1.1rem}
+.feedback:empty{display:none}
+.feedback{margin-top:.75rem;border-radius:.4rem;padding:.6rem .9rem}
+.feedback p{margin:0}
+.fb-correct{background:var(--accent-tint);border-left:6px solid var(--accent)}
+.fb-wrong{background:var(--d5-bg);border-left:6px solid var(--d5)}
+.inline-fieldset{display:inline-block}
+.band-selects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.75rem;margin-bottom:.75rem}
+#res-svg,#rq-svg{width:100%;max-width:460px;display:block;margin:0 auto}
+.lead{stroke:#8a8f99;stroke-width:4;stroke-linecap:round}
+.res-body{fill:#e8d3a7;stroke:#6b5a3a;stroke-width:2}
+.band{stroke:#333;stroke-width:1}
+.answer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.5rem}
+.answer-btn{width:100%}
+.tool-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.75rem}
+.tool-actions .hint{margin:0}
+.cc-table{min-width:26rem}
+.swatch{display:inline-block;width:1.4rem;height:1.1rem;border:1px solid #333;border-radius:.2rem;margin-right:.5rem;vertical-align:-.2rem}
+.swatch.none{background:repeating-linear-gradient(45deg,transparent 0 3px,var(--border-strong) 3px 5px)}
+.scenarios{padding-left:1.4rem;display:grid;gap:.9rem}
+.scenario-item p{margin:0}
+.scenario-item .tool-actions{margin-top:.4rem}
+.esd{margin-top:1rem;border-left:6px solid var(--d4)}
+.verify{font-weight:700;color:var(--d5)}
+.flip-grid{list-style:none;margin:1rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,14rem),1fr));gap:.8rem}
+.flip-card{background:var(--card);border:2px solid var(--border-strong);border-radius:.5rem;overflow:hidden}
+.flip-card.open{border-color:var(--primary)}
+.flip{display:flex;flex-direction:column;gap:.25rem;width:100%;text-align:left;background:none;border:0;padding:.9rem 1rem;font:inherit;color:var(--text);cursor:pointer;min-height:4.5rem}
+.flip-term{font-family:Georgia,serif;font-weight:700;font-size:1.08rem}
+.flip-hint{font-size:.85rem;color:var(--link);font-weight:700;text-decoration:underline}
+.flip-def{margin:0;padding:.75rem 1rem 1rem;background:var(--d1-bg);border-top:1px solid var(--border)}
+@media (prefers-reduced-motion:no-preference){.flip-card.open .flip-def{animation:reveal .25s ease}@keyframes reveal{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+.quiz-q{border:1px solid var(--border);border-radius:.45rem;padding:.8rem 1rem 1rem;margin:0 0 1rem;background:var(--card)}
+.quiz-q legend{font-weight:700;padding:0 .3rem;max-width:100%}
+.qnum{display:inline-block;background:var(--primary);color:var(--on-primary);border-radius:.3rem;padding:0 .45rem;margin-right:.35rem;font-size:.85rem}
+.quiz-result p{font-size:1.1rem;margin-top:1rem}
+.next-steps{border-bottom:0}
+
+/* ---------- Lesson 5 additions ---------- */
+.hero-badges .domain-tag{--dom:var(--d2);--dom-bg:var(--d2-bg)}
+.sym{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.sym .fillc{fill:currentColor;stroke:none}
+.sym .thick{stroke-width:7;stroke-linecap:butt}
+.sym text{fill:currentColor;stroke:none;font:700 17px Arial,sans-serif}
+.phys{display:block;width:100%;height:auto}
+.mat{background:#e9edf2;border:1px solid #8d98ae;color:#1a2233}
+
+/* tabs */
+.tablist{display:flex;flex-wrap:wrap;gap:.4rem;border-bottom:2px solid var(--border-strong)}
+.tab{min-height:2.75rem;padding:.5rem 1rem;border:2px solid var(--control-border);border-bottom:0;border-radius:.4rem .4rem 0 0;background:var(--surface);color:var(--text);font:inherit;font-weight:700;cursor:pointer;margin-bottom:-2px}
+.tab[aria-selected="true"]{background:var(--card);border-color:var(--primary);color:var(--primary);box-shadow:inset 0 4px 0 var(--primary)}
+.tabpanel{background:var(--card);border:2px solid var(--border-strong);border-top:0;border-radius:0 0 .45rem .45rem;padding:1rem 1.1rem}
+.diagram{width:100%;height:auto;display:block;max-width:620px;margin:0 auto}
+.diagram-mat{border-radius:.4rem;padding:.5rem}
+.parts-table{min-width:30rem}
+
+/* pickers */
+.doc-pick{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.8rem}
+.pick-item{background:var(--card);border:1px solid var(--border);border-radius:.45rem;padding:.75rem 1rem}
+.pick-item p{margin:0 0 .45rem}
+.btn-row{display:flex;flex-wrap:wrap;gap:.5rem}
+
+/* component explorer */
+.comp-explorer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:1.25rem;align-items:start;background:var(--card);border:1px solid var(--border);border-top:6px solid var(--d2);border-radius:.5rem;padding:1.1rem;margin:1rem 0 1.5rem}
+@media (max-width:58rem){.comp-explorer{grid-template-columns:1fr}}
+.comp-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(7.6rem,1fr));gap:.45rem}
+.comp-btn{display:flex;flex-direction:column;align-items:center;gap:.25rem;width:100%;min-height:5rem;padding:.45rem .35rem;background:var(--surface);color:var(--text);border:2px solid var(--border);border-radius:.4rem;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;text-align:center;line-height:1.2}
+.comp-btn svg{width:4.4rem;height:2.2rem}
+.comp-btn:hover{border-color:var(--control-border)}
+.comp-btn[aria-pressed="true"]{border-color:var(--primary);background:var(--d1-bg)}
+.comp-detail h3{margin-top:0;font-size:1.35rem}
+.comp-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.75rem;margin:.5rem 0 1rem}
+.fig-box{margin:0;padding:.6rem;border-radius:.45rem;border:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between}
+.fig-box svg{width:100%;height:auto;display:block;max-height:8.5rem}
+.fig-box figcaption{margin-top:.35rem;font-size:.9rem;font-weight:700}
+.fig-sym{background:var(--surface);color:var(--text)}
+.fig-phys figcaption{color:#1a2233}
+.facts{display:grid;grid-template-columns:minmax(8.5rem,auto) minmax(0,1fr);gap:.45rem 1rem;margin:0}
+.facts dt{font-weight:700;color:var(--muted)}
+.facts dd{margin:0}
+@media (max-width:30rem){.facts{grid-template-columns:1fr}.facts dd{margin-bottom:.35rem}}
+.ref-table{min-width:46rem}
+.ref-table td svg{width:4.5rem;height:2.25rem;display:block;color:var(--text)}
+.ref-table td{font-size:.95rem}
+.contacts-row{display:flex;gap:1rem;flex-wrap:wrap}
+.contacts-row figure{margin:0;flex:1 1 6rem}
+
+/* speed round */
+.speed{background:var(--card);border:1px solid var(--border);border-top:6px solid var(--accent);border-radius:.5rem;padding:1.1rem 1.2rem;margin:1rem 0}
+.speed h3{margin-top:0}
+.speed-sym{display:grid;place-items:center;background:var(--surface);border:1px solid var(--border);border-radius:.45rem;padding:1rem;margin:.6rem 0;color:var(--text)}
+.speed-sym svg{width:min(100%,15rem);height:auto}
+.score-line{font-weight:700;margin:.5rem 0}
+
+/* designators + ground */
+.desig-rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.6rem;margin:.75rem 0}
+.desig-row{display:grid;grid-template-columns:3.6rem minmax(0,1fr);align-items:center;gap:.6rem;background:var(--card);border:1px solid var(--border);border-radius:.4rem;padding:.45rem .7rem}
+.desig-code{font-family:Georgia,serif;font-weight:700;font-size:1.25rem;color:var(--primary)}
+.row-mark{grid-column:1/-1;margin:0;font-size:.92rem;font-weight:700}
+.row-mark:empty{display:none}
+.ground-grid .mini-card svg{width:5.2rem;height:5.2rem;display:block;margin:0 auto .5rem;color:var(--text)}
+.ground-grid .mini-card h3{text-align:center}
+
+/* markings */
+.label-tag{display:inline-block;font-family:"Courier New",Courier,monospace;font-weight:700;font-size:1.15rem;background:#f4f1e6;color:#1a1a1a;border:1px solid #8a8370;border-radius:.3rem;padding:.15rem .6rem}
+.mark-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem;margin-top:1rem}
+.mark-card{background:var(--card);border:1px solid var(--border);border-radius:.45rem;padding:.9rem 1rem}
+.mark-card p{margin:.35rem 0 .6rem}
+.mark-card .choice{align-items:flex-start;min-height:2.2rem}
+.mark-card .choice input{margin-top:.2rem}
+.steps-out{margin:.4rem 0 0;padding-left:1.3rem}
+.steps-out li{margin:.2rem 0}
+
+/* polarity */
+.polar-grid .mini-card svg{width:100%;height:auto;max-height:7.5rem;display:block}
+.polar-figs{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.6rem;align-items:center}
+.polar-figs .sym-wrap{color:var(--text)}
+.polar-figs .mat{border-radius:.35rem;padding:.25rem}
+.polar-challenge{background:var(--card);border:1px solid var(--border);border-top:6px solid var(--d5);border-radius:.5rem;padding:1.1rem;margin:1.25rem 0}
+.polar-challenge h3{margin-top:0}
+#polar-svg{width:100%;max-width:560px;height:auto;display:block;margin:0 auto;color:var(--text)}
+
+/* bench */
+.bench{background:var(--card);border:1px solid var(--border);border-top:6px solid var(--d3);border-radius:.5rem;padding:1.1rem;margin:1rem 0 1.5rem}
+.bench-figure{margin:0 0 1rem}
+#bench-svg{width:100%;height:auto;display:block;border-radius:.4rem;background:#2d3643}
+.bench-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+.bench-controls fieldset{border:1px solid var(--border-strong);border-radius:.4rem;padding:.5rem .9rem .85rem;margin:0;min-width:0}
+.bench-controls select{margin-bottom:.4rem}
+.fn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 .75rem}
+.ctl-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+.btn-toggle[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.slider-label{display:flex;justify-content:space-between;gap:.5rem;font-weight:700;margin-top:.4rem}
+.bench .readout-list{margin-top:1rem}
+.bench .readout-list dd{font-size:1.15rem}
+.bench-notes{margin-top:1rem;border-left:6px solid var(--primary);background:var(--d1-bg);border-radius:.4rem;padding:.6rem .9rem}
+.bench-notes.warn{border-left-color:var(--d5);background:var(--d5-bg)}
+.bench-notes p{margin:.25rem 0}
+.tasks{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.9rem}
+.task{background:var(--surface);border:1px solid var(--border);border-radius:.45rem;padding:.8rem 1rem}
+.task h4{margin:0 0 .3rem;font-size:1.05rem}
+.task p{margin:0 0 .5rem}
+.unit-input{display:flex;align-items:center;gap:.5rem;max-width:15rem}
+.unit-input span{font-weight:700;white-space:nowrap}
+.task .inline-form{align-items:center}
+
+/* tracer */
+.tracer{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:1.25rem;align-items:start;background:var(--card);border:1px solid var(--border);border-top:6px solid var(--d2);border-radius:.5rem;padding:1.1rem;margin:1rem 0 1.5rem}
+@media (max-width:62rem){.tracer{grid-template-columns:1fr}}
+#ladder-svg{width:100%;height:auto;display:block;color:var(--text)}
+.w{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}
+.w.hot{stroke:var(--accent);stroke-width:5}
+@media (prefers-reduced-motion:no-preference){.w.hot{stroke-dasharray:10 7;animation:flow .9s linear infinite}@keyframes flow{to{stroke-dashoffset:-17}}}
+.lsym{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.lfill{fill:currentColor}
+.ltext{font:700 14px Arial,sans-serif;fill:currentColor}
+.lsmall{font:13px Arial,sans-serif;fill:var(--muted)}
+.hit{cursor:pointer}
+.hitbox{fill:transparent;stroke:none}
+.hit.sel .hitbox{fill:var(--d1-bg);stroke:var(--primary);stroke-width:2;stroke-dasharray:5 3}
+.glow{opacity:0}
+.glow.on{opacity:1}
+.coil-on{fill:var(--accent-tint)}
+.fuse-x{stroke:var(--d5);stroke-width:4;opacity:0}
+.fuse-x.on{opacity:1}
+.part-btns{display:flex;flex-wrap:wrap;gap:.35rem;list-style:none;margin:.5rem 0 0;padding:0}
+.part-btn{min-height:2.5rem;padding:.25rem .6rem;border:2px solid var(--control-border);background:var(--card);color:var(--text);border-radius:.35rem;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
+.part-btn[aria-pressed="true"]{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.info-panel{background:var(--surface);border:1px solid var(--border);border-top:5px solid var(--primary);border-radius:.45rem;padding:.9rem 1rem}
+.info-panel h4{margin:0 0 .3rem;font-size:1.1rem}
+.info-panel p{margin:.25rem 0}
+.trace-status{font-weight:700;background:var(--accent-tint);border-left:6px solid var(--accent);border-radius:.35rem;padding:.5rem .8rem;margin:.75rem 0}
+
+/* matching */
+.match-gallery{list-style:none;margin:1rem 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,9.5rem),1fr));gap:.6rem}
+.match-gallery figure{margin:0;border-radius:.4rem;padding:.35rem}
+.match-gallery figcaption{font-weight:700;text-align:center;color:#1a2233;font-family:Georgia,serif;font-size:1.1rem}
+.match-rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:.6rem}
+.match-row{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:.8rem;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:.4rem;padding:.5rem .8rem}
+.match-row svg{width:6rem;height:3rem;color:var(--text)}
+.match-row label{font-weight:700;display:block;margin-bottom:.2rem}
+
+
+/* ===== Lessons 7–15 shared widget styles (extend Lesson 5 base) ===== */
+.x-sim{align-items:start;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:1.25rem;background:var(--card);border:1px solid var(--border);border-top:6px solid var(--dom,var(--primary));border-radius:.5rem;padding:1.1rem;margin:1.25rem 0 1.5rem}
+.x-sim.stack{grid-template-columns:minmax(0,1fr)}
+.x-sim h3{margin-top:0}
+.x-sim .x-full{grid-column:1/-1}
+.x-controls{display:grid;gap:.75rem;align-content:start}
+.x-controls fieldset{border:1px solid var(--border-strong);border-radius:.4rem;padding:.5rem .9rem .7rem;margin:0}
+.x-controls legend{font-weight:700;padding:0 .3rem}
+.x-fig{background:var(--surface);border:1px solid var(--border);border-radius:.45rem;padding:.5rem;color:var(--text)}
+.x-fig svg{width:100%;height:auto;display:block}
+.x-range label{display:flex;justify-content:space-between;gap:.5rem;font-weight:700}
+.x-range output{font-family:Georgia,serif;font-weight:700;color:var(--heading)}
+.x-range input[type="range"]{min-height:2.5rem;margin:0}
+.x-seg{display:flex;flex-wrap:wrap;gap:.4rem}
+.x-seg button{min-height:2.75rem;min-width:2.75rem;padding:.4rem .8rem;border-radius:.4rem;border:2px solid var(--control-border);background:var(--card);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+.x-seg button[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.x-big{font-family:Georgia,serif;font-size:1.5rem;font-weight:700;color:var(--heading);margin:.2rem 0}
+.x-note{font-size:.95rem;color:var(--muted)}
+.x-key{display:inline-block;min-width:1.2rem;height:.6rem;border-radius:.2rem;vertical-align:middle;margin-right:.35rem}
+.x-legend{list-style:none;padding:0;margin:.4rem 0 0;display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;font-size:.92rem}
+.x-formula{font-family:Georgia,"Times New Roman",serif;font-size:1.25rem;background:var(--card);border:1px solid var(--border);border-radius:.4rem;padding:.5rem .9rem;display:inline-block;margin:.25rem 0 .75rem}
+.x-formula-row{display:flex;flex-wrap:wrap;gap:.75rem}
+.x-steps{counter-reset:st;list-style:none;padding:0;margin:1rem 0;display:grid;gap:.6rem}
+.x-steps>li{counter-increment:st;position:relative;padding:.7rem .9rem .7rem 3.4rem;background:var(--surface);border:1px solid var(--border);border-radius:.45rem}
+.x-steps>li::before{content:counter(st);position:absolute;left:.8rem;top:.65rem;width:1.9rem;height:1.9rem;border-radius:50%;display:grid;place-items:center;background:var(--dom,var(--primary));color:var(--card);font-weight:700;font-family:Georgia,serif}
+.x-steps h3,.x-steps h4{margin:0 0 .2rem;font-size:1.05rem}
+.x-steps p{margin:0}
+/* drills */
+.drill{background:var(--surface);border:1px solid var(--border);border-left:6px solid var(--dom,var(--primary));border-radius:.45rem;padding:1rem 1.1rem;margin:1rem 0}
+.drill h3,.drill h4{margin-top:0}
+.drill .d-q{font-size:1.08rem;margin-bottom:.6rem}
+.drill .unit-input input{max-width:10rem}
+.drill .d-score{font-weight:700;color:var(--muted);margin:.5rem 0 0}
+.drill .d-work{background:var(--card);border:1px dashed var(--border-strong);border-radius:.4rem;padding:.6rem .9rem;margin-top:.6rem}
+.drill .d-work p{margin:.2rem 0}
+/* sorter */
+.sort-list{list-style:none;padding:0;margin:.75rem 0;display:grid;gap:.5rem}
+.sort-list li{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(10rem,1fr);gap:.6rem;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:.4rem;padding:.5rem .7rem}
+.sort-list li select{margin:0}
+.sort-list li .row-mark{grid-column:1/-1;font-weight:700;font-size:.95rem}
+.sort-list li.ok{border-color:var(--accent);box-shadow:inset 5px 0 0 var(--accent)}
+.sort-list li.bad{border-color:var(--d5);box-shadow:inset 5px 0 0 var(--d5)}
+@media (max-width:40rem){.sort-list li{grid-template-columns:1fr}}
+/* orderer */
+.order-list{list-style:none;padding:0;margin:.75rem 0;display:grid;gap:.45rem}
+.order-list li{display:flex;align-items:center;gap:.5rem;background:var(--card);border:1px solid var(--border);border-radius:.4rem;padding:.4rem .6rem}
+.order-list .o-pos{font-family:Georgia,serif;font-weight:700;min-width:1.6rem;text-align:center}
+.order-list .o-txt{flex:1}
+.order-list button{min-width:2.75rem;min-height:2.75rem;border-radius:.4rem;border:2px solid var(--control-border);background:var(--card);color:var(--text);font-weight:700;cursor:pointer}
+.order-list li.ok{box-shadow:inset 5px 0 0 var(--accent)}
+.order-list li.bad{box-shadow:inset 5px 0 0 var(--d5)}
+/* generic svg classes */
+.sv-wire{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.sv-grid{fill:none;stroke:var(--border);stroke-width:1}
+.sv-axis{fill:none;stroke:var(--border-strong);stroke-width:1.5}
+.sv-a{fill:none;stroke:var(--primary);stroke-width:3}
+.sv-b{fill:none;stroke:var(--d3);stroke-width:3}
+.sv-c{fill:none;stroke:var(--accent);stroke-width:3}
+.sv-d{fill:none;stroke:var(--d5);stroke-width:3}
+.sv-t{font:13px Arial,sans-serif;fill:var(--text)}
+.sv-tb{font:700 14px Arial,sans-serif;fill:var(--text)}
+.sv-m{font:12px Arial,sans-serif;fill:var(--muted)}
+.sv-dash{stroke-dasharray:5 5}
+/* oscilloscope */
+.scope{background:#0b1a12;border-radius:.5rem;padding:.6rem;border:3px solid #39424e}
+.scope svg{display:block;width:100%;height:auto}
+.scope .g{stroke:#2a5a3d;stroke-width:1}
+.scope .g2{stroke:#3d7d55;stroke-width:1.5}
+.scope .tr{fill:none;stroke:#7dff9e;stroke-width:2.5}
+.scope .tr2{fill:none;stroke:#ffd166;stroke-width:2.5}
+.scope .tl{fill:#d9ffe4;font:13px Arial,sans-serif}
+.scope .trig{fill:#ffb347}
+/* breadboard */
+.bb-wrap{overflow-x:auto}
+.bb svg{min-width:640px}
+.bb .hole{fill:#3d4450;stroke:none;cursor:pointer}
+.bb .hole.hl{fill:#00a86b}
+.bb .hole.sel{fill:#ff8a00}
+.bb .hit{fill:transparent;cursor:pointer}
+.bb .board{fill:#f4f1ea;stroke:#b5ad9c}
+.bb .trench{fill:#ddd7c9}
+.bb .lbl{font:11px Arial,sans-serif;fill:#4a4a4a}
+.bb .rail-r{stroke:#c62828;stroke-width:2}
+.bb .rail-b{stroke:#1565c0;stroke-width:2}
+.bb-hole-btn:focus-visible{outline:3px solid var(--focus)}
+/* led glow */
+.glow-on{filter:drop-shadow(0 0 6px #ff5252)}
+/* clickable hotspots */
+.hotspot{cursor:pointer}
+.hotspot:focus{outline:none}
+.hotspot:focus-visible rect,.hotspot:focus-visible circle{stroke:var(--focus);stroke-width:4}
+.hs-ring{fill:transparent;stroke:transparent;stroke-width:3}
+.hotspot.found .hs-ring{stroke:var(--accent);stroke-width:4}
+.hotspot.miss .hs-ring{stroke:var(--d5)}
+/* meter display */
+.dmm{display:inline-block;background:#1d232c;color:#b9ffcf;font-family:"Courier New",monospace;font-size:1.6rem;font-weight:700;padding:.35rem .9rem;border-radius:.35rem;border:3px solid #ffb300;min-width:9rem;text-align:right}
+.x-pill{display:inline-block;border-radius:999px;padding:.1rem .65rem;font-size:.88rem;font-weight:700;border:1px solid var(--border-strong);background:var(--card)}
+.x-pill.on{background:var(--accent-tint);border-color:var(--accent);color:var(--text)}
+.x-pill.off{background:var(--surface)}
+.x-pill.trip{background:var(--d5-bg);border-color:var(--d5)}
+.press-btn{min-height:3rem;min-width:7rem;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;border:3px solid #333;color:#fff}
+.press-btn.green{background:#1b7f3b}
+.press-btn.red{background:#b71c1c}
+.press-btn[aria-pressed="true"]{transform:translateY(2px);box-shadow:inset 0 3px 6px rgba(0,0,0,.45)}
+.log-out{white-space:pre-wrap;font-family:"Courier New",monospace;font-size:.95rem;background:var(--surface);border:1px solid var(--border);border-radius:.4rem;padding:.75rem;margin-top:.6rem}
+.cmp-table td,.cmp-table th{padding:.45rem .6rem;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+.cmp-table{border-collapse:collapse;width:100%;min-width:34rem}
+.cmp-table caption{text-align:left;font-weight:700;margin-bottom:.4rem}
+.cmp-table th{background:var(--surface)}
+.cmp-table td.meas-bad{background:var(--d5-bg);font-weight:700}
+.cmp-table td.meas-ok{background:var(--accent-tint)}
+@media (max-width:52rem){.x-sim{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.x-anim{animation:none!important;transition:none!important}}
+.x-tasks{list-style:none;padding:0;margin:.3rem 0 0;display:grid;gap:.35rem}
+.x-tasks li{background:var(--surface);border:1px solid var(--border);border-radius:.35rem;padding:.35rem .6rem}
+.dmm{width:fit-content;max-width:100%}
+
+.text-in{width:100%;font:inherit;color:var(--text);background:var(--input-bg);border:2px solid var(--control-border);border-radius:.4rem;padding:.55rem .7rem;min-height:2.75rem}
+textarea.aq{min-height:6rem}
+.verify{font-weight:700;color:var(--d5)}
+</style>
+</head>
+<body class="d1">
+<a class="skip-link" href="#main">Skip to main content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="i-lesson" viewBox="0 0 24 24"><path d="M3 5.5C3 4.7 3.7 4 4.5 4H10c1.1 0 2 .9 2 2v14c0-1.1-.9-2-2-2H3zM21 5.5c0-.8-.7-1.5-1.5-1.5H14c-1.1 0-2 .9-2 2v14c0-1.1.9-2 2-2h7z"/></symbol>
+<symbol id="i-activity" viewBox="0 0 24 24"><path d="M4 20l4.5-1L19 8.5 15.5 5 5 15.5zM13.5 7l3.5 3.5"/></symbol>
+<symbol id="i-lab" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6.5L4.6 18.4A1.8 1.8 0 0 0 6.2 21h11.6a1.8 1.8 0 0 0 1.6-2.6L14 9.5V3M7.2 15h9.6"/></symbol>
+<symbol id="i-d1" viewBox="0 0 24 24"><path d="M3 8h15v8H3zM18 11h2.5v2H18M6.5 10.5v3M5 12h3M12 12h3"/></symbol>
+<symbol id="i-d2" viewBox="0 0 24 24"><path d="M1.5 12h4l1.6-4 2.6 8 2.6-8 2.6 8 1.6-4h4"/></symbol>
+<symbol id="i-d3" viewBox="0 0 24 24"><path d="M2 12c1.7-6 3.3-6 5 0s3.3 6 5 0 3.3-6 5 0 3.3 6 5 0"/></symbol>
+<symbol id="i-d4" viewBox="0 0 24 24"><path d="M2 12h8M10 5.5v13M14 5.5v13M14 12h8"/></symbol>
+<symbol id="i-d5" viewBox="0 0 24 24"><path d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.3 15.3 21 21M8 10.5h5"/></symbol>
+<symbol id="i-theme" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-start" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19zM10 8l6 4-6 4z"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4.5M12 17.2v.3"/></symbol>
+</svg>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <span class="code-badge" aria-hidden="true">ELT101</span>
+    <div class="header-text">
+      <p class="site-title"><span class="sr-only">ELT101 </span>Lab 2: Verifying Ohm’s law</p>
+      <p class="site-meta">Electricity and Electronics, section 170, spring 2027</p>
+    </div>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-theme"/></svg>Dark theme</button>
+  </div>
+</header>
+<nav class="page-nav" aria-label="Course">
+  <div class="wrap nav-row">
+    <ol class="crumbs">
+      <li><a href="index.html">Course home</a></li>
+      <li><a href="index.html#labs">Labs</a></li>
+      <li><a href="lab02.html" aria-current="page">Lab 2</a></li>
+    </ol>
+    <ul class="nav-links"><li><a href="lesson03.html">Lesson 3</a></li><li><a href="activity03.html">Activity 3</a></li><li><a href="lab03.html">Next: Lab 3</a></li></ul>
+  </div>
+</nav>
+<main id="main" tabindex="-1">
+  <section class="hero lesson-hero" aria-labelledby="page-title">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="hero-badges">
+          <span class="num-badge big" aria-hidden="true">2</span>
+          <p class="domain-tag d1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d1"/></svg><span class="sr-only">Content domain: </span>DC foundations</p>
+        </div>
+        <h1 id="page-title">Lab 2: Verifying Ohm’s law</h1>
+        <p class="hero-sub">For <a href="lesson03.html">Lesson 3: Ohm’s Law – Simple Circuits</a></p>
+        <p class="hero-summary">You hold resistance constant and step the voltage, then hold voltage constant and change the resistance, recording current each time. You plot current against voltage, find an unknown resistor from the slope of its line, and check every measurement against Ohm’s law.</p>
+        <h2 class="sr-only">Lab facts</h2>
+        <ul class="chips"><li>9 sections</li><li>About 2 hours</li><li>Platform: TinkerCad Circuits</li><li>Virtual bench included</li><li>10 value sets</li></ul>
+        <div class="hero-outcomes">
+          <p class="mini-label" id="hero-out">Outcomes this lab supports</p>
+          <ul class="outcome-badges" aria-labelledby="hero-out"><li><span class="ob ob-clo"><span aria-hidden="true">CLO 2</span><span class="sr-only">Common Learning Outcome 2, Critical Thinking</span></span></li><li><span class="ob ob-clo"><span aria-hidden="true">CLO 5</span><span class="sr-only">Common Learning Outcome 5, Quantitative Literacy</span></span></li><li><span class="ob ob-plo"><span aria-hidden="true">PLO 1</span><span class="sr-only">Program Learning Outcome 1</span></span></li><li><span class="ob ob-plo"><span aria-hidden="true">PLO 2</span><span class="sr-only">Program Learning Outcome 2</span></span></li></ul>
+        </div>
+      </div>
+      <svg class="hero-art" viewBox="0 0 400 290" aria-hidden="true" focusable="false">
+  <rect x="20" y="180" width="360" height="16" rx="4" fill="var(--border-strong)"/>
+  <rect x="40" y="70" width="130" height="108" rx="10" fill="#ffb300" stroke="#8a6200" stroke-width="3"/><rect x="56" y="86" width="98" height="38" rx="4" fill="#1d232c"/>
+  <text x="146" y="113" font-family="Courier New,monospace" font-weight="700" font-size="20" fill="#b9ffcf" text-anchor="end">4.55m</text>
+  <circle cx="105" cy="152" r="16" fill="#39424e"/><path d="M105 152l10-10" stroke="#fff" stroke-width="3"/>
+  <rect x="210" y="96" width="150" height="82" rx="8" fill="var(--card)" stroke="currentColor" stroke-width="3"/>
+  <path d="M230 150h18l6-12 10 24 10-24 10 24 6-12h40" fill="none" stroke="var(--primary)" stroke-width="3"/>
+  <path d="M80 178C80 230 250 240 250 178" fill="none" stroke="#c62828" stroke-width="5"/><path d="M130 178C130 220 300 230 300 178" fill="none" stroke="#212121" stroke-width="5"/>
+  <text x="200" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="26" font-weight="700" fill="currentColor">Lab 2</text>
+  <text x="200" y="272" text-anchor="middle" font-family="Georgia,serif" font-size="18" fill="currentColor">Vary V, vary R, watch I</text>
+</svg>
+    </div>
+  </section>
+  <div class="wrap">
+    <aside class="callout safety-first" aria-labelledby="sf-title"><h2 id="sf-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-warn"/></svg>Safety comes first</h2><p>Resistors heat up when they dissipate power. At the highest voltage in this lab, check the power in each resistor against its 1/4 W (0.25 W) rating before you turn the supply up; a resistor run above its rating can burn your fingers or fail. Keep the supply current limit at 50 mA.</p></aside>
+    <div class="lesson-layout">
+      <nav class="roadmap" aria-labelledby="roadmap-title">
+        <h2 id="roadmap-title">Lab roadmap</h2>
+        <div class="progress-wrap">
+          <label for="lesson-progress" class="mini-label">Your progress</label>
+          <progress id="lesson-progress" max="9" value="0"></progress>
+          <p class="progress-text" id="progress-text" role="status" aria-live="polite">0 of 9 sections marked done.</p>
+        </div>
+        <ol class="roadmap-list" id="roadmap-list">
+<li><a href="#start">Overview and your lab values</a> <span class="rm-done" id="rm-start" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#prep">Equipment, demands, and alternatives</a> <span class="rm-done" id="rm-prep" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#schematic">Schematic and connections</a> <span class="rm-done" id="rm-schematic" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#predict">Predict before you measure</a> <span class="rm-done" id="rm-predict" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#build">Build it in TinkerCad</a> <span class="rm-done" id="rm-build" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#bench">Virtual bench</a> <span class="rm-done" id="rm-bench" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#measure">Record your measurements</a> <span class="rm-done" id="rm-measure" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#analyze">Analysis questions</a> <span class="rm-done" id="rm-analyze" hidden><span aria-hidden="true">✓</span> done</span></li>
+<li><a href="#verify">Verify, report, and submit</a> <span class="rm-done" id="rm-verify" hidden><span aria-hidden="true">✓</span> done</span></li>
+        </ol>
+        <p class="hint">Your progress, value set, and checklist are saved in this browser only. Your typed answers are not saved, so build and copy your report before you leave.</p>
+      </nav>
+      <div class="lesson-content">
+
+        <section class="lesson-section" id="start" aria-labelledby="start-title">
+          <h2 id="start-title"><span class="sec-num" aria-hidden="true">1</span>Overview and your lab values</h2>
+          
+<div class="scenario"><h3>On the job</h3><p>A heater element in a packaging sealer runs cool. Its nameplate says 240 volts and 4 amperes, which means it should measure 60 ohms. You measure 75 ohms. Is that the problem? Ohm’s law answers it in seconds, but only if you trust it. In this lab you prove it to yourself with real measurements.</p></div>
+<h3 id="objectives">Lab objectives</h3><p>By the end of this lab, you will be able to:</p>
+<ol class="objectives"><li>Predict current from voltage and resistance using Ohm’s law (I = V ÷ R).</li><li>Show that current is directly proportional to voltage when resistance is constant.</li><li>Show that current is inversely proportional to resistance when voltage is constant.</li><li>Plot an I–V graph and find resistance from the slope of the line.</li><li>Calculate power and check a resistor’s wattage rating.</li><li>Calculate percent difference between measured and calculated values.</li></ol>
+<div class="two-col">
+  <div class="mini-card"><h3>What you will turn in</h3><ul><li>Prediction and measurement tables</li><li>Your I–V graph points and the resistance you found for the mystery resistor</li><li>Answers to the analysis questions</li><li>TinkerCad share link or bench data sheet</li></ul></div>
+  <div class="mini-card"><h3>Time and setting</h3><p>About 2 hours: 20 minutes to predict, 70 minutes to measure, 30 minutes for the graph and analysis.</p><p>Complete <a href="lesson03.html">Lesson 3</a> and <a href="activity03.html">Activity 3</a> first.</p></div>
+</div>
+<div class="x-sim stack" id="values">
+  <div><h3>Your lab values</h3><p>Each student builds the circuit with values based on the last digit of their student ID, so everyone’s numbers are a little different. Choose your value set; every table, schematic, and simulator on this page updates to match.</p></div>
+  <div class="field"><label for="variant">Your value set</label><select id="variant"></select></div>
+  <div class="info-panel" id="vals-card" aria-live="polite"></div>
+  <p class="status" id="vals-status" role="status" aria-live="polite"></p>
+</div>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-start" data-sec="start"><label for="done-start">I finished this section<span class="sr-only">: Overview and your lab values</span></label></div>
+        </section>
+
+        <section class="lesson-section" id="prep" aria-labelledby="prep-title">
+          <h2 id="prep-title"><span class="sec-num" aria-hidden="true">2</span>Equipment, hands-on demands, and alternatives</h2>
+          
+<div class="table-wrap" tabindex="0" role="region" aria-label="Parts and equipment list">
+<table class="cmp-table"><caption>Parts and equipment</caption><thead><tr><th scope="col">Item</th><th scope="col">In TinkerCad Circuits</th><th scope="col">On the bench in Room T800A</th></tr></thead><tbody><tr><td>DC power supply</td><td>Power Supply, 0 to 10 V, 50 mA limit</td><td>Bench DC supply</td></tr><tr><td>Multimeter as ammeter</td><td>Multimeter in Current mode</td><td>DMM in series</td></tr><tr><td>Multimeter as voltmeter</td><td>Second Multimeter in Voltage mode</td><td>Second DMM or the supply’s display</td></tr><tr><td>Resistor R<sub>A</sub></td><td>Resistor, value from your set</td><td>1/4 W resistor</td></tr><tr><td>Resistor R<sub>B</sub></td><td>Resistor, value from your set</td><td>1/4 W resistor</td></tr><tr><td>Mystery resistor R<sub>X</sub></td><td>Your instructor’s shared TinkerCad circuit, or the virtual bench</td><td>Resistor with its bands covered</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Hands-on demands and alternatives">
+<table class="cmp-table"><caption>Hands-on demands and accessible alternatives</caption><thead><tr><th scope="col">What the lab asks of you</th><th scope="col">Accessible alternative</th></tr></thead><tbody><tr><td>Placing and wiring parts in TinkerCad with a mouse or trackpad (fine motor)</td><td>Work in a defined lab-partner role: you direct the build and record data while your partner places parts. Or use the virtual bench on this page, which works fully by keyboard.</td></tr><tr><td>Reading small on-screen values, meter displays, and color codes (vision)</td><td>Zoom the browser or TinkerCad view to 200 percent or more, use screen magnification, and read every value from the text on this page; resistor values are always stated in text.</td></tr><tr><td>Bench work in Room T800A: holding probes and seating leads in a breadboard, seated or standing (fine motor, posture)</td><td>Use probe clips or grabber leads instead of hand-held probes, an adjustable-height bench and chair, and extra time.</td></tr><tr><td>Hearing the meter’s continuity tone (hearing)</td><td>Read the meter display instead: near 0 Ω means continuity. Many meters also show a symbol.</td></tr></tbody></table></div>
+<div class="two-col">
+  <div class="mini-card"><h3>Essential skills</h3><p>Predicting current with Ohm’s law, taking accurate current and voltage readings, and interpreting the slope of an I–V graph.</p></div>
+  <div class="mini-card"><h3>Flexible methods</h3><p>Building in TinkerCad, on the bench, or on the virtual bench; drawing the graph by hand, in a spreadsheet, or with the bench’s plotter.</p></div>
+</div>
+<aside class="callout tip"><h3>About TinkerCad Circuits</h3><p>TinkerCad Circuits is a free Autodesk simulator that runs in your browser. Its drag-and-drop editor may not be fully usable by keyboard or screen reader. <span class="verify">[VERIFY: review the TinkerCad Accessibility Conformance Report (VPAT)]</span> If it doesn’t work for you, tell your instructor and use the virtual bench in section 6, which records the same measurements. Use two multimeters in TinkerCad so you can read voltage and current at the same time.</p></aside>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-prep" data-sec="prep"><label for="done-prep">I finished this section<span class="sr-only">: Equipment, demands, and alternatives</span></label></div>
+        </section>
+
+        <section class="lesson-section" id="schematic" aria-labelledby="schematic-title">
+          <h2 id="schematic-title"><span class="sec-num" aria-hidden="true">3</span>Schematic and connections</h2>
+          <div class="two-col"><figure class="x-fig" style="margin:0"><svg viewBox="0 0 380 230" role="img" aria-labelledby="sch2-t" style="color:var(--text)"><title id="sch2-t">Adjustable DC supply in series with an ammeter and resistor R. A voltmeter connects across R.</title>
+<g class="sym"><path d="M50 150V40H130M190 40H260V80M260 160V200H50V170"/><path d="M32 150H68M38 166H62"/><path d="M36 136l28-24" /><path d="M260 80l-8 5 16 10-16 10 16 10-16 10 16 10-8 5"/><path d="M260 70H330V100M330 140V170H260"/></g>
+<circle cx="160" cy="40" r="20" fill="var(--surface)" stroke="currentColor" stroke-width="2.5"/><text class="ltext" x="160" y="46" text-anchor="middle">A</text>
+<circle cx="330" cy="120" r="20" fill="var(--surface)" stroke="currentColor" stroke-width="2.5"/><text class="ltext" x="330" y="126" text-anchor="middle">V</text>
+<text class="ltext" x="74" y="164">0–10 V</text><text class="ltext" x="214" y="124" id="s-r">R</text></svg></figure>
+<div><h3>Connections in words</h3><ol><li>Supply positive (+) to the ammeter’s current input.</li><li>Ammeter common to the top of the resistor under test, R.</li><li>Bottom of R to supply negative (−).</li><li>Voltmeter red lead to the top of R, black lead to the bottom of R: the voltmeter is in parallel with R.</li><li>Swap R between R<sub>A</sub>, R<sub>B</sub>, R<sub>A</sub> + R<sub>B</sub> in series, and the mystery resistor R<sub>X</sub>.</li></ol></div></div>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-schematic" data-sec="schematic"><label for="done-schematic">I finished this section<span class="sr-only">: Schematic and connections</span></label></div>
+        </section>
+
+        <section class="lesson-section" id="predict" aria-labelledby="predict-title">
+          <h2 id="predict-title"><span class="sec-num" aria-hidden="true">4</span>Predict before you measure</h2>
+          <p>Use I = V ÷ R and P = V × I. Give currents in amperes; you can type milliamperes as, for example, 4.5m.</p><div id="pred-box"></div>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-predict" data-sec="predict"><label for="done-predict">I finished this section<span class="sr-only">: Predict before you measure</span></label></div>
+        </section>
+
+        <section class="lesson-section" id="build" aria-labelledby="build-title">
+          <h2 id="build-title"><span class="sec-num" aria-hidden="true">5</span>Build it in TinkerCad Circuits</h2>
+          <ol class="x-steps">
+<li><h3>Create the circuit</h3><p>New TinkerCad circuit named “ELT101 Lab 2, value set N.” Place a Power Supply, two Multimeters, and resistors R<sub>A</sub> and R<sub>B</sub> with your values.</p></li>
+<li><h3>Wire Part A</h3><p>Supply + to the ammeter (Current mode), ammeter to R<sub>A</sub>, R<sub>A</sub> to supply −. Put the second meter (Voltage mode) across R<sub>A</sub>.</p></li>
+<li><h3>Step the voltage</h3><p>Start at 0 V. For 2, 4, 6, 8, and 10 V, start the simulation, read the voltmeter and ammeter, and record both. Stop the simulation between changes if values do not update.</p></li>
+<li><h3>Part B: change resistance</h3><p>Set the supply to 10 V. Measure current with R<sub>B</sub> alone, then with R<sub>A</sub> and R<sub>B</sub> in series.</p></li>
+<li><h3>Part C: the mystery resistor</h3><p>Measure current through R<sub>X</sub> at several voltages (open your instructor’s shared circuit or use the virtual bench). Plot the points and find R<sub>X</sub> from the slope. Do not measure it with the ohmmeter until after you have your answer.</p></li>
+</ol>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-build" data-sec="build"><label for="done-build">I finished this section<span class="sr-only">: Build it in TinkerCad</span></label></div>
+        </section>
+
+        <section class="lesson-section" id="bench" aria-labelledby="bench-title">
+          <h2 id="bench-title"><span class="sec-num" aria-hidden="true">6</span>Virtual bench</h2>
+          <p>Choose a resistor, set the voltage, and record a point. The plotter fits a straight line through the origin to each resistor’s points; the steeper the line, the smaller the resistance. The bench resistors have a real tolerance of a few percent, just like the parts in your kit.</p>
+<div class="x-sim">
+  <div>
+    <div class="x-fig"><svg id="iv-svg" viewBox="0 0 520 320" role="img" aria-labelledby="iv-t"><title id="iv-t">Current versus voltage graph.</title></svg></div>
+    <ul class="x-legend" id="iv-leg"></ul>
+  </div>
+  <div class="x-controls">
+    <div class="field"><label for="iv-r">Resistor under test</label><select id="iv-r"><option value="a">RA</option><option value="b">RB</option><option value="ab">RA + RB in series</option><option value="x">Mystery RX</option></select></div>
+    <div class="x-range"><label for="iv-v">Supply voltage <output id="iv-v-out" for="iv-v"></output></label><input type="range" id="iv-v" min="0" max="10" step="0.5" value="2"></div>
+    <div class="two-col" style="gap:.5rem"><div><p class="mini-label">Voltmeter</p><p class="dmm" id="iv-vm" aria-hidden="true"></p></div><div><p class="mini-label">Ammeter</p><p class="dmm" id="iv-am" aria-hidden="true"></p></div></div>
+    <p class="status" id="iv-read" role="status" aria-live="polite"></p>
+    <div class="tool-actions"><button type="button" class="btn btn-primary" id="iv-rec">Record this point</button><button type="button" class="btn btn-secondary" id="iv-clr">Clear this resistor’s points</button></div>
+    <dl class="readout-list" id="iv-fit" aria-live="polite"></dl>
+    <p class="status" id="iv-warn" role="status" aria-live="polite"></p>
+  </div>
+</div>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-bench" data-sec="bench"><label for="done-bench">I finished this section<span class="sr-only">: Virtual bench</span></label></div>
+        </section>
+
+        <section class="lesson-section" id="measure" aria-labelledby="measure-title">
+          <h2 id="measure-title"><span class="sec-num" aria-hidden="true">7</span>Record your measurements</h2>
+          <p>Record the current you measured at each setting. The mystery resistor’s true value is hidden; your graph is how you find it.</p><div id="data-box"></div>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-measure" data-sec="measure"><label for="done-measure">I finished this section<span class="sr-only">: Record your measurements</span></label></div>
+        </section>
+
+        <section class="lesson-section" id="analyze" aria-labelledby="analyze-title">
+          <h2 id="analyze-title"><span class="sec-num" aria-hidden="true">8</span>Analysis questions</h2>
+          <div class="field"><label for="aq1">1. In Part A, what happened to the current each time you doubled the voltage? Use two of your data points to show it.</label><textarea id="aq1" class="aq text-in" data-q="What happened to current when voltage doubled? Show with two data points."></textarea></div>
+<div class="field"><label for="aq2">2. In Part B, the voltage stayed at 10 V. How did current change as resistance increased? Is that direct or inverse proportion?</label><textarea id="aq2" class="aq text-in" data-q="How did current change as resistance increased at 10 V? Direct or inverse?"></textarea></div>
+<div class="field"><label for="aq3">3. Explain how you found R<sub>X</sub> from your graph. What resistance did you get, and how did it compare with the ohmmeter reading afterward?</label><textarea id="aq3" class="aq text-in" data-q="How did you find RX from the graph? Your value and the ohmmeter comparison."></textarea></div>
+<div class="field"><label for="aq4">4. At 10 V, how much power did R<sub>A</sub> dissipate? Is a 1/4 W resistor safe? What wattage would you choose with a 2-to-1 safety margin?</label><textarea id="aq4" class="aq text-in" data-q="Power in RA at 10 V, is 1/4 W safe, and what rating with a 2:1 margin?"></textarea></div>
+<div id="mc-a"></div>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-analyze" data-sec="analyze"><label for="done-analyze">I finished this section<span class="sr-only">: Analysis questions</span></label></div>
+        </section>
+
+        <section class="lesson-section" id="verify" aria-labelledby="verify-title">
+          <h2 id="verify-title"><span class="sec-num" aria-hidden="true">9</span>Verify, report, and submit</h2>
+          
+<div id="check-box"></div>
+<h3>How this lab is graded</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Grading rubric">
+<table class="cmp-table"><caption>Lab rubric, 100 points <span class="verify">[VERIFY: adjust points to your grading scheme]</span></caption>
+<thead><tr><th scope="col">Criterion</th><th scope="col">Exemplary</th><th scope="col">Proficient</th><th scope="col">Developing</th><th scope="col">Beginning</th></tr></thead><tbody><tr><th scope="row">Preparation and predictions <span class="x-note">(20 pts)</span></th><td>All predictions correct with work shown; values set correctly.</td><td>Most predictions correct; minor errors fixed before measuring.</td><td>Several predictions missing or wrong.</td><td>Predictions not attempted.</td></tr><tr><th scope="row">Safe, correct build <span class="x-note">(20 pts)</span></th><td>Circuit matches the schematic on the first check; safe practices throughout.</td><td>One wiring error found and fixed during the pre-power check.</td><td>Repeated errors or skipped checks.</td><td>Circuit incomplete or unsafe practice.</td></tr><tr><th scope="row">Measurements and data <span class="x-note">(30 pts)</span></th><td>All measurements recorded with units and within tolerance, or deviations explained.</td><td>Most measurements within tolerance; units present.</td><td>Gaps in data or missing units.</td><td>Little usable data.</td></tr><tr><th scope="row">Analysis and conclusions <span class="x-note">(30 pts)</span></th><td>Clear, correct answers that use your own data and explain every difference.</td><td>Mostly correct answers using data.</td><td>Answers general or partly incorrect.</td><td>Analysis missing.</td></tr></tbody></table></div>
+<h3>Build your lab report</h3>
+<p>The report collects your value set, predictions, measurements with percent differences, analysis answers, and checklist into one block of text you can paste into your submission.</p>
+<div class="field" style="max-width:24rem"><label for="rep-name">Your name</label><input type="text" id="rep-name" autocomplete="name" class="text-in"></div>
+<div class="tool-actions"><button type="button" class="btn btn-primary" id="rep-build">Build my lab report</button><button type="button" class="btn btn-secondary" id="rep-copy">Copy report</button></div>
+<div class="feedback" id="rep-fb"></div>
+<pre class="log-out" id="rep-out" tabindex="0" aria-label="Your lab report" hidden></pre>
+          <div class="done-row"><input type="checkbox" class="done-box" id="done-verify" data-sec="verify"><label for="done-verify">I finished this section<span class="sr-only">: Verify, report, and submit</span></label></div>
+        </section>
+
+        <section class="lesson-section next-steps" id="next" aria-labelledby="next-title">
+          <h2 id="next-title">Next steps</h2>
+          <ul class="card-grid"><li><article class="card d1"><div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lesson"/></svg>Lesson 3</span></div><h3>Ohm’s Law – Simple Circuits</h3><p>Review the lesson that goes with this lab.</p><div class="card-actions"><a class="btn btn-secondary" href="lesson03.html">Open lesson 3</a></div></article></li><li><article class="card d2"><div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 3</span></div><h3>Series and parallel circuit measurements</h3><p>Next in the lab sequence.</p><div class="card-actions"><a class="btn btn-primary" href="lab03.html">Open lab 3</a><a class="btn btn-secondary" href="index.html#labs">All labs</a></div></article></li></ul>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p><strong>ELT101: Electricity and Electronics</strong>, Lab 2 of 11</p>
+      <p>Moraine Valley Community College, Palos Hills, Illinois</p>
+      <p>Computer Integrated Technologies, Industrial Maintenance Technician Certificate</p>
+    </div>
+    <div>
+      <p>Hybrid. 16 lessons over eight weeks, March 22 to May 12, 2027</p>
+      <p><a href="index.html">Course home</a></p>
+      <p><a href="index.html#accessibility">Accessibility and accommodations contact</a></p>
+    </div>
+  </div>
+</footer>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function sr(vis, spoken) { return '<span aria-hidden="true">' + vis + '</span><span class="sr-only">' + spoken + '</span>'; }
+  function storeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function storeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* unavailable */ } }
+  function fb(el, ok, html) {
+    el.className = 'feedback ' + (ok ? 'fb-correct' : 'fb-wrong');
+    el.innerHTML = '<p><strong>' + (ok ? 'Correct.' : 'Not quite.') + '</strong> ' + html + '</p>';
+  }
+  function info(el, html) { el.className = 'feedback fb-correct'; el.innerHTML = '<p>' + html + '</p>'; }
+  function clearFb(el) { el.className = 'feedback'; el.innerHTML = ''; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+  /* ---------- Theme (shared key with the course homepage) ---------- */
+  var themeBtn = $('theme-toggle');
+  function applyTheme(t) { root.setAttribute('data-theme', t); themeBtn.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false'); }
+  applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+  themeBtn.addEventListener('click', function () {
+    var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(t); storeSet('elt101-theme', t);
+  });
+
+  /* ---------- Progress ---------- */
+  var PKEY = 'elt101-lab02-progress';
+  var boxes = document.querySelectorAll('.done-box');
+  var done = [];
+  try { done = JSON.parse(storeGet(PKEY) || '[]') || []; } catch (e) { done = []; }
+  function renderProgress() {
+    var n = 0;
+    each(boxes, function (b) {
+      var id = b.getAttribute('data-sec'), on = done.indexOf(id) > -1;
+      b.checked = on; $('rm-' + id).hidden = !on; if (on) { n++; }
+    });
+    $('lesson-progress').value = n;
+    var msg = n + ' of ' + boxes.length + ' sections marked done.' + (n === boxes.length ? ' Lesson complete. Nice work.' : '');
+    if ($('progress-text').textContent !== msg) { $('progress-text').textContent = msg; }
+  }
+  each(boxes, function (b) {
+    b.addEventListener('change', function () {
+      var id = b.getAttribute('data-sec');
+      done = done.filter(function (x) { return x !== id; });
+      if (b.checked) { done.push(id); }
+      storeSet(PKEY, JSON.stringify(done)); renderProgress();
+    });
+  });
+  renderProgress();
+
+  /* ---------- Engineering formatting and parsing ---------- */
+  var PFX = [{ p: 'G', e: 9, w: 'giga' }, { p: 'M', e: 6, w: 'mega' }, { p: 'k', e: 3, w: 'kilo' }, { p: '', e: 0, w: '' }, { p: 'm', e: -3, w: 'milli' }, { p: 'µ', e: -6, w: 'micro' }, { p: 'n', e: -9, w: 'nano' }, { p: 'p', e: -12, w: 'pico' }];
+  var UNAME = { 'Ω': 'ohms', 'F': 'farads', 'H': 'henries', 'V': 'volts', 'A': 'amperes', 'W': 'watts', 'Hz': 'hertz', 's': 'seconds', 'VA': 'volt-amperes', 'VAR': 'volt-amperes reactive', 'Wb': 'webers', 'T': 'teslas', 'C': 'coulombs', 'J': 'joules', '': '' };
+  function trim(n, sig) { return String(Number(n.toPrecision(sig || 4))); }
+  function eng(v, unit, sig) {
+    var un = UNAME[unit] !== undefined ? UNAME[unit] : unit;
+    if (v === 0 || !isFinite(v)) { return { t: (isFinite(v) ? '0 ' : '∞ ') + unit, s: (isFinite(v) ? '0 ' : 'infinite ') + un }; }
+    var a = Math.abs(v), P = PFX[PFX.length - 1];
+    for (var i = 0; i < PFX.length; i++) { if (a >= Math.pow(10, PFX[i].e) * 0.99995) { P = PFX[i]; break; } }
+    var n = trim(v / Math.pow(10, P.e), sig);
+    var spoken = (n + ' ' + P.w + un).replace('kiloohms', 'kilohms').replace('megaohms', 'megohms');
+    return { t: n + ' ' + P.p + unit, s: spoken };
+  }
+  function engHTML(v, unit, sig) { var e = eng(v, unit, sig); return sr(esc(e.t), esc(e.s)); }
+  function engT(v, unit, sig) { return eng(v, unit, sig).t; }
+  var SUF = { G: 1e9, M: 1e6, k: 1e3, K: 1e3, m: 1e-3, u: 1e-6, 'µ': 1e-6, 'μ': 1e-6, n: 1e-9, p: 1e-12 };
+  function parseNum(str) {
+    if (str == null) { return NaN; }
+    var s = String(str).trim().replace(/,/g, '').replace(/\s+/g, '').replace(/(ohms?|Ω|volts?|amps?|hz|Hz|seconds?|sec|farads?|henr(y|ies)|watts?|va|var)$/i, '');
+    var m = s.match(/^([+\-−]?\d*\.?\d+(?:e[+\-]?\d+)?)([GMkKmuµμnp]?)[A-Za-zΩ]*$/);
+    if (!m) { return NaN; }
+    var n = parseFloat(m[1].replace('−', '-'));
+    return n * (m[2] ? SUF[m[2]] : 1);
+  }
+
+  /* ---------- Tabs (all .tablist on the page) ---------- */
+  each(document.querySelectorAll('[role="tablist"]'), function (list) {
+    var tabs = list.querySelectorAll('[role="tab"]');
+    function sel(t, focus) {
+      each(tabs, function (x) {
+        var on = x === t; x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1;
+        $(x.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) { t.focus(); }
+      list.dispatchEvent(new CustomEvent('tabchange', { detail: t.id }));
+    }
+    each(tabs, function (t, i) {
+      t.addEventListener('click', function () { sel(t, false); });
+      t.addEventListener('keydown', function (e) {
+        var k = e.key, n = tabs.length, j = -1;
+        if (k === 'ArrowRight') { j = (i + 1) % n; } else if (k === 'ArrowLeft') { j = (i - 1 + n) % n; } else if (k === 'Home') { j = 0; } else if (k === 'End') { j = n - 1; }
+        if (j > -1) { e.preventDefault(); sel(tabs[j], true); }
+      });
+    });
+  });
+
+  /* ---------- Multiple choice ---------- */
+  function renderMC(box, items, prefix) {
+    items.forEach(function (item, i) {
+      var fs = document.createElement('fieldset'); fs.className = 'quiz-q';
+      var h = '<legend><span class="qnum">Question ' + (i + 1) + '</span> ' + esc(item.q) + '</legend>';
+      item.o.forEach(function (o, j) { h += '<div class="choice"><input type="radio" name="' + prefix + i + '" id="' + prefix + i + 'o' + j + '" value="' + j + '"><label for="' + prefix + i + 'o' + j + '">' + esc(o) + '</label></div>'; });
+      h += '<div class="feedback" id="' + prefix + 'fb' + i + '"></div>';
+      fs.innerHTML = h; box.appendChild(fs);
+    });
+  }
+  function gradeMC(items, prefix) {
+    var score = 0, blank = 0;
+    items.forEach(function (item, i) {
+      var s = document.querySelector('input[name="' + prefix + i + '"]:checked'), el = $(prefix + 'fb' + i);
+      if (!s) { blank++; el.className = 'feedback fb-wrong'; el.innerHTML = '<p><strong>Not answered.</strong> Choose an answer, then check again.</p>'; return; }
+      var ok = Number(s.value) === item.a; if (ok) { score++; }
+      fb(el, ok, (ok ? '' : 'The answer is “' + esc(item.o[item.a]) + '.” ') + esc(item.x));
+    });
+    return { score: score, blank: blank };
+  }
+  /* A small in-section check: renders questions plus a Check button. */
+  function mcCheck(boxId, items, prefix) {
+    var box = $(boxId); if (!box) { return; }
+    var inner = document.createElement('div'); box.appendChild(inner);
+    renderMC(inner, items, prefix);
+    var row = document.createElement('div'); row.className = 'tool-actions';
+    row.innerHTML = '<button type="button" class="btn btn-primary">Check answers</button>';
+    var out = document.createElement('p'); out.className = 'status'; out.setAttribute('role', 'status'); out.setAttribute('aria-live', 'polite');
+    box.appendChild(row); box.appendChild(out);
+    row.querySelector('button').addEventListener('click', function () {
+      var g = gradeMC(items, prefix);
+      out.textContent = g.score + ' of ' + items.length + ' correct.';
+    });
+  }
+
+  /* ---------- Numeric practice drill ----------
+     cfg: { box, title, gen: function () { return { q: html, a: number, unit: 'V', tol: 0.02, work: html, spoken: 'volts' }; } } */
+  function numDrill(cfg) {
+    var box = $(cfg.box); if (!box) { return; }
+    var id = cfg.box, cur = null, right = 0, tries = 0;
+    box.classList.add('drill');
+    box.innerHTML = (cfg.title ? '<h3>' + cfg.title + '</h3>' : '') +
+      '<p class="d-q" id="' + id + '-q" aria-live="polite"></p>' +
+      '<div class="inline-form"><div class="field"><label for="' + id + '-in">Your answer</label><div class="unit-input"><input type="text" inputmode="decimal" autocomplete="off" id="' + id + '-in" aria-describedby="' + id + '-hint"><span id="' + id + '-unit"></span></div>' +
+      '<p class="hint" id="' + id + '-hint">You can type prefixes, such as 4.7k or 220m.</p></div></div>' +
+      '<div class="tool-actions"><button type="button" class="btn btn-primary" id="' + id + '-chk">Check</button><button type="button" class="btn btn-secondary" id="' + id + '-sol">Show solution</button><button type="button" class="btn btn-secondary" id="' + id + '-new">New problem</button></div>' +
+      '<div class="feedback" id="' + id + '-fb"></div><div class="d-work" id="' + id + '-work" hidden></div><p class="d-score" id="' + id + '-score" role="status" aria-live="polite"></p>';
+    function next() {
+      cur = cfg.gen();
+      $(id + '-q').innerHTML = cur.q; $(id + '-unit').textContent = cur.unit || '';
+      var inp = $(id + '-in'); inp.value = ''; inp.removeAttribute('aria-invalid');
+      clearFb($(id + '-fb')); $(id + '-work').hidden = true;
+    }
+    $(id + '-chk').addEventListener('click', function () {
+      var v = parseNum($(id + '-in').value), el = $(id + '-fb');
+      if (isNaN(v)) { $(id + '-in').setAttribute('aria-invalid', 'true'); el.className = 'feedback fb-wrong'; el.innerHTML = '<p><strong>Enter a number.</strong> For example 12.5 or 4.7k.</p>'; $(id + '-in').focus(); return; }
+      $(id + '-in').removeAttribute('aria-invalid');
+      var tol = cur.tol == null ? 0.02 : cur.tol;
+      var ok = cur.a === 0 ? Math.abs(v) < 1e-9 : Math.abs(v - cur.a) <= Math.abs(cur.a) * tol;
+      tries++; if (ok) { right++; }
+      fb(el, ok, ok ? 'The answer is ' + (cur.show || engHTML(cur.a, cur.unit || '', 3)) + '.' : 'Check your setup and units, then try again, or show the solution.');
+      $(id + '-score').textContent = right + ' correct out of ' + tries + ' checked.';
+    });
+    $(id + '-sol').addEventListener('click', function () { var w = $(id + '-work'); w.innerHTML = cur.work; w.hidden = false; });
+    $(id + '-new').addEventListener('click', function () { next(); $(id + '-in').focus(); });
+    $(id + '-in').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $(id + '-chk').click(); } });
+    next();
+  }
+
+  /* ---------- Sorter: choose a category for each item ---------- */
+  function sorter(boxId, items, cats, prompt) {
+    var box = $(boxId); if (!box) { return; }
+    var list = shuffle(items);
+    var h = '<ul class="sort-list">';
+    list.forEach(function (it, i) {
+      h += '<li id="' + boxId + '-li' + i + '"><label for="' + boxId + '-s' + i + '">' + it.t + '</label><select id="' + boxId + '-s' + i + '"><option value="">' + (prompt || 'Choose…') + '</option>';
+      cats.forEach(function (c, j) { h += '<option value="' + j + '">' + esc(c) + '</option>'; });
+      h += '</select><span class="row-mark" id="' + boxId + '-m' + i + '"></span></li>';
+    });
+    h += '</ul><div class="tool-actions"><button type="button" class="btn btn-primary" id="' + boxId + '-chk">Check all</button><button type="button" class="btn btn-secondary" id="' + boxId + '-rst">Reset</button></div><p class="status" id="' + boxId + '-st" role="status" aria-live="polite"></p>';
+    box.innerHTML = h;
+    $(boxId + '-chk').addEventListener('click', function () {
+      var n = 0;
+      list.forEach(function (it, i) {
+        var s = $(boxId + '-s' + i), li = $(boxId + '-li' + i), m = $(boxId + '-m' + i);
+        var ok = s.value !== '' && Number(s.value) === it.c; if (ok) { n++; }
+        li.className = ok ? 'ok' : 'bad';
+        m.innerHTML = ok ? '<span aria-hidden="true">✓</span> Correct. ' + (it.x || '') : (s.value === '' ? '<span aria-hidden="true">✗</span> Not answered.' : '<span aria-hidden="true">✗</span> Not quite. ' + (it.x || ''));
+      });
+      $(boxId + '-st').textContent = n + ' of ' + list.length + ' correct.' + (n === list.length ? ' All sorted.' : '');
+    });
+    $(boxId + '-rst').addEventListener('click', function () {
+      list.forEach(function (it, i) { $(boxId + '-s' + i).value = ''; $(boxId + '-li' + i).className = ''; $(boxId + '-m' + i).innerHTML = ''; });
+      $(boxId + '-st').textContent = '';
+    });
+  }
+
+  /* ---------- Orderer: put steps in order with move buttons ---------- */
+  function orderer(boxId, steps, label) {
+    var box = $(boxId); if (!box) { return; }
+    var order = shuffle(steps.map(function (s, i) { return i; }));
+    if (order.every(function (v, i) { return v === i; })) { order.reverse(); }
+    box.innerHTML = '<ol class="order-list" id="' + boxId + '-ol" aria-label="' + esc(label || 'Steps to put in order') + '"></ol><div class="tool-actions"><button type="button" class="btn btn-primary" id="' + boxId + '-chk">Check order</button><button type="button" class="btn btn-secondary" id="' + boxId + '-mix">Shuffle again</button></div><p class="status" id="' + boxId + '-st" role="status" aria-live="polite"></p>';
+    var ol = $(boxId + '-ol'), st = $(boxId + '-st');
+    function render(focusIdx, dir) {
+      ol.innerHTML = '';
+      order.forEach(function (si, pos) {
+        var li = document.createElement('li');
+        li.innerHTML = '<span class="o-pos" aria-hidden="true">' + (pos + 1) + '</span><span class="o-txt">' + esc(steps[si]) + '</span>' +
+          '<button type="button" data-d="-1" ' + (pos === 0 ? 'disabled' : '') + '><span aria-hidden="true">▲</span><span class="sr-only">Move up: ' + esc(steps[si]) + '</span></button>' +
+          '<button type="button" data-d="1" ' + (pos === order.length - 1 ? 'disabled' : '') + '><span aria-hidden="true">▼</span><span class="sr-only">Move down: ' + esc(steps[si]) + '</span></button>';
+        each(li.querySelectorAll('button'), function (b) {
+          b.addEventListener('click', function () {
+            var d = Number(b.getAttribute('data-d')), np = pos + d;
+            var t = order[pos]; order[pos] = order[np]; order[np] = t;
+            render(np, d);
+            st.textContent = 'Moved to position ' + (np + 1) + ' of ' + order.length + '.';
+          });
+        });
+        ol.appendChild(li);
+      });
+      if (focusIdx != null) {
+        var btns = ol.children[focusIdx].querySelectorAll('button');
+        var b = dir < 0 ? btns[0] : btns[1]; if (b.disabled) { b = dir < 0 ? btns[1] : btns[0]; }
+        b.focus();
+      }
+    }
+    render();
+    $(boxId + '-chk').addEventListener('click', function () {
+      var n = 0;
+      each(ol.children, function (li, pos) { var ok = order[pos] === pos; if (ok) { n++; } li.className = ok ? 'ok' : 'bad'; });
+      st.textContent = n === steps.length ? 'All ' + n + ' steps are in the right order.' : n + ' of ' + steps.length + ' steps are in the right position. Green bars mark correct positions.';
+    });
+    $(boxId + '-mix').addEventListener('click', function () { order = shuffle(order); render(); st.textContent = 'Shuffled.'; });
+  }
+
+  /* ---------- Range helper: wires a slider to an output and callback ---------- */
+  function slider(id, fmtFn, onInput) {
+    var el = $(id), out = $(id + '-out');
+    function upd() { var v = Number(el.value); var f = fmtFn(v); if (out) { out.innerHTML = f; } el.setAttribute('aria-valuetext', String(f).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()); if (onInput) { onInput(v); } }
+    el.addEventListener('input', upd); upd();
+    return el;
+  }
+  /* aria-pressed segmented control */
+  function segmented(boxId, onPick) {
+    var btns = $(boxId).querySelectorAll('button');
+    each(btns, function (b) {
+      b.addEventListener('click', function () {
+        each(btns, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        onPick(b.getAttribute('data-v'), b);
+      });
+    });
+  }
+  /* svg path from a function */
+  function plotPath(fn, x0, x1, n, mapX, mapY) {
+    var d = '';
+    for (var i = 0; i <= n; i++) { var x = x0 + (x1 - x0) * i / n; var y = fn(x); d += (i ? 'L' : 'M') + mapX(x).toFixed(1) + ' ' + mapY(y).toFixed(1); }
+    return d;
+  }
+  function logspace(a, b, n) { var r = []; for (var i = 0; i < n; i++) { r.push(Math.pow(10, Math.log10(a) + (Math.log10(b) - Math.log10(a)) * i / (n - 1))); } return r; }
+  function rnd(a, b, step) { var n = Math.round((b - a) / step); return a + step * Math.floor(Math.random() * (n + 1)); }
+  var E12 = [1, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8, 8.2];
+  function e12(minExp, maxExp) { return pick(E12) * Math.pow(10, Math.floor(minExp + Math.random() * (maxExp - minExp + 1))); }
+
+
+  /* ---------- Chart frame for line plots ---------- */
+  function chartFrame(o) {
+    var lx = function (v) { return o.xlog ? Math.log10(v) : v; }, ly = function (v) { return o.ylog ? Math.log10(v) : v; };
+    var X = function (v) { return o.x0 + (lx(v) - lx(o.xmin)) / (lx(o.xmax) - lx(o.xmin)) * (o.x1 - o.x0); };
+    var Y = function (v) { return o.y1 - (ly(clamp(v, o.ymin, o.ymax)) - ly(o.ymin)) / (ly(o.ymax) - ly(o.ymin)) * (o.y1 - o.y0); };
+    var h = '';
+    (o.xticks || []).forEach(function (t) { h += '<path class="sv-grid" d="M' + X(t).toFixed(1) + ' ' + o.y0 + 'V' + o.y1 + '"/><text class="sv-m" x="' + X(t).toFixed(1) + '" y="' + (o.y1 + 15) + '" text-anchor="middle">' + (o.xfmt ? o.xfmt(t) : t) + '</text>'; });
+    (o.yticks || []).forEach(function (t) { h += '<path class="sv-grid" d="M' + o.x0 + ' ' + Y(t).toFixed(1) + 'H' + o.x1 + '"/><text class="sv-m" x="' + (o.x0 - 5) + '" y="' + (Y(t) + 4).toFixed(1) + '" text-anchor="end">' + (o.yfmt ? o.yfmt(t) : t) + '</text>'; });
+    h += '<path class="sv-axis" d="M' + o.x0 + ' ' + o.y0 + 'V' + o.y1 + 'H' + o.x1 + '"/>';
+    if (o.xlabel) { h += '<text class="sv-t" x="' + ((o.x0 + o.x1) / 2) + '" y="' + (o.y1 + 32) + '" text-anchor="middle">' + o.xlabel + '</text>'; }
+    if (o.ylabel) { h += '<text class="sv-t" x="' + (o.x0 - 8) + '" y="' + (o.y0 - 8) + '" text-anchor="start">' + o.ylabel + '</text>'; }
+    function line(fn, n, cls, extra) { var d = ''; for (var i = 0; i <= n; i++) { var xv = o.xlog ? Math.pow(10, lx(o.xmin) + (lx(o.xmax) - lx(o.xmin)) * i / n) : o.xmin + (o.xmax - o.xmin) * i / n; var yv = fn(xv); if (!isFinite(yv)) { continue; } d += (d ? 'L' : 'M') + X(xv).toFixed(1) + ' ' + Y(yv).toFixed(1); } return '<path d="' + d + '" class="' + cls + '" ' + (extra || '') + '/>'; }
+    return { h: h, X: X, Y: Y, line: line };
+  }
+
+  /* ---------- Glossary flip cards ---------- */
+  if ($('flip-grid')) {
+  var TERMS = [];
+  var grid = $('flip-grid');
+  TERMS.forEach(function (t, i) {
+    var li = document.createElement('li'); li.className = 'flip-card';
+    li.innerHTML = '<button type="button" class="flip" aria-expanded="false" aria-controls="def-' + i + '"><span class="flip-term">' + esc(t[0]) + '</span><span class="flip-hint">Show definition</span></button><p class="flip-def" id="def-' + i + '" hidden>' + esc(t[1]) + '</p>';
+    var b = li.querySelector('button');
+    b.addEventListener('click', function () { setFlip(li, b.getAttribute('aria-expanded') !== 'true'); });
+    grid.appendChild(li);
+  });
+  function setFlip(li, open) {
+    var b = li.querySelector('button');
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    li.querySelector('.flip-def').hidden = !open;
+    li.querySelector('.flip-hint').textContent = open ? 'Hide definition' : 'Show definition';
+    li.classList.toggle('open', open);
+  }
+  $('flip-all').addEventListener('click', function () {
+    var open = this.getAttribute('aria-pressed') !== 'true';
+    this.setAttribute('aria-pressed', open ? 'true' : 'false');
+    this.textContent = open ? 'Hide all definitions' : 'Show all definitions';
+    each(grid.children, function (li) { setFlip(li, open); });
+  });
+
+  }
+  /* ---------- Quiz ---------- */
+  var Q = [];
+  if ($('quiz-form')) {
+  renderMC($('quiz-items'), Q, 'q');
+  $('quiz-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var g = gradeMC(Q, 'q');
+    $('quiz-result').innerHTML = '<p><strong>You answered ' + g.score + ' of ' + Q.length + ' correctly.</strong> ' +
+      (g.blank ? g.blank + ' question' + (g.blank === 1 ? ' was' : 's were') + ' left blank. ' : '') +
+      (g.score >= 8 ? '' : 'Review the feedback under each question, revisit those sections, and try again.') + '</p>';
+  });
+  $('quiz-reset').addEventListener('click', function () {
+    $('quiz-form').reset();
+    Q.forEach(function (item, i) { $('qfb' + i).className = 'feedback'; $('qfb' + i).innerHTML = ''; });
+    $('quiz-result').innerHTML = '';
+    document.querySelector('input[name="q0"]').focus();
+  });
+
+  }
+  /* ================= Lesson-specific code ================= */
+  /* ================= Lab framework ================= */
+  var LABN = '02';
+  var VKEY = 'elt101-lab' + LABN + '-variant';
+  var variant = Number(storeGet(VKEY) || 0); if (!(variant >= 0 && variant <= 9)) { variant = 0; }
+  var LABCFG = null, refreshHooks = [];
+  function pct(m, t) { return t === 0 ? (m === 0 ? 0 : Infinity) : Math.abs(m - t) / Math.abs(t) * 100; }
+  function fmtU(v, unit, sig) { return unit ? engT(v, unit, sig || 4) : trim(v, sig || 4); }
+
+  /* ---- Modified nodal analysis DC solver ----
+     elems: {t:'R',a,b,r} | {t:'V',a,b,v} (a is +) | {t:'D',a,b,vf,rs} (LED/diode, a = anode). Node 0 is ground. */
+  function solveDC(nNodes, elems) {
+    var ds = elems.filter(function (e) { return e.t === 'D'; }), on = ds.map(function () { return true; }), res = null;
+    for (var iter = 0; iter < 12; iter++) {
+      var E = [], extra = nNodes;
+      elems.forEach(function (e) { if (e.t !== 'D') { E.push(e); } });
+      ds.forEach(function (d, i) {
+        if (on[i]) { var k = extra++; E.push({ t: 'V', a: d.a, b: k, v: d.vf, diode: i }); E.push({ t: 'R', a: k, b: d.b, r: d.rs }); }
+        else { E.push({ t: 'R', a: d.a, b: d.b, r: 1e9 }); }
+      });
+      var N = extra - 1, vs = E.filter(function (e) { return e.t === 'V'; }), M = vs.length, S = N + M;
+      var A = [], z = [];
+      for (var i = 0; i < S; i++) { A.push(new Array(S).fill(0)); z.push(0); }
+      function idx(n) { return n - 1; }
+      E.forEach(function (e) {
+        if (e.t === 'R') { var g = 1 / Math.max(e.r, 1e-6); if (e.a) { A[idx(e.a)][idx(e.a)] += g; } if (e.b) { A[idx(e.b)][idx(e.b)] += g; } if (e.a && e.b) { A[idx(e.a)][idx(e.b)] -= g; A[idx(e.b)][idx(e.a)] -= g; } }
+      });
+      vs.forEach(function (e, j) { var r = N + j; if (e.a) { A[idx(e.a)][r] += 1; A[r][idx(e.a)] += 1; } if (e.b) { A[idx(e.b)][r] -= 1; A[r][idx(e.b)] -= 1; } z[r] = e.v; });
+      for (var c = 0; c < S; c++) { /* gaussian elimination */
+        var p = c; for (var r2 = c + 1; r2 < S; r2++) { if (Math.abs(A[r2][c]) > Math.abs(A[p][c])) { p = r2; } }
+        var t = A[c]; A[c] = A[p]; A[p] = t; var tz = z[c]; z[c] = z[p]; z[p] = tz;
+        if (Math.abs(A[c][c]) < 1e-15) { A[c][c] = 1e-15; }
+        for (r2 = c + 1; r2 < S; r2++) { var f = A[r2][c] / A[c][c]; if (!f) { continue; } for (var k2 = c; k2 < S; k2++) { A[r2][k2] -= f * A[c][k2]; } z[r2] -= f * z[c]; }
+      }
+      var x = new Array(S).fill(0);
+      for (c = S - 1; c >= 0; c--) { var s = z[c]; for (k2 = c + 1; k2 < S; k2++) { s -= A[c][k2] * x[k2]; } x[c] = s / A[c][c]; }
+      var V = [0]; for (i = 1; i < nNodes; i++) { V.push(x[i - 1]); }
+      var Vall = [0]; for (i = 1; i <= N; i++) { Vall.push(x[i - 1]); }
+      var srcI = []; vs.forEach(function (e, j) { if (e.diode === undefined) { srcI.push(-x[N + j]); } });
+      var dI = ds.map(function (d, i2) { if (!on[i2]) { return 0; } var j = vs.findIndex(function (e) { return e.diode === i2; }); return x[N + j]; });
+      res = { v: V, i: srcI, dI: dI, dOn: on.slice() };
+      var changed = false;
+      ds.forEach(function (d, i3) { var vab = (Vall[d.a] || 0) - (Vall[d.b] || 0); if (on[i3] && dI[i3] < 0) { on[i3] = false; changed = true; } else if (!on[i3] && vab > d.vf) { on[i3] = true; changed = true; } });
+      if (!changed) { break; }
+    }
+    return res;
+  }
+  /* current through a resistor element */
+  function iR(res, e) { return ((res.v[e.a] || 0) - (res.v[e.b] || 0)) / e.r; }
+
+  /* ---- Lab setup ---- */
+  function labSetup(cfg) {
+    LABCFG = cfg;
+    var sel = $('variant');
+    for (var i = 0; i <= 9; i++) { var o = document.createElement('option'); o.value = i; o.textContent = 'Value set ' + i + ' (student ID ending in ' + i + ')'; if (i === variant) { o.selected = true; } sel.appendChild(o); }
+    sel.addEventListener('change', function () { variant = Number(sel.value); storeSet(VKEY, String(variant)); refreshAll(); $('vals-status').textContent = 'Switched to value set ' + variant + '. Predictions, the schematic, and the bench now use these values.'; });
+    renderPred(); renderData(); renderChecks();
+    refreshAll();
+    $('rep-build').addEventListener('click', buildReport);
+    $('rep-copy').addEventListener('click', function () {
+      var t = $('rep-out').textContent, el = $('rep-fb');
+      if (!t) { info(el, 'Build the report first.'); return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(function () { info(el, 'Report copied. Paste it into your lab submission.'); }, function () { info(el, 'The browser blocked copying. Select the report text and copy it manually.'); }); }
+      else { info(el, 'Select the report text and copy it manually.'); }
+    });
+  }
+  function V() { return LABCFG.vals(variant); }
+  function onRefresh(fn) { refreshHooks.push(fn); if (LABCFG) { fn(V()); } }
+  function refreshAll() {
+    var v = V();
+    $('vals-card').innerHTML = LABCFG.valsHTML(v);
+    (LABCFG.pred || []).forEach(function (r) { var c = $('pc-' + r.k); if (c) { c.innerHTML = ''; } var f = $('pf-' + r.k); if (f) { f.innerHTML = ''; } });
+    refreshHooks.forEach(function (fn) { fn(v); });
+    updateData();
+  }
+
+  /* prediction table */
+  function renderPred() {
+    var rows = LABCFG.pred || [], box = $('pred-box'); if (!box || !rows.length) { return; }
+    var h = '<div class="table-wrap" tabindex="0" role="region" aria-label="Prediction table"><table class="cmp-table"><caption>Predictions (complete before you build)</caption><thead><tr><th scope="col">Quantity</th><th scope="col">Your prediction</th><th scope="col">Check</th><th scope="col">Calculated</th></tr></thead><tbody>';
+    rows.forEach(function (r) {
+      h += '<tr><th scope="row">' + r.label + '</th><td><label class="sr-only" for="p-' + r.k + '">Prediction: ' + r.label.replace(/<[^>]+>/g, '') + '</label><div class="unit-input"><input type="text" inputmode="decimal" autocomplete="off" id="p-' + r.k + '" style="max-width:8rem"><span>' + (r.unit || '') + '</span></div></td><td id="pf-' + r.k + '"></td><td id="pc-' + r.k + '"></td></tr>';
+    });
+    h += '</tbody></table></div><p class="hint">Type prefixes if you like, such as 4.7k or 2.5m. Answers within ' + Math.round((rows[0].tol || 0.02) * 100) + ' percent count as correct.</p><div class="tool-actions"><button type="button" class="btn btn-primary" id="pred-chk">Check my predictions</button><button type="button" class="btn btn-secondary" id="pred-show">Show calculated values</button></div><p class="status" id="pred-st" role="status" aria-live="polite"></p>';
+    box.innerHTML = h;
+    $('pred-chk').addEventListener('click', function () {
+      var v = V(), n = 0, blank = 0;
+      rows.forEach(function (r) {
+        var inp = $('p-' + r.k), x = parseNum(inp.value), t = r.fn(v), cell = $('pf-' + r.k), tol = r.tol || 0.02;
+        if (isNaN(x)) { blank++; cell.innerHTML = '<span aria-hidden="true">○</span> Blank'; inp.removeAttribute('aria-invalid'); return; }
+        var ok = Math.abs(x - t) <= Math.abs(t) * tol + 1e-12; if (ok) { n++; }
+        cell.innerHTML = ok ? '<span aria-hidden="true">✓</span> Correct' : '<span aria-hidden="true">✗</span> Recheck';
+        inp.setAttribute('aria-invalid', ok ? 'false' : 'true');
+      });
+      $('pred-st').textContent = n + ' of ' + rows.length + ' predictions correct' + (blank ? ', ' + blank + ' blank' : '') + '.';
+      updateData();
+    });
+    $('pred-show').addEventListener('click', function () { var v = V(); rows.forEach(function (r) { $('pc-' + r.k).textContent = fmtU(r.fn(v), r.unit, 4); }); $('pred-st').textContent = 'Calculated values shown. Work out any you missed before you move on.'; });
+  }
+  /* data table */
+  function renderData() {
+    var rows = LABCFG.data || [], box = $('data-box'); if (!box || !rows.length) { return; }
+    var h = '<div class="table-wrap" tabindex="0" role="region" aria-label="Measurement table"><table class="cmp-table"><caption>Measurements</caption><thead><tr><th scope="col">Quantity</th><th scope="col">Calculated</th><th scope="col">Measured</th><th scope="col">Percent difference</th><th scope="col">Within tolerance?</th></tr></thead><tbody>';
+    rows.forEach(function (r) {
+      h += '<tr><th scope="row">' + r.label + '</th><td id="dc-' + r.k + '"></td><td><label class="sr-only" for="m-' + r.k + '">Measured: ' + r.label.replace(/<[^>]+>/g, '') + '</label><div class="unit-input"><input type="text" inputmode="decimal" autocomplete="off" id="m-' + r.k + '" style="max-width:8rem"><span>' + (r.unit || '') + '</span></div></td><td id="dp-' + r.k + '"></td><td id="dt-' + r.k + '"></td></tr>';
+    });
+    h += '</tbody></table></div><p class="hint">Percent difference = |measured − calculated| ÷ calculated × 100. Results update as you type.</p><p class="status" id="data-st" role="status" aria-live="polite"></p>';
+    box.innerHTML = h;
+    rows.forEach(function (r) { $('m-' + r.k).addEventListener('input', updateData); });
+  }
+  function updateData() {
+    var rows = LABCFG.data || []; if (!rows.length || !$('data-box')) { return; }
+    var v = V(), filled = 0, ok = 0;
+    rows.forEach(function (r) {
+      var t = r.fn(v), m = parseNum($('m-' + r.k).value), tol = r.tol || 5;
+      $('dc-' + r.k).textContent = r.hideCalc ? '—' : fmtU(t, r.unit, 4);
+      if (isNaN(m)) { $('dp-' + r.k).textContent = ''; $('dt-' + r.k).textContent = ''; $('dt-' + r.k).className = ''; return; }
+      filled++; var p = pct(m, t), good = r.absTol != null ? Math.abs(m - t) <= r.absTol : p <= tol; if (good) { ok++; }
+      $('dp-' + r.k).textContent = isFinite(p) ? p.toFixed(1) + '%' : '—';
+      $('dt-' + r.k).innerHTML = good ? '<span aria-hidden="true">✓</span> Yes' : '<span aria-hidden="true">✗</span> No, recheck';
+      $('dt-' + r.k).className = good ? 'meas-ok' : 'meas-bad';
+    });
+    var msg = filled ? ok + ' of ' + filled + ' recorded measurements are within tolerance (' + (rows[0].tol || 5) + '% unless noted).' : '';
+    if ($('data-st').textContent !== msg) { $('data-st').textContent = msg; }
+  }
+  function renderChecks() {
+    var items = LABCFG.checks || CHECKS, box = $('check-box'); if (!box) { return; }
+    var key = 'elt101-lab' + LABN + '-checks', saved = {};
+    try { saved = JSON.parse(storeGet(key) || '{}') || {}; } catch (e) { saved = {}; }
+    box.innerHTML = '<fieldset class="inline-fieldset"><legend>Verification checklist</legend>' + items.map(function (t, i) { return '<div class="choice"><input type="checkbox" id="ck-' + i + '"' + (saved[i] ? ' checked' : '') + '><label for="ck-' + i + '">' + t + '</label></div>'; }).join('') + '</fieldset>';
+    items.forEach(function (t, i) { $('ck-' + i).addEventListener('change', function () { saved[i] = this.checked; storeSet(key, JSON.stringify(saved)); }); });
+  }
+  function buildReport() {
+    var v = V(), cfg = LABCFG, L = [];
+    var name = $('rep-name').value.trim();
+    L.push('ELT101 ' + document.querySelector('#page-title').textContent.replace(/\s+/g, ' ').trim());
+    L.push('Student: ' + (name || '(name)') + '    Value set: ' + variant + '    Date: ' + new Date().toLocaleDateString());
+    L.push('Lab values: ' + $('vals-card').textContent.replace(/\s+/g, ' ').trim());
+    if ((cfg.pred || []).length) {
+      L.push('', 'PREDICTIONS');
+      cfg.pred.forEach(function (r) { var x = $('p-' + r.k).value.trim(); L.push('  ' + r.label.replace(/<[^>]+>/g, '') + ': ' + (x ? x + ' ' + (r.unit || '') : '(blank)') + '   [calculated ' + fmtU(r.fn(v), r.unit, 4) + ']'); });
+    }
+    if ((cfg.data || []).length) {
+      L.push('', 'MEASUREMENTS');
+      cfg.data.forEach(function (r) { var x = $('m-' + r.k).value.trim(), m = parseNum(x), t = r.fn(v); L.push('  ' + r.label.replace(/<[^>]+>/g, '') + ': ' + (x ? x + ' ' + (r.unit || '') + '   (' + (isNaN(m) ? '?' : pct(m, t).toFixed(1)) + '% from calculated ' + fmtU(t, r.unit, 4) + ')' : '(blank)')); });
+    }
+    if (cfg.reportExtra) { var ex = cfg.reportExtra(v); if (ex) { L.push('', ex); } }
+    var qs = document.querySelectorAll('textarea.aq');
+    if (qs.length) { L.push('', 'ANALYSIS'); each(qs, function (q, i) { L.push('  ' + (i + 1) + '. ' + q.getAttribute('data-q'), '     ' + (q.value.trim() || '(no answer)')); }); }
+    var cks = (cfg.checks || CHECKS).map(function (t, i) { return ($('ck-' + i).checked ? '[x] ' : '[ ] ') + t.replace(/<[^>]+>/g, ''); });
+    if (cks.length) { L.push('', 'VERIFICATION CHECKLIST'); cks.forEach(function (c) { L.push('  ' + c); }); }
+    var out = $('rep-out'); out.textContent = L.join('\n'); out.hidden = false;
+    var blanks = (cfg.pred || []).filter(function (r) { return !$('p-' + r.k).value.trim(); }).length + (cfg.data || []).filter(function (r) { return !$('m-' + r.k).value.trim(); }).length;
+    var unans = Array.prototype.filter.call(qs, function (q) { return !q.value.trim(); }).length;
+    var el = $('rep-fb');
+    if (!name || blanks || unans) { fb(el, false, 'Report built, but it is incomplete: ' + [!name ? 'add your name' : '', blanks ? blanks + ' table value' + (blanks > 1 ? 's' : '') + ' blank' : '', unans ? unans + ' analysis question' + (unans > 1 ? 's' : '') + ' unanswered' : ''].filter(Boolean).join(', ') + '.'); }
+    else { fb(el, true, 'Report complete. Copy it and submit it with your TinkerCad circuit link or bench data sheet.'); }
+  }
+
+  /* ---- Troubleshooting widget (Labs 10 and 11) ----
+     cfg: { id, title, svg (html), build: fn(faultId) -> {n, elems, tps:[[key,label,node]]}, faults: [[id,label]], fault: id } */
+  function tsWidget(cfg) {
+    var box = $(cfg.id), id = cfg.id, st = { fault: cfg.fault, fixed: false, n: 0, nAfter: 0, log: [], dx: null, tries: 0 };
+    box.innerHTML = '<div class="x-sim"><div>' + cfg.svg + '<div class="table-wrap" tabindex="0" role="region" aria-label="' + esc(cfg.title) + ' measurements"><table class="cmp-table" style="min-width:0"><caption>Expected versus measured</caption><thead><tr><th scope="col">Point</th><th scope="col">Expected</th><th scope="col">Measured</th></tr></thead><tbody id="' + id + '-tb"></tbody></table></div></div>' +
+      '<div class="x-controls"><div class="field"><label for="' + id + '-pt">Measure</label><select id="' + id + '-pt"></select></div><button type="button" class="btn btn-primary" id="' + id + '-go">Take the measurement</button><p class="dmm" id="' + id + '-dmm" aria-hidden="true">--.--</p><p class="status" id="' + id + '-st" role="status" aria-live="polite"></p>' +
+      '<div class="field"><label for="' + id + '-dx">Your diagnosis</label><select id="' + id + '-dx"><option value="">Choose…</option>' + cfg.faults.filter(function (f) { return f[0] !== 'ok'; }).map(function (f) { return '<option value="' + f[0] + '">' + esc(f[1]) + '</option>'; }).join('') + '</select></div>' +
+      '<button type="button" class="btn btn-primary" id="' + id + '-fix">Repair this fault</button><div class="feedback" id="' + id + '-fb"></div></div></div>';
+    var exp = cfg.build('ok');
+    function rd(sol, k) { var tp = sol.tps.filter(function (t) { return t[0] === k; })[0]; return k === 'i' ? sol.res.i[0] : sol.res.v[tp[2]] || 0; }
+    function solve(f) { var c = cfg.build(f); c.res = solveDC(c.n, c.elems); return c; }
+    var ref = solve('ok');
+    $(id + '-pt').innerHTML = ref.tps.map(function (t) { return '<option value="' + t[0] + '">' + t[1] + '</option>'; }).join('');
+    function fmtR(k, v) { return k === 'i' ? engT(Math.abs(v) < 1e-9 ? 0 : v, 'A', 3) : v.toFixed(2) + ' V'; }
+    function table() {
+      var cur = solve(st.fixed ? 'ok' : st.fault), last = {};
+      st.log.forEach(function (l) { last[l.k] = l; });
+      $(id + '-tb').innerHTML = ref.tps.map(function (t) { var e = rd(ref, t[0]), m = last[t[0]]; var bad = m && Math.abs(m.v - e) > Math.max(Math.abs(e) * 0.05, t[0] === 'i' ? 2e-5 : 0.05); return '<tr><th scope="row">' + t[1] + '</th><td>' + fmtR(t[0], e) + '</td><td class="' + (m ? (bad ? 'meas-bad' : 'meas-ok') : '') + '">' + (m ? fmtR(t[0], m.v) + (m.after ? ' (after repair)' : '') + (bad ? ' <span aria-hidden="true">✗</span><span class="sr-only"> abnormal</span>' : ' <span aria-hidden="true">✓</span><span class="sr-only"> normal</span>') : '—') + '</td></tr>'; }).join('');
+    }
+    $(id + '-go').addEventListener('click', function () {
+      var k = $(id + '-pt').value, s = solve(st.fixed ? 'ok' : st.fault), v = rd(s, k);
+      st.n++; if (st.fixed) { st.nAfter++; } st.log.push({ k: k, v: v, after: st.fixed });
+      $(id + '-dmm').textContent = fmtR(k, v);
+      $(id + '-st').textContent = $(id + '-pt').options[$(id + '-pt').selectedIndex].text + ': ' + fmtR(k, v) + '; expected ' + fmtR(k, rd(ref, k)) + '.' + (st.fixed && st.nAfter >= 2 ? ' Repair verified with ' + st.nAfter + ' measurements.' : '');
+      table();
+    });
+    $(id + '-fix').addEventListener('click', function () {
+      var g = $(id + '-dx').value, el = $(id + '-fb');
+      if (st.fixed) { info(el, 'Already repaired. Take at least two measurements to verify the repair.'); return; }
+      if (!g) { el.className = 'feedback fb-wrong'; el.innerHTML = '<p><strong>Choose a diagnosis first.</strong></p>'; return; }
+      if (st.n < 2) { el.className = 'feedback fb-wrong'; el.innerHTML = '<p><strong>Measure first.</strong> Take at least two measurements before you replace anything.</p>'; return; }
+      st.tries++;
+      if (g === st.fault) { st.fixed = true; st.dx = g; fb(el, true, 'Fault found and repaired after ' + st.n + ' measurements' + (st.tries > 1 ? ' and ' + st.tries + ' attempts' : '') + '. Now verify: measure again until every reading matches the expected column.'); }
+      else { fb(el, false, 'That repair didn’t fix it. Compare the abnormal readings with what an open, a short, or a wrong value would do.'); }
+      table();
+    });
+    table();
+    return { state: function () { return st; }, label: function (f) { return (cfg.faults.filter(function (x) { return x[0] === f; })[0] || ['', f])[1]; }, title: cfg.title };
+  }
+  function tsReport(ws) {
+    return 'TROUBLESHOOTING\n' + ws.map(function (w) { var s = w.state(); return '  ' + w.title + ': ' + (s.fixed ? 'diagnosed "' + w.label(s.dx) + '" in ' + s.tries + ' attempt' + (s.tries > 1 ? 's' : '') + ', ' + (s.n - s.nAfter) + ' measurements; ' + (s.nAfter >= 2 ? 'repair verified with ' + s.nAfter + ' measurements' : 'repair NOT yet verified') : 'not yet repaired (' + s.n + ' measurements taken)'); }).join('\n');
+  }
+
+  var CHECKS = ["I predicted every current before measuring it.", "I kept the supply current limit at 50 mA.", "I recorded at least five voltage–current points for R<sub>A</sub>.", "I found R<sub>X</sub> from the slope before checking it with an ohmmeter.", "I checked each resistor’s power against its wattage rating.", "Every value in my report has a unit."];
+
+  var RA = [1000, 1500, 2200, 680, 1200, 3300, 820, 1800, 2700, 470], RB = [2200, 3300, 4700, 1500, 2700, 6800, 1800, 3900, 5600, 1000], RX = [3900, 560, 2700, 1800, 4700, 1200, 8200, 330, 6800, 1500];
+  var TOLA = [0.02, -0.01, 0.03, -0.02, 0.01, -0.03, 0.02, 0.01, -0.02, 0.03], TOLB = [-0.01, 0.02, -0.02, 0.03, -0.03, 0.01, -0.01, 0.02, 0.03, -0.02], TOLX = [0.015, -0.02, 0.01, 0.025, -0.01, 0.02, -0.025, 0.01, 0.02, -0.015];
+  function vals(v) { return { ra: RA[v], rb: RB[v], rx: RX[v], act: { a: RA[v] * (1 + TOLA[v]), b: RB[v] * (1 + TOLB[v]), x: RX[v] * (1 + TOLX[v]) } }; }
+  var pred = [2, 4, 6, 8, 10].map(function (vv) { return { k: 'a' + vv, label: 'I through R<sub>A</sub> at ' + vv + ' V', unit: 'A', fn: function (o) { return vv / o.ra; } }; });
+  pred.push({ k: 'b10', label: 'I through R<sub>B</sub> at 10 V', unit: 'A', fn: function (o) { return 10 / o.rb; } });
+  pred.push({ k: 'ab10', label: 'I through R<sub>A</sub> + R<sub>B</sub> at 10 V', unit: 'A', fn: function (o) { return 10 / (o.ra + o.rb); } });
+  pred.push({ k: 'pa', label: 'Power in R<sub>A</sub> at 10 V', unit: 'W', fn: function (o) { return 100 / o.ra; } });
+  var data = pred.slice(0, 7).map(function (r) { return { k: r.k, label: r.label, unit: 'A', fn: r.fn }; });
+  data.push({ k: 'rx', label: 'R<sub>X</sub> from your graph’s slope', unit: 'Ω', fn: function (o) { return o.rx; }, hideCalc: true, tol: 5 });
+  var pts = { a: [], b: [], ab: [], x: [] };
+  labSetup({
+    vals: vals, pred: pred, data: data,
+    valsHTML: function (o) { return '<p><strong>R<sub>A</sub>:</strong> ' + engT(o.ra, 'Ω') + '. <strong>R<sub>B</sub>:</strong> ' + engT(o.rb, 'Ω') + '. <strong>R<sub>X</sub>:</strong> hidden; find it from your graph. Supply 0 to 10 V, 50 mA limit.</p>'; },
+    reportExtra: function () { var s = 'I–V POINTS (volts, milliamperes)'; ['a', 'b', 'ab', 'x'].forEach(function (k) { if (pts[k].length) { s += '\n  ' + NM[k] + ': ' + pts[k].map(function (p) { return '(' + p[0] + ', ' + (p[1] * 1000).toFixed(3) + ')'; }).join(' ') + (fitR(k) ? '   fitted R ≈ ' + engT(fitR(k), 'Ω', 3) : ''); } }); return s; }
+  });
+  var NM = { a: 'RA', b: 'RB', ab: 'RA + RB', x: 'RX' }, COL = { a: 'var(--primary)', b: 'var(--d3)', ab: 'var(--accent)', x: 'var(--d5)' };
+  function actualR(k) { var o = V(); return k === 'ab' ? o.act.a + o.act.b : o.act[k]; }
+  function fitR(k) { var p = pts[k], sxy = 0, sxx = 0; p.forEach(function (q) { sxy += q[0] * q[1]; sxx += q[0] * q[0]; }); return p.length >= 2 && sxy > 0 ? sxx / sxy : null; }
+  function bench() {
+    var k = $('iv-r').value, vv = Number($('iv-v').value), R = actualR(k), I = vv / R;
+    $('iv-vm').textContent = vv.toFixed(2) + ' V'; $('iv-am').textContent = (I * 1000).toFixed(3) + ' mA';
+    $('iv-read').textContent = 'Voltmeter ' + vv.toFixed(2) + ' V, ammeter ' + (I * 1000).toFixed(3) + ' milliamperes through ' + NM[k] + '.';
+    var P = vv * I; $('iv-warn').textContent = P > 0.25 ? 'Warning: ' + engT(P, 'W', 3) + ' exceeds a 1/4 W rating. A real resistor would overheat.' : P > 0.125 ? 'Note: ' + engT(P, 'W', 3) + ' is more than half the 1/4 W rating, so the resistor is warm.' : '';
+    var F = chartFrame({ x0: 60, x1: 500, y0: 20, y1: 270, xmin: 0, xmax: 10, ymin: 0, ymax: 25, xticks: [0, 2, 4, 6, 8, 10], yticks: [0, 5, 10, 15, 20, 25], xfmt: function (t) { return t + ' V'; }, yfmt: function (t) { return t + ' mA'; }, xlabel: 'Voltage across R', ylabel: 'Current' });
+    var h = F.h, leg = '';
+    ['a', 'b', 'ab', 'x'].forEach(function (kk) {
+      var r = fitR(kk);
+      if (r) { h += '<path d="M' + F.X(0) + ' ' + F.Y(0) + 'L' + F.X(10) + ' ' + F.Y(Math.min(25, 10 / r * 1000)) + '" stroke="' + COL[kk] + '" stroke-width="2" ' + (10 / r * 1000 > 25 ? '' : '') + '/>'; }
+      pts[kk].forEach(function (p) { h += '<circle cx="' + F.X(p[0]) + '" cy="' + F.Y(p[1] * 1000) + '" r="5" fill="' + COL[kk] + '" stroke="var(--text)"/>'; });
+      if (pts[kk].length) { leg += '<li><span class="x-key" style="background:' + COL[kk] + '"></span>' + NM[kk] + ': ' + pts[kk].length + ' points' + (r ? ', slope gives R ≈ ' + engT(r, 'Ω', 3) : '') + '</li>'; }
+    });
+    h += '<circle cx="' + F.X(vv) + '" cy="' + F.Y(Math.min(25, I * 1000)) + '" r="7" fill="none" stroke="var(--focus)" stroke-width="3"/>';
+    $('iv-svg').innerHTML = $('iv-svg').querySelector('title').outerHTML + h; $('iv-leg').innerHTML = leg;
+    var r = fitR(k);
+    $('iv-fit').innerHTML = '<div><dt>Points for ' + NM[k] + '</dt><dd>' + pts[k].length + '</dd></div><div><dt>R from slope</dt><dd>' + (r ? engHTML(r, 'Ω', 3) : 'need 2 points') + '</dd></div>';
+    $('iv-svg').querySelector('title').textContent = 'Current versus voltage. ' + leg.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  }
+  $('iv-r').addEventListener('change', bench); slider('iv-v', function (x) { return x.toFixed(1) + ' V'; }, bench);
+  $('iv-rec').addEventListener('click', function () { var k = $('iv-r').value, vv = Number($('iv-v').value); if (vv === 0) { $('iv-read').textContent = 'At 0 V the current is 0; that point is always on the line. Record points above 0 V.'; return; } pts[k] = pts[k].filter(function (p) { return p[0] !== vv; }); pts[k].push([vv, vv / actualR(k)]); bench(); $('iv-read').textContent = 'Recorded ' + vv + ' V, ' + (vv / actualR(k) * 1000).toFixed(3) + ' mA for ' + NM[k] + '.'; });
+  $('iv-clr').addEventListener('click', function () { pts[$('iv-r').value] = []; bench(); });
+  onRefresh(function (o) { pts = { a: [], b: [], ab: [], x: [] }; $('s-r').textContent = 'R'; bench(); });
+  mcCheck('mc-a', [
+    { q: 'On an I–V graph (current up, voltage across), a steeper line means:', o: ['Higher resistance', 'Lower resistance', 'Higher power rating', 'A faulty meter'], a: 1, x: 'Slope = I ÷ V = 1 ÷ R. More current per volt means less resistance.' },
+    { q: 'You double the resistance and keep voltage the same. Current:', o: ['Doubles', 'Halves', 'Stays the same', 'Quadruples'], a: 1, x: 'I = V ÷ R: inverse proportion.' }
+  ], 'mqa');
+
+})();
+
+</script>
+</body>
+</html>
