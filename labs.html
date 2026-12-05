@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Labs | ELT101 Electricity and Electronics</title>
+<meta name="description" content="All labs for ELT101 Electricity and Electronics at Moraine Valley Community College, with search and a content-domain filter.">
+<script>(function(){var t='light';try{var s=localStorage.getItem('elt101-theme');if(s==='dark'||s==='light'){t=s;}}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#ffffff; --surface:#f3f6fb; --card:#ffffff; --header-bg:#ffffff;
+  --text:#1a2233; --heading:#10213f; --muted:#48536a;
+  --border:#d3dbe8; --border-strong:#8d98ae; --control-border:#6b7690; --input-bg:#ffffff;
+  --primary:#0047ab; --on-primary:#ffffff; --link:#0047ab;
+  --accent:#007a4d; --on-accent:#ffffff; --accent-brand:#00a86b; --accent-tint:#e7f6ee;
+  --focus:#c2410c; --dot:#c9d3e4; --footer-bg:#0d2b5c; --footer-text:#ffffff;
+  --d1:#0047ab; --d1-bg:#e7eefb; --d2:#006a43; --d2-bg:#e3f4ec; --d3:#8a4b00; --d3-bg:#fbefe0;
+  --d4:#6a3fb5; --d4-bg:#f0eafb; --d5:#b0233a; --d5-bg:#fbe8eb;
+  color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1623; --surface:#141d2d; --card:#182234; --header-bg:#111a29;
+  --text:#e8edf6; --heading:#f3f6fc; --muted:#aab5c9;
+  --border:#2e3b53; --border-strong:#7c89a3; --control-border:#8a96ad; --input-bg:#0f1623;
+  --primary:#8db8ff; --on-primary:#0f1623; --link:#9cc2ff;
+  --accent:#4fdba0; --on-accent:#0f1623; --accent-brand:#4fdba0; --accent-tint:#13302a;
+  --focus:#ffd166; --dot:#26324a; --footer-bg:#0a101b; --footer-text:#e8edf6;
+  --d1:#8db8ff; --d1-bg:#1a2a47; --d2:#5fd6a0; --d2-bg:#143328; --d3:#f2b766; --d3-bg:#34271a;
+  --d4:#c4a8ff; --d4-bg:#2a2245; --d5:#ff95a5; --d5-bg:#3a1d25;
+  color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f1623; --surface:#141d2d; --card:#182234; --header-bg:#111a29;
+  --text:#e8edf6; --heading:#f3f6fc; --muted:#aab5c9;
+  --border:#2e3b53; --border-strong:#7c89a3; --control-border:#8a96ad; --input-bg:#0f1623;
+  --primary:#8db8ff; --on-primary:#0f1623; --link:#9cc2ff;
+  --accent:#4fdba0; --on-accent:#0f1623; --accent-brand:#4fdba0; --accent-tint:#13302a;
+  --focus:#ffd166; --dot:#26324a; --footer-bg:#0a101b; --footer-text:#e8edf6;
+  --d1:#8db8ff; --d1-bg:#1a2a47; --d2:#5fd6a0; --d2-bg:#143328; --d3:#f2b766; --d3-bg:#34271a;
+  --d4:#c4a8ff; --d4-bg:#2a2245; --d5:#ff95a5; --d5-bg:#3a1d25;
+  color-scheme:dark;}
+html{scroll-padding-top:calc(5.5rem + env(safe-area-inset-top,0px));-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;font-size:1.0625rem;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--header-bg)}
+[hidden]{display:none!important}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;color:var(--heading);line-height:1.25;margin:0 0 .5em}
+h1{font-size:clamp(2rem,1.35rem + 2.6vw,3.1rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,1.25rem + 1vw,1.9rem)}
+h3{font-size:1.2rem}
+p{margin:0 0 .9em;max-width:70ch}
+a{color:var(--link);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.icon{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em}
+.wrap{max-width:76rem;margin:0 auto;padding:0 clamp(1rem,3vw,2rem)}
+.skip-link{position:absolute;left:1rem;top:-10rem;z-index:40;background:var(--primary);color:var(--on-primary);padding:.75rem 1rem;border-radius:.375rem;font-weight:700}
+.skip-link:focus{top:calc(.75rem + env(safe-area-inset-top,0px))}
+
+/* header */
+.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--header-bg);border-bottom:1px solid var(--border)}
+.header-inner{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;padding-top:.6rem;padding-bottom:.6rem}
+.code-badge{font-family:Georgia,serif;font-weight:700;font-size:1.05rem;background:var(--primary);color:var(--on-primary);padding:.3rem .65rem;border-radius:.35rem}
+.header-text{flex:1 1 16rem;min-width:0}
+.site-title{font-family:Georgia,serif;font-weight:700;font-size:1.15rem;color:var(--heading);margin:0;line-height:1.3}
+.site-meta{margin:0;font-size:.9rem;color:var(--muted)}
+.btn,.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:2.75rem;padding:.5rem 1rem;border-radius:.4rem;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none;line-height:1.2}
+.theme-toggle{background:var(--card);color:var(--text);border:2px solid var(--control-border)}
+.theme-toggle[aria-pressed="true"]{border-color:var(--primary)}
+@media (max-width:40rem),(max-height:32rem){.site-header{position:static}html{scroll-padding-top:1rem}}
+
+/* page nav */
+.page-nav{border-bottom:1px solid var(--border);background:var(--surface)}
+.page-nav ul{list-style:none;margin:0;padding:.35rem 0;display:flex;flex-wrap:wrap;gap:.15rem 1.1rem}
+.page-nav a{display:inline-block;padding:.45rem .1rem;font-weight:700;font-size:.95rem}
+
+/* hero */
+.hero{background-color:var(--surface);background-image:radial-gradient(var(--dot) 1.3px,transparent 1.6px);background-size:20px 20px;border-bottom:1px solid var(--border)}
+.hero-inner{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:2rem;align-items:center;padding-top:clamp(2rem,5vw,3.5rem);padding-bottom:clamp(2rem,5vw,3.5rem)}
+.hero-kicker{font-weight:700;color:var(--accent);margin-bottom:.35rem}
+.hero-summary{font-size:1.1rem}
+.hero-art{width:100%;height:auto;color:var(--primary)}
+.chips{list-style:none;margin:1.1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.chips li{background:var(--card);border:1px solid var(--border-strong);border-radius:999px;padding:.3rem .8rem;font-size:.92rem;font-weight:700}
+@media (max-width:52rem){.hero-inner{grid-template-columns:1fr}.hero-art{max-width:26rem}}
+
+/* sections */
+main section.block{padding:clamp(2rem,4vw,3rem) 0;border-bottom:1px solid var(--border)}
+.section-intro{color:var(--muted)}
+.section-toggle{display:inline-flex;align-items:center;gap:.6rem;background:none;border:0;padding:.2rem 0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:left;min-height:2.75rem}
+.section-toggle .chev{width:1.1em;height:1.1em}
+@media (prefers-reduced-motion:no-preference){.section-toggle .chev{transition:transform .2s ease}}
+.section-toggle[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+
+/* domain map */
+.domain-list{list-style:none;margin:0;padding:0;display:grid;gap:.85rem}
+.domain-row{display:grid;grid-template-columns:minmax(12rem,1fr) minmax(0,2fr);gap:.5rem 1.5rem;align-items:center;background:var(--card);border:1px solid var(--border);border-left:6px solid var(--dom);border-radius:.4rem;padding:.85rem 1rem}
+.domain-row h3{display:flex;align-items:center;gap:.5rem;margin:0;font-size:1.05rem;color:var(--dom)}
+.domain-range{margin:.15rem 0 0;font-size:.92rem;color:var(--muted)}
+.strip{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;margin-bottom:.45rem}
+.strip span{height:.7rem;border-radius:2px;background:var(--border)}
+.strip span.on{background:var(--dom)}
+.domain-links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.1rem 1rem;font-size:.95rem}
+.domain-links a{display:inline-block;padding:.2rem 0}
+@media (max-width:44rem){.domain-row{grid-template-columns:1fr}}
+.d1{--dom:var(--d1);--dom-bg:var(--d1-bg)}.d2{--dom:var(--d2);--dom-bg:var(--d2-bg)}.d3{--dom:var(--d3);--dom-bg:var(--d3-bg)}.d4{--dom:var(--d4);--dom-bg:var(--d4-bg)}.d5{--dom:var(--d5);--dom-bg:var(--d5-bg)}
+
+/* notice */
+.notice{background:var(--accent-tint);border:1px solid var(--accent);border-left:8px solid var(--accent);border-radius:.4rem;padding:1.25rem 1.4rem}
+.notice h2{display:flex;align-items:center;gap:.6rem;font-size:1.4rem}
+.notice ol{margin:0;padding-left:1.4rem}
+.notice li{margin:.35rem 0;max-width:70ch}
+
+/* finder */
+.finder{display:grid;gap:1rem;background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1.1rem 1.25rem}
+.field label,.field-label{display:block;font-weight:700;margin-bottom:.3rem}
+.hint{font-size:.92rem;color:var(--muted);margin:.3rem 0 0}
+input[type="search"],select,textarea{width:100%;font:inherit;color:var(--text);background:var(--input-bg);border:2px solid var(--control-border);border-radius:.4rem;padding:.55rem .7rem;min-height:2.75rem}
+.filter-group{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;border:0}
+.filter-btn{display:inline-flex;align-items:center;gap:.4rem;min-height:2.75rem;padding:.4rem .85rem;border-radius:999px;border:2px solid var(--control-border);background:var(--card);color:var(--text);font:inherit;font-size:.93rem;font-weight:700;cursor:pointer}
+.filter-btn[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.filter-btn[aria-pressed="true"]::before{content:"\2713";font-weight:700}
+.finder-foot{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center}
+.status{margin:0;font-weight:700}
+.btn-plain{background:none;border:2px solid var(--control-border);color:var(--text)}
+
+/* cards */
+.card-grid{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr))}
+.card{height:100%;display:flex;flex-direction:column;gap:.7rem;background:var(--card);border:1px solid var(--border);border-left:6px solid var(--dom);border-radius:.45rem;padding:1.1rem 1.15rem 1.2rem;scroll-margin-top:6rem}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.type-label{display:inline-flex;align-items:center;gap:.4rem;font-weight:700;font-size:.92rem;color:var(--muted)}
+.num-badge{display:inline-grid;place-items:center;min-width:2.4rem;height:2.4rem;padding:0 .4rem;border-radius:.4rem;background:var(--primary);color:var(--on-primary);font-family:Georgia,serif;font-weight:700;font-size:1.15rem}
+.card h3{margin:0;font-size:1.18rem}
+.card .subtitle{margin:-.35rem 0 0;font-style:italic;color:var(--muted)}
+.card p{margin:0}
+.domain-tag{display:inline-flex;align-items:center;gap:.35rem;align-self:flex-start;font-size:.86rem;font-weight:700;color:var(--dom);background:var(--dom-bg);border:1px solid var(--dom);border-radius:999px;padding:.12rem .6rem}
+.belongs{font-size:.93rem;color:var(--muted)}
+.mini-label{font-size:.86rem;font-weight:700;color:var(--muted);margin:0 0 .3rem!important}
+.terms,.outcome-badges{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem}
+.terms li{font-size:.86rem;background:var(--surface);border:1px solid var(--border);border-radius:.3rem;padding:.1rem .5rem}
+.ob{display:inline-block;font-size:.82rem;font-weight:700;border-radius:.3rem;padding:.08rem .45rem;border:1.5px solid var(--primary)}
+.ob-clo{color:var(--primary);background:var(--card)}
+.ob-plo{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.card-actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:.5rem;padding-top:.4rem}
+.btn-primary{background:var(--primary);color:var(--on-primary);border:2px solid var(--primary)}
+.btn-secondary{background:var(--card);color:var(--link);border:2px solid var(--control-border)}
+.btn-primary:hover,.btn-secondary:hover{text-decoration:underline}
+.empty{margin-top:1rem;font-weight:700}
+.platform{font-size:.86rem;color:var(--muted)}
+
+/* outcomes */
+.outcome-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:2rem}
+@media (max-width:56rem){.outcome-cols{grid-template-columns:1fr}}
+.outcome-list{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
+.outcome-list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.75rem;align-items:start;background:var(--card);border:1px solid var(--border);border-radius:.4rem;padding:.8rem .9rem}
+.o-badge{display:inline-grid;place-items:center;min-width:3.6rem;padding:.3rem .45rem;border-radius:.35rem;font-weight:700;font-size:.9rem;font-family:Georgia,serif}
+.o-badge.clo{border:2px solid var(--primary);color:var(--primary)}
+.o-badge.plo{background:var(--accent);color:var(--on-accent)}
+.o-text{margin:0 0 .25rem}
+.o-meta{margin:0;font-size:.92rem;color:var(--muted)}
+.o-meta a{display:inline-block;padding:.1rem 0}
+.not-targeted{opacity:1;background:var(--surface)!important}
+
+/* tables */
+.table-wrap{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;min-width:34rem;background:var(--card)}
+caption{text-align:left;font-weight:700;font-family:Georgia,serif;font-size:1.05rem;padding-bottom:.5rem;color:var(--heading)}
+th,td{border:1px solid var(--border-strong);padding:.6rem .7rem;text-align:left;vertical-align:top}
+thead th{background:var(--surface)}
+.placeholder{font-weight:700;color:var(--d5)}
+
+/* tools */
+.tool{background:var(--card);border:1px solid var(--border);border-radius:.5rem;padding:1.25rem;display:grid;gap:1rem}
+.tool fieldset{border:1px solid var(--border-strong);border-radius:.4rem;padding:.6rem .9rem .8rem;margin:0}
+.tool legend{font-weight:700;padding:0 .3rem}
+.choice{display:flex;align-items:center;gap:.5rem;min-height:2.5rem}
+.choice input{width:1.25rem;height:1.25rem;accent-color:var(--primary);margin:0}
+.choice-row{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+.tool-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+textarea{min-height:16rem;line-height:1.5;font-size:.95rem;resize:vertical}
+
+/* accessibility */
+.a11y-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1.5rem}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:.45rem;padding:1.1rem 1.2rem}
+.panel ul,.panel ol{padding-left:1.25rem;margin:.3rem 0 .8rem}
+.panel li{margin:.25rem 0}
+.verify{font-weight:700;color:var(--d5)}
+
+/* footer */
+.site-footer{background:var(--footer-bg);color:var(--footer-text);padding:2rem 0}
+.site-footer a{color:var(--footer-text)}
+.site-footer p{margin:.25rem 0;max-width:none}
+.footer-grid{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;justify-content:space-between}
+.site-footer :focus-visible{outline-color:#ffd166}
+@media print{.site-header{position:static}.page-nav,.finder,.theme-toggle,.tool{display:none}}
+
+.page-nav a[aria-current="page"]{color:var(--text);text-decoration:none;border-bottom:3px solid var(--accent)}
+.hero-inner.single{grid-template-columns:1fr}
+.hero-inner.single p{max-width:70ch}
+.back-link{margin-top:1.25rem}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="i-lesson" viewBox="0 0 24 24"><path d="M3 5.5C3 4.7 3.7 4 4.5 4H10c1.1 0 2 .9 2 2v14c0-1.1-.9-2-2-2H3zM21 5.5c0-.8-.7-1.5-1.5-1.5H14c-1.1 0-2 .9-2 2v14c0-1.1.9-2 2-2h7z"/></symbol>
+<symbol id="i-activity" viewBox="0 0 24 24"><path d="M4 20l4.5-1L19 8.5 15.5 5 5 15.5zM13.5 7l3.5 3.5"/></symbol>
+<symbol id="i-lab" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6.5L4.6 18.4A1.8 1.8 0 0 0 6.2 21h11.6a1.8 1.8 0 0 0 1.6-2.6L14 9.5V3M7.2 15h9.6"/></symbol>
+<symbol id="i-d1" viewBox="0 0 24 24"><path d="M3 8h15v8H3zM18 11h2.5v2H18M6.5 10.5v3M5 12h3M12 12h3"/></symbol>
+<symbol id="i-d2" viewBox="0 0 24 24"><path d="M1.5 12h4l1.6-4 2.6 8 2.6-8 2.6 8 1.6-4h4"/></symbol>
+<symbol id="i-d3" viewBox="0 0 24 24"><path d="M2 12c1.7-6 3.3-6 5 0s3.3 6 5 0 3.3-6 5 0 3.3 6 5 0"/></symbol>
+<symbol id="i-d4" viewBox="0 0 24 24"><path d="M2 12h8M10 5.5v13M14 5.5v13M14 12h8"/></symbol>
+<symbol id="i-d5" viewBox="0 0 24 24"><path d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.3 15.3 21 21M8 10.5h5"/></symbol>
+<symbol id="i-theme" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-start" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19zM10 8l6 4-6 4z"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <span class="code-badge" aria-hidden="true">ELT101</span>
+    <div class="header-text">
+      <p class="site-title"><span class="sr-only">ELT101: </span>Electricity and Electronics</p>
+      <p class="site-meta">Section 170, spring 2027. Hybrid, Mondays and Wednesdays, 11:30 AM to 3:20 PM</p>
+    </div>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-theme"/></svg>Dark theme</button>
+  </div>
+</header>
+
+<nav class="page-nav" aria-label="Course">
+  <div class="wrap">
+    <ul>
+      <li><a href="index.html">Course home</a></li>
+      <li><a href="index.html#lessons">Lessons</a></li>
+      <li><a href="activities.html">Activities</a></li>
+      <li><a href="labs.html" aria-current="page">Labs</a></li>
+      <li><a href="index.html#accessibility">Accessibility</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap hero-inner single">
+      <div>
+        <p class="hero-kicker">ELT101: Electricity and Electronics</p>
+        <h1 id="page-title">Labs</h1>
+        <p class="hero-summary">Labs use TinkerCad Circuits, a free browser-based circuit simulator, and the equipment in Room T800A. Each card names the lesson it belongs to, and each lab page lists its hands-on demands and accessible alternatives.</p>
+        <h2 class="sr-only">Quick facts</h2>
+        <ul class="chips"><li>11 labs</li><li>TinkerCad Circuits</li><li>Room T800A</li><li>Final lab practical: Lab 11</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="block" id="finder" aria-labelledby="finder-title">
+      <h2 id="finder-title">Find a lab</h2>
+      <div class="finder" role="search" aria-labelledby="finder-title">
+        <div class="field">
+          <label for="card-search">Search by title or key term</label>
+          <input type="search" id="card-search" autocomplete="off" aria-describedby="search-hint">
+          <p class="hint" id="search-hint">Try a key term such as capacitor, oscilloscope, or troubleshooting. Results update as you type.</p>
+        </div>
+        <div>
+          <p class="field-label" id="filter-label">Show content domain</p>
+          <div class="filter-group" role="group" aria-labelledby="filter-label"><button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All domains</button><button type="button" class="filter-btn" data-filter="d1" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d1"/></svg>DC foundations</button><button type="button" class="filter-btn" data-filter="d2" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d2"/></svg>Circuit analysis and construction</button><button type="button" class="filter-btn" data-filter="d3" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d3"/></svg>AC signals, control, and magnetism</button><button type="button" class="filter-btn" data-filter="d4" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d4"/></svg>Reactive circuits</button><button type="button" class="filter-btn" data-filter="d5" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d5"/></svg>Troubleshooting and final assessment</button></div>
+        </div>
+        <div class="finder-foot">
+          <p class="status" id="filter-status" role="status" aria-live="polite">Showing all 11 labs.</p>
+          <button type="button" class="btn btn-plain" id="clear-filters">Clear search and filters</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="labs" aria-labelledby="labs-title">
+      <h2 id="labs-title">All labs</h2>
+      <ul class="card-grid" id="lab-grid">
+<li class="card-item" data-domain="d1" data-search="lab 1 measuring with a dmm and dc power supply set a dc supply, then measure voltage, current, resistance, and continuity in a simulated circuit. power supplies and multimeters dc power supply current limit digital multimeter (dmm) meter range continuity polarity meter category (cat) rating dc foundations">
+<article class="card d1" id="lab-01" aria-labelledby="lab-01-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 1</span></div>
+<h3 id="lab-01-title"><span class="sr-only">Lab 1: </span>Measuring with a DMM and DC power supply</h3>
+<p class="belongs">For <a href="index.html#lesson-02">Lesson 2: Power Supplies and Multimeters</a></p>
+<p class="domain-tag d1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d1"/></svg><span class="sr-only">Content domain: </span>DC foundations</p>
+<p>Set a DC supply, then measure voltage, current, resistance, and continuity in a simulated circuit.</p><p class="platform">Platform: TinkerCad Circuits simulation</p>
+<div class="card-actions"><a class="btn btn-primary" href="lab01.html">Open lab<span class="sr-only"> 1: Measuring with a DMM and DC power supply</span></a></div>
+</article></li>
+<li class="card-item" data-domain="d1" data-search="lab 2 verifying ohm&#x27;s law vary voltage and resistance, record the current, and compare your measurements with calculated values. ohm&#x27;s law – simple circuits ohm&#x27;s law direct proportion inverse proportion power formulas wattage rating percent difference dc foundations">
+<article class="card d1" id="lab-02" aria-labelledby="lab-02-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 2</span></div>
+<h3 id="lab-02-title"><span class="sr-only">Lab 2: </span>Verifying Ohm’s law</h3>
+<p class="belongs">For <a href="index.html#lesson-03">Lesson 3: Ohm’s Law – Simple Circuits</a></p>
+<p class="domain-tag d1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d1"/></svg><span class="sr-only">Content domain: </span>DC foundations</p>
+<p>Vary voltage and resistance, record the current, and compare your measurements with calculated values.</p><p class="platform">Platform: TinkerCad Circuits simulation</p>
+<div class="card-actions"><a class="btn btn-primary" href="lab02.html">Open lab<span class="sr-only"> 2: Verifying Ohm’s law</span></a></div>
+</article></li>
+<li class="card-item" data-domain="d2" data-search="lab 3 series and parallel circuit measurements build series and parallel circuits and confirm kirchhoff&#x27;s voltage and current laws with your meter readings. series and parallel circuits series circuit parallel circuit equivalent resistance kirchhoff&#x27;s voltage law (kvl) kirchhoff&#x27;s current law (kcl) voltage divider current divider conductance circuit analysis and construction">
+<article class="card d2" id="lab-03" aria-labelledby="lab-03-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 3</span></div>
+<h3 id="lab-03-title"><span class="sr-only">Lab 3: </span>Series and parallel circuit measurements</h3>
+<p class="belongs">For <a href="index.html#lesson-04">Lesson 4: Series and Parallel Circuits</a></p>
+<p class="domain-tag d2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d2"/></svg><span class="sr-only">Content domain: </span>Circuit analysis and construction</p>
+<p>Build series and parallel circuits and confirm Kirchhoff’s voltage and current laws with your meter readings.</p><p class="platform">Platform: TinkerCad Circuits simulation</p>
+<div class="card-actions"><a class="btn btn-primary" href="lab03.html">Open lab<span class="sr-only"> 3: Series and parallel circuit measurements</span></a></div>
+</article></li>
+<li class="card-item" data-domain="d2" data-search="lab 4 loaded voltage divider and bridge circuit measure how a load changes a divider&#x27;s output voltage, then balance a bridge circuit. series-parallel circuits combination circuit network reduction loaded voltage divider bridge circuit total power circuit analysis and construction">
+<article class="card d2" id="lab-04" aria-labelledby="lab-04-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 4</span></div>
+<h3 id="lab-04-title"><span class="sr-only">Lab 4: </span>Loaded voltage divider and bridge circuit</h3>
+<p class="belongs">For <a href="index.html#lesson-05">Lesson 5: Series-Parallel Circuits</a></p>
+<p class="domain-tag d2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d2"/></svg><span class="sr-only">Content domain: </span>Circuit analysis and construction</p>
+<p>Measure how a load changes a divider’s output voltage, then balance a bridge circuit.</p><p class="platform">Platform: TinkerCad Circuits simulation</p>
+<div class="card-actions"><a class="btn btn-primary" href="lab04.html">Open lab<span class="sr-only"> 4: Loaded voltage divider and bridge circuit</span></a></div>
+</article></li>
+<li class="card-item" data-domain="d2" data-search="lab 5 breadboarding from a schematic build a multi-component circuit on a breadboard and verify every connection before you apply power. circuit wiring and breadboarding solderless breadboard power rails terminal strip jumper wire wire gauge pre-power check circuit analysis and construction">
+<article class="card d2" id="lab-05" aria-labelledby="lab-05-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 5</span></div>
+<h3 id="lab-05-title"><span class="sr-only">Lab 5: </span>Breadboarding from a schematic</h3>
+<p class="belongs">For <a href="index.html#lesson-07">Lesson 7: Circuit Wiring and Breadboarding</a></p>
+<p class="domain-tag d2"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d2"/></svg><span class="sr-only">Content domain: </span>Circuit analysis and construction</p>
+<p>Build a multi-component circuit on a breadboard and verify every connection before you apply power.</p><p class="platform">Platform: TinkerCad Circuits simulation</p>
+<div class="card-actions"><a class="btn btn-primary" href="lab05.html">Open lab<span class="sr-only"> 5: Breadboarding from a schematic</span></a></div>
+</article></li>
+<li class="card-item" data-domain="d3" data-search="lab 6 function generator and oscilloscope measurements generate sine waves and measure their amplitude, period, and frequency on the oscilloscope. ac waveforms and using the oscilloscope alternating current (ac) sine wave frequency (hertz) period peak and peak-to-peak rms value function generator oscilloscope ac signals, control, and magnetism">
+<article class="card d3" id="lab-06" aria-labelledby="lab-06-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 6</span></div>
+<h3 id="lab-06-title"><span class="sr-only">Lab 6: </span>Function generator and oscilloscope measurements</h3>
+<p class="belongs">For <a href="index.html#lesson-08">Lesson 8: AC Waveforms and Using the Oscilloscope</a></p>
+<p class="domain-tag d3"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d3"/></svg><span class="sr-only">Content domain: </span>AC signals, control, and magnetism</p>
+<p>Generate sine waves and measure their amplitude, period, and frequency on the oscilloscope.</p><p class="platform">Platform: TinkerCad Circuits simulation</p>
+<div class="card-actions"><a class="btn btn-primary" href="lab06.html">Open lab<span class="sr-only"> 6: Function generator and oscilloscope measurements</span></a></div>
+</article></li>
+<li class="card-item" data-domain="d4" data-search="lab 7 capacitor charge and discharge measure a capacitor&#x27;s voltage as it charges and discharges, and compare it with the rc time constant. capacitance and rc time constant capacitance (farad) dielectric equivalent capacitance rc time constant charge and discharge curve capacitive reactance reactive circuits">
+<article class="card d4" id="lab-07" aria-labelledby="lab-07-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 7</span></div>
+<h3 id="lab-07-title"><span class="sr-only">Lab 7: </span>Capacitor charge and discharge</h3>
+<p class="belongs">For <a href="index.html#lesson-11">Lesson 11: Capacitance and RC Time Constant</a></p>
+<p class="domain-tag d4"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d4"/></svg><span class="sr-only">Content domain: </span>Reactive circuits</p>
+<p>Measure a capacitor’s voltage as it charges and discharges, and compare it with the RC time constant.</p><p class="platform">Platform: TinkerCad Circuits simulation</p>
+<div class="card-actions"><a class="btn btn-primary" href="lab07.html">Open lab<span class="sr-only"> 7: Capacitor charge and discharge</span></a></div>
+</article></li>
+<li class="card-item" data-domain="d4" data-search="lab 8 rl circuits and transformer ratios observe current rise in an rl circuit, then measure primary and secondary voltages to confirm a turns ratio. inductance and rl time constant inductance (henry) counter voltage (back emf) rl time constant inductive reactance mutual inductance transformer turns ratio reactive circuits">
+<article class="card d4" id="lab-08" aria-labelledby="lab-08-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 8</span></div>
+<h3 id="lab-08-title"><span class="sr-only">Lab 8: </span>RL circuits and transformer ratios</h3>
+<p class="belongs">For <a href="index.html#lesson-12">Lesson 12: Inductance and RL Time Constant</a></p>
+<p class="domain-tag d4"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d4"/></svg><span class="sr-only">Content domain: </span>Reactive circuits</p>
+<p>Observe current rise in an RL circuit, then measure primary and secondary voltages to confirm a turns ratio.</p><p class="platform">Platform: TinkerCad Circuits simulation</p>
+<div class="card-actions"><a class="btn btn-primary" href="lab08.html">Open lab<span class="sr-only"> 8: RL circuits and transformer ratios</span></a></div>
+</article></li>
+<li class="card-item" data-domain="d4" data-search="lab 9 impedance and phase in rc and rl circuits measure voltage drops and current in ac rc and rl circuits and compare them with your impedance calculations. circuit impedance impedance phasor diagram phase angle leading and lagging current true power apparent power power factor reactive circuits">
+<article class="card d4" id="lab-09" aria-labelledby="lab-09-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 9</span></div>
+<h3 id="lab-09-title"><span class="sr-only">Lab 9: </span>Impedance and phase in RC and RL circuits</h3>
+<p class="belongs">For <a href="index.html#lesson-13">Lesson 13: Circuit Impedance</a></p>
+<p class="domain-tag d4"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d4"/></svg><span class="sr-only">Content domain: </span>Reactive circuits</p>
+<p>Measure voltage drops and current in AC RC and RL circuits and compare them with your impedance calculations.</p><p class="platform">Platform: TinkerCad Circuits simulation</p>
+<div class="card-actions"><a class="btn btn-primary" href="lab09.html">Open lab<span class="sr-only"> 9: Impedance and phase in RC and RL circuits</span></a></div>
+</article></li>
+<li class="card-item" data-domain="d5" data-search="lab 10 systematic troubleshooting challenge locate and repair faults planted in simulated circuits, then verify each repair with measurements. troubleshooting expected versus measured half-splitting open circuit short circuit wiring error failed component repair verification troubleshooting and final assessment">
+<article class="card d5" id="lab-10" aria-labelledby="lab-10-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 10</span></div>
+<h3 id="lab-10-title"><span class="sr-only">Lab 10: </span>Systematic troubleshooting challenge</h3>
+<p class="belongs">For <a href="index.html#lesson-15">Lesson 15: Troubleshooting</a></p>
+<p class="domain-tag d5"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d5"/></svg><span class="sr-only">Content domain: </span>Troubleshooting and final assessment</p>
+<p>Locate and repair faults planted in simulated circuits, then verify each repair with measurements.</p><p class="platform">Platform: TinkerCad Circuits simulation</p>
+<div class="card-actions"><a class="btn btn-primary" href="lab10.html">Open lab<span class="sr-only"> 10: Systematic troubleshooting challenge</span></a></div>
+</article></li>
+<li class="card-item" data-domain="d5" data-search="lab 11 final lab practical build a circuit from a schematic, take measurements, and troubleshoot a planted fault. final exam cumulative review written final exam lab practical build and verify troubleshooting troubleshooting and final assessment">
+<article class="card d5" id="lab-11" aria-labelledby="lab-11-title">
+<div class="card-top"><span class="type-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-lab"/></svg>Lab 11</span></div>
+<h3 id="lab-11-title"><span class="sr-only">Lab 11: </span>Final lab practical</h3>
+<p class="belongs">For <a href="index.html#lesson-16">Lesson 16: Final Exam</a></p>
+<p class="domain-tag d5"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-d5"/></svg><span class="sr-only">Content domain: </span>Troubleshooting and final assessment</p>
+<p>Build a circuit from a schematic, take measurements, and troubleshoot a planted fault.</p><p class="platform">Platform: TinkerCad Circuits simulation</p>
+<div class="card-actions"><a class="btn btn-primary" href="lab11.html">Open lab<span class="sr-only"> 11: Final lab practical</span></a></div>
+</article></li>
+        </ul>
+      <p class="empty" id="labs-empty" hidden>No labs match. Clear the search or choose All domains.</p>
+      <p class="back-link"><a href="index.html">Back to the course home</a></p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p><strong>ELT101: Electricity and Electronics</strong></p>
+      <p>Moraine Valley Community College, Palos Hills, Illinois</p>
+      <p>Computer Integrated Technologies, Industrial Maintenance Technician Certificate</p>
+    </div>
+    <div>
+      <p>Hybrid. 16 lessons over eight weeks, March 22 to May 12, 2027</p>
+      <p><a href="index.html">Course home</a></p>
+      <p><a href="index.html#accessibility">Accessibility and accommodations contact</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('theme-toggle');
+  function applyTheme(t) { root.setAttribute('data-theme', t); themeBtn.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false'); }
+  applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+  themeBtn.addEventListener('click', function () {
+    var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(t);
+    try { localStorage.setItem('elt101-theme', t); } catch (e) { /* storage unavailable */ }
+  });
+
+  var list = document.getElementById('lab-grid');
+  var empty = document.getElementById('labs-empty');
+  var search = document.getElementById('card-search');
+  var statusEl = document.getElementById('filter-status');
+  var filterBtns = document.querySelectorAll('.filter-btn');
+  var state = { domain: 'all', q: '' }, timer = null;
+  var total = list.children.length;
+
+  function applyFilters(now) {
+    var words = state.q.toLowerCase().replace(/’/g, "'").split(/\s+/).filter(Boolean), shown = 0;
+    Array.prototype.forEach.call(list.children, function (li) {
+      var ok = (state.domain === 'all' || li.getAttribute('data-domain') === state.domain) &&
+        words.every(function (w) { return li.getAttribute('data-search').indexOf(w) > -1; });
+      li.hidden = !ok; if (ok) { shown++; }
+    });
+    empty.hidden = shown !== 0;
+    var msg = shown === total ? 'Showing all ' + total + ' labs.' : 'Showing ' + shown + ' of ' + total + ' labs.';
+    clearTimeout(timer);
+    if (now) { statusEl.textContent = msg; } else { timer = setTimeout(function () { statusEl.textContent = msg; }, 500); }
+  }
+  function setDomain(d) {
+    state.domain = d;
+    Array.prototype.forEach.call(filterBtns, function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-filter') === d ? 'true' : 'false'); });
+  }
+  Array.prototype.forEach.call(filterBtns, function (b) {
+    b.addEventListener('click', function () { setDomain(b.getAttribute('data-filter')); applyFilters(true); });
+  });
+  search.addEventListener('input', function () { state.q = search.value; applyFilters(false); });
+  document.getElementById('clear-filters').addEventListener('click', function () {
+    search.value = ''; state.q = ''; setDomain('all'); applyFilters(true); search.focus();
+  });
+  if (location.hash.length > 1) {
+    var t0 = document.getElementById(location.hash.slice(1));
+    if (t0) { t0.scrollIntoView(); }
+  }
+})();
+</script>
+</body>
+</html>
